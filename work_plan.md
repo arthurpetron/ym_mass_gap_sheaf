@@ -94350,3 +94350,29 @@ Against origin/main a465c001. **U(1)-true obstruction; not gap evidence; SLICE-A
 - **Verdict.** Small-block Dobrushin + `cpow_resolvent` **fails** at u = 1/8 (row sum > 1, so there is no finite crude resolvent to compare with 216/793). Typical slice MC (tot2s ≈ 0.148) still does not refute the SLICE-AMP *statement*.
 - **Lean, if any:** a 1D GRID-SUP on the aligned lower bound (net O(10³)–O(10⁴)) plus the T1 degree count. A uniform 1-link H⁻¹ net (2–3 parameters, ~10⁴–10⁵ cubes after symmetry, or 10⁶–10⁷ with a quadratic remainder) would not close SLICE-AMP and is optional.
 - **Queue.** Drop small-block Dobrushin as a SLICE-AMP closer. Optional §5.1 Lean no-go. New design: a method that can survive 12κ > 1. SO3-BE + Z2-VORTEX unchanged.
+
+
+## YB-15: strong-tier framing and polymer/path-sum slice bounds (2026-11-28, docs only)
+
+Approved by darthur (t345u). Paper + box numerics; **no Lean theorems, no chart change**. The only Lean touch is a comment-only docstring update in `Robust3CrossStrongTier.lean`. Machine-checked: nothing new. Details: `audits/POLYMER-SLICE-2026-11-28.md`.
+
+### Framing: steps 0–3 plus an open step-4 crossover
+The strong tier on schedule T is **not** “five strong-coupling steps of the same kind”.
+- **Machine-checked:** schedule T, SC half of `DyadicRGStep` at every head step (tight at w = 0.779), full `DyadicRGStep` at head steps 0–3 and *not* at step 4, exact-rational budget/floor, and the reductions (`scaleChain_of_twoStepFactor`, width-uniform floor from named OPEN inputs). Those reductions are not gap evidence.
+- **Steps 0–1** (fine nomes 1/8 and 7/20): `hDob_OPEN` / `hDobW1_OPEN` are PROVED-AUD *on paper*, not machine-checked in Lean.
+- **Steps 2–3** (fine nomes 1/2 and 0.606841, targets 1/128 and 1/12) **hinge on SLICE-AMP**. They are OPEN. Small-block Dobrushin already fails; this note rules out the remaining small-activity candidates at u = 1/8 (step 2). Step 3 is the same shape at a harder u ≈ 0.223.
+- **Step 4** (fine nome 0.779, target 1/12) is an **OPEN crossover**. It needs a multiscale small/large-field argument (or a large-box Dobrushin–Shlosman certificate). Uniform curvature and Dobrushin are out by about two orders of magnitude. The AF half of `DyadicRGStep` fails only here. This step is past the matched-U(1) transition, so a proof of it would be non-abelian content. It is not a larger-u SLICE-AMP.
+
+### Polymer / SAW / structured / decimation at u = 1/8 (for SLICE-AMP, κ_* ≤ 216/793)
+- **3D KP / polymer (fails on paper, U(1)-true).** Kotecký–Preiss with a(γ)=ξ|γ| and tree entropy eΔ, Δ=12, requires z < 1/(eΔ) ≈ 0.03066. Character z_1 = 2u = 1/4 gives (eΔ)z = **8.155** (fails by 8.2×; tighter e(Δ−1) still 7.48×). The design-note heuristic κz ≳ 2.5 was optimistic. Under the kinetic product, a spatial plaquette is nearly Haar (E_0[f] ≈ 1.002), so the Mayer factor has ‖k‖_∞ ≈ 0.533 and (eΔ)z ≈ 17.4.
+- **SAW / path-sum (fails the budget, U(1)-true).** This method *does* survive 12κ > 1 (need μκ < 1 and κG(κ) ≤ 216/793). Exact SAW counts on the degree-12 link graph: c_n = (1, 12, 132, 1412, …) up to n=7; μ ∈ [10.2, 11]. At the aligned lower bound κ ≥ 0.090, already n≤3 gives κG ≥ 0.376 > 216/793 (1.38×). Meeting the budget would need κ ≤ 0.0679, almost the 1-site threshold. Uniform κ ≈ 0.16 diverges. `DobrushinNeumann`'s ρ^{d} weighting (ρ ≥ 1) is stricter than a row sum and cannot fire when 12κ > 1.
+- **Structured cancellations (fail as a uniform certificate, U(1)-true).** Neighbour / source ≈ 0.10 is the ordinary κ² effect; all 12 neighbours are the same type. Typical MC (tot2s ≈ direct) is not a worst-case bound.
+- **One-step decimation then Dobrushin/KP (fails, U(1)-true).** Coarse degree is still 12; a 2×2 loop stays nearly Haar, z' is not below 0.0307. Many-step / Balaban RG is the missing step-4 method, not a step-2 certificate.
+
+**SLICE-AMP remains OPEN as a statement** (typical tot2s ≈ 0.148 still under the budget) and remains the reduction for steps 2–3. No uniform method tried at u = 1/8 now closes it.
+
+### Queue
+1. Prover: machine-check the small-block no-go (aligned 1-link lower bound, net O(10³)–O(10⁴)), and optionally the SAW n≤3 arithmetic (κG ≥ 0.376 > 216/793). Negative results, cheap.
+2. SLICE-AMP still needs a *new* method (typical-to-worst-case, a correlation inequality that beats SAW, or a finite-box bound with a modulus that is not a raw 3D GRID-SUP).
+3. Step 4 remains a separate multiscale-crossover design, not a SLICE-AMP extension.
+4. SO3-BE + Z2-VORTEX unchanged, still the only non-abelian complement on the strong side of step 2.

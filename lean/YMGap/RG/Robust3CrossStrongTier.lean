@@ -12,10 +12,16 @@ Spec: `strong_tier_spec.md` §1 (Nov 26, 2026), `extra_crossover.md` §10.
   `strongT_not_dyadic`; `DyadicRGStep` has no consumer).
 * (B) Budget `η = (2⁻²⁰, 1/100, 1/128, 1/12, 1/12)`, `k = 5`, AF offset `s = 1`:
   `E = 14508107/78643200`, floor `17411482987/983040000000 ≈ 0.0177119 > 0` (decide).
-* (C) Interface over T; the crossover inputs at steps 2, 3, 4 are named OPEN props.  Steps 3
-  (w ≈ 0.6068) and 4 (w = 0.779) are OPEN with no method; step 4 is past the matched-U(1)
-  transition, so any proof of it would be non-abelian content.  Zero RG map below `k`
-  discharges `hupper` on crossover steps.
+* (C) Interface over T; fine inputs at steps 2, 3, 4 are named OPEN props.
+  Framing (2026-11-28, `audits/POLYMER-SLICE-2026-11-28.md`): the strong tier is steps 0–3
+  plus an open step-4 crossover.  Steps 0–1 are PROVED-AUD on paper (`hDob_OPEN`,
+  `hDobW1_OPEN`), not machine-checked here.  Steps 2–3 (`hfine_T2_half_OPEN` at w = 1/2,
+  `hfine_T3_6068_OPEN` at w ≈ 0.6068) hinge on SLICE-AMP and are OPEN; they are not a
+  small-block Dobrushin or 3D-polymer certificate.  Step 4 (`hfine_T4_779_OPEN`, w = 0.779)
+  is an OPEN crossover: it needs a multiscale small/large-field argument (or a large-box
+  Dobrushin–Shlosman certificate) and has no method in this module.  It is past the
+  matched-U(1) transition, so any proof of it would be non-abelian content.  Zero RG map
+  below `k` discharges `hupper` on crossover steps.
 * (D) Physical-units floor.  The head spacing table `ρ₀…ρ₄` is NOT fixed here (it is under the
   Monte-Carlo recheck and may be false): it is a parameter `rhoHead` with explicit hypotheses
   (`ρ_j ≥ 1` and the spacing on `aHK`); only the tail reuses `r3Rho`/`r3Omega` (shifted by one).
@@ -27,6 +33,7 @@ Spec: `strong_tier_spec.md` §1 (Nov 26, 2026), `extra_crossover.md` §10.
   gap bound at each fine nome, so it is not gap evidence.
 
 U(1) note: steps 0–2 are U(1)-true at matched activity (not non-abelian evidence).
+Step 3 sits near the matched-U(1) transition; step 4 is past it.
 
 Mathlib-free; no sorry/admit/Classical/native_decide/omega/simpa/grind; axioms within
 `propext`, `Quot.sound`.
