@@ -101,7 +101,7 @@ Write U = σ·Ũ(R) (R ∈ SO(3), σ ∈ Z₂ lift). Then f = f_e + f_o (even/od
 
 ## 5. What step 4 (w = 0.779) needs beyond Ricci
 1. **Any configuration-uniform curvature/Dobrushin method is dead there by ~2 orders of magnitude**
-   (K = −160; f(−1)/f(1) = 0.0088; vortex activity ≈ 0.996). Step 4 is past the matched-U(1) transition,
+   (K = −160; f(−1)/f(1) ≈ 0.00192 (corrected 2026-11-28 from 0.0088, recomputed with the repo's coeffW; conclusion unchanged); vortex activity ≈ 0.996). Step 4 is past the matched-U(1) transition,
    so a proof is non-abelian content by definition.
 2. Structural reason (V3, docs-level): group curvature is a **cutoff-scale** effect. With U = exp(a g A),
    Ric of SU(2)^{links} in the A-coordinates is O(g²a²); it is the lattice electric-Casimir gap

@@ -1,5 +1,7 @@
 # SLICE-AMP(1/2): statement, certificate design, and feasibility (YB-14 Phase 4 continued, 2026-11-27)
 
+> **Erratum (2026-11-28, OBSERVER-LEAN-USE).** `DobrushinNeumann.cpow_resolvent` uses symmetric weights ρ^d ≥ 1 and cannot express the one-sided time weights of TB-DOB: at step 2 the symmetric row is 2κR = 1458/793 ≈ 1.84 > 1, versus the one-sided κ(R+1/R) = 1. Every statement below that `cpow_resolvent` lifts a slice bound to step 2 (or step 1) is an overclaim; the correct lift is the coboundary-weight form `DobrushinCocycle.cpow_cocycle` (DOB-COB).
+
 **Scripts:** box-only, `/workspace/novel_paths/yb14/` (`single_link_kappa.py`, `slice_scan.py`, `slice_scan2.py`, `be_opt2.py`); not committed (docs-only).
 
 **Label: paper design + box numerics. No Lean. NOT gap evidence.**
