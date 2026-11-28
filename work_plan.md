@@ -94376,3 +94376,23 @@ The strong tier on schedule T is **not** “five strong-coupling steps of the sa
 2. SLICE-AMP still needs a *new* method (typical-to-worst-case, a correlation inequality that beats SAW, or a finite-box bound with a modulus that is not a raw 3D GRID-SUP).
 3. Step 4 remains a separate multiscale-crossover design, not a SLICE-AMP extension.
 4. SO3-BE + Z2-VORTEX unchanged, still the only non-abelian complement on the strong side of step 2.
+
+## YB-16: multiscale-RG scope for steps 2 and 4 (2026-11-28, docs only)
+
+Approved by darthur (t349u). Paper + box heuristics; **no Lean theorems, no chart change**. Machine-checked: nothing new. Details: `audits/MULTISCALE-RG-SCOPE-2026-11-28.md`.
+
+### Verdict
+- **Literal Balaban does not apply at steps 2–4.** It is a weak-coupling small-field UV method with no IR/gap control. Step 2 is strong coupling (β_W ≈ 0.5). Step 4 is the crossover (g² ≈ 1.8, u = 0.47 above the 4D roughening point t_R ≈ 0.40).
+- **Step 2 realistic route:** finite-scale, computer-assisted character-basis TRG near the Haar (high-T) fixed point. Models: Kennedy–Rychkov 2107.11464 and Ebel–Kennedy–Rychkov 2506.03247 (2D only), plus Haller–Kennedy conditional uniformity. All ingredients are U(1)-true, so this is a certification milestone, not non-abelian evidence.
+- **Step 4: no-go with current technology.** About 6–8 intermediate-coupling block maps would be needed (MK heuristic), there is no vortex suppression (t = 0.996), and the content is U(1)-false (matched U(1) is an MK fixed line at q = 0.473).
+
+### Key arithmetic
+- After k dyadic block steps the coarse two-step factor must be ≤ (1/128)^{2^k}.
+- Heuristic MK (d = 4): w = 1/2 → 0.312 → 0.059.
+- So one block step is insufficient (need w' ≲ 0.20). Two steps are marginal (≈ 5% rate slack).
+
+### Queue
+1. M0: land `coarseTarget` bookkeeping (decide) and Mac-check `DobrushinCocycle.lean` (branch `obs-lean-use-2026-11-28`).
+2. M1: character-TRG feasibility experiment at u = 1/8. Exact-rational truncated CG/6j contraction on a 2³ block with certified tail. Go/no-go on certified u' ≤ 0.03 and contraction of the linearised map.
+3. M2/M3: three-scale step-2 certificate plus Haller–Kennedy conditional uniformity (named TR input). Research-level; beyond the box budget.
+4. Step 4 stays a named OPEN crossover; no RG work scheduled.
