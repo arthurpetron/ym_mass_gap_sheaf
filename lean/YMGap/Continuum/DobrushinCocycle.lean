@@ -2,8 +2,9 @@
 # DOB-COB: cocycle- (one-sided-) weighted Neumann bound, and the TB-DOB / step-1 weight arithmetic
 
 **Label: finite-index combinatorial scaffolding; also true for U(1); NOT gap evidence.  No chart-closure claim.**
-**DRAFT, UNCHECKED: not compiled (the box cannot run Lean under its 1 GiB limit; no oleans).  Needs the Prover's
-build + axiom audit before any push.**  Additive.  Constructive: rational inequalities and finite sums only.
+**Compiled on the Mac (module check and root `+YMGap:olean`, zero warnings); every declaration below has axioms
+within `{propext, Quot.sound}`.  The draft's statements are unchanged; U(1)-true plumbing, not gap evidence, no chart
+change.**  Additive.  Constructive: rational inequalities and finite sums only.
 
 ## Why this file exists
 `DobrushinNeumann.cpow_weighted` / `cpow_resolvent` take weights `ρ ^ (d i j)` with `ρ ≥ 1`, a Nat-valued `d` and
