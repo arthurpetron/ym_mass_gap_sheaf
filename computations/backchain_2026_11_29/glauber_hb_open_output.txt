@@ -8,3 +8,7 @@
 # su2 coupling=0.779 L=11 therm=200 units=4000 seed=111 P=0.5 KH=2 beff=1.8505 acc=0.885 samples=8000 -> /workspace/backchain_data/hb_su2_0.7790_L11_s111.npz
 # cpu 1471.7s maxrss 62.2 MiB
 ## 2026-11-29 13:35:09 PST free_MiB=12054 load=2.04 nproc=8 :: u1 0.60653066 11 200 4000 112
+# u1 coupling=0.60653066 L=11 therm=200 units=4000 seed=112 P=0.5 KH=2 beff=1.1199 acc=0.941 samples=8000 -> /workspace/backchain_data/hb_u1_0.6065_L11_s112.npz
+# cpu 687.6s maxrss 58.9 MiB
+## run_hb_open.sh stopped after u1 L=11 (time budget); continuing with run_hb_open2.sh
+## 2026-11-29 13:48:44 PST free_MiB=4766 load=2.69 nproc=8 :: su2 0.779 13 100 1500 121
