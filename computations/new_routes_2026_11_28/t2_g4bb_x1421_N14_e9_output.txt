@@ -1,0 +1,4 @@
+  nodes 200000 acc 7.8339e-09+4.0629e-05  1s
+  nodes 400000 acc 2.4571e-08+8.1876e-05  3s
+N=14 eps=1.0e-09 x'=0.14210000: nodes 441225, complete Gamma (|E|>=N counted) 175, exact part 2.879211e-08, bounded part 9.090137e-05, TOTAL inactive-G4 tail <= 9.093025e-05  [3s, rss 12 MB]
+RUNLOG cpu 3.2 s peak_rss 11 MB

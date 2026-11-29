@@ -1,0 +1,27 @@
+[current T] seed=1/4 E=0.184480 D=E+B=0.226384 D<seed: True  floor=0.0177119 (17411482987/983040000000)
+   step 2: eta=1/128 -> kappa_* <= 216/793 = 0.272383 (R=27/8);  CERT-REL boost kap=277/200
+   step 3: eta=1/12 -> kappa_* <= 120/289 = 0.415225 (R=15/8);  CERT-REL boost kap=1169/1000
+   step 4: eta=1/12 -> kappa_* <= 120/289 = 0.415225 (R=15/8);  CERT-REL boost kap=1169/1000
+[seed 1/4, eta2=1/32] seed=1/4 E=0.207918 D=E+B=0.249822 D<seed: True  floor=0.000133751 (131482987/983040000000)
+   step 2: eta=1/32 -> kappa_* <= 5950/16661 = 0.357121 (R=119/50);  CERT-REL boost kap=6211/5000
+   step 3: eta=1/12 -> kappa_* <= 120/289 = 0.415225 (R=15/8);  CERT-REL boost kap=1169/1000
+   step 4: eta=1/12 -> kappa_* <= 120/289 = 0.415225 (R=15/8);  CERT-REL boost kap=1169/1000
+[seed 9/10, eta2..4=1/4] seed=9/10 E=0.760001 D=E+B=0.801905 D<seed: True  floor=0.0098095 (72323482987/7372800000000)
+   step 2: eta=1/4 -> kappa_* <= 204/433 = 0.471132 (R=17/12);  CERT-REL boost kap=1091/1000
+   step 3: eta=1/4 -> kappa_* <= 204/433 = 0.471132 (R=17/12);  CERT-REL boost kap=1091/1000
+   step 4: eta=1/4 -> kappa_* <= 204/433 = 0.471132 (R=17/12);  CERT-REL boost kap=1091/1000
+[seed 99/100, eta2..4=3/10] seed=99/100 E=0.910001 D=E+B=0.951905 D<seed: True  floor=0.00038095 (28086682987/73728000000000)
+   step 2: eta=3/10 -> kappa_* <= 21125/44186 = 0.478093 (R=169/125);  CERT-REL boost kap=1079/1000
+   step 3: eta=3/10 -> kappa_* <= 21125/44186 = 0.478093 (R=169/125);  CERT-REL boost kap=1079/1000
+   step 4: eta=3/10 -> kappa_* <= 21125/44186 = 0.478093 (R=169/125);  CERT-REL boost kap=1079/1000
+   limit eta->1: kappa_* -> 1/2 (R -> 1); kap -> 1
+CERT-REL w=1/2 eta2=1/128 (current): t = 0.187302  (tB = 0.187969; ratio t/0.188 = 0.9963)
+CERT-REL w=1/2 eta2=1/32: t = 0.167990  (tB = 0.187969; ratio t/0.188 = 0.8936)
+CERT-REL w=1/2 eta2=1/4: t = 0.147542  (tB = 0.187969; ratio t/0.188 = 0.7848)
+CERT-REL w=1/2 no boost: t = 0.135236  (tB = 0.187969; ratio t/0.188 = 0.7193)
+SAW: max uniform single-link kappa with kappa*G <= 216/793: 0.06792  (aligned lower bound 0.0900; partial n<=3 sum at 0.090 = 0.3761)
+SAW: max uniform single-link kappa with kappa*G <= 204/433 (eta=1/4): 0.07643  (aligned lower bound 0.0900; partial n<=3 sum at 0.090 = 0.3761)
+--- T1b schedule collapse T_min = (1/64, 779/1000, B-tail); B = (1/10) afA^2 inv(5+1+2) unchanged ---
+  seed=1/4 eta(0.779)=1/5: D=0.241904 < seed: True; floor=0.00607197; lambda_1 <= eta^(1/4) = 0.6687; TB-DOB kappa_* <= 0.4620
+  seed=9/10 eta(0.779)=3/4: D=0.791904 < seed: True; floor=0.0108096; lambda_1 <= eta^(1/4) = 0.9306; TB-DOB kappa_* <= 0.4987
+  seed=99/100 eta(0.779)=9/10: D=0.941904 < seed: True; floor=0.00048096; lambda_1 <= eta^(1/4) = 0.9740; TB-DOB kappa_* <= 0.4998

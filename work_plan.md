@@ -94396,3 +94396,26 @@ Approved by darthur (t349u). Paper + box heuristics; **no Lean theorems, no char
 2. M1: character-TRG feasibility experiment at u = 1/8. Exact-rational truncated CG/6j contraction on a 2³ block with certified tail. Go/no-go on certified u' ≤ 0.03 and contraction of the linearised map.
 3. M2/M3: three-scale step-2 certificate plus Haller–Kennedy conditional uniformity (named TR input). Research-level; beyond the box budget.
 4. Step 4 stays a named OPEN crossover; no RG work scheduled.
+
+## YB-16b: NEW-ROUTES, schedule collapse and seed monotonicity (2026-11-28, docs + box)
+
+Approved by darthur (t354u). No Lean theorems, no chart change. Machine-checked: nothing new. Details: `audits/NEW-ROUTES-2026-11-28.md`.
+
+- **E1 schedule collapse (decision item).**
+  - Under the zero crossover-map convention, the head steps carry no load. `NomeSchedule` needs only positivity, < 1, monotone and limit 1; `DyadicRGStep` has no consumer; ρ_head and aHK are free; the AF offset is independent of k.
+  - T_min = (1/64, 779/1000, B-tail) with k = 1 and AF offset 5 needs only a width-uniform gap at w = 0.779: η = 1/5 at seed 1/4 (floor 0.00607).
+  - hfine_T2_half_OPEN, hfine_T3_6068_OPEN, SLICE-AMP, hDob_OPEN, hDobW1_OPEN and AlignedW1LowerOPEN leave the main chain.
+- **E2 seed monotonicity.** Contraction is monotone in r, so any seed in [1/4, 1) is available. On T with seed 9/10, η₂,₃,₄ = 1/4: κ* ceilings rise to 204/433 = 0.4711, and the CERT-REL activity at w = 1/2 falls to 0.1475 (from 0.1873).
+- **B1 sphere gas (only if step 2 is kept).** The §57 decisive tail at x′ = 0.1421 is ≤ 2.142e−5 (CERT-NUM, ε = 1e−11), against R1 ≲ 5.7e−5 and R2 ≤ 3.69e−4. The x′ ∝ t scaling is a proxy; a full rerun is needed.
+- **No-go (certified on paper or with reasons):**
+  - time-thick slabs;
+  - weighted / DOB-COB link Dobrushin (Perron root ≥ 12·0.090 = 1.08);
+  - SAW even at 0.471 (needs κ ≤ 0.0764);
+  - transfer matrix with the kinetic gap alone;
+  - RP / infrared bounds / GKS / FKG for SU(2) (U(1)-true at best).
+- **Step 4 stays the named OPEN U(1)-false core.** Typical TB-DOB direct term at 0.779 is 0.23–0.38 against the collapsed ceiling 0.4987, worst case unknown.
+
+### Queue
+1. Prover: additive module with `wilsonVacuumSqContraction_mono`, `robust3ScheduleTmin`, `etaTmin`, `budget_Tmin_ok` (decide) and `robust3Tmin_floor_width_uniform` (inputs: AF hupper, `hfine_Tmin_779_OPEN`, hafδ, spacing). Mac Lean check.
+2. darthur: decide whether steps 2–3 stay in the chart once item 1 checks.
+3. Only if step 2 is kept: a full Chain-I rerun at t = 0.1475 (Z₂ table, two-sheet KP, active sector, off-plane G4, spin ≥ 1, bridge, W ≤ 7).

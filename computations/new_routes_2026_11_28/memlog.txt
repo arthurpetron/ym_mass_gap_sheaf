@@ -1,0 +1,4 @@
+21:07:36 12563 MB avail load 0.37
+21:08:11 12561 MB avail load 1.03
+21:08:27 11616 MB avail load 1.16
+21:09:27 12579 MB avail load 1.64
