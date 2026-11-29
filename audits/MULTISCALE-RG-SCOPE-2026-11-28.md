@@ -258,3 +258,82 @@ Caveats:
 ## 9. Proposed work_plan section
 
 See the YB-16 block appended to `work_plan.md` on this branch.
+
+## Addendum: M1 results (2026-11-28)
+
+**Approved by darthur (t352u).** Box only. Exact rationals with explicit tails. No Lean. Machine-checked in Lean: nothing new.
+
+**Scripts** (all in `computations/msrg_m1_2026_11_28/`):
+- `m1_pins.py`: the certificate. Output is in `m1_pins.out`.
+- `sanity_float.py`: a float Monte Carlo cross-check. It is NOT part of the certificate.
+- `memlog.sh`: the free-RAM/load logger.
+
+**Cost:** 2.4 s CPU, peak RSS 11 MB, minimum available RAM 12.3 GB during runs. Total about 0.01 CPU-h including the float sanity check.
+
+### M1.0 What was and was not attempted
+
+The brief asked for an exact truncated character-basis contraction of a 2³ block at spins up to 2–3, with a certified tail.
+
+**The full contraction is not feasible within the limits.** It breaks in two places.
+
+1. **Contraction cost.** The open 2³ block has 36 plaquettes and 54 links, with link valence 2, 3 and 4.
+   - A certified truncation tail needs plaquette spins s ≤ 3. With s ≤ 2, the tail gives b/a = ((1+ε)/(1−ε))^36 ≈ 1.068, so ±0.137 on ⟨χ/2⟩, which is above the 0.03 gate. With s ≤ 3 it gives ±4·10⁻⁴.
+   - At s ≤ 3 the magnetic bond dimension per plaquette–link slot is Σ(s+1)² = 30, and a mid-cube cut crosses about 12 slots: 30¹² ≈ 5·10¹⁷.
+   - The gauge-reduced layer transfer (spin networks on the 3×3 grid) still needs 9j/12j recoupling. Its state space reaches about 10⁵–10⁶ networks, with irrational CG normalisations.
+   - Neither route fits 1 GiB, 2 CPU-h and Fraction arithmetic.
+2. **Crude polymer remainder.** sup|f/a₀ − 1| = 0.5357 per plaquette, which is about 4u: the bound |χ_s| ≤ s+1 discards every cancellation. That makes the remainder bound useless (the 4-plaquette term alone is crude-bounded by 0.082 > 0.03). This is the same 3D entropy obstruction as KP being 8.2× over.
+
+**What was certified instead** is the largest clean piece: a **conditional-pin bound** on the coarse 2×2 loop, plus the exact linearisation, the exact 2D slice, and a full U(1) control.
+
+### M1.1 Certified results (SU(2), w = 1/2, u = 1/8)
+
+**Block map:** decimation (coarse link = product of the two collinear fine links). The block-local coupling is u′_block := ⟨χ_{1/2}(P)⟩/2, where P is a coarse face loop.
+
+**Lemma (conditional pins, proved on paper).**
+- Pick 4 links of the 2×2 loop, one per fine plaquette of the face, pairwise sharing no plaquette.
+- Condition on everything else. The 4 links become independent, and each has density ∏_{i≤k} f(b X_i) (k = number of plaquettes containing it).
+- Then |⟨χ_{1/2}(P)⟩/2| ≤ ρ_k⁴, where ρ_k = sup over pin data of ‖E[D^{1/2}(b)]‖_op.
+- For two pins, E[D(x)] under f(x)f(xC) is diag(λ, λ̄) with |λ| = |A(C)|/(2cos(φ/2)). Here A = ∫χ_{1/2}(x)f(x)f(xC)/∫f(x)f(xC) is a rational function of c = cos φ (Chebyshev U_s).
+- Float Monte Carlo agrees to 3 digits at φ = 0, 0.7, 1.6, 2.5, 3.0.
+
+| Item | Certified value | How | U(1) |
+|---|---|---|---|
+| Linearised block map at Haar | **norm 0**. The 2nd and 3rd derivatives also vanish; the first nonzero order is 4. | Exact closure argument: a coarse loop needs a spanning surface of ≥ 4 plaquettes. Holds in any volume. | true |
+| 2D slice (exact decimation, all spins) | u′ = u⁴ = **1/4096**; du′/du = 4u³ = 1/128 | Exact identity β′_s = β_s⁴ | true (same formula) |
+| ρ₂ (two pins), sup over pin offset | ρ₂ ∈ [0.2380220, 0.2380220], attained at aligned pins | Bernstein positivity of 2R′(Z_S − T_Z)² − (1+c)(Ñ_S ± T_N)² on [−1,1], 2 pieces. Tails ≤ 4·10⁻⁷⁴. | true |
+| **Isolated open 2³ block, u′_block** | **u′_block ∈ [−321/100000, 321/100000]**, i.e. ρ₂⁴ = 0.0032097 | Lemma with k = 2: cube-edge links have valence 2 | true |
+| Bulk 3D coarse loop (k = 4), method floor | ρ₄⁴ ≥ **0.0304366 > 0.03** | aligned pins, exact (relative ε = 3·10⁻⁴¹) | true |
+| 4D / 3D slice with 2 kinetic pins (k = 6), method floor | ρ₆⁴ ≥ **0.0857636** | aligned pins, exact | true |
+
+**Observation.** The aligned-pin values ρ₂⁴ = 0.0032097 and ρ₄⁴ = 0.0304366 are *exactly* the Migdal–Kadanoff u′ of §6 (d = 3 and d = 4). So MK bond moving is the aligned-pin case of this conditional bound, and the §6 MK numbers are best-case values of a rigorous-style *upper* bound, not estimates of the true u′. The true block-local value is near the leading strong-coupling term u⁴ ≈ 2.4·10⁻⁴ (heuristic for SU(2); exact for U(1), below).
+
+### M1.2 U(1) control (matched q = u = 1/8)
+
+- **Exact open 2³ cube.** Plaquette integer labels are n = δm + S₀ with m ∈ ℤ⁸ (H₂ = 0 for the contractible cube), so the cube becomes an 8-dim lattice sum. |m| ≤ 2 is summed exactly, and each cube's 3 outer faces give the certified tail (≤ 5.1·10⁻⁷). Result: **W_U(1) ∈ [2.43862·10⁻⁴, 2.44889·10⁻⁴]**, against q⁴ = 2.44141·10⁻⁴.
+- **Two-pin bound:** ρ₂⁴ = 3.457·10⁻³, sup certified at aligned pins. It is loose by 14× against the exact W.
+- **Aligned-pin floors:** k = 4 gives 0.03766; k = 6 gives 0.1159.
+- Every number moves in the same direction as SU(2), with similar size. **Nothing in M1 distinguishes SU(2) from U(1).**
+
+### M1.3 Uncertified assumptions (explicit)
+
+1. **Isolated block ≠ RG step (the decisive gap).** u′_block ignores the plaquettes that couple the block to its neighbours. In the bulk, every loop link has 4 plaquettes (3D) or 6 (4D / slice), not 2. Treating the block's coarse law as the coarse effective action is a Haller–Kennedy / KP transfer assumption **[TR, U(1)-true]**. The bulk version of the same certificate is floored at 0.0304 (3D) and 0.0858 (slice/4D), both above 0.03.
+2. **u′ := ⟨χ_{1/2}(P)⟩/2.** Identifying a loop expectation with a single-plaquette effective coupling holds only to leading strong-coupling order. The true effective coarse action is not on the Wilson line (§2.5: an exact RG would give u′ ≈ u², not u⁴). **[definition choice, U(1)-true]**
+3. **Block map = decimation** in a fixed orientation. A heat-kernel-smeared map would change the pin densities. The linearisation result is unchanged; the ρ values are not computed for it. **[choice]**
+4. **Bulk sup over pins** for k = 4 and 6 is not certified. Only the aligned-pin *lower* bound is, and it already kills the method. **[AN, U(1)-true]**
+5. The SU(2) open-cube value ≈ u⁴ is the leading term only, and is not certified. **[heuristic]**
+6. The infinite-volume / width-uniform transfer to `fineAtT W 2 (1/128)` is untouched **[TR/BRIDGE]**, as are the rate-doubling requirements of §2.5.
+
+### M1.4 Gate
+
+**FAIL, as an RG-step certificate.**
+- The certified number u′_block ≤ 0.00321 < 0.03 holds only for the *isolated* block (assumption 1).
+- For the bulk, which is where the RG step lives, the only certified statement is negative: the conditional-pin method cannot go below 0.0304 in 3D (1.5% over the gate) or 0.0858 in the slice/4D geometry relevant to step 2.
+- Linearised contraction at Haar holds trivially (norm 0) and is not informative at u = 1/8.
+- The real obstruction remains assumption 1 (Haller–Kennedy conditional uniformity, a sup over S³-valued pin data). That is the same obstruction as small-block Dobrushin.
+- Everything is U(1)-true.
+
+**Recommendation:** do not start M2. A future M1′ would need either:
+- a typical-pin (non-sup) bound with a rigorous large-deviation estimate for pin alignment; or
+- an exact 2³ spin-foam contraction on a machine with ≥ 64 GB and algebraic-number CG arithmetic.
+
+Neither fits the box.
