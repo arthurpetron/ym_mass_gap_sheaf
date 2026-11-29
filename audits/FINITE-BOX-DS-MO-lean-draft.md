@@ -78,3 +78,32 @@ def G2_centredDense (width : Nat) : Prop
 - Exact data: `computations/finite_box_2026_11_28/single_link_exact.py`.
 - Statement: for the single-link block in temporal gauge, Σ_z K(z) ≥ (14/6)·m₁ with m₁ = E[½ tr U] ≥ 0.8643 > 3/7. So the DS sum is > 1 and `¬ DSCOB` for that family.
 - Lean form: a rational truncated-sum inequality (S ≤ 11, tail ≤ 1.1e-16), provable by `decide` on `Q'` once the lower bound K(z) ≥ k₁ (Lemma K, linear response, §4) is stated as a hypothesis.
+
+## D6. Gauge-quotient criterion (2026-11-29; `audits/FINITE-BOX-QUOTIENT-2026-11-29.md`) [definition]
+
+```lean
+/-- Block system for the non-gauge-fixed slab: influences measured in the boundary-penalised
+    quotient metric rho_pen (gauge free at interior box vertices, cost c_u * d(1,g_u) at boundary
+    vertices). Same combinatorial shape as `BlockSystem`; only the meaning of `influence` changes. -/
+def DSCOB_pen (S : BlockSystem) (N : S.Site → Nat) (α : Q') : Prop :=
+  0 ≤ α ∧ α < 1 ∧ ∀ y : S.Site, RCle (sumList (S.blocks.map (fun B => S.influence B y))) (α * N y)
+```
+- `N y` = number of blocks containing a link of y's direction (per-direction normalisation).
+
+## D7. Theorem Â [PROVED on paper; Lean OPEN]
+
+```lean
+def DSCOBpen_implies_CentredPowerDecay (S : BlockSystem) (N) (α R : Q') : Prop :=
+  DSCOB_pen S N α → ∀ width, CentredPowerDecayVC hw0 hw1 width (1 / (R * R))
+-- plumbing identical to `theoremA_plumbing` (D3)
+```
+
+## D8. New identification gap [OPEN, Prover]
+
+```lean
+/-- G3: the non-gauge-fixed slab measure restricted to gauge-invariant spatial Wilson-loop
+    polynomials has the repo's OS form `completedInner` and transfer map `completedTime`
+    (Gauss-law projection of the temporal-gauge transfer matrix). -/
+def G3_nonGaugeFixedCarrier (width : Nat) : Prop
+```
+- Lemmas Q1–Q3, Q5 and Q6 are measure/metric statements with no repo counterpart. They are not Lean targets until a W1/probability layer exists.

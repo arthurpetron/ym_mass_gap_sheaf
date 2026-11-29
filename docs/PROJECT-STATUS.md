@@ -1,5 +1,12 @@
 # Canonical one-page project status
 
+Gauge-quotient finite-box criterion for `hfine_Tmin_779_OPEN` (2026-11-29 PT): paper Theorem Â (U(1)-true).
+In the non-gauge-fixed slab with orbit metric ρ̂ = inf_g ρ_w(σ, gσ′), a boundary-penalised quotient block condition
+DS-COB^pen implies `hfine_Tmin` at η = R⁻⁴ for all W (new Lean gap G3: identify the non-gauge-fixed carrier).
+MC lower bounds: the interior-only quotient fails at L, τ ≤ 6 (Y ≥ 1.6); penalised-quotient lower bounds fall like
+|∂B|/|B|; the max over bc classes drops below 1 only at L = τ = 6, for SU(2) and U(1) alike (no separation). Local couplings expand,
+so there is no upper estimate. OPEN. `audits/FINITE-BOX-QUOTIENT-2026-11-29.md`, work_plan YB-16e.
+
 `hfine_Tmin_779_OPEN` scoped; finite-box DS/MO criterion: implication proved on paper, finite check fails at testable sizes (2026-11-28 PT):
 `hfine_Tmin_779_OPEN` (`fineAtT` at w = 0.779, β_W ≈ 2.25) is a width-uniform quantitative 4D SU(2) mass gap,
 λ₁⁴ ≤ η, i.e. m ≥ −ln(η)/4 per step. The working target η = 0.958 (gap ≥ 0.011) is the weakest demand; η = 1/5 means gap ≥ 0.40.

@@ -94453,3 +94453,26 @@ Requested by darthur (t358u, t359u). Paper + box computation; **no Lean, no char
 
 ### Errata noted (other docs not edited)
 - "vortex activity ≈ 0.996" (SCOPE-SLAB-CURVATURE §5, MULTISCALE-RG-SCOPE, YB-16) is f_odd(1)/f_even(1). The flipped-plaquette weight is f(−1)/f(1) = 1.92e-3. The definition should be stated; no conclusion changes.
+
+## YB-16e: gauge-quotient finite-box criterion for `hfine_Tmin_779_OPEN` (2026-11-29)
+
+Requested by darthur (t361u). Paper + box MC; **no Lean, no chart change**. Details: `audits/FINITE-BOX-QUOTIENT-2026-11-29.md`; scripts in `computations/finite_box_quotient_2026_11_29/`.
+
+### Results
+- **PROVED (paper, U(1)-TRUE): Theorem Â.** In the non-gauge-fixed slab with the orbit metric ρ̂ = inf_g ρ_w(σ, gσ′), DS-COB^pen implies `hfine_Tmin` at η = R⁻⁴ for every W.
+  - DS-COB^pen measures block influences in a boundary-penalised quotient metric: gauge free inside the block, cost c_u·d(1,g_u) at boundary vertices.
+  - Path coupling, boundary comparison (now with a slice-0 gauge infimum) and the Markov step go through.
+  - New Lean gap G3: identify the non-gauge-fixed carrier with the repo's.
+  - The temporal-gauge static soft mode becomes a gauge direction.
+- Lemma Q6 (PROVED): identity bc is first-order silent for gauge-invariant influences.
+- The plaquette-angle metric works for U(1) only; it is unusable for SU(2) because Wilson loops are not functions of plaquette angles.
+- **COMPUTED-MC (lower bounds):**
+  - DS-COB^int (interior-only quotient) fails at all L, τ ≤ 6: Y ≥ 1.6.
+  - DS-COB^pen lower bounds scale like k·|∂B|/|B| with k ≈ 0.4–0.8 constant. Taking the max over typ/id/Haar bc (needed for the sup), they stay > 1 up to L5τ5 (SU(2) 1.27, U(1) 1.14) and are < 1 at L6τ6 (SU(2) 0.86 ± 0.10, U(1) 0.88 ± 0.22).
+  - **No SU(2)/U(1) separation.** Y_GI stays within the noise floor ≈ 0.15, calibrated by identity bc, where it is exactly 0.
+- Coupled local dynamics expand at w = 0.779, so no upper estimate is available. Whether the criterion holds is **OPEN**.
+
+### Next
+1. A non-local (multiscale, gauge-covariant) block coupling, to get the first upper estimate.
+2. A boundary-sup reduction lemma.
+3. A U(1)-tail test (radius 6, L = 6–8, about 1 CPU-h).

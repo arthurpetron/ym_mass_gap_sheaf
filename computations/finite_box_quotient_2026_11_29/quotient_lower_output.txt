@@ -1,0 +1,45 @@
+### su2 2 3 typ 24 1 600
+RESULT su2 L=2 tau=3 bc=typ |B|=216 |dB|=648 |face|=208 nplaq=216 nz=24 nmeas=600 sp=0.36 acc=0.87 plaq=0.5478 meanK_GI=0.0300+-0.0204 Y_GI=0.0901+-0.0612 meanK_INT=1.2422 Y_INT=3.7267+-0.5713 Y_PEN=2.1702+-0.2393 cpu=35.6s maxrss=42MiB
+### u1 2 3 typ 24 1 600
+RESULT u1 L=2 tau=3 bc=typ |B|=216 |dB|=648 |face|=208 nplaq=216 nz=24 nmeas=600 sp=0.55 acc=0.87 plaq=0.5946 meanK_GI=0.1037+-0.0301 Y_GI=0.3110+-0.0904 meanK_INT=1.0735 Y_INT=3.2206+-0.5513 Y_PEN=2.0591+-0.3059 cpu=51.9s maxrss=42MiB
+### su2 3 3 typ 24 1 600
+RESULT su2 L=3 tau=3 bc=typ |B|=560 |dB|=1328 |face|=508 nplaq=612 nz=24 nmeas=600 sp=0.36 acc=0.88 plaq=0.5582 meanK_GI=-0.0187+-0.0394 Y_GI=-0.0444+-0.0934 meanK_INT=1.1125 Y_INT=2.6381+-0.4742 Y_PEN=1.5826+-0.2727 cpu=37.2s maxrss=53MiB
+### u1 3 3 typ 24 1 600
+RESULT u1 L=3 tau=3 bc=typ |B|=560 |dB|=1328 |face|=508 nplaq=612 nz=24 nmeas=600 sp=0.55 acc=0.89 plaq=0.6049 meanK_GI=0.0439+-0.0433 Y_GI=0.1042+-0.1026 meanK_INT=1.1948 Y_INT=2.8334+-0.3662 Y_PEN=1.6005+-0.1501 cpu=52.2s maxrss=54MiB
+### su2 3 4 typ 24 1 600
+RESULT su2 L=3 tau=4 bc=typ |B|=768 |dB|=1664 |face|=672 nplaq=864 nz=24 nmeas=600 sp=0.36 acc=0.88 plaq=0.5584 meanK_GI=0.0537+-0.0334 Y_GI=0.1164+-0.0724 meanK_INT=1.1901 Y_INT=2.5785+-0.3995 Y_PEN=1.5074+-0.2077 cpu=37.1s maxrss=60MiB
+### u1 3 4 typ 24 1 600
+RESULT u1 L=3 tau=4 bc=typ |B|=768 |dB|=1664 |face|=672 nplaq=864 nz=24 nmeas=600 sp=0.55 acc=0.89 plaq=0.6050 meanK_GI=0.0054+-0.0436 Y_GI=0.0116+-0.0944 meanK_INT=1.3635 Y_INT=2.9542+-0.4015 Y_PEN=1.5799+-0.2284 cpu=51.9s maxrss=60MiB
+### su2 4 4 typ 24 1 600
+RESULT su2 L=4 tau=4 bc=typ |B|=1575 |dB|=2860 |face|=1278 nplaq=1860 nz=24 nmeas=600 sp=0.36 acc=0.88 plaq=0.5578 meanK_GI=0.0311+-0.0283 Y_GI=0.0565+-0.0515 meanK_INT=0.9552 Y_INT=1.7344+-0.4663 Y_PEN=0.8845+-0.1333 cpu=58.0s maxrss=86MiB
+### u1 4 4 typ 24 1 600
+RESULT u1 L=4 tau=4 bc=typ |B|=1575 |dB|=2860 |face|=1278 nplaq=1860 nz=24 nmeas=600 sp=0.55 acc=0.89 plaq=0.6038 meanK_GI=0.0934+-0.0411 Y_GI=0.1696+-0.0747 meanK_INT=1.1806 Y_INT=2.1437+-0.3698 Y_PEN=1.0654+-0.1139 cpu=97.6s maxrss=85MiB
+### su2 4 6 typ 24 1 500
+RESULT su2 L=4 tau=6 bc=typ |B|=2425 |dB|=3940 |face|=1858 nplaq=2940 nz=24 nmeas=500 sp=0.36 acc=0.88 plaq=0.5585 meanK_GI=0.0499+-0.0476 Y_GI=0.0810+-0.0774 meanK_INT=1.2609 Y_INT=2.0487+-0.3320 Y_PEN=1.0125+-0.0976 cpu=62.2s maxrss=97MiB
+### u1 4 6 typ 24 1 500
+RESULT u1 L=4 tau=6 bc=typ |B|=2425 |dB|=3940 |face|=1858 nplaq=2940 nz=24 nmeas=500 sp=0.55 acc=0.89 plaq=0.6101 meanK_GI=0.0470+-0.0512 Y_GI=0.0764+-0.0832 meanK_INT=1.1951 Y_INT=1.9418+-0.3986 Y_PEN=0.9496+-0.1711 cpu=110.0s maxrss=97MiB
+### su2 5 5 typ 24 1 400
+RESULT su2 L=5 tau=5 bc=typ |B|=3564 |dB|=5256 |face|=2588 nplaq=4410 nz=24 nmeas=400 sp=0.36 acc=0.88 plaq=0.5607 meanK_GI=0.0329+-0.0443 Y_GI=0.0485+-0.0654 meanK_INT=1.3890 Y_INT=2.0484+-0.4520 Y_PEN=0.8523+-0.0875 cpu=55.6s maxrss=107MiB
+### u1 5 5 typ 24 1 400
+RESULT u1 L=5 tau=5 bc=typ |B|=3564 |dB|=5256 |face|=2588 nplaq=4410 nz=24 nmeas=400 sp=0.55 acc=0.89 plaq=0.6221 meanK_GI=0.0988+-0.0493 Y_GI=0.1457+-0.0727 meanK_INT=1.5826 Y_INT=2.3340+-0.4279 Y_PEN=1.1404+-0.1659 cpu=97.0s maxrss=107MiB
+### su2 6 6 typ 24 1 400
+RESULT su2 L=6 tau=6 bc=typ |B|=7007 |dB|=8708 |face|=4582 nplaq=8946 nz=24 nmeas=400 sp=0.36 acc=0.88 plaq=0.5601 meanK_GI=0.0305+-0.0531 Y_GI=0.0379+-0.0660 meanK_INT=1.2832 Y_INT=1.5947+-0.2256 Y_PEN=0.8639+-0.1019 cpu=95.7s maxrss=168MiB
+### u1 6 6 typ 24 1 400
+RESULT u1 L=6 tau=6 bc=typ |B|=7007 |dB|=8708 |face|=4582 nplaq=8946 nz=24 nmeas=400 sp=0.55 acc=0.90 plaq=0.6222 meanK_GI=-0.0372+-0.0646 Y_GI=-0.0462+-0.0803 meanK_INT=1.5647 Y_INT=1.9446+-0.3941 Y_PEN=0.8806+-0.2161 cpu=173.4s maxrss=168MiB
+### su2 3 4 id 24 2 600
+RESULT su2 L=3 tau=4 bc=id |B|=768 |dB|=1664 |face|=672 nplaq=864 nz=24 nmeas=600 sp=0.36 acc=0.86 plaq=0.6133 meanK_GI=0.0430+-0.0442 Y_GI=0.0931+-0.0957 meanK_INT=1.0654 Y_INT=2.3083+-0.3583 Y_PEN=0.9106+-0.1877 cpu=32.7s maxrss=60MiB
+### u1 3 4 id 24 2 600
+RESULT u1 L=3 tau=4 bc=id |B|=768 |dB|=1664 |face|=672 nplaq=864 nz=24 nmeas=600 sp=0.55 acc=0.92 plaq=0.6848 meanK_GI=0.0268+-0.0261 Y_GI=0.0580+-0.0565 meanK_INT=1.5084 Y_INT=3.2682+-0.5381 Y_PEN=1.3769+-0.1777 cpu=40.4s maxrss=60MiB
+### su2 4 4 id 24 2 600
+RESULT su2 L=4 tau=4 bc=id |B|=1575 |dB|=2860 |face|=1278 nplaq=1860 nz=24 nmeas=600 sp=0.36 acc=0.87 plaq=0.6069 meanK_GI=-0.0407+-0.0637 Y_GI=-0.0740+-0.1156 meanK_INT=1.3291 Y_INT=2.4134+-0.3396 Y_PEN=1.0733+-0.1572 cpu=53.1s maxrss=86MiB
+### u1 4 4 id 24 2 600
+RESULT u1 L=4 tau=4 bc=id |B|=1575 |dB|=2860 |face|=1278 nplaq=1860 nz=24 nmeas=600 sp=0.55 acc=0.92 plaq=0.6819 meanK_GI=-0.0032+-0.0429 Y_GI=-0.0059+-0.0778 meanK_INT=1.4756 Y_INT=2.6795+-0.2715 Y_PEN=1.1538+-0.1010 cpu=72.2s maxrss=85MiB
+### su2 3 4 haar 24 2 600
+RESULT su2 L=3 tau=4 bc=haar |B|=768 |dB|=1664 |face|=672 nplaq=864 nz=24 nmeas=600 sp=0.45 acc=0.71 plaq=0.5227 meanK_GI=0.0292+-0.0350 Y_GI=0.0633+-0.0758 meanK_INT=1.0758 Y_INT=2.3309+-0.3880 Y_PEN=1.7711+-0.2680 cpu=32.3s maxrss=60MiB
+### u1 3 4 haar 24 2 600
+RESULT u1 L=3 tau=4 bc=haar |B|=768 |dB|=1664 |face|=672 nplaq=864 nz=24 nmeas=600 sp=0.55 acc=0.72 plaq=0.5359 meanK_GI=0.0502+-0.0350 Y_GI=0.1087+-0.0759 meanK_INT=1.1022 Y_INT=2.3882+-0.3789 Y_PEN=1.7160+-0.2224 cpu=46.0s maxrss=60MiB
+### su2 4 4 haar 24 2 600
+RESULT su2 L=4 tau=4 bc=haar |B|=1575 |dB|=2860 |face|=1278 nplaq=1860 nz=24 nmeas=600 sp=0.45 acc=0.70 plaq=0.5260 meanK_GI=0.0559+-0.0486 Y_GI=0.1015+-0.0882 meanK_INT=1.3866 Y_INT=2.5178+-0.4259 Y_PEN=1.4585+-0.1762 cpu=54.0s maxrss=85MiB
+### u1 4 4 haar 24 2 600
+RESULT u1 L=4 tau=4 bc=haar |B|=1575 |dB|=2860 |face|=1278 nplaq=1860 nz=24 nmeas=600 sp=0.55 acc=0.73 plaq=0.5526 meanK_GI=0.0499+-0.0558 Y_GI=0.0905+-0.1013 meanK_INT=0.9499 Y_INT=1.7249+-0.3968 Y_PEN=1.1498+-0.2082 cpu=89.6s maxrss=85MiB
+DONE

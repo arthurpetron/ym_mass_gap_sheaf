@@ -1,0 +1,19 @@
+# quotient_ds.py: synchronous coupled block chains (frame-covariant independence MH), SU(2) L=1 tau=2 typ; eps scan
+## eps=0.01
+  z=(3,(0, 2, 1, 1)) E_quot=1.2662 E_link=1.1873
+  z=(3,(2, 0, 1, 1)) E_quot=1.8950 E_link=1.8208
+  z=(2,(1, 2, 2, 1)) E_quot=2.5814 E_link=2.8117
+  z=(3,(1, 2, 1, 0)) E_quot=3.4259 E_link=3.6173
+RESULT su2 L=1 tau=2 bc=typ |B|=32 |dB|=160 nz=4 eps=0.01 sp=0.36 acc=0.89 plaq=0.6207 Y_quot=11.461+-2.318 Y_link=11.796+-2.681 cpu=15.3s maxrss=34MiB
+## eps=0.05
+  z=(3,(0, 2, 1, 1)) E_quot=1.1987 E_link=1.1806
+  z=(3,(2, 0, 1, 1)) E_quot=167.7600 E_link=167.7318
+  z=(2,(1, 2, 2, 1)) E_quot=127.6203 E_link=127.6445
+  z=(3,(1, 2, 1, 0)) E_quot=115.6023 E_link=115.6226
+RESULT su2 L=1 tau=2 bc=typ |B|=32 |dB|=160 nz=4 eps=0.05 sp=0.36 acc=0.89 plaq=0.6207 Y_quot=515.227+-178.666 Y_link=515.224+-178.676 cpu=15.6s maxrss=34MiB
+## eps=0.2
+  z=(3,(0, 2, 1, 1)) E_quot=6.3451 E_link=6.3405
+  z=(3,(2, 0, 1, 1)) E_quot=46.9508 E_link=46.9452
+  z=(2,(1, 2, 2, 1)) E_quot=41.0903 E_link=41.0854
+  z=(3,(1, 2, 1, 0)) E_quot=41.9558 E_link=41.9508
+RESULT su2 L=1 tau=2 bc=typ |B|=32 |dB|=160 nz=4 eps=0.2 sp=0.36 acc=0.89 plaq=0.6207 Y_quot=170.428+-46.683 Y_link=170.402+-46.682 cpu=15.4s maxrss=34MiB
