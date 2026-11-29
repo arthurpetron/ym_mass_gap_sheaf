@@ -1,5 +1,11 @@
 # Canonical one-page project status
 
+Finite-box route for `hfine_Tmin_779_OPEN` parked (2026-11-29 PT). Tail test, L = 6–8, test-function radius ≤ 6:
+the per-link influence lower bound is flat in L for SU(2) and U(1) alike; only a U(1)-only signed-flux bound grows (L = 8; weak negative control).
+Upper estimates reduce (PROVED) to block-scale ℓ¹ Helffer–Sjöstrand resolvent decay, which is gap content, with no available method.
+The boundary sup reduces (PROVED) to surface plaquette holonomies, still ~10³–10⁴ dimensions. Kill criteria K2/K3/K5 met; PARK.
+`audits/FINITE-BOX-TAIL-2026-11-29.md`, work_plan YB-16f.
+
 Gauge-quotient finite-box criterion for `hfine_Tmin_779_OPEN` (2026-11-29 PT): paper Theorem Â (U(1)-true).
 In the non-gauge-fixed slab with orbit metric ρ̂ = inf_g ρ_w(σ, gσ′), a boundary-penalised quotient block condition
 DS-COB^pen implies `hfine_Tmin` at η = R⁻⁴ for all W (new Lean gap G3: identify the non-gauge-fixed carrier).

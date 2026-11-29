@@ -94476,3 +94476,16 @@ Requested by darthur (t361u). Paper + box MC; **no Lean, no chart change**. Deta
 1. A non-local (multiscale, gauge-covariant) block coupling, to get the first upper estimate.
 2. A boundary-sup reduction lemma.
 3. A U(1)-tail test (radius 6, L = 6–8, about 1 CPU-h).
+
+## YB-16f: finite-box tail test, upper-bound theory, boundary-sup reduction; PARK (2026-11-29)
+
+Requested by darthur (t361u, standing). Details: `audits/FINITE-BOX-TAIL-2026-11-29.md`.
+- **COMPUTED-MC (option 3).** L = 6, 7, 8 at τ = 6, test-function radius up to 6.
+  - Per-link influence lower bound k = K_PEN(r=3): SU(2) 0.63 / 0.56 / 0.56, U(1) 0.73 / 0.60 / 0.62. No growth with L, no group difference.
+  - Only the U(1)-only signed-flux bound grows with radius, and only at L = 8 (0.13 → 0.57): a weak U(1) negative-control hint, not SU(2) evidence.
+  - Cost: 1985 s CPU, peak 552 MiB.
+- **PROVED (option 1, reformulation; U(1)-TRUE).** The DS-COB^pen influence is bounded above by the gauge-quotiented weighted ℓ¹ norm of the Helffer–Sjöstrand field ∇(−𝓛)⁻¹D_z. An upper estimate is therefore block-scale ℓ¹ resolvent decay, i.e. gap content.
+  - Local couplings expand; the T₁ bound gives Y ≲ L (too weak); Polchinski/multiscale Bakry–Émery needs a Gaussian reference and multiscale convexity, both unavailable at β_W ≈ 2.25.
+  - **OPEN, no candidate.**
+- **PROVED (option 2; U(1)-TRUE).** The boundary enters only through external transporters ℓ_{f,ν} per (face link, normal), modulo gauge; this equals the surface plaquette holonomies on S³, with the identity bc as the flat class. Dimension ≈ 6N_∂ (10³–10⁴): no finite reduction. Correlation inequalities that could locate the sup exist for U(1) only.
+- **Recommendation: PARK the finite-box route as a proof strategy at w = 0.779.** Kill criteria K2, K3 and K5 (no upper-estimate method) are met. Keep Theorems A/Â and Lemmas Q1–Q6, T1–T3 as plumbing.
