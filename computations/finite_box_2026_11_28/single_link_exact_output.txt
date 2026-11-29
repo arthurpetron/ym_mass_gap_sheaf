@@ -1,0 +1,7 @@
+SU(2) S= 8: m1 = 0.8643623676  k1 = 0.1440603946  2*m1 = 1.728725  18*k1 = 2.593087  14*k1 = 2.016846
+U(1)  S= 8: m1 = 0.8825182943  k1 = 0.1470863824  2*m1 = 1.765037  18*k1 = 2.647555  14*k1 = 2.059209
+SU(2) S=11: m1 = 0.8643623676  k1 = 0.1440603946  2*m1 = 1.728725  18*k1 = 2.593087  14*k1 = 2.016846
+U(1)  S=11: m1 = 0.8825182943  k1 = 0.1470863824  2*m1 = 1.765037  18*k1 = 2.647555  14*k1 = 2.059209
+sup-norm tail of f beyond S=11: SU(2) 1.016e-16, U(1) 2.787e-47; min f >= 8.7e-3 (SU(2)), so the S=11 ratios are exact to ~1e-12 relative; S=8 vs S=11 agree to all printed digits
+check: k1 = m1/6 exactly (6 identity staples, rotation sum rule): SU(2) 0.0  U(1) 0.0
+cpu=2.2s maxrss=13MiB
