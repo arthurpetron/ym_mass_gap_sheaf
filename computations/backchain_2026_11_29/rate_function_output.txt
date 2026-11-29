@@ -1,0 +1,14 @@
+phi(0) = 18.0 (= 18 neighbours)
+eta      m_req      gamma*     a_opt   gamma*/18(naive count)
+0.958   0.010727  0.13600   2.297   naive-count gamma >= 1.4267
+9/10    0.026340  0.33624   2.304   naive-count gamma >= 3.5033
+3/4     0.071921  0.93674   2.326   naive-count gamma >= 9.5656
+1/5     0.402359  6.10311   2.490   naive-count gamma >= 53.5150
+1/12    0.621227  10.49247   2.607   naive-count gamma >= 82.6250
+
+Exact-rational certificates (m_cert = g*a/(g+phi_upper(a)) >= m_req_upper):
+eta=0.958: a=12/5, gamma=137/1000, phi_upper=30.356517, m_cert=0.010783 >= m_req<=0.010727 : True
+eta=9/10: a=23/10, gamma=337/1000, phi_upper=29.024101, m_cert=0.026399 >= m_req<=0.026340 : True
+eta=3/4: a=23/10, gamma=937/1000, phi_upper=29.024101, m_cert=0.071930 >= m_req<=0.071921 : True
+eta=1/5: a=3, gamma=49/5, phi_upper=41.544962, m_cert=0.572598 >= m_req<=0.402359 : True
+cpu 6.63s maxrss 11.1 MiB
