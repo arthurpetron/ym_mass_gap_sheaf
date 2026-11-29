@@ -1,0 +1,225 @@
+su2 L=0 tau=1 R=1.0108 |V|=1 |dV|=14 sweeps=6000 eps=0.312
+  mean block-link magnetisation m = 0.8619  (min 0.8619, max 0.8619)
+  Y_low (split-half, unbiased lower-bound functional) = 2.0888
+  Y_naive (sum |cov|, noise-biased upward)            = 2.0889
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.1132
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=4.6s maxrss=33MiB
+su2 L=0 tau=1 R=1.0108 |V|=1 |dV|=14 sweeps=6000 eps=0.274
+  mean block-link magnetisation m = 0.8671  (min 0.8671, max 0.8671)
+  Y_low (split-half, unbiased lower-bound functional) = 2.0120
+  Y_naive (sum |cov|, noise-biased upward)            = 2.0122
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.0356
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=4.3s maxrss=33MiB
+u1 L=0 tau=1 R=1.0108 |V|=1 |dV|=14 sweeps=6000 eps=1.266
+  mean block-link magnetisation m = 0.8792  (min 0.8792, max 0.8792)
+  Y_low (split-half, unbiased lower-bound functional) = 2.1095
+  Y_naive (sum |cov|, noise-biased upward)            = 2.1095
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.1342
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=3.5s maxrss=33MiB
+u1 L=0 tau=1 R=1.0108 |V|=1 |dV|=14 sweeps=6000 eps=1.375
+  mean block-link magnetisation m = 0.8799  (min 0.8799, max 0.8799)
+  Y_low (split-half, unbiased lower-bound functional) = 2.1031
+  Y_naive (sum |cov|, noise-biased upward)            = 2.1031
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.1277
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=3.5s maxrss=33MiB
+su2 L=1 tau=1 R=1.0108 |V|=12 |dV|=72 sweeps=6000 eps=0.330
+  mean block-link magnetisation m = 0.8395  (min 0.8349, max 0.8445)
+  Y_low (split-half, unbiased lower-bound functional) = 2.4065
+  Y_naive (sum |cov|, noise-biased upward)            = 2.4590
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.4600
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=18.6s maxrss=34MiB
+su2 L=1 tau=1 R=1.0108 |V|=12 |dV|=72 sweeps=6000 eps=0.344
+  mean block-link magnetisation m = 0.8377  (min 0.8323, max 0.8421)
+  Y_low (split-half, unbiased lower-bound functional) = 2.4706
+  Y_naive (sum |cov|, noise-biased upward)            = 2.5154
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.5253
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=18.1s maxrss=34MiB
+u1 L=1 tau=1 R=1.0108 |V|=12 |dV|=72 sweeps=6000 eps=1.354
+  mean block-link magnetisation m = 0.8635  (min 0.8582, max 0.8683)
+  Y_low (split-half, unbiased lower-bound functional) = 2.3832
+  Y_naive (sum |cov|, noise-biased upward)            = 2.4014
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.4367
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=13.8s maxrss=33MiB
+u1 L=1 tau=1 R=1.0108 |V|=12 |dV|=72 sweeps=6000 eps=1.429
+  mean block-link magnetisation m = 0.8647  (min 0.8591, max 0.8705)
+  Y_low (split-half, unbiased lower-bound functional) = 2.3122
+  Y_naive (sum |cov|, noise-biased upward)            = 2.3433
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.3635
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=14.0s maxrss=33MiB
+su2 L=1 tau=2 R=1.0108 |V|=24 |dV|=120 sweeps=6000 eps=0.295
+  mean block-link magnetisation m = 0.8294  (min 0.8204, max 0.8384)
+  Y_low (split-half, unbiased lower-bound functional) = 3.0634
+  Y_naive (sum |cov|, noise-biased upward)            = 3.1377
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.1928
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=22.2s maxrss=35MiB
+su2 L=1 tau=2 R=1.0108 |V|=24 |dV|=120 sweeps=6000 eps=0.295
+  mean block-link magnetisation m = 0.8268  (min 0.8223, max 0.8348)
+  Y_low (split-half, unbiased lower-bound functional) = 3.1050
+  Y_naive (sum |cov|, noise-biased upward)            = 3.1835
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.2379
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=22.2s maxrss=35MiB
+u1 L=1 tau=2 R=1.0108 |V|=24 |dV|=120 sweeps=6000 eps=1.441
+  mean block-link magnetisation m = 0.8578  (min 0.8503, max 0.8649)
+  Y_low (split-half, unbiased lower-bound functional) = 2.7824
+  Y_naive (sum |cov|, noise-biased upward)            = 2.8550
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.8865
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=17.2s maxrss=34MiB
+u1 L=1 tau=2 R=1.0108 |V|=24 |dV|=120 sweeps=6000 eps=1.426
+  mean block-link magnetisation m = 0.8573  (min 0.8492, max 0.8619)
+  Y_low (split-half, unbiased lower-bound functional) = 2.7761
+  Y_naive (sum |cov|, noise-biased upward)            = 2.8406
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.8765
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=17.4s maxrss=34MiB
+su2 L=1 tau=4 R=1.0108 |V|=48 |dV|=216 sweeps=6000 eps=0.313
+  mean block-link magnetisation m = 0.8210  (min 0.8069, max 0.8344)
+  Y_low (split-half, unbiased lower-bound functional) = 4.1142
+  Y_naive (sum |cov|, noise-biased upward)            = 4.2923
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 4.6642
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=24.5s maxrss=39MiB
+su2 L=1 tau=4 R=1.0108 |V|=48 |dV|=216 sweeps=6000 eps=0.313
+  mean block-link magnetisation m = 0.8205  (min 0.8046, max 0.8320)
+  Y_low (split-half, unbiased lower-bound functional) = 4.0814
+  Y_naive (sum |cov|, noise-biased upward)            = 4.2638
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 4.6360
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=24.3s maxrss=39MiB
+u1 L=1 tau=4 R=1.0108 |V|=48 |dV|=216 sweeps=6000 eps=1.553
+  mean block-link magnetisation m = 0.8514  (min 0.8396, max 0.8605)
+  Y_low (split-half, unbiased lower-bound functional) = 3.2593
+  Y_naive (sum |cov|, noise-biased upward)            = 3.4399
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.4707
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=19.5s maxrss=34MiB
+u1 L=1 tau=4 R=1.0108 |V|=48 |dV|=216 sweeps=6000 eps=1.445
+  mean block-link magnetisation m = 0.8524  (min 0.8395, max 0.8626)
+  Y_low (split-half, unbiased lower-bound functional) = 3.2643
+  Y_naive (sum |cov|, noise-biased upward)            = 3.4145
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.4828
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=19.6s maxrss=34MiB
+su2 L=2 tau=1 R=1.0108 |V|=54 |dV|=234 sweeps=6000 eps=0.292
+  mean block-link magnetisation m = 0.8210  (min 0.7751, max 0.8427)
+  Y_low (split-half, unbiased lower-bound functional) = 3.6218
+  Y_naive (sum |cov|, noise-biased upward)            = 3.8125
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.7384
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=21.0s maxrss=41MiB
+su2 L=2 tau=1 R=1.0108 |V|=54 |dV|=234 sweeps=6000 eps=0.309
+  mean block-link magnetisation m = 0.8197  (min 0.7770, max 0.8404)
+  Y_low (split-half, unbiased lower-bound functional) = 3.6073
+  Y_naive (sum |cov|, noise-biased upward)            = 3.8133
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.7239
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=21.8s maxrss=41MiB
+u1 L=2 tau=1 R=1.0108 |V|=54 |dV|=234 sweeps=6000 eps=1.415
+  mean block-link magnetisation m = 0.8524  (min 0.8193, max 0.8724)
+  Y_low (split-half, unbiased lower-bound functional) = 2.5240
+  Y_naive (sum |cov|, noise-biased upward)            = 2.7348
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.6076
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=26.7s maxrss=35MiB
+u1 L=2 tau=1 R=1.0108 |V|=54 |dV|=234 sweeps=6000 eps=1.547
+  mean block-link magnetisation m = 0.8534  (min 0.8248, max 0.8698)
+  Y_low (split-half, unbiased lower-bound functional) = 2.4577
+  Y_naive (sum |cov|, noise-biased upward)            = 2.6933
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 2.5384
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=18.1s maxrss=35MiB
+su2 L=2 tau=2 R=1.0108 |V|=108 |dV|=360 sweeps=6000 eps=0.307
+  mean block-link magnetisation m = 0.8040  (min 0.7333, max 0.8350)
+  Y_low (split-half, unbiased lower-bound functional) = 5.2658
+  Y_naive (sum |cov|, noise-biased upward)            = 5.5933
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 5.6376
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=30.6s maxrss=53MiB
+su2 L=2 tau=2 R=1.0108 |V|=108 |dV|=360 sweeps=6000 eps=0.314
+  mean block-link magnetisation m = 0.8036  (min 0.7364, max 0.8366)
+  Y_low (split-half, unbiased lower-bound functional) = 5.2616
+  Y_naive (sum |cov|, noise-biased upward)            = 5.6014
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 5.6318
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=30.2s maxrss=53MiB
+u1 L=2 tau=2 R=1.0108 |V|=108 |dV|=360 sweeps=6000 eps=1.468
+  mean block-link magnetisation m = 0.8404  (min 0.7864, max 0.8640)
+  Y_low (split-half, unbiased lower-bound functional) = 3.2014
+  Y_naive (sum |cov|, noise-biased upward)            = 3.5853
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.3973
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=25.9s maxrss=38MiB
+u1 L=2 tau=2 R=1.0108 |V|=108 |dV|=360 sweeps=6000 eps=1.374
+  mean block-link magnetisation m = 0.8419  (min 0.7923, max 0.8612)
+  Y_low (split-half, unbiased lower-bound functional) = 3.1909
+  Y_naive (sum |cov|, noise-biased upward)            = 3.5621
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 3.3807
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=25.1s maxrss=37MiB
+su2 L=2 tau=4 R=1.0108 |V|=216 |dV|=612 sweeps=6000 eps=0.316
+  mean block-link magnetisation m = 0.7867  (min 0.6302, max 0.8332)
+  Y_low (split-half, unbiased lower-bound functional) = 8.4393
+  Y_naive (sum |cov|, noise-biased upward)            = 9.0542
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 10.3406
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=38.8s maxrss=98MiB
+su2 L=2 tau=4 R=1.0108 |V|=216 |dV|=612 sweeps=6000 eps=0.307
+  mean block-link magnetisation m = 0.7854  (min 0.6247, max 0.8309)
+  Y_low (split-half, unbiased lower-bound functional) = 8.7286
+  Y_naive (sum |cov|, noise-biased upward)            = 9.3144
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 10.7113
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=39.0s maxrss=98MiB
+u1 L=2 tau=4 R=1.0108 |V|=216 |dV|=612 sweeps=6000 eps=1.444
+  mean block-link magnetisation m = 0.8280  (min 0.7005, max 0.8612)
+  Y_low (split-half, unbiased lower-bound functional) = 4.2652
+  Y_naive (sum |cov|, noise-biased upward)            = 4.9596
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 4.8881
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=33.5s maxrss=45MiB
+u1 L=2 tau=4 R=1.0108 |V|=216 |dV|=612 sweeps=6000 eps=1.445
+  mean block-link magnetisation m = 0.8291  (min 0.7117, max 0.8606)
+  Y_low (split-half, unbiased lower-bound functional) = 4.2323
+  Y_naive (sum |cov|, noise-biased upward)            = 4.9303
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 4.8393
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=34.0s maxrss=45MiB
+su2 L=3 tau=2 R=1.0108 |V|=288 |dV|=768 sweeps=6000 eps=0.298
+  mean block-link magnetisation m = 0.7882  (min 0.7127, max 0.8380)
+  Y_low (split-half, unbiased lower-bound functional) = 9.7267
+  Y_naive (sum |cov|, noise-biased upward)            = 10.4392
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 10.5986
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=46.5s maxrss=141MiB
+su2 L=3 tau=2 R=1.0108 |V|=288 |dV|=768 sweeps=6000 eps=0.303
+  mean block-link magnetisation m = 0.7873  (min 0.7145, max 0.8327)
+  Y_low (split-half, unbiased lower-bound functional) = 9.7392
+  Y_naive (sum |cov|, noise-biased upward)            = 10.4660
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 10.6168
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=46.5s maxrss=141MiB
+u1 L=3 tau=2 R=1.0108 |V|=288 |dV|=768 sweeps=6000 eps=1.449
+  mean block-link magnetisation m = 0.8288  (min 0.7782, max 0.8641)
+  Y_low (split-half, unbiased lower-bound functional) = 4.1105
+  Y_naive (sum |cov|, noise-biased upward)            = 5.0178
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 4.4386
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=38.5s maxrss=51MiB
+u1 L=3 tau=2 R=1.0108 |V|=288 |dV|=768 sweeps=6000 eps=1.471
+  mean block-link magnetisation m = 0.8282  (min 0.7751, max 0.8616)
+  Y_low (split-half, unbiased lower-bound functional) = 4.1557
+  Y_naive (sum |cov|, noise-biased upward)            = 5.0668
+  Y_low with R = 5^(1/4) (eta = 1/5)                    = 4.4857
+  DS-COB needs Y <= alpha < 1.  Y_low > 1  =>  criterion FAILS for this block (heuristic MC)
+  cpu=47.9s maxrss=51MiB
+DONE

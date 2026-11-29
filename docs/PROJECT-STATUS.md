@@ -1,5 +1,14 @@
 # Canonical one-page project status
 
+`hfine_Tmin_779_OPEN` scoped; finite-box DS/MO criterion: implication proved on paper, finite check fails at testable sizes (2026-11-28 PT):
+`hfine_Tmin_779_OPEN` (`fineAtT` at w = 0.779, β_W ≈ 2.25) is a width-uniform quantitative 4D SU(2) mass gap,
+λ₁⁴ ≤ η, i.e. m ≥ −ln(η)/4 per step. The working target η = 0.958 (gap ≥ 0.011) is the weakest demand; η = 1/5 means gap ≥ 0.40.
+The inhabited Doeblin `mixRate` cannot meet any η ≤ 0.958. Paper Theorem A (U(1)-true): a finite-box
+DS-COB(V, R, α) condition with DOB-COB weights R^t implies `hfine_Tmin` at η = R⁻⁴ for all W (Lean gaps G1/G2 for the Prover).
+The finite condition fails: certified single-link sum ≥ 2.0168 > 1, and MC lower bounds grow to 9.7 at L = 3, τ = 2
+(temporal-gauge static-gauge soft mode); U(1) does not do worse than SU(2). OPEN; nothing machine-checked.
+Next: a gauge-quotient criterion. `audits/FINITE-BOX-DS-MO-2026-11-28.md`, work_plan YB-16d.
+
 Two-cut torus reflection and semigroup handle dominance bridge checked (2026-10-27 PT):
 `SU2HeatKernelTorusTransferBridge` factors `HeatKernelTorusSemigroupBridge` (`hcov`) for `2m+1 <= M`
 into (i) proved algebraic semigroup handle dominance `B(y, T^(2M-2m) y) <= B(y, T^(2m) y)` (and
