@@ -12,3 +12,7 @@
 # cpu 687.6s maxrss 58.9 MiB
 ## run_hb_open.sh stopped after u1 L=11 (time budget); continuing with run_hb_open2.sh
 ## 2026-11-29 13:48:44 PST free_MiB=4766 load=2.69 nproc=8 :: su2 0.779 13 100 1500 121
+# su2 coupling=0.779 L=13 therm=100 units=1500 seed=121 P=0.5 KH=2 beff=1.8505 acc=0.886 samples=3000 -> /workspace/backchain_data/hb_su2_0.7790_L13_s121.npz
+# cpu 1300.0s maxrss 58.7 MiB
+## 2026-11-29 14:19:52 PST free_MiB=2931 load=2.38 nproc=8 :: u1 0.60653066 13 100 1500 122
+## 2026-11-29 14:28:47 PST free_MiB=8581 load=1.86 nproc=8 :: u1 0.472729139 9 100 1500 103

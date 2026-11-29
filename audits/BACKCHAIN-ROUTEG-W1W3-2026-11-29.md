@@ -6,7 +6,12 @@ Follow-up to `audits/BACKCHAIN-CLAY-2026-11-29.md` (§5, §7, §9 briefs W1/W3),
 
 ## 0. Answer first
 
-GO_NOGO_PLACEHOLDER
+**W1 verdict: INCONCLUSIVE / MARGINAL. Not a no-go, not a go.** HG at the certified γ = 0.137 is not falsified, but the SU(2) k0 channel sits on the threshold at L = 11 and 13.
+- SU(2), k0 channel, two-exponential E1: 0.220±0.052 (L=9), 0.130±0.019 (L=11), 0.140±0.043 (L=13, 3.75x fewer samples). The variational upper bounds at the largest resolved t (these bound the true gap from above) are 0.253, 0.197 and 0.219, all above 0.137.
+- SU(2), k1 channel (lowest Neumann mode, pooled over axes): E1 = 0.240±0.024, 0.190±0.024, 0.270±0.039. No downward trend.
+- U(1) control: k0 E1 = 0.060±0.021 (L=9), 0.040±0.014 (L=11), clearly below 0.137 and falling. Its k1 channel is 0.050±0.021 at L=11. The U(1)/SU(2) split is therefore clear, as the go criterion required.
+- The go criterion (SU(2) >= 0.137 with no downward trend in L) is NOT cleanly met: the L=9 to L=11 drop is 0.220 to 0.130 and L=13 does not recover it beyond errors. Estimators (B) and (C) at L=11 and 13 are statistically at 0.137, and a gap that stays at about 0.13-0.14 would make Theorem G's required rate (eta = 0.958, the weakest) zero-margin. The true gap is at most the variational bound (~0.2), so margin cannot be established from this data.
+- W3 result: Knabe n=2 is falsified numerically, the plain 1/n threshold route needs n >~ 14 (not viable), the proved all-configuration 2-link bound is improved from r^2 = 3.7e-6 to r = 1.9e-3, and the adversarial worst case found is about 0.38 (not a collapse).
 
 ## 1. W1: heat-bath relaxation, SU(2) w = 0.779 vs U(1), open boundary
 
@@ -29,7 +34,14 @@ The plain-slope "lost tail" problem is removed. The optimised operator keeps ρ*
 
 **Statistics.** Measurements every 0.5 time units. L = 9 and 11: 4000 units after 200 units of thermalisation (8000 samples), i.e. 10× the earlier open-bc runs. L = 13: **1500 units** after 100 (3000 samples), reduced for time, so its errors are larger.
 
-W1_TABLE_PLACEHOLDER
+| channel | L=9 | L=11 | L=13 (1500 units) |
+|---|---|---|---|
+| SU(2) k0, E1 (2-exp) | 0.220±0.052 | 0.130±0.019 | 0.140±0.043 |
+| SU(2) k0, late-window E | 0.196±0.034 | 0.144±0.027 | 0.096±0.045 |
+| SU(2) k0, variational bound at largest t | 0.253±0.031 | 0.197±0.014 | 0.219±0.024 |
+| SU(2) k1, E1 | 0.240±0.024 | 0.190±0.024 | 0.270±0.039 |
+| U(1) k0, E1 | 0.060±0.021 | 0.040±0.014 | not finished (job stopped) |
+| U(1) k1, E1 | not recorded | 0.050±0.021 | not finished |
 
 ## 2. W3: local patch gaps
 
@@ -97,4 +109,4 @@ Reading:
 
 ## 3. Compute
 
-RES_PLACEHOLDER
+About 1.0 CPU-h per SU(2) L=11 run and 0.37 CPU-h for L=9; peak RSS 58-67 MiB per job; one heavy job at a time; the U(1) L=13 run was stopped unfinished. Box free RAM stayed above 2.9 GiB.
