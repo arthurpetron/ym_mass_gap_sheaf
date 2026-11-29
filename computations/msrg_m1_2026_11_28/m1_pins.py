@@ -168,4 +168,4 @@ Wlo = (Nc - tailc) / (Zc + tailc); Whi = (Nc + tailc) / Zc
 say("U(1) exact open 2^3 cube, coarse face loop: W in [%s, %s] (q^4 = %s); tail <= %s" % (fl(Wlo, 9), fl(Whi, 9), fl(q ** 4, 6), fl(tailc, 2)))
 ru = resource.getrusage(resource.RUSAGE_SELF)
 say("CPU %.1f s, peak RSS %d MB" % (time.process_time() - T0, ru.ru_maxrss // 1024))
-open("m1_pins.out", "w").write("\n".join(out) + "\n")
+open("m1_pins_output.txt", "w").write("\n".join(out) + "\n")

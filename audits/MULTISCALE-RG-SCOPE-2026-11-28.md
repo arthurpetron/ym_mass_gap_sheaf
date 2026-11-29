@@ -264,7 +264,7 @@ See the YB-16 block appended to `work_plan.md` on this branch.
 **Approved by darthur (t352u).** Box only. Exact rationals with explicit tails. No Lean. Machine-checked in Lean: nothing new.
 
 **Scripts** (all in `computations/msrg_m1_2026_11_28/`):
-- `m1_pins.py`: the certificate. Output is in `m1_pins.out`.
+- `m1_pins.py`: the certificate. Output is in `m1_pins_output.txt`.
 - `sanity_float.py`: a float Monte Carlo cross-check. It is NOT part of the certificate.
 - `memlog.sh`: the free-RAM/load logger.
 

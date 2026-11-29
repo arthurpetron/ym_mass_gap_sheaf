@@ -1,0 +1,17 @@
+SU(2) w=1/2, S=10, tails TZ=1.36e-84 TN=3.36e-74
+  certified: sup over pin offset C of rho2(C)^2 <= R' := rho2_S(aligned)^2 (1+1e-9) [Bernstein, both tail signs]: True (2 pieces)
+  rho2 in [2.380220491e-01, sqrt(5.665449590462e-02)] ; rho2^4 <= R'^2 = 3.209731906e-03
+  => isolated open 2^3 block, decimation map: |u'_block| = |<chi_1/2(P)>/2| <= 3.209732e-03  (gate 0.03)
+  f >= 53/100 certified on SU(2); truncation rel. error eps = 2.86e-41
+  k=2 aligned pins: E[chi/2]_{f^k} in [2.380220491e-01, 2.380220491e-01]; (.)^4 >= 3.209732e-03
+  k=4 aligned pins: E[chi/2]_{f^k} in [4.176852517e-01, 4.176852517e-01]; (.)^4 >= 3.043663e-02
+  k=6 aligned pins: E[chi/2]_{f^k} in [5.411601352e-01, 5.411601352e-01]; (.)^4 >= 8.576364e-02
+  => bulk 3D (k=4): conditional-pin certificate for the coarse loop is >= 3.043663e-02 > 0.03 (method cannot pass)
+     4D / 3D slice with 2 kinetic pins (k=6): >= 8.576364e-02
+  2D slice exact decimation: u' = u^4 = 1/4096 = 2.441406e-04; d u'/du = 4u^3 = 1/128
+U(1) q=1/8: two-pin sup certified at aligned: True; rho2 <= sqrt(5.879819933606e-02); rho2^4 <= 3.457228e-03
+  U(1) k=2 aligned pins: E[cos x]_{f^k} = 2.424834000e-01 ; (.)^4 = 3.457228e-03
+  U(1) k=4 aligned pins: E[cos x]_{f^k} = 4.405267884e-01 ; (.)^4 = 3.766078e-02
+  U(1) k=6 aligned pins: E[cos x]_{f^k} = 5.834277548e-01 ; (.)^4 = 1.158640e-01
+U(1) exact open 2^3 cube, coarse face loop: W in [2.438615720e-04, 2.448893544e-04] (q^4 = 2.441406e-04); tail <= 5.14e-07
+CPU 2.4 s, peak RSS 11 MB
