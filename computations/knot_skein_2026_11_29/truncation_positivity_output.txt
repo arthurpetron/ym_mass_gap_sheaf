@@ -1,0 +1,48 @@
+== min_theta of the truncated heat kernel K^{<=SK}(theta) ==
+A negative min means the truncated character expansion is not a positive
+function, so the magnetic multiplication operator need not be PSD.
+
+-- w=0.35 --
+  SK=0: min=1  max=1  K(0)=1  K(pi)=1  positive=True
+  SK=1: min=0.8285  max=1.1715  K(0)=1.1715  K(pi)=0.8285  positive=True
+  SK=2: min=0.830527  max=1.17353  K(0)=1.17353  K(pi)=0.830527  positive=True
+  SK=3: min=0.830524  max=1.17353  K(0)=1.17353  K(pi)=0.830524  positive=True
+  SK=4: min=0.830524  max=1.17353  K(0)=1.17353  K(pi)=0.830524  positive=True
+  SK=5: min=0.830524  max=1.17353  K(0)=1.17353  K(pi)=0.830524  positive=True
+  SK=6: min=0.830524  max=1.17353  K(0)=1.17353  K(pi)=0.830524  positive=True
+  SK=7: min=0.830524  max=1.17353  K(0)=1.17353  K(pi)=0.830524  positive=True
+  SK=8: min=0.830524  max=1.17353  K(0)=1.17353  K(pi)=0.830524  positive=True
+
+-- w=1/2 --
+  SK=0: min=1  max=1  K(0)=1  K(pi)=1  positive=True
+  SK=1: min=0.5  max=1.5  K(0)=1.5  K(pi)=0.5  positive=True
+  SK=2: min=0.535156  max=1.53516  K(0)=1.53516  K(pi)=0.535156  positive=True
+  SK=3: min=0.534668  max=1.53564  K(0)=1.53564  K(pi)=0.534668  positive=True
+  SK=4: min=0.534669  max=1.53565  K(0)=1.53565  K(pi)=0.534669  positive=True
+  SK=5: min=0.534669  max=1.53565  K(0)=1.53565  K(pi)=0.534669  positive=True
+  SK=6: min=0.534669  max=1.53565  K(0)=1.53565  K(pi)=0.534669  positive=True
+  SK=7: min=0.534669  max=1.53565  K(0)=1.53565  K(pi)=0.534669  positive=True
+  SK=8: min=0.534669  max=1.53565  K(0)=1.53565  K(pi)=0.534669  positive=True
+
+-- w=0.779 --
+  SK=0: min=1  max=1  K(0)=1  K(pi)=1  positive=True
+  SK=1: min=-0.890917  max=2.89092  K(0)=2.89092  K(pi)=-0.890917  positive=False
+  SK=2: min=0.0438702  max=4.11143  K(0)=4.11143  K(pi)=0.329596  positive=True
+  SK=3: min=-0.0481345  max=4.48916  K(0)=4.48916  K(pi)=-0.0481345  positive=False
+  SK=4: min=0.0142158  max=4.55151  K(0)=4.55151  K(pi)=0.0142158  positive=True
+  SK=5: min=0.00845991  max=4.55727  K(0)=4.55727  K(pi)=0.00845991  positive=True
+  SK=6: min=0.0087647  max=4.55757  K(0)=4.55757  K(pi)=0.0087647  positive=True
+  SK=7: min=0.0087553  max=4.55758  K(0)=4.55758  K(pi)=0.0087553  positive=True
+  SK=8: min=0.00875547  max=4.55758  K(0)=4.55758  K(pi)=0.00875547  positive=True
+
+== SU(2) T'=K^{1/2} M K^{1/2} at w=0.779 (M may not be PSD) ==
+  S=1 SK=1 dim=32  M_min=-0.319432 M_max=12.6491  n_neg_M=6  T'_min=-0.0561538 T'_max=1.36544  lambda1=0.0454429 ratio=0.0332808 ratio4=1.2268e-06  npos6j=336 nneg6j=48  0.1s  RSS=27.4
+    eigs_head: 1.36544, 0.0454429, 0.0409112, 0.0249765, 0.014596, 0.014596, 0.014596, 0.0144485
+  S=1 SK=2 dim=32  M_min=-0.179059 M_max=13.9937  n_neg_M=1  T'_min=-0.0370638 T'_max=1.37497  lambda1=0.0663056 ratio=0.0482234 ratio4=5.40793e-06  npos6j=348 nneg6j=48  0.1s  RSS=27.4
+    eigs_head: 1.37497, 0.0663056, 0.0616047, 0.030059, 0.030059, 0.0281264, 0.0234607, 0.014596
+  S=2 SK=2 dim=1013  M_min=-0.655699 M_max=128.535  n_neg_M=92  T'_min=-0.000223671 T'_max=1.42577  lambda1=0.0565313 ratio=0.0396498 ratio4=2.47151e-06  npos6j=27438 nneg6j=7392  12.4s  RSS=63.3
+    eigs_head: 1.42577, 0.0565313, 0.0322621, 0.0322058, 0.0317967, 0.0317967, 0.031773, 0.0169366
+  S=2 SK=3 dim=1013  M_min=-0.730868 M_max=131.175  n_neg_M=95  T'_min=-0.000346304 T'_max=1.42589  lambda1=0.056786 ratio=0.0398251 ratio4=2.51551e-06  npos6j=28722 nneg6j=8448  13.6s  RSS=94.4
+    eigs_head: 1.42589, 0.056786, 0.0327242, 0.0326583, 0.0321731, 0.0321731, 0.0321565, 0.0169246
+
+Done RSS=94.4

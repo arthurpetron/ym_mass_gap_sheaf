@@ -1,0 +1,106 @@
+== coeffW / u_s and truncation tails (exact Fractions, printed as decimals) ==
+
+-- w=7/20 = 7/20 --
+  s=0: u=1  coeffW=1
+  s=1: u=0.042875  coeffW=0.08575
+  s=2: u=0.000225187539062  coeffW=0.000675562617187
+  s=3: u=1.44884079283e-07  coeffW=5.79536317132e-07
+  s=4: u=1.14191312421e-11  coeffW=5.70956562104e-11
+  s=5: u=1.10250749935e-16  coeffW=6.61504499612e-16
+  s=6: u=1.30396558324e-22  coeffW=9.12775908265e-22
+  s=7: u=1.88923852944e-29  coeffW=1.51139082355e-28
+  f_even(1)=1.00202668814  f_odd(1)=0.171502318145  tail<=0.000e+00
+  f_odd/f_even in [0.171155439447, 0.171155439447]
+  f(-1)/f(1) = 0.70771524653  (midpoint; tail 0.000e+00)
+  S=0: tail_f (mult. L^inf) <= 0.17352901   tail_u (conv. 2-norm) = u_1 = 0.042875
+  S=1: tail_f (mult. L^inf) <= 0.0020290063   tail_u (conv. 2-norm) = u_2 = 0.00022518754
+  S=2: tail_f (mult. L^inf) <= 2.3184308e-06   tail_u (conv. 2-norm) = u_3 = 1.4488408e-07
+  S=3: tail_f (mult. L^inf) <= 2.8548225e-10   tail_u (conv. 2-norm) = u_4 = 1.1419131e-11
+  S=4: tail_f (mult. L^inf) <= 3.9690334e-15   tail_u (conv. 2-norm) = u_5 = 1.1025075e-16
+  S=5: tail_f (mult. L^inf) <= 6.3894326e-21   tail_u (conv. 2-norm) = u_6 = 1.3039656e-22
+  S=6: tail_f (mult. L^inf) <= 1.2091127e-27   tail_u (conv. 2-norm) = u_7 = 1.8892385e-29
+  S=7: tail_f (mult. L^inf) <= 2.7159925e-35   tail_u (conv. 2-norm) = u_8 = 3.3530772e-37
+
+-- w=0.35 = 7/20 --
+  s=0: u=1  coeffW=1
+  s=1: u=0.042875  coeffW=0.08575
+  s=2: u=0.000225187539062  coeffW=0.000675562617187
+  s=3: u=1.44884079283e-07  coeffW=5.79536317132e-07
+  s=4: u=1.14191312421e-11  coeffW=5.70956562104e-11
+  s=5: u=1.10250749935e-16  coeffW=6.61504499612e-16
+  s=6: u=1.30396558324e-22  coeffW=9.12775908265e-22
+  s=7: u=1.88923852944e-29  coeffW=1.51139082355e-28
+  f_even(1)=1.00202668814  f_odd(1)=0.171502318145  tail<=0.000e+00
+  f_odd/f_even in [0.171155439447, 0.171155439447]
+  f(-1)/f(1) = 0.70771524653  (midpoint; tail 0.000e+00)
+  S=0: tail_f (mult. L^inf) <= 0.17352901   tail_u (conv. 2-norm) = u_1 = 0.042875
+  S=1: tail_f (mult. L^inf) <= 0.0020290063   tail_u (conv. 2-norm) = u_2 = 0.00022518754
+  S=2: tail_f (mult. L^inf) <= 2.3184308e-06   tail_u (conv. 2-norm) = u_3 = 1.4488408e-07
+  S=3: tail_f (mult. L^inf) <= 2.8548225e-10   tail_u (conv. 2-norm) = u_4 = 1.1419131e-11
+  S=4: tail_f (mult. L^inf) <= 3.9690334e-15   tail_u (conv. 2-norm) = u_5 = 1.1025075e-16
+  S=5: tail_f (mult. L^inf) <= 6.3894326e-21   tail_u (conv. 2-norm) = u_6 = 1.3039656e-22
+  S=6: tail_f (mult. L^inf) <= 1.2091127e-27   tail_u (conv. 2-norm) = u_7 = 1.8892385e-29
+  S=7: tail_f (mult. L^inf) <= 2.7159925e-35   tail_u (conv. 2-norm) = u_8 = 3.3530772e-37
+
+-- w=1/2 = 1/2 --
+  s=0: u=1  coeffW=1
+  s=1: u=0.125  coeffW=0.25
+  s=2: u=0.00390625  coeffW=0.01171875
+  s=3: u=3.0517578125e-05  coeffW=0.0001220703125
+  s=4: u=5.96046447754e-08  coeffW=2.98023223877e-07
+  s=5: u=2.91038304567e-11  coeffW=1.7462298274e-10
+  s=6: u=3.5527136788e-15  coeffW=2.48689957516e-14
+  s=7: u=1.08420217249e-19  coeffW=8.67361737988e-19
+  f_even(1)=1.03515774012  f_odd(1)=0.500488282298  tail<=0.000e+00
+  f_odd/f_even in [0.483489871062, 0.483489871062]
+  f(-1)/f(1) = 0.348172332696  (midpoint; tail 0.000e+00)
+  S=0: tail_f (mult. L^inf) <= 0.53564602   tail_u (conv. 2-norm) = u_1 = 0.125
+  S=1: tail_f (mult. L^inf) <= 0.035646022   tail_u (conv. 2-norm) = u_2 = 0.00390625
+  S=2: tail_f (mult. L^inf) <= 0.00048977241   tail_u (conv. 2-norm) = u_3 = 3.0517578e-05
+  S=3: tail_f (mult. L^inf) <= 1.491164e-06   tail_u (conv. 2-norm) = u_4 = 5.9604645e-08
+  S=4: tail_f (mult. L^inf) <= 1.047912e-09   tail_u (conv. 2-norm) = u_5 = 2.910383e-11
+  S=5: tail_f (mult. L^inf) <= 1.7408991e-13   tail_u (conv. 2-norm) = u_6 = 3.5527137e-15
+  S=6: tail_f (mult. L^inf) <= 6.9389609e-18   tail_u (conv. 2-norm) = u_7 = 1.0842022e-19
+  S=7: tail_f (mult. L^inf) <= 6.7001787e-23   tail_u (conv. 2-norm) = u_8 = 8.2718061e-25
+
+-- w=779/1000 = 779/1000 --
+  s=0: u=1  coeffW=1
+  s=1: u=0.472729139  coeffW=0.945458278
+  s=2: u=0.135612481006  coeffW=0.406837443019
+  s=3: u=0.0236081450638  coeffW=0.0944325802553
+  s=4: u=0.00249401455765  coeffW=0.0124700727882
+  s=5: u=0.000159886213893  coeffW=0.000959317283355
+  s=6: u=6.22010861376e-06  coeffW=4.35407602963e-05
+  s=7: u=1.46845226466e-07  coeffW=1.17476181173e-06
+  f_even(1)=2.28316764874  f_odd(1)=2.27441218064  tail<=3.621e-290
+  f_odd/f_even in [0.996165210164, 0.996165210164]
+  f(-1)/f(1) = 0.00192107838382  (midpoint; tail 3.621e-290)
+  S=0: tail_f (mult. L^inf) <= 3.5575798   tail_u (conv. 2-norm) = u_1 = 0.47272914
+  S=1: tail_f (mult. L^inf) <= 1.6666633   tail_u (conv. 2-norm) = u_2 = 0.13561248
+  S=2: tail_f (mult. L^inf) <= 0.44615094   tail_u (conv. 2-norm) = u_3 = 0.023608145
+  S=3: tail_f (mult. L^inf) <= 0.068420623   tail_u (conv. 2-norm) = u_4 = 0.0024940146
+  S=4: tail_f (mult. L^inf) <= 0.0060702594   tail_u (conv. 2-norm) = u_5 = 0.00015988621
+  S=5: tail_f (mult. L^inf) <= 0.00031435566   tail_u (conv. 2-norm) = u_6 = 6.2201086e-06
+  S=6: tail_f (mult. L^inf) <= 9.5703399e-06   tail_u (conv. 2-norm) = u_7 = 1.4684523e-07
+  S=7: tail_f (mult. L^inf) <= 1.7224542e-07   tail_u (conv. 2-norm) = u_8 = 2.103762e-09
+
+== eta slack (float logs only) ==
+  old T4 1/12           : lambda1 <= 0.537285  <=>  m >= 0.621227 /step
+  T_min 1/5             : lambda1 <= 0.668740  <=>  m >= 0.402359 /step
+  seed-mono cap 0.958   : lambda1 <= 0.989330  <=>  m >= 0.010727 /step
+
+== matched U(1): q = w^3 = 472729139/1000000000 = 0.472729139
+  Villain beta_V = -1/(2 ln q) = 0.667349  (float)
+  U(1) free-photon (spin-wave) heuristic on free-bc [0,W]^3 (float):
+  Emin(W) = 2 asinh(sin(pi/(2(W+1))))
+  W=   1: E~1.316958  lambda1^4 ~ 0.005155
+  W=   2: E~0.962424  lambda1^4 ~ 0.021286
+  W=   3: E~0.747819  lambda1^4 ~ 0.050223
+  W=   4: E~0.608598  lambda1^4 ~ 0.087651
+  W=   6: E~0.441449  lambda1^4 ~ 0.171051
+  W=   7: E~0.387747  lambda1^4 ~ 0.212038
+  W=   8: E~0.345574  lambda1^4 ~ 0.251001
+  W=  16: E~0.184276  lambda1^4 ~ 0.478498
+  W=  64: E~0.048323  lambda1^4 ~ 0.824242
+  W= 292: E~0.010722  lambda1^4 ~ 0.958018
+  W= 293: E~0.010686  lambda1^4 ~ 0.958158
