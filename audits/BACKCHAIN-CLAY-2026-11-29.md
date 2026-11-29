@@ -406,3 +406,21 @@ Then read a Knabe-type finite-size criterion in full (Knabe 1988; Gosset–Mozgu
 ## 10. Integration note
 
 This branch is based on 49f38682. `origin/main` has since moved to 419a2ac2, so **the Prover must cherry-pick** the single commit of this branch onto current main; do not merge the stale base. The commit only adds new files (`audits/BACKCHAIN-CLAY-2026-11-29.md`, `computations/backchain_2026_11_29/*`), so no conflicts are expected. No existing audit, Lean file or `docs/pdf_references` was changed.
+
+## Errata and Lean status (2026-11-29, Prover; original text above is unchanged)
+
+The drafts of §6.2 and §6.3 were checked in `lean/YMGap/RG/RouteG.lean` (Mac build, zero warnings, every new declaration's axioms within {propext, Quot.sound}; local commit, not pushed). Line 8 ("machine-checked by this note: nothing") remains true of the note itself; the module checks the following.
+
+**Confirmed as written (arithmetic):** `budget_TminV_ok` (`η = 479/500`, `s = 19999/20000`, `η + B < s`), `floor_TminV_pos`, and the exact floor `(1 − s)(s − η − B) = 517/225000000000` (`floor_TminV_value`), all by `decide`; `routeG_q_ok` (`(9787/10000)² ≤ 479/500`).
+
+**Corrections to the drafts:**
+1. §6.3 `hfine_eta_of_centredDecay`: the hypothesis must be `0 < q`, not `0 ≤ q`. `evenDecay_of_centredPowerDecayVC` requires `0 < q`, and it cannot be dropped, because `q = 0` would need `η = 0`. The module states it with `0 < q`. The lemma's `hw0`/`hw1` arguments are explicit (nome index `0+0+1`, definitionally `1`).
+2. §6.2 `hfine_Tmin_eta_mono`: `twoStepFactor_mono` takes no `0 ≤ η` argument (signature `(hw0 hw1 width) {f f'} (h : f ≤ f')`), so `h0` is unnecessary and `hfine_Tmin_eta_mono` needs only `η ≤ η'`.
+3. §6.2 `robust3TminV_floor_width_uniform` (left as `...` in the draft) is proved, not by instantiating `robust3Tmin_floor_width_uniform` (which is fixed at `η = 1/5`, `etaTmin`, `capDeltaTmin`, `eTmin`, seed `timeRate`), but by a parallel version `etaTminV`, `capDeltaTminV`; step data and `scaleChain_crossover_floor_off` are the same, the seed comes from `r3_seedTmin_ge` and `seedV_ge_timeRate`.
+
+**Additions (not in the note):**
+- §5.2 Lemma G2: `φ_s − φ_t = (u + 1/u − 2)² ≥ 0` for `u = e^{a/2}`, so `max{φ_s, φ_t} = φ_s`, i.e. `φ(a) = 12 + 2e^{a/2} + e^{a} + 2e^{−a/2} + e^{−a}` as in the headline. The module uses `max` of the two rational upper bounds anyway.
+- §5.3 bridge rational: a division-free rational certificate `RouteGCertArith γ a q` (with `Nn = γa`, `D = γ + Φ`, `Φ ≥ φ(a)` from exact rational Taylor sums): `D³ ≤ q (D³ + 2 Nn D² + 2 Nn² D + (4/3) Nn³)`. It holds at `(137/1000, 12/5, 9787/10000)` and **fails** at `q = 9786/10000`: the true `e^{−2m} = 0.978666`, so the margin to the certified `q` is `3.4·10⁻⁵`. The exponential bounds (`expLoQ x ≤ e^x ≤ expUpQ x`) are exact rational arithmetic in Lean but the real-analysis inequalities themselves are not formalised (no real exponential used).
+- `RouteG_BRIDGE_OPEN HG` takes the head `HG` as an abstract predicate; Theorem G's content (Markov semigroup, Poisson clocks, light cone) has no vocabulary in the library. `hfine_eta_of_routeG` and `routeG_floor_width_uniform` compose the OPEN bridge and OPEN head with the proved pieces.
+
+**Not done:** `girth4` (Lemma G5 combinatorics), Lemmas G1–G3, and the identifications G1/G2. The `girth4` draft in §6.3 is unchecked.
