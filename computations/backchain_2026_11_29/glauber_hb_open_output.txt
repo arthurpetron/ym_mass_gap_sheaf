@@ -1,0 +1,10 @@
+## 2026-11-29 12:52:47 PST free_MiB=11038 load=0.31 nproc=8 :: su2 0.779 9 200 4000 101
+# su2 coupling=0.779 L=9 therm=200 units=4000 seed=101 P=0.5 KH=2 beff=1.8505 acc=0.884 samples=8000 -> /workspace/backchain_data/hb_su2_0.7790_L9_s101.npz
+# cpu 673.0s maxrss 67.2 MiB
+## 2026-11-29 13:04:00 PST free_MiB=11863 load=2.50 nproc=8 :: u1 0.60653066 9 200 4000 102
+# u1 coupling=0.60653066 L=9 therm=200 units=4000 seed=102 P=0.5 KH=2 beff=1.1199 acc=0.939 samples=8000 -> /workspace/backchain_data/hb_u1_0.6065_L9_s102.npz
+# cpu 332.0s maxrss 63.2 MiB
+## 2026-11-29 13:09:56 PST free_MiB=8483 load=4.09 nproc=8 :: su2 0.779 11 200 4000 111
+# su2 coupling=0.779 L=11 therm=200 units=4000 seed=111 P=0.5 KH=2 beff=1.8505 acc=0.885 samples=8000 -> /workspace/backchain_data/hb_su2_0.7790_L11_s111.npz
+# cpu 1471.7s maxrss 62.2 MiB
+## 2026-11-29 13:35:09 PST free_MiB=12054 load=2.04 nproc=8 :: u1 0.60653066 11 200 4000 112

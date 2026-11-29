@@ -1,0 +1,64 @@
+# w=0.779 r=fmin/fmax=0.00192108  proved all-eta bounds: gap >= r^2=3.69e-06 (density ratio), gap >= r=0.001921 (Doeblin)
+# flat (no outside plaquettes): gap=0.5065  [exact 1-w^3=0.5273]
+m1=5 m2=5 start=all staples = 1        -> gap(min found)=0.37960
+m1=5 m2=5 start=aligned S=g, T=g^-1    -> gap(min found)=0.39417
+m1=5 m2=5 start=random#0               -> gap(min found)=0.39424
+m1=5 m2=5 start=random#1               -> gap(min found)=0.39188
+m1=5 m2=5 start=random#2               -> gap(min found)=0.39352
+m1=5 m2=5 start=random#3               -> gap(min found)=0.36672
+m1=5 m2=5 start=random#4               -> gap(min found)=0.37771
+m1=5 m2=5 start=random#5               -> gap(min found)=0.39091
+m1=3 m2=3 start=all staples = 1        -> gap(min found)=0.43028
+m1=3 m2=3 start=aligned S=g, T=g^-1    -> gap(min found)=0.43837
+m1=3 m2=3 start=random#0               -> gap(min found)=0.42646
+m1=3 m2=3 start=random#1               -> gap(min found)=0.43350
+m1=3 m2=3 start=random#2               -> gap(min found)=0.43213
+m1=3 m2=3 start=random#3               -> gap(min found)=0.42526
+m1=3 m2=3 start=random#4               -> gap(min found)=0.42141
+m1=3 m2=3 start=random#5               -> gap(min found)=0.42624
+m1=2 m2=2 start=all staples = 1        -> gap(min found)=0.45406
+m1=2 m2=2 start=aligned S=g, T=g^-1    -> gap(min found)=0.45337
+m1=2 m2=2 start=random#0               -> gap(min found)=0.46617
+m1=2 m2=2 start=random#1               -> gap(min found)=0.45653
+m1=2 m2=2 start=random#2               -> gap(min found)=0.45604
+m1=2 m2=2 start=random#3               -> gap(min found)=0.45541
+m1=2 m2=2 start=random#4               -> gap(min found)=0.45774
+m1=2 m2=2 start=random#5               -> gap(min found)=0.45281
+m1=1 m2=1 start=all staples = 1        -> gap(min found)=0.48769
+m1=1 m2=1 start=aligned S=g, T=g^-1    -> gap(min found)=0.49234
+m1=1 m2=1 start=random#0               -> gap(min found)=0.48712
+m1=1 m2=1 start=random#1               -> gap(min found)=0.49457
+m1=1 m2=1 start=random#2               -> gap(min found)=0.48247
+m1=1 m2=1 start=random#3               -> gap(min found)=0.48779
+m1=1 m2=1 start=random#4               -> gap(min found)=0.48426
+m1=1 m2=1 start=random#5               -> gap(min found)=0.48251
+m1=5 m2=0 start=all staples = 1        -> gap(min found)=0.43552
+m1=5 m2=0 start=aligned S=g, T=g^-1    -> gap(min found)=0.43177
+m1=5 m2=0 start=random#0               -> gap(min found)=0.43392
+m1=5 m2=0 start=random#1               -> gap(min found)=0.44288
+m1=5 m2=0 start=random#2               -> gap(min found)=0.43855
+m1=5 m2=0 start=random#3               -> gap(min found)=0.43713
+m1=5 m2=0 start=random#4               -> gap(min found)=0.43019
+m1=5 m2=0 start=random#5               -> gap(min found)=0.43269
+m1=2 m2=5 start=all staples = 1        -> gap(min found)=0.43340
+m1=2 m2=5 start=aligned S=g, T=g^-1    -> gap(min found)=0.41637
+m1=2 m2=5 start=random#0               -> gap(min found)=0.44647
+m1=2 m2=5 start=random#1               -> gap(min found)=0.43761
+m1=2 m2=5 start=random#2               -> gap(min found)=0.42313
+m1=2 m2=5 start=random#3               -> gap(min found)=0.40840
+m1=2 m2=5 start=random#4               -> gap(min found)=0.42339
+m1=2 m2=5 start=random#5               -> gap(min found)=0.41809
+# verification of the 4 best (independent resampled quadrature, dense SVD, N=3000):
+  m1=5 m2=5 start=random#3: search 0.36672; verified 0.37917, 0.39030; ESS(a)=151022
+     |S_i.S_j| = [[1.0, 0.69, 0.44, 0.09, 0.48], [0.69, 1.0, 0.12, 0.49, 0.28], [0.44, 0.12, 1.0, 0.07, 0.78], [0.09, 0.49, 0.07, 1.0, 0.66], [0.48, 0.28, 0.78, 0.66, 1.0]]
+     |T_i.T_j| = [[1.0, 0.28, 0.61, 0.36, 0.07], [0.28, 1.0, 0.51, 0.37, 0.93], [0.61, 0.51, 1.0, 0.52, 0.22], [0.36, 0.37, 0.52, 1.0, 0.41], [0.07, 0.93, 0.22, 0.41, 1.0]]
+  m1=5 m2=5 start=random#4: search 0.37771; verified 0.39397, 0.39377; ESS(a)=140432
+     |S_i.S_j| = [[1.0, 0.85, 0.09, 0.74, 0.02], [0.85, 1.0, 0.07, 0.81, 0.52], [0.09, 0.07, 1.0, 0.52, 0.56], [0.74, 0.81, 0.52, 1.0, 0.16], [0.02, 0.52, 0.56, 0.16, 1.0]]
+     |T_i.T_j| = [[1.0, 0.66, 0.45, 0.84, 0.23], [0.66, 1.0, 0.54, 0.77, 0.56], [0.45, 0.54, 1.0, 0.86, 0.01], [0.84, 0.77, 0.86, 1.0, 0.02], [0.23, 0.56, 0.01, 0.02, 1.0]]
+  m1=5 m2=5 start=all staples = 1: search 0.37960; verified 0.39884, 0.40930; ESS(a)=131965
+     |S_i.S_j| = [[1.0, 0.23, 0.58, 0.99, 0.29], [0.23, 1.0, 0.1, 0.09, 0.62], [0.58, 0.1, 1.0, 0.59, 0.72], [0.99, 0.09, 0.59, 1.0, 0.4], [0.29, 0.62, 0.72, 0.4, 1.0]]
+     |T_i.T_j| = [[1.0, 0.21, 0.04, 0.49, 0.81], [0.21, 1.0, 0.9, 0.18, 0.15], [0.04, 0.9, 1.0, 0.19, 0.17], [0.49, 0.18, 0.19, 1.0, 0.89], [0.81, 0.15, 0.17, 0.89, 1.0]]
+  m1=5 m2=5 start=random#5: search 0.39091; verified 0.40363, 0.40657; ESS(a)=131500
+     |S_i.S_j| = [[1.0, 0.04, 0.14, 0.29, 0.87], [0.04, 1.0, 0.94, 0.75, 0.52], [0.14, 0.94, 1.0, 0.92, 0.35], [0.29, 0.75, 0.92, 1.0, 0.14], [0.87, 0.52, 0.35, 0.14, 1.0]]
+     |T_i.T_j| = [[1.0, 0.42, 0.49, 0.85, 0.18], [0.42, 1.0, 0.55, 0.09, 0.23], [0.49, 0.55, 1.0, 0.17, 0.59], [0.85, 0.09, 0.17, 1.0, 0.2], [0.18, 0.23, 0.59, 0.2, 1.0]]
+# cpu 328.0s maxrss 296.0 MiB

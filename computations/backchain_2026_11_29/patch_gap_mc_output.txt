@@ -1,0 +1,12 @@
+# w=0.779 BEFF=1.8505; patch = links of the 2^4 block [2,3]^4 inside an open 6^4 box; also the single plaquette (0,1) at x=(2,..)
+plaquette(4 links)   outside=typical#1  ops=  58 samples=12000  -ln lam_max(t)/t: t=0.5:0.633±0.019 t=1:0.622±0.014 t=2:0.562±0.020 t=3:0.541±0.034 t=4:0.489±0.031
+plaquette(4 links)   outside=typical#2  ops=  58 samples=12000  -ln lam_max(t)/t: t=0.5:0.675±0.023 t=1:0.653±0.030 t=2:0.601±0.031 t=3:0.557±0.038 t=4:0.504±0.042
+plaquette(4 links)   outside=cold       ops=  58 samples=12000  -ln lam_max(t)/t: t=0.5:0.263±0.416 t=1:0.261±0.352 t=2:0.275±0.250 t=3:0.315±0.167 t=4:0.385±0.100
+plaquette(4 links)   outside=haar       ops=  58 samples=12000  -ln lam_max(t)/t: t=0.5:0.485±0.011 t=1:0.464±0.014 t=2:0.435±0.012 t=3:0.399±0.020 t=4:0.388±0.032
+plaquette(4 links)   outside=twist      ops=  58 samples=12000  -ln lam_max(t)/t: t=0.5:0.484±0.029 t=1:0.477±0.025 t=2:0.451±0.024 t=3:0.424±0.023 t=4:0.391±0.020
+tesseract(32 links)  outside=typical#1  ops=  80 samples=10000  -ln lam_max(t)/t: t=0.5:0.377±0.023 t=1:0.335±0.022 t=2:0.296±0.021 t=3:0.269±0.021 t=4:0.255±0.021
+tesseract(32 links)  outside=typical#2  ops=  80 samples=10000  -ln lam_max(t)/t: t=0.5:0.406±0.018 t=1:0.377±0.020 t=2:0.334±0.022 t=3:0.314±0.016 t=4:0.284±0.022
+tesseract(32 links)  outside=cold       ops=  80 samples=10000  -ln lam_max(t)/t: t=0.5:0.634±0.050 t=1:0.600±0.044 t=2:0.553±0.026 t=3:0.461±0.023 t=4:0.387±0.017
+tesseract(32 links)  outside=haar       ops=  80 samples=10000  -ln lam_max(t)/t: t=0.5:0.341±0.012 t=1:0.318±0.014 t=2:0.274±0.015 t=3:0.243±0.016 t=4:0.215±0.018
+tesseract(32 links)  outside=twist      ops=  80 samples=10000  -ln lam_max(t)/t: t=0.5:0.421±0.013 t=1:0.403±0.011 t=2:0.368±0.012 t=3:0.328±0.017 t=4:0.301±0.016
+# cpu 546.5s maxrss 87.4 MiB
