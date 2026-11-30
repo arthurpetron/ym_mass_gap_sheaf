@@ -71,3 +71,5 @@ visualizations/**/*.pdf
 
 # Rust build artifacts
 simulations/target/
+*.partial.npz
+M_C*_t*.npz
