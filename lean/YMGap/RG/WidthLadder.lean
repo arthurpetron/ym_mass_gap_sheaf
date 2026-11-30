@@ -22,6 +22,16 @@ K4, K5), re-stated here on the REAL width-`W` carrier in the convention of `fine
   exact rationals only; `CurvatureRetention_OPEN` is a labelled OPEN placeholder and NO curvature
   claim about the interacting slab is made or derived.
 
+Re-based ladder (added): the base is at width `2` (`LadderBase2_OPEN`), doubling from `k = 1`
+(`LadderDoublingFrom1_OPEN`), monotonicity from width `2` (`WidthMonoFrom2_OPEN`); `hfine_eta_of_ladder2`
+concludes `∀ W ≥ 2`, and `hfine_eta_of_from2` states exactly what remains at widths `0, 1`.  Finding
+(widths `0, 1`): `TS779 w a` has no width case split; it is `∀ y ∈ VacuumComplement, B(T²y,T²y) ≤
+a·B(y,y)`.  Only `a ≥ 1` is trivial (`TS779_of_one_le`, for every width).  `baseLinks 0` has `3`
+links (a tree: every closed word is backtracking, so the width-0 carrier plausibly collapses to
+constants and `TS779 0 a` would hold for all `a ≥ 0`), but that is NOT proved here (it needs the
+reflected Haar form on all intrinsic expressions at width 0); `baseLinks 1` has `24` links
+(the cube `[0,1]³` with its `12` internal edges, so nontrivial loops exist) and is not trivial.
+
 Real-carrier vs shadow (checked): (i) the shadow `CPD` uses `B U U`; the real carrier has
 `completedInner (unitState) (unitState) = RCone'` for every width and nome (`unit_norm_eq_RCone'`),
 so the two agree exactly (the shadow's normalisation hypothesis holds on the real carrier); the
@@ -43,7 +53,9 @@ namespace YMGap.RG.WidthLadder
 set_option autoImplicit false
 
 open YMGap.Constructive YMGap.Constructive.CReal
-open YMGap.Continuum.BF4WilsonAllNomeCompletedInner (completedInner unitState unitState_norm_one)
+open YMGap.Continuum.BF4WilsonAllNomeCompletedInner
+  (completedInner completedInner_nonnegative unitState unitState_norm_one)
+open YMGap.Continuum.BF4WilsonAllNomeCompletedTime (completedInner_time_contraction)
 open YMGap.Continuum.BF4WilsonAllNomeRGStepComposition (WilsonVacuumSqTwoStepFactor)
 open YMGap.RG.Robust3CrossStrongTier (twoStepFactor_mono)
 open YMGap.RG.Robust3ScheduleTmin
@@ -197,6 +209,120 @@ formula `(1 − κ)⁴`); NO implication from this hypothesis to any two-step fa
 here, and no curvature claim about the interacting slab is made.  Not an axiom. -/
 def CurvatureRetention_OPEN (Retained : Q' → Prop) (κ : Q') : Prop := Retained κ
 
+/-! ## Re-based ladder at width 2 (widths 0 and 1 are degenerate boxes) -/
+
+/-- **Trivial values of the factor (PROVED).**  Every `a ≥ 1` is a two-step factor at EVERY width,
+from the constant-one contraction `completedInner_time_contraction` (no gap content).  Nothing
+smaller than `1` is trivial at any width that this module can prove (see the module notes). -/
+theorem TS779_of_one_le {w : Nat} {a : Q'} (ha : (1 : Q') ≤ a) : TS779 w a := fun y => by
+  have hc := completedInner_time_contraction (robust3ScheduleTmin.nome_pos 1)
+    (robust3ScheduleTmin.nome_lt_one 1) 2 y.val
+  have hm := RCscale_mono_scalar ha
+    (completedInner_nonnegative (robust3ScheduleTmin.nome_pos 1)
+      (robust3ScheduleTmin.nome_lt_one 1) y.val)
+  rw [RCscale_one] at hm
+  exact RCle_trans hc hm
+
+/-- **OPEN (a2), base at width 2:** the real two-step factor `η0` at width `2 = 2^1` (the first
+nondegenerate box: `baseLinks 2` has `81` links, `baseLinks 1` has `24`, `baseLinks 0` has `3`). -/
+def LadderBase2_OPEN (η0 : Q') : Prop := TS779 2 η0
+
+/-- **OPEN (b'), doubling loss from `k = 1`:** `TwoStep(2^k) a → TwoStep(2^(k+1)) (a + δ k)`. -/
+def LadderDoublingFrom1_OPEN (δ : Nat → Q') : Prop :=
+  ∀ (k : Nat) (a : Q'), 1 ≤ k → TS779 (2 ^ k) a → TS779 (2 ^ (k + 1)) (a + δ k)
+
+/-- **OPEN (c'), width monotonicity from width 2:** a width `W ≥ 2` inherits the factor of any
+larger width. -/
+def WidthMonoFrom2_OPEN : Prop :=
+  ∀ (W W' : Nat) (a : Q'), 2 ≤ W → W ≤ W' → TS779 W' a → TS779 W a
+
+/-- Partial sums from `k = 1`: `ladderSumFrom1 δ n = Σ_{k=1}^{n} δ k`. -/
+def ladderSumFrom1 (δ : Nat → Q') (n : Nat) : Q' := ladderSum (fun i => δ (i + 1)) n
+
+/-- **Ladder from width 2 (PROVED):** `TwoStep (2^(n+1)) (η0 + Σ_{k=1}^{n} δ k)` for all `n`. -/
+theorem ladder_dyadic2 (η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ) :
+    ∀ n : Nat, TS779 (2 ^ (n + 1)) (η0 + ladderSumFrom1 δ n) := by
+  intro n
+  induction n with
+  | zero =>
+    show TS779 2 (η0 + 0)
+    rw [Q'.add_zero']; exact hbase
+  | succ n ih =>
+    exact TS779_mono
+      (Q'.le_of_eqv (Q'.add_assoc_eqv η0 (ladderSumFrom1 δ n) (δ (n + 1))))
+      (hstep (n + 1) _ (Nat.succ_le_succ (Nat.zero_le n)) ih)
+
+private theorem le_two_pow_succ_ladder (n : Nat) : n ≤ 2 ^ (n + 1) :=
+  Nat.le_trans (Nat.le_of_lt Nat.lt_two_pow_self)
+    (Nat.pow_le_pow_right (by decide) (Nat.le_succ n))
+
+/-- **Width-uniform factor for all widths `≥ 2` from the re-based ladder (PROVED), any `η`.**
+Budget over the partial sums from `k = 1`: `η0 + Σ_{k=1}^{n} δ k ≤ η`. -/
+theorem hfine_eta_of_ladder2 (η η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ) (hbudget : ∀ n, η0 + ladderSumFrom1 δ n ≤ η)
+    (hmono : WidthMonoFrom2_OPEN) : ∀ W : Nat, 2 ≤ W → TS779 W η := fun W hW =>
+  hmono W (2 ^ (W + 1)) η hW (le_two_pow_succ_ladder W)
+    (TS779_mono (hbudget W) (ladder_dyadic2 η0 δ hbase hstep W))
+
+/-- The `1/5` specialisation (PROVED). -/
+theorem T5_of_ladder2 (η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ)
+    (hbudget : ∀ n, η0 + ladderSumFrom1 δ n ≤ Q'.mkPos 1 5 (by decide))
+    (hmono : WidthMonoFrom2_OPEN) : ∀ W : Nat, 2 ≤ W → TS779 W (Q'.mkPos 1 5 (by decide)) :=
+  hfine_eta_of_ladder2 _ η0 δ hbase hstep hbudget hmono
+
+/-- The `958/1000` specialisation (PROVED). -/
+theorem hfine_eta958_of_ladder2 (η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ)
+    (hbudget : ∀ n, η0 + ladderSumFrom1 δ n ≤ Q'.mkPos 958 1000 (by decide))
+    (hmono : WidthMonoFrom2_OPEN) :
+    ∀ W : Nat, 2 ≤ W → TS779 W (Q'.mkPos 958 1000 (by decide)) :=
+  hfine_eta_of_ladder2 _ η0 δ hbase hstep hbudget hmono
+
+/-- **Exactly what is still needed at widths `0` and `1` (PROVED):** the widths `≥ 2` together with
+`TS779 0 η` and `TS779 1 η` give the full head input. -/
+theorem hfine_eta_of_from2 (η : Q') (h2 : ∀ W : Nat, 2 ≤ W → TS779 W η)
+    (h0 : TS779 0 η) (h1 : TS779 1 η) : hfine_Tmin_779_eta_OPEN η := by
+  refine (hfine_eta_iff_width η).mpr ?_
+  intro W
+  match W with
+  | 0 => exact h0
+  | 1 => exact h1
+  | W + 2 => exact h2 (W + 2) (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le W)))
+
+/-- Full composition (PROVED): re-based ladder plus the two small widths. -/
+theorem hfine_eta_of_ladder2_full (η η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ) (hbudget : ∀ n, η0 + ladderSumFrom1 δ n ≤ η)
+    (hmono : WidthMonoFrom2_OPEN) (h0 : TS779 0 η) (h1 : TS779 1 η) :
+    hfine_Tmin_779_eta_OPEN η :=
+  hfine_eta_of_from2 η (hfine_eta_of_ladder2 η η0 δ hbase hstep hbudget hmono) h0 h1
+
+/-- The original `1/5` head input from the re-based ladder plus widths `0, 1` (PROVED). -/
+theorem T5_of_ladder2_full (η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ)
+    (hbudget : ∀ n, η0 + ladderSumFrom1 δ n ≤ Q'.mkPos 1 5 (by decide))
+    (hmono : WidthMonoFrom2_OPEN) (h0 : TS779 0 (Q'.mkPos 1 5 (by decide)))
+    (h1 : TS779 1 (Q'.mkPos 1 5 (by decide))) : hfine_Tmin_779_OPEN :=
+  hfine_Tmin_of_eta (hfine_eta_of_ladder2_full _ η0 δ hbase hstep hbudget hmono h0 h1)
+
+/-- The `958/1000` budget feeding `RouteG.robust3TminV_floor_width_uniform` (PROVED). -/
+theorem hfine_etaV_of_ladder2_full (η0 : Q') (δ : Nat → Q') (hbase : LadderBase2_OPEN η0)
+    (hstep : LadderDoublingFrom1_OPEN δ)
+    (hbudget : ∀ n, η0 + ladderSumFrom1 δ n ≤ Q'.mkPos 958 1000 (by decide))
+    (hmono : WidthMonoFrom2_OPEN) (h0 : TS779 0 (Q'.mkPos 958 1000 (by decide)))
+    (h1 : TS779 1 (Q'.mkPos 958 1000 (by decide))) : hfine_Tmin_779_eta_OPEN etaV :=
+  hfine_Tmin_eta_mono (by decide : Q'.mkPos 958 1000 (by decide) ≤ etaV)
+    (hfine_eta_of_ladder2_full _ η0 δ hbase hstep hbudget hmono h0 h1)
+
+/-- The old width-1 ladder inputs imply the re-based ones (PROVED), so the old statements are kept
+and the new ones are weaker inputs on the doubling and the monotonicity. -/
+theorem LadderDoublingFrom1_of_doubling {δ : Nat → Q'} (h : LadderDoubling_OPEN δ) :
+    LadderDoublingFrom1_OPEN δ := fun k a _ => h k a
+
+theorem WidthMonoFrom2_of_mono (h : WidthMono_OPEN) : WidthMonoFrom2_OPEN :=
+  fun W W' a _ => h W W' a
+
 end YMGap.RG.WidthLadder
 
 #print axioms YMGap.RG.WidthLadder.fineAtTmin_zero_iff
@@ -224,3 +350,18 @@ end YMGap.RG.WidthLadder
 #print axioms YMGap.RG.WidthLadder.ladderSum
 #print axioms YMGap.RG.WidthLadder.w779Q
 #print axioms YMGap.RG.WidthLadder.CurvatureRetention_OPEN
+#print axioms YMGap.RG.WidthLadder.TS779_of_one_le
+#print axioms YMGap.RG.WidthLadder.LadderBase2_OPEN
+#print axioms YMGap.RG.WidthLadder.LadderDoublingFrom1_OPEN
+#print axioms YMGap.RG.WidthLadder.WidthMonoFrom2_OPEN
+#print axioms YMGap.RG.WidthLadder.ladderSumFrom1
+#print axioms YMGap.RG.WidthLadder.ladder_dyadic2
+#print axioms YMGap.RG.WidthLadder.hfine_eta_of_ladder2
+#print axioms YMGap.RG.WidthLadder.T5_of_ladder2
+#print axioms YMGap.RG.WidthLadder.hfine_eta958_of_ladder2
+#print axioms YMGap.RG.WidthLadder.hfine_eta_of_from2
+#print axioms YMGap.RG.WidthLadder.hfine_eta_of_ladder2_full
+#print axioms YMGap.RG.WidthLadder.T5_of_ladder2_full
+#print axioms YMGap.RG.WidthLadder.hfine_etaV_of_ladder2_full
+#print axioms YMGap.RG.WidthLadder.LadderDoublingFrom1_of_doubling
+#print axioms YMGap.RG.WidthLadder.WidthMonoFrom2_of_mono
