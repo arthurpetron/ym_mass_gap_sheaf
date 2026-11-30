@@ -318,4 +318,4 @@ lower bound on Ric + Hess V for the interacting slab, V = -sum_p log f(U_p), at 
 - No Lean, no Mac, no push, nothing sent; `docs/pdf_references` untouched.
 - W = 1 certificate (round 2): matrix build C = 46, t0 = 6: 59.4 CPU-min user (75 min wall; one job, `--cpu=7000`),
   peak RSS 86 MiB; certify.py 20 s; check_certificate.py 46 s; C = 24 test < 15 s; MC check 271 s CPU, 36 MiB.
-  Monitor (`scripts/w1cert/monitor_46_6.log`): available RAM >= 2.7 GiB at every sample (other tenants), load1 <= 2.5.
+  Monitor (`scripts/w1cert/monitor_46_6.log`): available RAM >= 2.7 GiB at every sample (other tenants), load1 <= 2.9.
