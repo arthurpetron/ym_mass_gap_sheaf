@@ -1,0 +1,8 @@
+su2 W=1 Lt=16 nops=6 therm=500 meas=16000 eps=0.431 <O0>=0.5160
+  ratio C(1)/C(0): lam_var=0.0383 +- 0.0024  m_var=3.262 +- 0.063  lam_var^4=0.0000
+  ratio C(2)/C(1): lam_var=0.2687 +- 0.1289  m_var=1.314 +- 0.480  lam_var^4=0.0052
+  ratio C(3)/C(2): lam_var=2.7944 +- 4.4983  m_var=-1.028 +- 1.610  lam_var^4=60.9748
+  diag C_ii(1)/C_ii(0): best op 5: ratio=0.0270 +- 0.0028  m_eff=3.613  (6 ops resolved)
+  diag C_ii(2)/C_ii(1): no op resolved to 25%
+  diag C_ii(3)/C_ii(2): no op resolved to 25%
+  cpu=271.4s maxrss=36MiB

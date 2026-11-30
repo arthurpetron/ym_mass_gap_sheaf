@@ -29,7 +29,7 @@ satisfies it, so it is not non-abelian evidence) or **U(1)-false**.
 | L2' | Width monotonicity for SU(2) cubes, W >= 2, at w = 0.779 | **OPEN**; HEURISTIC support only | Z2 is monotone in 4D for beta <= 0.65 and in 2+1D at every beta tested; SU(2) MC m_var(W=2..6) = 2.52, 2.46, 2.49, 2.39, 2.44 (upper bounds on m, flat within errors) | U(1)-true as a statement (U(1) m_W decreases monotonically, MC 2.66 -> 1.52) |
 | L2'' | **Replace monotonicity by asymmetric binary gluing** (all W, no monotonicity): Glue(delta) => F(W,W,W) <= F(1,1,1) + 6 sum_k delta(2^k) | **PROVED** (§3.3), group-blind, Lean-ready shape; needs anisotropic boxes in the carrier | factor 6 = 2 per direction | true (implication) |
 | L3 | Base eta0 at **W = 2**, certified | **OPEN** (not certifiable with known tools on the box: 54 links, naive spin-network tail needs w^C <= 1e-25 / ||M||_inf with ||M||_inf = f(1)^36 ~ 6e23) | HEURISTIC eta0(2) ~ e^{-4m}, m ~ 2.5 +- 0.3 => eta0 ~ 1e-5 .. 1.5e-4 (MC gives only m <= 2.5-2.8, so even this is an extrapolation, not a measurement) | U(1)-true (U(1) also has eta0(2) ~ 1e-4) |
-| L3' | Base at **W = 1** with a factor < 0.958 (certified) | **OPEN, now shown feasible** (§4.2): the certificate is a 322-state (C = 46) to 758-state (C = 55) spin-network matrix plus an explicit tail; not built this round | Doeblin (existing) gives only 1 - 2.5e-33; the trivalent cube has only 322 admissible networks with K-weight >= w^46 | U(1)-true |
+| L3' | Base at **W = 1** with a factor < 0.958 (certified) | **CERTIFIED** (§4.2): eta(1) <= 337/100000 (lambda_1/lambda_0 <= 0.2409), 322-state spin-network matrix (C = 46) + explicit tail; independent exact checker passes | float: eta ~ 2.8e-6; MC m_var = 3.26 +- 0.06 | U(1)-true |
 | L3'' | Trace criterion: eta(W) <= tr(T_W^4)/lambda_0^4 - 1, and eta(W)^m <= tr(T_W^{4m})/lambda_0^{4m} - 1 | **PROVED** (§4.1); useful only for fixed small W (the trace counts all multi-particle states, ~exp(c W^3 e^{-4m}) - 1) | — | true |
 | L4 | Doubling loss delta_k: exact fibred-product gluing formula and covariance split; delta_k is controlled by (i) boundary-pinned decay of each half (sup over interface trajectories) and (ii) the decay rate of the interface process | **PROVED** (formula, §5.1); the bounds (i), (ii) are **OPEN** | Z2 illustrations §5.3 | the requirement "sum delta_k converges, uniformly in transverse size" is **U(1)-false** (photon: m_W ~ c/W gives sum delta_k = 1 - eta0) |
 | L4' | Telescoping: with exact losses sum_k delta_k = eta_inf - eta0, so the budget with exact losses *is* the conclusion; all content is in a local *bound* on delta_k, and only the tail k -> infinity matters (factor-space budget is lenient while m > 1) | **PROVED** (trivial, §5.2) | Z2 2+1D at criticality: factors 5.5e-5, 3.4e-4, 3.5e-3 at W = 1, 2, 4 | true |
@@ -41,7 +41,7 @@ satisfies it, so it is not non-abelian evidence) or **U(1)-false**.
 by L4', a bound on the tail of sum delta_k that holds uniformly in the transverse size is equivalent in strength to a
 volume-uniform 4D mass gap, and the photon shows it must use a non-abelian input. Monotonicity (c) is not provable by
 any group-blind argument (L2), but it can be dropped entirely at the cost of anisotropic boxes and a factor 6 (L2'').
-W = 0 is free (L1). W = 1 is certifiable with a feasible finite computation (L3'). W = 2 is not certifiable by the
+W = 0 is free (L1). W = 1 is now certified: eta(1) <= 337/100000 (L3', §4.2). W = 2 is not certifiable by the
 same method (L3), so a base at W = 2 stays heuristic unless the ladder is re-based at W = 1 via L2''.
 
 ## 2. Widths 0 and 1: what the carrier really is
@@ -158,31 +158,59 @@ multi-particle states, ~ exp(c W^3 e^{-4m}) - 1. For the heuristic SU(2) numbers
 (36 plaquettes, e^{-4m} ~ 1e-4), but computing tr T^4 / lambda_0^4 at W = 2 to the needed accuracy is itself a
 4D finite-lattice free-energy difference (MC-able by thermodynamic integration, not certifiable).
 
-### 4.2 Certified W = 1 (cube graph): feasibility (COMPUTED counts; certificate not built)
-`cube_spin_network_count.py`. On the cube every vertex is trivalent, so the gauge-invariant orthonormal basis is the
-admissible edge labellings s_e (parity and triangle conditions, unique intertwiner). K sigma = w^{c(sigma)} sigma,
-c = sum_e s_e(s_e+2); the minimal nonzero c is 12 (a spin-1/2 face loop), so ||K|_{vac perp}|| = w^12 = 0.0499.
+### 4.2 Certified W = 1 (cube graph): **TS779 1 (337/100000)** (CERTIFIED, computer-assisted; U(1)-true)
+Code: `scripts/w1cert/` (su2.py, cube.py, build_matrix.py, certify.py, check_certificate.py). Certificate:
+`scripts/w1cert/certificate_C46_t6.json` (every constant an exact rational string) + `certificate_C46_t6_data.npz`
+(M~, Er, network list, c-values, trial vector). Result: **lambda_1/lambda_0 <= 0.240919, eta(1) = (lambda_1/lambda_0)^4
+<= 337/100000 = 0.00337** (margin: 284x below 0.958, 59x below 1/5; certified gap m(1) >= -ln 0.2409 = 1.42).
 
-| cutoff C | # networks with c <= C | w^C | w^C ||M||_inf |
-|---|---|---|---|
-| 12 | 7 | 4.99e-2 | 447.6 |
-| 24 | 32 | 2.49e-3 | 22.4 |
-| 36 | 158 | 1.25e-4 | 1.12 |
-| 46 | 322 | 1.03e-5 | 0.092 |
-| 55 | 758 | 1.08e-6 | 0.0097 |
+**Basis.** On the cube every vertex is trivalent, so the gauge-invariant orthonormal basis of L^2(SU(2)^12, Haar)^G is the
+admissible doubled-spin labellings s_e (parity + triangle at each vertex; unique intertwiner), normalised spin networks.
+K sigma = w^{c(sigma)} sigma, c = sum_e s_e(s_e+2). Counts: c <= 12: 7, 24: 32, 36: 158, 46: 322, 55: 758; the next
+value above 46 is C' = 48.
 
-with ||M||_inf = f(1)^6 = 4.55758^6 = 8962.0 and lambda_0 >= <1, M 1> = E_Haar[prod_p f(U_p)] = sum_t (t+1)^2 w^{6 t(t+2)}
-= 1.045. Certificate design (block form on L = {c <= C} and its complement H):
-S <= diag(A + theta ||B|| I, D + theta^{-1} ||B|| I) with A = P_L S P_L, ||D|| <= w^{C'} ||M||_inf,
-||B|| <= ||A||^{1/2} (w^{C'} ||M||_inf)^{1/2}; hence
-  lambda_1/lambda_0 <= max(lambda_1(A) + theta ||B||, ||D|| + ||B||/theta) / lambda_0(A).
-At C = 46 the tail terms are ~0.1-0.3 against a target ratio 0.989 (any eta < 0.958 suffices), so the slack is large.
-The remaining work is the 322x322 (or 758x758) matrix A: <sigma|M|tau> = sum_{t_p} prod_p (t_p+1) w^{t_p(t_p+2)}
-<sigma| prod_p chi_{t_p}(U_p) |tau>, each term one closed spin-network evaluation (6j recoupling at the 8 corners),
-with the face-spin tail bounded in sup norm by prod_p f(1) - prod_p f_{<=t0}(1). Cost estimate: a few CPU-hours in
-exact sqrt-rational arithmetic, well within box limits; it was not built this round because the matrix-element code
-(6j signs) needs a careful independent check. Expected outcome (HEURISTIC, from MC m_var(W=1) <= 3.05 +- 0.16 and the
-Z2 analogue): eta(1) ~ 1e-5, far below any target. **U(1)-true** (U(1) at W = 1 is also gapped).
+**Matrix elements.** <sigma| prod_p chi_{X_p}(U_p) |tau> computed by explicit per-edge Haar projection with exact
+Clebsch-Gordan coefficients (Racah formula in Fractions, stored as sign*sqrt(rational)), factorised per vertex and
+contracted over the intermediate spins (this is the 6j recoupling, done as an explicit CG/epsilon tensor network so no
+6j sign convention is assumed). Validated: orthonormality 2e-15, <1|prod chi_X|1> = (X+1)^-4 exactly, pointwise identity
+chi_X psi_tau = sum_sigma <sigma|chi_X|tau> psi_sigma at random U to 1e-14. The plaquette weight is truncated per face at
+t0 = 6: M_<= = prod_p f_<=6(U_p). Floating error of every entry is bounded a priori (Higham gamma_n on the value and an
+absolute-value network); ||M~ - P_L M_<= P_L|| <= eps_M = 1.27e-9 (Frobenius of the entrywise bounds).
+
+**Inequality chain** (S = K^{1/2} M K^{1/2}, same nonzero spectrum as T = M^{1/2} K M^{1/2}; A = P_L S_<= P_L, L = {c<=46}):
+1. lambda_0(A) >= 1.4263211689 (exact Rayleigh quotient with eps_M correction); lambda_0(A) <= 1.4263832954 and
+   lambda_1(A) <= 0.0581991780 (PSD certificates of mu K^{-1} - M~ - eps_M I + tau u u^T, u = deflation vector).
+2. High-spin block: ||P_H S_<= P_H|| <= d = w^48 f_<=6(1)^6 = 0.05574, off-diagonal ||B|| <= beta = sqrt(lambda_0(A) d)
+   = 0.2820; with theta = 199/200, lambda_1(S_<=) <= max(lambda_1(A) + theta beta, d + beta/theta) = 0.339140
+   (and the top eigenvalue provably stays in the L block).
+3. Face truncation: sup|f - f_<=6| <= eps_6 = sum_{t>6}(t+1)^2 w^{t(t+2)} ~ 9.6e-6, f >= fmin = 0.0087364 (f(pi) =
+   0.0087555), rho = eps_6/fmin ~ 1.1e-3; (1-rho)^6 S <= S_<= <= (1+rho)^6 S.
+4. lambda_1(S)/lambda_0(S) <= [0.339140/(1-rho)^6] / [1.42632/(1+rho)^6] <= 0.240919; eta = ratio^4 <= 337/100000.
+The tail is no longer dominant: the ratio is 0.339/1.426, of which lambda_1(A) contributes 0.058 and the block tail
+(theta beta + ...) 0.28. (The C = 24 run gives eta ~ 1.3e4, because there w^26 f(1)^6 = 13.6; this is expected.)
+Projections with the same tail bound: C = 36 -> eta ~ 0.28; C = 55 -> ~9e-5; C = 64 -> ~5e-6.
+
+**Independent checker** `check_certificate.py` (shares no code with the builder/certifier): re-enumerates the networks
+and C', re-checks eps_M, the Rayleigh bound in exact Fractions, each PSD claim **exactly** (dyadic Cholesky factor R
+scaled by 2^60 as integers, exact remainder E = G - R R^T - sI, Gershgorin max_i sum_j |E_ij| < s), the character tail,
+fmin on a separate 3e6-point theta grid with a Lipschitz allowance, and every step of the final chain: **ALL PASS**
+(`check_C46_t6.log`). The only trusted floating input is the matrix M~ with its entrywise bound Er (from build_matrix.py);
+a Lean-side check would recompute these entries or trust them as data. Everything downstream is integer/rational and
+`decide`-friendly (322x322 dyadic matrices, rational constants).
+
+**Sanity checks.** Float spectrum of A by cutoff (convergent; lambda_1(A) increases with C by interlacing):
+C = 24: 1.40842 / 0.05222 (ratio 0.03708); C = 36: 1.42573 / 0.05772 (0.04048); C = 46: 1.42632 / 0.05820 (0.04080),
+i.e. true m(1) ~ 3.20, true eta(1) ~ 2.8e-6. Monte Carlo (mc_width.py, su2 W=1 Lt=16, 16000 sweeps, seed 7701,
+`mc_W1_seed7701.txt`): GEVP lam_var = 0.0383 +- 0.0024 (a Rayleigh lower bound for lambda_1/lambda_0 up to noise),
+m_var = 3.26 +- 0.06, consistent with 0.0408 and with the certified bound 0.2409. <Re tr U_p/2> = 0.516.
+
+**Assumptions (stated, not proved here).** (G1) the repo's B for the width-1 slab is the OS form
+B(F,G) = <F psi0, (T/lambda0)^n G psi0>_{L^2(Haar)}, T = M^{1/2} K M^{1/2}, K the per-link heat kernel with eigenvalue
+w^{s(s+2)} on spin s/2, M = prod over the 6 spatial plaquettes of f(U_p), f = sum_t (t+1) w^{t(t+2)} chi_t, w = 779/1000,
+and TS779 1 eta means (lambda_1/lambda_0)^4 <= eta for the gauge-invariant sector; (G2) the intrinsic-expression carrier
+is dense in L^2(internal links)^G (so its spectral data are those of the spin-network basis); (L0, PROVED) fringe links
+decouple; (F) the a priori floating-error bounds in build_matrix.py are correct (they are standard Higham bounds,
+but not machine-checked). **U(1)-true** (the method uses no non-abelian feature; U(1) at W = 1 is gapped too).
 
 ### 4.3 W = 2 (OPEN; not certifiable by this method)
 54 internal links, 27 vertices of degree 3-6 (non-unique intertwiners), 36 plaquettes: ||M||_inf = f(1)^36 ~ 6e23, so the
@@ -274,7 +302,7 @@ lower bound on Ric + Hess V for the interacting slab, V = -sum_p log f(U_p), at 
 1. Discharge W = 0 now: paper proof §2.2; the only repo input is the backtracking evaluation lemma.
 2. Do not try to prove width monotonicity in general: it is false group-blind (§3.2). Either keep it as a named OPEN
    SU(2)-specific Prop or replace it by the binary gluing lemma (§3.3), which needs an anisotropic-box carrier.
-3. Re-base at W = 1: certifiable (322-758 state matrix, §4.2); W = 2 is not, with the current tools.
+3. Re-base at W = 1: certified, TS779 1 (337/100000) (§4.2, computer-assisted under G1/G2); W = 2 is not certifiable with the current tools.
 4. The doubling/gluing loss hypothesis is the whole non-abelian content; it should be stated with delta uniform in the
    transverse size and tagged U(1)-false; its only plausible source is a multiscale (DS/MO-type) recursion seeded by a
    vortex/flux free-energy estimate. No proof exists.
@@ -288,3 +316,6 @@ lower bound on Ric + Hess V for the interacting slab, V = -sum_p log f(U_p), at 
 - Hessian / exact series / spin-network count: < 2 s each, < 70 MiB.
 - Total about 1.5 CPU-min (cap 2 CPU-h). Monitor: available RAM >= 2.5 GiB at every sample (8.6 GiB typical), load1 <= 1.3.
 - No Lean, no Mac, no push, nothing sent; `docs/pdf_references` untouched.
+- W = 1 certificate (round 2): matrix build C = 46, t0 = 6: 59.4 CPU-min user (75 min wall; one job, `--cpu=7000`),
+  peak RSS 86 MiB; certify.py 20 s; check_certificate.py 46 s; C = 24 test < 15 s; MC check 271 s CPU, 36 MiB.
+  Monitor (`scripts/w1cert/monitor_46_6.log`): available RAM >= 2.7 GiB at every sample (other tenants), load1 <= 2.5.
