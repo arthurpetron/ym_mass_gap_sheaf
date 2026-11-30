@@ -279,3 +279,12 @@ lower bound on Ric + Hess V for the interacting slab, V = -sum_p log f(U_p), at 
    transverse size and tagged U(1)-false; its only plausible source is a multiscale (DS/MO-type) recursion seeded by a
    vortex/flux free-energy estimate. No proof exists.
 5. Curvature: drop uniform-curvature formulations; only a typical-set curvature + defect bound could work.
+
+## 8. Resources and limits
+
+- Every job: `prlimit --as=1073741824`, `OMP_NUM_THREADS=1`, `python -P` (numpy/scipy from `/workspace/lhenv`), one job at a time.
+- Z2 exact diagonalisation: series 1 = 28.0 s user + 2.8 s sys (31.6 s wall), series 2 about 15 s; peak RSS 95 MiB.
+  The 4D 1x1x5 box (2^21 states) hit the 1 GiB address-space cap inside ARPACK and was dropped (no retry with a larger cap).
+- Hessian / exact series / spin-network count: < 2 s each, < 70 MiB.
+- Total about 1.5 CPU-min (cap 2 CPU-h). Monitor: available RAM >= 2.5 GiB at every sample (8.6 GiB typical), load1 <= 1.3.
+- No Lean, no Mac, no push, nothing sent; `docs/pdf_references` untouched.
