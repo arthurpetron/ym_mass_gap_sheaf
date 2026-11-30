@@ -1,5 +1,47 @@
 # Sorry Ledger
 
+## OPEN named hypotheses: width ladder / gluing / curvature placeholder (2026-11-30 UTC)
+
+`LadderBase_OPEN:81`, `LadderDoubling_OPEN:85`, `WidthMono_OPEN:90`, `WidthGluing_OPEN:94` and
+`CurvatureRetention_OPEN:198`, `lean/YMGap/RG/WidthLadder.lean`, are Prop defs (NOT axioms, no sorry),
+stated on the REAL width-W carrier at w = 779/1000 via `TS779` (= `WilsonVacuumSqTwoStepFactor` at nome
+index 1). They are the ladder inputs: a base factor eta0 at width 1; doubling losses
+TwoStep(2^k) a -> TwoStep(2^(k+1)) (a + delta k); width monotonicity; lossless gluing W1,W2 -> W1+W2.
+All are OPEN and U(1)-FALSE (matched U(1) photon gap closes like 1/W). `CurvatureRetention_OPEN` takes an
+abstract predicate (no library vocabulary for interacting-slab Wasserstein curvature) and has no
+consumer; no curvature claim about the interacting slab is made. PROVED consumers (plumbing only, not
+gap evidence): `ladder_dyadic`, `hfine_eta_of_ladder:120` (any eta, budget eta0 + sum delta <= eta),
+`T5_of_ladder:129` (eta = 1/5), `hfine_eta958_of_ladder`, `hfine_etaV_of_ladder`,
+`hfine_eta_of_gluing:153`; plus six exact-rational curvature thresholds by decide (w^8 <= 1/5,
+not w^8 <= 1/12, w^12 <= 1/5, (1-34/100)^4 <= 1/5, (1-11/1000)^4 <= 958/1000, 34/100 <= 1-w^2).
+Axioms of every new declaration within {propext,Quot.sound}. No chart change; the width-uniform gap
+`hfine_Tmin_779_eta_OPEN` and chart closure remain OPEN. Source: box round weekly_20261130_lift
+(candidates W4, W5, O1, O7). Focused module check and gated root +YMGap:olean build only; no full audit.
+
+## OPEN named hypotheses: route G eta-variant head input and bridge (2026-11-29 UTC; entry added 2026-11-30)
+
+`hfine_Tmin_779_eta_OPEN:73` (forall W, fineAtTmin W 0 eta; eta = 1/5 is `hfine_Tmin_779_OPEN`) and
+`RouteG_BRIDGE_OPEN:329` (Theorem G's implication HG gamma -> CentredPowerDecayVC at nome index 1,
+for certified (gamma, a, q); HG is an abstract predicate, the Markov-semigroup content has no library
+vocabulary), `lean/YMGap/RG/RouteG.lean`, are Prop defs (NOT axioms, no sorry). Both OPEN; the head
+input is U(1)-FALSE for eta < 0.958. PROVED plumbing: `robust3TminV_floor_width_uniform:210`
+(eta = 479/500, seed 19999/20000, floor 517/225000000000), `hfine_eta_of_centredDecay:252` (needs
+0 < q), `hfine_eta_of_routeG:336`, `routeG_floor_width_uniform:344`, `routeG_q_ok` and the division-free
+rational certificate `RouteGCertArith` (the real-analysis exp bounds behind it are NOT formalised).
+Axioms within {propext,Quot.sound}. Not gap evidence; no chart change; chart closure OPEN.
+Source: audits/BACKCHAIN-CLAY-2026-11-29.md route G.
+
+## OPEN named hypotheses: collapsed schedule T_min inputs (2026-11-28 UTC; entry added 2026-11-30)
+
+`hfine_Tmin_779_OPEN:252` (width-uniform two-step factor 1/5 at w = 779/1000; U(1)-FALSE; the single
+crossover input), `hafδ_unifTmin:288` (AF steps n >= 1: SchurBudget plus fine/coarse factors),
+`hposHKTmin:358`, `hspacingHK_winTmin:360`, `hspacingHK_offTmin:363`,
+`lean/YMGap/RG/Robust3ScheduleTmin.lean`, are Prop defs (NOT axioms, no sorry). They are the inputs of
+`robust3Tmin_floor_width_uniform` (plus `hupper` on AF steps as a theorem hypothesis). PROVED:
+`robust3ScheduleTmin : NomeSchedule`, `budget_Tmin_ok` (decide), `wilsonVacuumSqContraction_mono`,
+`hfine_Tmin_of_T4`. Previously not listed in this ledger. Axioms within {propext,Quot.sound}. Not gap
+evidence; no chart change; chart closure OPEN. Source: audits/NEW-ROUTES-2026-11-28.md.
+
 ## PROVED linear-UV scalar obstruction / OPEN original late estimate (2026-10-10 UTC)
 
 `PolynomialUV.response_zero_le_endpoint:276`, `response_endpoint:287`,
