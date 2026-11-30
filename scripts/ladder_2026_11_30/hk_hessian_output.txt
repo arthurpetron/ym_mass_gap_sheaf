@@ -1,0 +1,20 @@
+t=-ln w = 0.24974423311138874
+min eigen Hess V = -10.9984 at theta=3.1415 (rad -4.6785 tan -10.9984)
+max eigen Hess V = 1.7998
+Hess V at theta~0: rad 1.6687  (Gaussian 1/(2t)=2.0020)
+f(pi)/f(0) = 0.0019210783073415844
+theta=0.50  HessV rad=1.6514 tan=1.5221
+theta=1.00  HessV rad=1.5898 tan=1.0557
+theta=1.50  HessV rad=1.4415 tan=0.1707
+theta=2.00  HessV rad=1.0428 tan=-1.3943
+theta=2.50  HessV rad=-0.5627 tan=-4.3802
+theta=2.80  HessV rad=-4.2856 tan=-7.4297
+theta=3.00  HessV rad=-8.5838 tan=-9.5160
+theta=3.10  HessV rad=-9.9649 tan=-10.0574
+theta=3.13  HessV rad=-10.0935 tan=-10.1076
+min over theta<3.13: -10.1076
+Hess V turns negative at theta=1.5708; P(theta>that)=0.1147
+E[neg part of min eig] per plaquette = -0.0950
+P(theta>2.0)=2.055e-02
+P(theta>2.5)=1.207e-03
+P(theta>2.8)=1.003e-04

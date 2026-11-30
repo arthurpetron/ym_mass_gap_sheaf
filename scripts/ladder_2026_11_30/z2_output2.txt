@@ -1,0 +1,42 @@
+d=3 box=1x1x1 beta=0.5500 ncot=5 lam1/lam0=0.10151500 m=2.287549 twostep=1.061991e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.6000 ncot=5 lam1/lam0=0.13132564 m=2.030075 twostep=2.974392e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.6500 ncot=5 lam1/lam0=0.14940734 m=1.901079 twostep=4.982964e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.7000 ncot=5 lam1/lam0=0.14972382 m=1.898963 twostep=5.025318e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.8000 ncot=5 lam1/lam0=0.11317618 m=2.178810 twostep=1.640666e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=1.0000 ncot=5 lam1/lam0=0.04182973 m=3.174148 twostep=3.061541e-06 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=1.5000 ncot=5 lam1/lam0=0.00342174 m=5.677607 twostep=1.370839e-10 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.5500 ncot=9 lam1/lam0=0.13077222 m=2.034298 twostep=2.924570e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.6000 ncot=9 lam1/lam0=0.16984890 m=1.772846 twostep=8.322445e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.6500 ncot=9 lam1/lam0=0.18188495 m=1.704381 twostep=1.094428e-03 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.7000 ncot=9 lam1/lam0=0.16397885 m=1.808018 twostep=7.230218e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.8000 ncot=9 lam1/lam0=0.10278842 m=2.275083 twostep=1.116289e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=1.0000 ncot=9 lam1/lam0=0.03484077 m=3.356967 twostep=1.473502e-06 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=1.5000 ncot=9 lam1/lam0=0.00315290 m=5.759434 twostep=9.881855e-11 cpu=0.0s rss=58MiB
+d=3 box=1x2x2 beta=0.5500 ncot=16 lam1/lam0=0.17994159 m=1.715123 twostep=1.048398e-03 cpu=0.2s rss=76MiB
+d=3 box=1x2x2 beta=0.6000 ncot=16 lam1/lam0=0.22247860 m=1.502924 twostep=2.449926e-03 cpu=0.3s rss=76MiB
+d=3 box=1x2x2 beta=0.6500 ncot=16 lam1/lam0=0.20127445 m=1.603086 twostep=1.641174e-03 cpu=0.2s rss=76MiB
+d=3 box=1x2x2 beta=0.7000 ncot=16 lam1/lam0=0.15380950 m=1.872040 twostep=5.596708e-04 cpu=0.2s rss=76MiB
+d=3 box=1x2x2 beta=0.8000 ncot=16 lam1/lam0=0.08397317 m=2.477258 twostep=4.972357e-05 cpu=0.2s rss=76MiB
+d=3 box=1x2x2 beta=1.0000 ncot=16 lam1/lam0=0.02885322 m=3.545534 twostep=6.930701e-07 cpu=0.2s rss=76MiB
+d=3 box=1x2x2 beta=1.5000 ncot=16 lam1/lam0=0.00292393 m=5.834825 twostep=7.309204e-11 cpu=0.2s rss=76MiB
+Traceback (most recent call last):
+  File "/workspace/ladder_wt/scripts/ladder_2026_11_30/z2_ladder.py", line 116, in <module>
+    n, r = gaps(sh, b)
+           ~~~~^^^^^^^
+  File "/workspace/ladder_wt/scripts/ladder_2026_11_30/z2_ladder.py", line 106, in gaps
+    ev = np.sort(eigsh(op, k=min(k,dim-1), which='LA', tol=1e-12)[0])[::-1]
+                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lhenv/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1789, in eigsh
+    return params.extract(return_eigenvectors)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lhenv/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 671, in extract
+    z = z[:, :k_ok].copy(order='C')
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 48.0 MiB for an array with shape (2097152, 3) and data type float64
+d=2 box=1x1 beta=2.0000 ncot=1 lam1/lam0=0.01821402 m=4.005563 twostep=1.100585e-07 cpu=0.0s rss=57MiB
+d=2 box=1x1 beta=3.0000 ncot=1 lam1/lam0=0.00247851 m=6.000099 twostep=3.773643e-11 cpu=0.0s rss=57MiB
+d=2 box=2x2 beta=2.0000 ncot=4 lam1/lam0=0.01896953 m=3.964921 twostep=1.294869e-07 cpu=0.0s rss=58MiB
+d=2 box=2x2 beta=3.0000 ncot=4 lam1/lam0=0.00249101 m=5.995068 twostep=3.850357e-11 cpu=0.0s rss=58MiB
+d=2 box=3x3 beta=2.0000 ncot=9 lam1/lam0=0.01928474 m=3.948441 twostep=1.383104e-07 cpu=0.0s rss=58MiB
+d=2 box=3x3 beta=3.0000 ncot=9 lam1/lam0=0.00249618 m=5.992992 twostep=3.882452e-11 cpu=0.0s rss=59MiB
+d=2 box=4x4 beta=2.0000 ncot=16 lam1/lam0=0.01944062 m=3.940391 twostep=1.428369e-07 cpu=0.4s rss=77MiB
+d=2 box=4x4 beta=3.0000 ncot=16 lam1/lam0=0.00249873 m=5.991972 twostep=3.898329e-11 cpu=0.2s rss=77MiB

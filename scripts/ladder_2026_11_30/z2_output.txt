@@ -1,0 +1,120 @@
+d=2 box=1x1 beta=0.3000 ncot=1 lam1/lam0=0.00658247 m=5.023345 twostep=1.877397e-09 cpu=0.0s rss=58MiB
+d=2 box=1x1 beta=0.6000 ncot=1 lam1/lam0=0.05629112 m=2.877218 twostep=1.004060e-05 cpu=0.0s rss=58MiB
+d=2 box=1x1 beta=0.7000 ncot=1 lam1/lam0=0.07637474 m=2.572103 twostep=3.402507e-05 cpu=0.0s rss=58MiB
+d=2 box=1x1 beta=0.7613 ncot=1 lam1/lam0=0.08602869 m=2.453074 twostep=5.477385e-05 cpu=0.0s rss=58MiB
+d=2 box=1x1 beta=0.8500 ncot=1 lam1/lam0=0.09467263 m=2.357330 twostep=8.033371e-05 cpu=0.0s rss=58MiB
+d=2 box=1x1 beta=1.0000 ncot=1 lam1/lam0=0.09482274 m=2.355746 twostep=8.084442e-05 cpu=0.0s rss=58MiB
+d=2 box=1x1 beta=1.5000 ncot=1 lam1/lam0=0.04766739 m=3.043508 twostep=5.162801e-06 cpu=0.0s rss=58MiB
+d=2 box=2x2 beta=0.3000 ncot=4 lam1/lam0=0.00677451 m=4.994589 twostep=2.106255e-09 cpu=0.0s rss=59MiB
+d=2 box=2x2 beta=0.6000 ncot=4 lam1/lam0=0.07559675 m=2.582342 twostep=3.265972e-05 cpu=0.0s rss=59MiB
+d=2 box=2x2 beta=0.7000 ncot=4 lam1/lam0=0.11482830 m=2.164317 twostep=1.738585e-04 cpu=0.0s rss=59MiB
+d=2 box=2x2 beta=0.7613 ncot=4 lam1/lam0=0.13532219 m=2.000097 twostep=3.353328e-04 cpu=0.0s rss=59MiB
+d=2 box=2x2 beta=0.8500 ncot=4 lam1/lam0=0.15167952 m=1.885985 twostep=5.293072e-04 cpu=0.0s rss=59MiB
+d=2 box=2x2 beta=1.0000 ncot=4 lam1/lam0=0.14191102 m=1.952555 twostep=4.055688e-04 cpu=0.0s rss=59MiB
+d=2 box=2x2 beta=1.5000 ncot=4 lam1/lam0=0.05418686 m=2.915317 twostep=8.621366e-06 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=0.3000 ncot=9 lam1/lam0=0.00687508 m=4.979853 twostep=2.234138e-09 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=0.6000 ncot=9 lam1/lam0=0.09202602 m=2.385684 twostep=7.172039e-05 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=0.7000 ncot=9 lam1/lam0=0.15539829 m=1.861764 twostep=5.831563e-04 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=0.7613 ncot=9 lam1/lam0=0.19070358 m=1.657035 twostep=1.322621e-03 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=0.8500 ncot=9 lam1/lam0=0.21284587 m=1.547187 twostep=2.052395e-03 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=1.0000 ncot=9 lam1/lam0=0.17953614 m=1.717379 twostep=1.038981e-03 cpu=0.0s rss=59MiB
+d=2 box=3x3 beta=1.5000 ncot=9 lam1/lam0=0.05712977 m=2.862430 twostep=1.065246e-05 cpu=0.0s rss=59MiB
+d=2 box=4x4 beta=0.3000 ncot=16 lam1/lam0=0.00691805 m=4.973621 twostep=2.290528e-09 cpu=0.6s rss=77MiB
+d=2 box=4x4 beta=0.6000 ncot=16 lam1/lam0=0.10287198 m=2.274270 twostep=1.119923e-04 cpu=0.3s rss=77MiB
+d=2 box=4x4 beta=0.7000 ncot=16 lam1/lam0=0.19090308 m=1.655989 twostep=1.328164e-03 cpu=0.2s rss=77MiB
+d=2 box=4x4 beta=0.7613 ncot=16 lam1/lam0=0.24393377 m=1.410859 twostep=3.540689e-03 cpu=0.3s rss=77MiB
+d=2 box=4x4 beta=0.8500 ncot=16 lam1/lam0=0.26779095 m=1.317549 twostep=5.142610e-03 cpu=0.3s rss=77MiB
+d=2 box=4x4 beta=1.0000 ncot=16 lam1/lam0=0.20423728 m=1.588473 twostep=1.739963e-03 cpu=0.3s rss=77MiB
+d=2 box=4x4 beta=1.5000 ncot=16 lam1/lam0=0.05860621 m=2.836915 twostep=1.179708e-05 cpu=0.2s rss=77MiB
+d=2 box=1x2 beta=0.3000 ncot=2 lam1/lam0=0.00667690 m=5.009102 twostep=1.987464e-09 cpu=0.0s rss=58MiB
+d=2 box=1x2 beta=0.7613 ncot=2 lam1/lam0=0.10438892 m=2.259632 twostep=1.187456e-04 cpu=0.0s rss=58MiB
+d=2 box=1x2 beta=1.0000 ncot=2 lam1/lam0=0.11352941 m=2.175693 twostep=1.661244e-04 cpu=0.0s rss=58MiB
+d=2 box=1x2 beta=1.5000 ncot=2 lam1/lam0=0.05079363 m=2.979984 twostep=6.656364e-06 cpu=0.0s rss=58MiB
+d=2 box=1x3 beta=0.3000 ncot=3 lam1/lam0=0.00672501 m=5.001922 twostep=2.045368e-09 cpu=0.0s rss=59MiB
+d=2 box=1x3 beta=0.7613 ncot=3 lam1/lam0=0.11607489 m=2.153520 twostep=1.815319e-04 cpu=0.0s rss=59MiB
+d=2 box=1x3 beta=1.0000 ncot=3 lam1/lam0=0.12443231 m=2.083993 twostep=2.397357e-04 cpu=0.0s rss=59MiB
+d=2 box=1x3 beta=1.5000 ncot=3 lam1/lam0=0.05219827 m=2.952706 twostep=7.423768e-06 cpu=0.0s rss=59MiB
+d=2 box=1x4 beta=0.3000 ncot=4 lam1/lam0=0.00674535 m=4.998901 twostep=2.070231e-09 cpu=0.0s rss=59MiB
+d=2 box=1x4 beta=0.7613 ncot=4 lam1/lam0=0.12265430 m=2.098385 twostep=2.263243e-04 cpu=0.0s rss=59MiB
+d=2 box=1x4 beta=1.0000 ncot=4 lam1/lam0=0.13051207 m=2.036290 twostep=2.901367e-04 cpu=0.0s rss=59MiB
+d=2 box=1x4 beta=1.5000 ncot=4 lam1/lam0=0.05290462 m=2.939265 twostep=7.833835e-06 cpu=0.0s rss=59MiB
+d=2 box=1x6 beta=0.3000 ncot=6 lam1/lam0=0.00676110 m=4.996570 twostep=2.089629e-09 cpu=0.0s rss=59MiB
+d=2 box=1x6 beta=0.7613 ncot=6 lam1/lam0=0.12876422 m=2.049772 twostep=2.749039e-04 cpu=0.0s rss=59MiB
+d=2 box=1x6 beta=1.0000 ncot=6 lam1/lam0=0.13622573 m=1.993442 twostep=3.443790e-04 cpu=0.0s rss=59MiB
+d=2 box=1x6 beta=1.5000 ncot=6 lam1/lam0=0.05353854 m=2.927354 twostep=8.216105e-06 cpu=0.0s rss=59MiB
+d=2 box=1x8 beta=0.3000 ncot=8 lam1/lam0=0.00676684 m=4.995720 twostep=2.096740e-09 cpu=0.0s rss=59MiB
+d=2 box=1x8 beta=0.7613 ncot=8 lam1/lam0=0.13120964 m=2.030959 twostep=2.963896e-04 cpu=0.0s rss=59MiB
+d=2 box=1x8 beta=1.0000 ncot=8 lam1/lam0=0.13857506 m=1.976343 twostep=3.687570e-04 cpu=0.0s rss=59MiB
+d=2 box=1x8 beta=1.5000 ncot=8 lam1/lam0=0.05379973 m=2.922487 twostep=8.377618e-06 cpu=0.0s rss=59MiB
+d=2 box=1x12 beta=0.3000 ncot=12 lam1/lam0=0.00677102 m=4.995104 twostep=2.101916e-09 cpu=0.0s rss=60MiB
+d=2 box=1x12 beta=0.7613 ncot=12 lam1/lam0=0.13301229 m=2.017314 twostep=3.130164e-04 cpu=0.0s rss=60MiB
+d=2 box=1x12 beta=1.0000 ncot=12 lam1/lam0=0.14035731 m=1.963564 twostep=3.880969e-04 cpu=0.0s rss=60MiB
+d=2 box=1x12 beta=1.5000 ncot=12 lam1/lam0=0.05400507 m=2.918677 twostep=8.506248e-06 cpu=0.0s rss=60MiB
+d=2 box=1x16 beta=0.3000 ncot=16 lam1/lam0=0.00677249 m=4.994887 twostep=2.103744e-09 cpu=0.5s rss=77MiB
+d=2 box=1x16 beta=0.7613 ncot=16 lam1/lam0=0.13363975 m=2.012608 twostep=3.189647e-04 cpu=0.3s rss=77MiB
+d=2 box=1x16 beta=1.0000 ncot=16 lam1/lam0=0.14099447 m=1.959035 twostep=3.951922e-04 cpu=0.4s rss=77MiB
+d=2 box=1x16 beta=1.5000 ncot=16 lam1/lam0=0.05408205 m=2.917253 twostep=8.554855e-06 cpu=0.5s rss=77MiB
+d=2 box=2x3 beta=0.3000 ncot=6 lam1/lam0=0.00682433 m=4.987261 twostep=2.168900e-09 cpu=0.0s rss=77MiB
+d=2 box=2x3 beta=0.7613 ncot=6 lam1/lam0=0.15773187 m=1.846859 twostep=6.189817e-04 cpu=0.0s rss=77MiB
+d=2 box=2x3 beta=1.0000 ncot=6 lam1/lam0=0.15900765 m=1.838803 twostep=6.392520e-04 cpu=0.0s rss=77MiB
+d=2 box=2x3 beta=1.5000 ncot=6 lam1/lam0=0.05566160 m=2.888465 twostep=9.598930e-06 cpu=0.0s rss=77MiB
+d=2 box=2x4 beta=0.3000 ncot=8 lam1/lam0=0.00684537 m=4.984183 twostep=2.195770e-09 cpu=0.0s rss=77MiB
+d=2 box=2x4 beta=0.7613 ncot=8 lam1/lam0=0.17182738 m=1.761265 twostep=8.717049e-04 cpu=0.0s rss=77MiB
+d=2 box=2x4 beta=1.0000 ncot=8 lam1/lam0=0.16892631 m=1.778293 twostep=8.143088e-04 cpu=0.0s rss=77MiB
+d=2 box=2x4 beta=1.5000 ncot=8 lam1/lam0=0.05640463 m=2.875204 twostep=1.012183e-05 cpu=0.0s rss=77MiB
+d=2 box=2x6 beta=0.3000 ncot=12 lam1/lam0=0.00686163 m=4.981810 twostep=2.216718e-09 cpu=0.0s rss=77MiB
+d=2 box=2x6 beta=0.7613 ncot=12 lam1/lam0=0.18620849 m=1.680888 twostep=1.202259e-03 cpu=0.0s rss=77MiB
+d=2 box=2x6 beta=1.0000 ncot=12 lam1/lam0=0.17864433 m=1.722358 twostep=1.018490e-03 cpu=0.0s rss=77MiB
+d=2 box=2x6 beta=1.5000 ncot=12 lam1/lam0=0.05707878 m=2.863323 twostep=1.061448e-05 cpu=0.0s rss=77MiB
+d=2 box=2x8 beta=0.3000 ncot=16 lam1/lam0=0.00686757 m=4.980946 twostep=2.224392e-09 cpu=0.4s rss=77MiB
+d=2 box=2x8 beta=0.7613 ncot=16 lam1/lam0=0.19233125 m=1.648536 twostep=1.368357e-03 cpu=0.2s rss=77MiB
+d=2 box=2x8 beta=1.0000 ncot=16 lam1/lam0=0.18279080 m=1.699413 twostep=1.116394e-03 cpu=0.2s rss=77MiB
+d=2 box=2x8 beta=1.5000 ncot=16 lam1/lam0=0.05736052 m=2.858399 twostep=1.082561e-05 cpu=0.4s rss=77MiB
+d=2 box=3x4 beta=0.3000 ncot=12 lam1/lam0=0.00689649 m=4.976743 twostep=2.262102e-09 cpu=0.0s rss=77MiB
+d=2 box=3x4 beta=0.7613 ncot=12 lam1/lam0=0.21337083 m=1.544724 twostep=2.072718e-03 cpu=0.0s rss=77MiB
+d=2 box=3x4 beta=1.0000 ncot=12 lam1/lam0=0.19140926 m=1.653341 twostep=1.342307e-03 cpu=0.0s rss=77MiB
+d=2 box=3x4 beta=1.5000 ncot=12 lam1/lam0=0.05786918 m=2.849570 twostep=1.121474e-05 cpu=0.0s rss=77MiB
+d=3 box=1x1x1 beta=0.2000 ncot=5 lam1/lam0=0.00149210 m=6.507568 twostep=4.956747e-12 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.3500 ncot=5 lam1/lam0=0.01427996 m=4.248898 twostep=4.158222e-08 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.4407 ncot=5 lam1/lam0=0.04010319 m=3.216299 twostep=2.586520e-06 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.5000 ncot=5 lam1/lam0=0.07005707 m=2.658445 twostep=2.408840e-05 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=0.7000 ncot=5 lam1/lam0=0.14972382 m=1.898963 twostep=5.025318e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x1 beta=1.0000 ncot=5 lam1/lam0=0.04182973 m=3.174148 twostep=3.061541e-06 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.2000 ncot=9 lam1/lam0=0.00150112 m=6.501545 twostep=5.077604e-12 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.3500 ncot=9 lam1/lam0=0.01514670 m=4.189973 twostep=5.263471e-08 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.4407 ncot=9 lam1/lam0=0.04610299 m=3.076877 twostep=4.517691e-06 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.5000 ncot=9 lam1/lam0=0.08618096 m=2.451306 twostep=5.516267e-05 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=0.7000 ncot=9 lam1/lam0=0.16397885 m=1.808018 twostep=7.230218e-04 cpu=0.0s rss=58MiB
+d=3 box=1x1x2 beta=1.0000 ncot=9 lam1/lam0=0.03484077 m=3.356967 twostep=1.473502e-06 cpu=0.0s rss=58MiB
+d=3 box=1x1x3 beta=0.2000 ncot=13 lam1/lam0=0.00150467 m=6.499179 twostep=5.125888e-12 cpu=0.0s rss=60MiB
+d=3 box=1x1x3 beta=0.3500 ncot=13 lam1/lam0=0.01553031 m=4.164961 twostep=5.817292e-08 cpu=0.0s rss=60MiB
+d=3 box=1x1x3 beta=0.4407 ncot=13 lam1/lam0=0.04919322 m=3.011999 twostep=5.856270e-06 cpu=0.0s rss=60MiB
+d=3 box=1x1x3 beta=0.5000 ncot=13 lam1/lam0=0.09560549 m=2.347525 twostep=8.354710e-05 cpu=0.0s rss=60MiB
+d=3 box=1x1x3 beta=0.7000 ncot=13 lam1/lam0=0.16662927 m=1.791984 twostep=7.709127e-04 cpu=0.0s rss=60MiB
+d=3 box=1x1x3 beta=1.0000 ncot=13 lam1/lam0=0.03404059 m=3.380202 twostep=1.342728e-06 cpu=0.0s rss=60MiB
+d=3 box=1x1x4 beta=0.2000 ncot=17 lam1/lam0=0.00150628 m=6.498113 twostep=5.147799e-12 cpu=0.7s rss=95MiB
+d=3 box=1x1x4 beta=0.3500 ncot=17 lam1/lam0=0.01571163 m=4.153354 twostep=6.093762e-08 cpu=0.5s rss=95MiB
+d=3 box=1x1x4 beta=0.4407 ncot=17 lam1/lam0=0.05075826 m=2.980681 twostep=6.637841e-06 cpu=0.5s rss=95MiB
+d=3 box=1x1x4 beta=0.5000 ncot=17 lam1/lam0=0.10084162 m=2.294204 twostep=1.034092e-04 cpu=0.5s rss=95MiB
+d=3 box=1x1x4 beta=0.7000 ncot=17 lam1/lam0=0.16721059 m=1.788501 twostep=7.817270e-04 cpu=0.5s rss=95MiB
+d=3 box=1x1x4 beta=1.0000 ncot=17 lam1/lam0=0.03391830 m=3.383801 twostep=1.323537e-06 cpu=0.5s rss=95MiB
+d=3 box=1x2x2 beta=0.2000 ncot=16 lam1/lam0=0.00151043 m=6.495358 twostep=5.204848e-12 cpu=0.2s rss=95MiB
+d=3 box=1x2x2 beta=0.3500 ncot=16 lam1/lam0=0.01614313 m=4.126261 twostep=6.791262e-08 cpu=0.2s rss=95MiB
+d=3 box=1x2x2 beta=0.4407 ncot=16 lam1/lam0=0.05429922 m=2.913245 twostep=8.693092e-06 cpu=0.2s rss=95MiB
+d=3 box=1x2x2 beta=0.5000 ncot=16 lam1/lam0=0.11177353 m=2.191281 twostep=1.560831e-04 cpu=0.3s rss=95MiB
+d=3 box=1x2x2 beta=0.7000 ncot=16 lam1/lam0=0.15380950 m=1.872040 twostep=5.596708e-04 cpu=0.3s rss=95MiB
+d=3 box=1x2x2 beta=1.0000 ncot=16 lam1/lam0=0.02885322 m=3.545534 twostep=6.930701e-07 cpu=0.2s rss=95MiB
+Traceback (most recent call last):
+  File "/workspace/ladder_wt/scripts/ladder_2026_11_30/z2_ladder.py", line 116, in <module>
+    n, r = gaps(sh, b)
+           ~~~~^^^^^^^
+  File "/workspace/ladder_wt/scripts/ladder_2026_11_30/z2_ladder.py", line 106, in gaps
+    ev = np.sort(eigsh(op, k=min(k,dim-1), which='LA', tol=1e-12)[0])[::-1]
+                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lhenv/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 1789, in eigsh
+    return params.extract(return_eigenvectors)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lhenv/lib/python3.13/site-packages/scipy/sparse/linalg/_eigen/arpack/arpack.py", line 671, in extract
+    z = z[:, :k_ok].copy(order='C')
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 48.0 MiB for an array with shape (2097152, 3) and data type float64
+done
