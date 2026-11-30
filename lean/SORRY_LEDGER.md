@@ -18,6 +18,21 @@ Axioms of every new declaration within {propext,Quot.sound}. No chart change; th
 `hfine_Tmin_779_eta_OPEN` and chart closure remain OPEN. Source: box round weekly_20261130_lift
 (candidates W4, W5, O1, O7). Focused module check and gated root +YMGap:olean build only; no full audit.
 
+Addendum (2026-11-30, re-base at width 2; widths 0 and 1 are degenerate boxes): new OPEN Prop defs
+`LadderBase2_OPEN` (TS779 2 eta0), `LadderDoublingFrom1_OPEN` (doubling from k = 1) and
+`WidthMonoFrom2_OPEN` (monotonicity from width 2), in `WidthLadder.lean`; the width-1 versions above
+are KEPT, and imply the new doubling/monotonicity inputs (`LadderDoublingFrom1_of_doubling`,
+`WidthMonoFrom2_of_mono`). PROVED consumers: `ladder_dyadic2`, `hfine_eta_of_ladder2` (conclusion
+forall W >= 2, TS779 W eta; any eta), `T5_of_ladder2`, `hfine_eta958_of_ladder2`,
+`hfine_eta_of_from2` (widths >= 2 plus `TS779 0 eta` and `TS779 1 eta` give
+`hfine_Tmin_779_eta_OPEN eta`), and the `_full` compositions down to `hfine_Tmin_779_OPEN` and the
+`etaV` head input. Proved/dropped status: NOTHING was dropped from the OPEN list. `TS779_of_one_le`
+proves only the trivial values a >= 1 (constant-one contraction), at every width; for a < 1 the
+width-0 and width-1 inputs `TS779 0 eta`, `TS779 1 eta` stay OPEN. Width 0 has a 3-link tree carrier
+(`baseLinks 0` has 3 links), where a collapse to constants is plausible but UNPROVED; width 1
+(`baseLinks 1` has 24 links, the cube [0,1]^3) is not trivial. `LadderBase_OPEN` (width 1) is
+superseded by `LadderBase2_OPEN` for the re-based chain but remains in the file.
+
 ## OPEN named hypotheses: route G eta-variant head input and bridge (2026-11-29 UTC; entry added 2026-11-30)
 
 `hfine_Tmin_779_eta_OPEN:73` (forall W, fineAtTmin W 0 eta; eta = 1/5 is `hfine_Tmin_779_OPEN`) and
