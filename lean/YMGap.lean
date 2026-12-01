@@ -8318,6 +8318,8 @@ import YMGap.RG.W1Psd.Matrix
 import YMGap.RG.PinnedHalfBirkhoff
 import YMGap.RG.PinnedHalfR1
 import YMGap.RG.PinnedHalfP4adj
+import YMGap.RG.PinnedHalfP4adjData
+import YMGap.RG.PinnedHalfP4adjCert
 import YMGap.RG.CentreFlipChebyshev
 import YMGap.RG.FminCertificate
 import YMGap.RG.BoxGeometry

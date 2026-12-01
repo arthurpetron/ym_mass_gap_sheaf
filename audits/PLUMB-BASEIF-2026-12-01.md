@@ -1,0 +1,62 @@
+# PLUMB (2026-12-01): BASE/IF first Lean slices (`plumb-baseif-2026-12-01`)
+
+Branch `plumb-baseif-2026-12-01`, cut from origin/main `f574ae69` (verified).
+Plan: `audits/PLAN-BASE-IF-P2OPP-2026-12-01.md` (28d014f3).  Mathlib-free;
+axioms ⊆ {propext, Quot.sound}; no sorry / native_decide / Classical.choice;
+no omega / simpa.  Nothing pushed.  Builds: box only, `lean -s 65536 -M 8192 -j 1`.
+
+## Slice a — P4adj exact-rational interval certificate
+
+**Status.** `PinnedHalfP4adj.P4adjTauBound_TRUSTED` is on main (commit `80191ab9`);
+it was not only on the unpushed pinned branch.  This slice adds a kernel-checked
+rational interval certificate for the exact-rational part of `check_p4.py`.
+The float stage is a **docs-only residual**, script-checked by `check_p4.py`
+(and the generator), not a Lean hypothesis.  This slice does **not** discharge
+`P4adjTauBound_TRUSTED` as a bound on the true `τ(θ)`.
+
+**Files.**
+- `scripts/plumb_baseif_2026_12_01/gen_p4adj_interval.py` — re-derives tails, Fmax,
+  5000-interval L_k (same formulae as `check_p4.py`), slack-adjusts the 20480 leaf
+  ρ̂ from `p4_certificate.json`, emits Lean numerals.
+- `lean/YMGap/RG/PinnedHalfP4adjData.lean` (generated numerals).
+- `lean/YMGap/RG/PinnedHalfP4adjCert.lean` (kernel-checked theorems).
+
+**Exact Lean statements.**
+- `nLeaves_factor : nLeaves = nTheta * nFaces * nX * nX` (and `= 20480`).
+- `E_eq`, `loss_eq`, `kerr_eq`, `factor_eq` — generated numerals equal the
+  checker formulae, cleared denominators.
+- `lk_max_le : lkUpMax * Lkd ≤ Lkn * lkUpDen`.
+- `p4adj_rho_star_arith : rhoMinNum * factorn * rhoStard ≥ rhoStarn * rhoDen * factord`.
+- `p4adj_tau_const_witness : P4adjTauBound_TRUSTED Unit (fun _ => (tauN, tauD))`
+  — arithmetic on the generator's rational outputs, **not** a bound on the true `τ(θ)`.
+- `p4adj_eta_const_witness : 1000 * tauN ^ 2 ≤ 958 * tauD ^ 2`
+  — same caveat.
+
+**#print axioms.** `p4adj_eta_const_witness`: `[propext]`.  All other printed
+declarations of this slice: no axioms.  ⊆ {propext, Quot.sound}; none gained.
+
+**DOCS-ONLY residual.** The float stage (cubature of `G_8`, the 5000 L_k values,
+the 20480 leaf minima, and the float mins `gmin`/`dmin`) is not formalised and
+is not packaged as a Lean `Prop`.  It is only script-checked by `check_p4.py`
+(and `gen_p4adj_interval.py`, same formulae).  A kernel `decide +kernel` fold
+over the 5000 / 20480 arrays hits the 8 GiB cap (elaborator can reduce a
+1280-leaf block; the kernel cannot within `-M 8192`).  This matches PINNED-HALF
+§13.4 ("too large for decide").  This slice does not attempt a chunked kernel check.
+
+**U(1) tag.** U(1)-true (positivity, heat-kernel Lipschitz, Cauchy–Schwarz;
+the arithmetic is group-blind).
+
+**Grep.** omega / simpa / grind / aesop / Classical / sorry / native_decide /
+simp? / simp_all / linarith / norm_num = 0.  `set_option maxRecDepth 400000`
+in the data/cert files; `decide +kernel` on the numeral identities.
+
+**Build stats** (box, `lean -s 65536 -M 8192 -j 1`):
+| file | wall | user | peak RSS |
+|---|---|---|---|
+| PinnedHalfP4adjData | 0.36 s | 0.22 s | 434 MiB |
+| PinnedHalfP4adj (docstring only) | 0.35 s | 0.23 s | 435 MiB |
+| PinnedHalfP4adjCert | 0.34 s | 0.24 s | 440 MiB |
+
+Existing statements in `PinnedHalfP4adj.lean` were not changed, except a
+module-doc addendum pointing at the cert file and recording the docs-only residual.
+

@@ -16,6 +16,11 @@ constant, leaf cover of `[0,π] ×` half-sphere, float evaluation of the cross-r
 bound at leaves) is **trusted and not formalised**; it is recorded as the named
 hypothesis `P4adjTauBound_TRUSTED` (a `Prop`, not an axiom).
 
+The exact-rational follow-up (coverage, L_k max, Lipschitz/truncation chain)
+is in `PinnedHalfP4adjCert.lean`.  The float stage (cubature of G_8, the 5000
+L_k values, the 20480 leaf minima) is a docs-only residual, script-checked by
+`check_p4.py` and not formalised in Lean.
+
 Mathlib-free; axioms ⊆ {propext, Quot.sound}.  Tag: U(1)-irrelevant (pure arithmetic).
 -/
 

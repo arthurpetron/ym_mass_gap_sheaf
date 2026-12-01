@@ -68229,3 +68229,35 @@ claimed by these checks.
   coefficients. Trusted Prop kept: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
 - **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆
   `[propext, Quot.sound]` (`czero_le_ofQ'_pos`: `[propext]`).
+
+#### Plumb-baseif slice a: P4adj exact-rational interval certificate (2026-12-01)
+
+- **files**: `lean/YMGap/RG/{PinnedHalfP4adjData,PinnedHalfP4adjCert}.lean`,
+  `scripts/plumb_baseif_2026_12_01/gen_p4adj_interval.py`.  `P4adjTauBound_TRUSTED` already lives
+  on origin/main (`PinnedHalfP4adj.lean`, 80191ab9); no port from the unpushed pinned branch was needed.
+- **proved (U(1)-true, kernel `decide`)**: coverage `nLeaves = 16*5*16*16 = 20480`;
+  `E = 4 eps8_0 (Fmax+eps8_0)^3`, `loss`, `kerr`, `factor` match the checker formulae
+  (`E_eq`, `loss_eq`, `kerr_eq`, `factor_eq`); `lk_max_le` (max short L_k upper bound
+  `3304757847/10^9 ≤ 1653193/500000`); the chain
+  `p4adj_rho_star_arith` (`ρ̂_min / 10^18 * factor ≥ 3903/250000`);
+  `p4adj_tau_const_witness` (the constant pair `(tauN, tauD) = (246097, 253903)`
+  satisfies `P4adjTauBound_TRUSTED Unit (fun _ => (tauN, tauD))` by the arithmetic
+  of `(1-ρ_*)/(1+ρ_*)`);
+  `p4adj_eta_const_witness` (`η = τ² ≤ 958/1000` for that same constant pair).
+  These last two are arithmetic on the generator's rational outputs, **not** a
+  bound on the true `τ(θ)`, and do not discharge `P4adjTauBound_TRUSTED`.
+- **DOCS-ONLY residual (not a Lean Prop; only script-checked by `check_p4.py`)**:
+  the float stage — cubature evaluation of `G_8`, the 5000 L_k values, and the
+  20480 leaf minima (slack-adjusted), plus the float mins `gmin`/`dmin`.  Exact
+  tails/Fmax `≤` the certificate constants, the 5000 short L_k upper bounds of
+  den 10^9, and the 20480 leaf ρ̂ values and their minimum (attained at cell
+  `(t,fid,i,j)=(15,3,7,0)`) are checked by
+  `scripts/plumb_baseif_2026_12_01/gen_p4adj_interval.py` using the same formulae
+  as `check_p4.py`.  A kernel `decide +kernel` fold over those arrays hits the
+  8 GiB cap; this slice does not attempt a chunked kernel check.
+  `P4adjTauBound_TRUSTED` remains the named Prop (from main) about a *true*
+  `τ(θ)`; this slice does not discharge it.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no `omega`/`simpa`;
+  axioms ⊆ `{propext, Quot.sound}` (`p4adj_eta_const_witness`: `[propext]`; the other printed
+  declarations of this slice: no axioms).
+

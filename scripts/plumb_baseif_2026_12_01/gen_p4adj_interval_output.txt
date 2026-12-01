@@ -1,0 +1,8 @@
+(1) tails/Fmax ok  e0<=1.841e-09 e1<=6.083e-08 Fmax<=4.5575798  (0.1s)
+(1b) L_k intervals 5000: independent 3.304758 <= cert 3.306386  (30.1s)
+(1c) short L_k ups: max 3304757847/1000000000 <= 1653193/500000  (44.7s)
+(2) coverage ok: 20480 = 16*5*16*16  (44.8s)
+(3) slack-adjusted min rho = 0.109685428355  gmin=0.06198876 dmin=0.07564651
+(4) rho_* hat = 0.015612030791 >= 0.015612: True
+(4b) floored-18 rho_* = 0.015612030791 still >= 0.015612
+wrote /workspace/ym_plumb/baseif/lean/YMGap/RG/PinnedHalfP4adjData.lean (480025 bytes) in 44.8s
