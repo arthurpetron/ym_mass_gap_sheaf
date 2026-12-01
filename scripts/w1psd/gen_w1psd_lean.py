@@ -160,7 +160,10 @@ s += "namespace YMGap.RG.W1Psd\nset_option autoImplicit false\n\n"
 s += "theorem valid_all : ∀ i, i < 322 → validRow i = true := by\n  intro i hi\n"
 for k in range(NCH):
     lo, hi = bnd[k], bnd[k + 1]
-    tac = "have h := allR_spec valid_%d (i - %d) (by omega); rwa [show %d + (i - %d) = i by omega] at h" % (k, lo, lo, lo)
+    prev = "(Nat.zero_le i)" if k == 0 else "(Nat.le_of_not_lt h%d)" % (k - 1)
+    cur = ("h%d" % k) if k < NCH - 1 else "hi"
+    tac = ("have h := allR_spec valid_%d (i - %d) (Nat.sub_lt_left_of_lt_add %s %s); "
+           "rwa [Nat.add_sub_of_le %s] at h" % (k, lo, prev, cur, prev))
     if k < NCH - 1:
         s += "  by_cases h%d : i < %d\n  · %s\n" % (k, hi, tac)
     else:
@@ -170,5 +173,10 @@ for k in range(NCH):
     lo, hi = bnd[k], bnd[k + 1]
     s += "  have e%d := sumZ_eq_range (show %d ≤ %d by decide) rowK\n" % (k, lo, hi)
     s += "  have p%d := psd_%d\n" % (k, k)
-s += "  have hs : sI = %d := rfl\n  simp only [sumZ_zero] at e0\n  omega\n\nend YMGap.RG.W1Psd\n" % sI
+acc = "(Int.le_refl 0)"
+for k in range(NCH):
+    acc = "(Int.add_le_add %s p%d)" % (acc, k)
+s += "  have hs : sI = %d := rfl\n  simp only [sumZ_zero] at e0\n" % sI
+s += "  rw [%s, hs]\n" % ", ".join("e%d" % k for k in reversed(range(NCH)))
+s += "  exact Int.le_trans %s (by decide)\n\nend YMGap.RG.W1Psd\n" % acc
 open(os.path.join(CK, 'Assemble.lean'), 'w').write(s)

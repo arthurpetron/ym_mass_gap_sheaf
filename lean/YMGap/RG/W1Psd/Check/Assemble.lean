@@ -18,20 +18,20 @@ set_option autoImplicit false
 theorem valid_all : ∀ i, i < 322 → validRow i = true := by
   intro i hi
   by_cases h0 : i < 40
-  · have h := allR_spec valid_0 (i - 0) (by omega); rwa [show 0 + (i - 0) = i by omega] at h
+  · have h := allR_spec valid_0 (i - 0) (Nat.sub_lt_left_of_lt_add (Nat.zero_le i) h0); rwa [Nat.add_sub_of_le (Nat.zero_le i)] at h
   by_cases h1 : i < 80
-  · have h := allR_spec valid_1 (i - 40) (by omega); rwa [show 40 + (i - 40) = i by omega] at h
+  · have h := allR_spec valid_1 (i - 40) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h0) h1); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h0)] at h
   by_cases h2 : i < 121
-  · have h := allR_spec valid_2 (i - 80) (by omega); rwa [show 80 + (i - 80) = i by omega] at h
+  · have h := allR_spec valid_2 (i - 80) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h1) h2); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h1)] at h
   by_cases h3 : i < 161
-  · have h := allR_spec valid_3 (i - 121) (by omega); rwa [show 121 + (i - 121) = i by omega] at h
+  · have h := allR_spec valid_3 (i - 121) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h2) h3); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h2)] at h
   by_cases h4 : i < 201
-  · have h := allR_spec valid_4 (i - 161) (by omega); rwa [show 161 + (i - 161) = i by omega] at h
+  · have h := allR_spec valid_4 (i - 161) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h3) h4); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h3)] at h
   by_cases h5 : i < 242
-  · have h := allR_spec valid_5 (i - 201) (by omega); rwa [show 201 + (i - 201) = i by omega] at h
+  · have h := allR_spec valid_5 (i - 201) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h4) h5); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h4)] at h
   by_cases h6 : i < 282
-  · have h := allR_spec valid_6 (i - 242) (by omega); rwa [show 242 + (i - 242) = i by omega] at h
-  have h := allR_spec valid_7 (i - 282) (by omega); rwa [show 282 + (i - 282) = i by omega] at h
+  · have h := allR_spec valid_6 (i - 242) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h5) h6); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h5)] at h
+  have h := allR_spec valid_7 (i - 282) (Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h6) hi); rwa [Nat.add_sub_of_le (Nat.le_of_not_lt h6)] at h
 
 theorem rowK_total : sumZ 322 rowK ≤ sI := by
   have e0 := sumZ_eq_range (show 0 ≤ 40 by decide) rowK
@@ -52,6 +52,7 @@ theorem rowK_total : sumZ 322 rowK ≤ sI := by
   have p7 := psd_7
   have hs : sI = 15111572745182864 := rfl
   simp only [sumZ_zero] at e0
-  omega
+  rw [e7, e6, e5, e4, e3, e2, e1, e0, hs]
+  exact Int.le_trans (Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.add_le_add (Int.le_refl 0) p0) p1) p2) p3) p4) p5) p6) p7) (by decide)
 
 end YMGap.RG.W1Psd

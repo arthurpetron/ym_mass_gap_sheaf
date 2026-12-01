@@ -46,7 +46,6 @@ theorem off_eqv (i j : Nat) (hij : i ≠ j) : (Gmat mu1 4 uTil i j).eqv ⟨gz i 
     Int.zero_mul, Int.mul_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.one_mul, Int.add_zero]
   simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
   simp only [Int.reduceMul, Int.reducePow, Int.reduceNeg]
-  all_goals omega
 
 theorem validRow_spec {i : Nat} (h : validRow i = true) :
     aRow i < (2 ^ 96) ^ 322 ∧ ∀ k, k < 322 →
@@ -75,7 +74,7 @@ theorem sum_shift (n : Nat) (x y : Nat → Int) (c : Int) :
     rw [sumZ_succ, ih, sumZ_succ, sumZ_succ, sumZ_succ, Int.natCast_succ]
     simp only [Int.sub_mul, Int.mul_sub, Int.mul_add, Int.add_mul, Int.one_mul]
     simp only [Int.mul_comm c]
-    omega
+    simp only [Int.sub_eq_add_neg, Int.neg_add, Int.neg_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm]
 
 theorem dotR_eq_dotK {i j : Nat} (hi : validRow i = true) (hj : validRow j = true) :
     dotR i j = dotK i j := by
@@ -91,17 +90,17 @@ theorem dotR_eq_dotK {i j : Nat} (hi : validRow i = true) (hj : validRow j = tru
     (fun k hk => (hdi k hk).1) (fun m hm => by rw [hones m hm]; decide) hsz
   have e1 : sumN 322 (fun k => fld 96 (aRow i) k * fld 96 (bRow j) (322 - 1 - k))
       = sumN 322 (fun k => fld 96 (aRow i) k * fld 96 (aRow j) k) :=
-    sumN_congr (fun k hk => by rw [show 322 - 1 - k = 321 - k by omega, (hdj k hk).2.2])
+    sumN_congr (fun k hk => by rw [show 322 - 1 - k = 321 - k from rfl, (hdj k hk).2.2])
   have e2 : sumN 322 (fun k => fld 96 (aRow i) k * fld 96 onesP (322 - 1 - k))
       = sumN 322 (fun k => fld 96 (aRow i) k) :=
-    sumN_congr (fun k hk => by rw [hones (322 - 1 - k) (by omega), Nat.mul_one])
+    sumN_congr (fun k hk => by rw [hones (322 - 1 - k) (Nat.lt_of_le_of_lt (Nat.sub_le _ _) (by decide)), Nat.mul_one])
   have hrs : ∀ i', validRow i' = true → rsum i' = sumZ 322 (fun k => (fld 96 (aRow i') k : Int)) := by
     intro i' hv
     obtain ⟨ha', hd'⟩ := validRow_spec hv
     have k' := kd_eq_sum 96 322 43 (aRow i') onesP (by decide) hX2 ha'
       (fun k hk => (hd' k hk).1) (fun m hm => by rw [hones m hm]; decide) hsz
     unfold rsum; rw [k', sumN_cast]
-    exact sumZ_congr (fun k hk => by rw [hones (322 - 1 - k) (by omega), Nat.mul_one])
+    exact sumZ_congr (fun k hk => by rw [hones (322 - 1 - k) (Nat.lt_of_le_of_lt (Nat.sub_le _ _) (by decide)), Nat.mul_one])
   unfold dotR dotK Rk
   rw [hrs i hi, hrs j hj, kab, e1, sumN_cast]
   have := sum_shift 322 (fun k => (fld 96 (aRow i) k : Int)) (fun k => (fld 96 (aRow j) k : Int)) (2 ^ 42)
