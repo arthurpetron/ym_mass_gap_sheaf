@@ -8325,3 +8325,4 @@ import YMGap.RG.BoxHalvesIndependence
 import YMGap.RG.BoxFormCore
 import YMGap.RG.BoxFormWilson
 import YMGap.RG.BoxSlabGeometry
+import YMGap.RG.BoxSlabWindowForm
