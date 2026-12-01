@@ -1,0 +1,52 @@
+YMGap.RG.BoxChain.chainFaces : Nat → Nat → Nat → List Nat
+YMGap.RG.BoxChain.chainWeight : YMGap.Constructive.Q' →
+  Nat → Nat → Nat → Nat → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly
+YMGap.RG.BoxChain.theta_toBoxC : ∀ (W s H₀ : Nat)
+  (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W),
+  YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv
+    (YMGap.RG.SlabForm.NB (YMGap.RG.BoxChain.chainN W s H₀) (YMGap.RG.BoxChain.chainH W s H₀))
+    (YMGap.RG.SlabForm.Theta
+      (YMGap.RG.BoxChain.chainN W s H₀ * YMGap.RG.BoxChain.chainN W s H₀ * YMGap.RG.BoxChain.chainN W s H₀)
+      (YMGap.RG.BoxChain.chainH W s H₀) (YMGap.RG.BoxChain.toBoxC W s H₀ e))
+    ((YMGap.RG.ToBox.emb (YMGap.RG.BoxChain.chainX W s H₀) (YMGap.RG.BoxChain.chainH W s H₀) ⋯).polynomial
+      (YMGap.Continuum.BF4ExactSlabVacuumReflection.reflectCorrectedSlabPolynomial (YMGap.RG.BoxChain.chainX W s H₀)
+        (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.placedPolynomial (YMGap.RG.BoxChain.chainX W s H₀)
+          (YMGap.RG.BoxChain.chainA W s) e)))
+YMGap.RG.BoxChain.reflect_toBoxC : ∀ (W s H₀ : Nat)
+  (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W),
+  YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within H₀ e →
+    YMGap.Continuum.SU2QuaternionRatPolyDifferential.RatPolyCoeffEqv
+      ((YMGap.RG.ToBox.emb (YMGap.RG.BoxChain.chainX W s H₀) (YMGap.RG.BoxChain.chainH W s H₀) ⋯).polynomial
+        (YMGap.Continuum.BF4ExactSlabVacuumReflection.reflectCorrectedSlabPolynomial (YMGap.RG.BoxChain.chainX W s H₀)
+          (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.placedPolynomial (YMGap.RG.BoxChain.chainX W s H₀)
+            (YMGap.RG.BoxChain.chainA W s) e)))
+      (YMGap.RG.BoxChain.toBoxC W s H₀ (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.mirror H₀ e))
+YMGap.RG.BoxChain.weight_bridge : ∀ (w : YMGap.Constructive.Q') (K W s H₀ : Nat),
+  YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv
+    (YMGap.RG.SlabForm.NB (YMGap.RG.BoxChain.chainN W s H₀) (YMGap.RG.BoxChain.chainH W s H₀))
+    ((YMGap.RG.ToBox.emb (YMGap.RG.BoxChain.chainX W s H₀) (YMGap.RG.BoxChain.chainH W s H₀) ⋯).polynomial
+      (YMGap.Continuum.BF4ExactSlabAllExtentWeightedFactorization.polynomialProduct
+        (YMGap.Continuum.BF4ExactSlabAllExtentObservableHaarForm.faceHeatPolynomial w K
+          (YMGap.RG.BoxChain.chainX W s H₀))
+        (YMGap.RG.BoxChain.chainFaces W s H₀)))
+    (YMGap.RG.BoxChain.chainWeight w K W s H₀)
+@YMGap.RG.BoxChain.chain_rp : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K W s H₀ : Nat),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          YMGap.RG.SlabForm.WindowReflectionPositivity_OPEN
+            (YMGap.RG.BoxChain.chainN W s H₀ * YMGap.RG.BoxChain.chainN W s H₀ * YMGap.RG.BoxChain.chainN W s H₀)
+            (YMGap.RG.BoxChain.chainH W s H₀) (YMGap.RG.BoxChain.chainWeight w K W s H₀)
+            (YMGap.RG.ToBox.CubeAdm (YMGap.RG.BoxChain.chainR W s H₀) (YMGap.RG.BoxChain.chainH W s H₀) ⋯)
+'YMGap.RG.BoxChain.chainX_eq' depends on axioms: [propext]
+'YMGap.RG.BoxChain.chain_fit' depends on axioms: [propext]
+'YMGap.RG.BoxChain.chainFaces_selected' depends on axioms: [propext]
+'YMGap.RG.BoxChain.chainWeight_sup' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.toBoxC_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.theta_toBoxC' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.reflect_toBoxC' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.weight_bridge' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.chain_rp' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.toBoxC_adm' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.11s user=0.90s sys=0.21s cpu%=100 peakRSS=1376.1MiB

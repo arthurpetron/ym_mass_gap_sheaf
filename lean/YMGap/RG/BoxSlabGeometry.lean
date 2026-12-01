@@ -75,26 +75,26 @@ def plaqLinksS : SPlaq → List SLink
 theorem refl_refl {S : Slab} : ∀ {l : SLink}, SLIn S l → refl S (refl S l) = l
   | .sp l t, ⟨_, ht⟩ => by
     show SLink.sp l (2 * S.H - (2 * S.H - t)) = .sp l t
-    rw [show 2 * S.H - (2 * S.H - t) = t by omega]
+    rw [show 2 * S.H - (2 * S.H - t) = t from Nat.sub_sub_self ht]
   | .tm v t, ⟨_, ht⟩ => by
     show SLink.tm v (2 * S.H - (2 * S.H - t - 1) - 1) = .tm v t
-    rw [show 2 * S.H - (2 * S.H - t - 1) - 1 = t by omega]
+    rw [show 2 * S.H - (2 * S.H - t - 1) - 1 = t by rw [Nat.sub_sub (2 * S.H) t 1, Nat.sub_sub_self ht, Nat.succ_sub_one]]
 
 theorem refl_in {S : Slab} : ∀ {l : SLink}, SLIn S l → SLIn S (refl S l)
-  | .sp _ _, ⟨h, _⟩ => ⟨h, by omega⟩
-  | .tm _ _, ⟨h, ht⟩ => ⟨h, by omega⟩
+  | .sp _ _, ⟨h, _⟩ => ⟨h, Nat.sub_le _ _⟩
+  | .tm _ _, ⟨h, ht⟩ => ⟨h, Nat.lt_of_lt_of_le (Nat.sub_one_lt (Nat.pos_iff_ne_zero.mp (Nat.sub_pos_of_lt ht))) (Nat.sub_le _ _)⟩
 
 theorem reflP_reflP {S : Slab} : ∀ {p : SPlaq}, SPIn S p → reflP S (reflP S p) = p
   | .sp q t, ⟨_, ht⟩ => by
     show SPlaq.sp q (2 * S.H - (2 * S.H - t)) = .sp q t
-    rw [show 2 * S.H - (2 * S.H - t) = t by omega]
+    rw [show 2 * S.H - (2 * S.H - t) = t from Nat.sub_sub_self ht]
   | .tm v d t, ⟨_, ht⟩ => by
     show SPlaq.tm v d (2 * S.H - (2 * S.H - t - 1) - 1) = .tm v d t
-    rw [show 2 * S.H - (2 * S.H - t - 1) - 1 = t by omega]
+    rw [show 2 * S.H - (2 * S.H - t - 1) - 1 = t by rw [Nat.sub_sub (2 * S.H) t 1, Nat.sub_sub_self ht, Nat.succ_sub_one]]
 
 theorem reflP_in {S : Slab} : ∀ {p : SPlaq}, SPIn S p → SPIn S (reflP S p)
-  | .sp _ _, ⟨h, _⟩ => ⟨h, by omega⟩
-  | .tm _ _ _, ⟨h, ht⟩ => ⟨h, by omega⟩
+  | .sp _ _, ⟨h, _⟩ => ⟨h, Nat.sub_le _ _⟩
+  | .tm _ _ _, ⟨h, ht⟩ => ⟨h, Nat.lt_of_lt_of_le (Nat.sub_one_lt (Nat.pos_iff_ne_zero.mp (Nat.sub_pos_of_lt ht))) (Nat.sub_le _ _)⟩
 
 /-! ## Halves and the fixed face -/
 
@@ -141,7 +141,7 @@ theorem lower_or_upper (S : Slab) : ∀ l : SLink, Lower S l ∨ Upper S l
     show t + 1 ≤ S.H ∨ S.H ≤ t
     by_cases h : t + 1 ≤ S.H
     · exact Or.inl h
-    · exact Or.inr (by omega)
+    · exact Or.inr (Nat.le_of_lt_succ (Nat.lt_of_not_le h))
 
 theorem lower_upper_iff_face (S : Slab) : ∀ l : SLink, Lower S l ∧ Upper S l ↔ Face S l
   | .sp _ t => ⟨fun ⟨a, b⟩ => Nat.le_antisymm a b, fun h => ⟨Nat.le_of_eq h, Nat.le_of_eq h.symm⟩⟩
@@ -149,33 +149,33 @@ theorem lower_upper_iff_face (S : Slab) : ∀ l : SLink, Lower S l ∧ Upper S l
       show False
       have a' : t + 1 ≤ S.H := a
       have b' : S.H ≤ t := b
-      omega, fun h => False.elim h⟩
+      exact Nat.not_succ_le_self t (Nat.le_trans a' b'), fun h => False.elim h⟩
 
 theorem refl_lower {S : Slab} : ∀ {l : SLink}, SLIn S l → Lower S l → Upper S (refl S l)
   | .sp _ t, ⟨_, ht⟩, h => by
     show S.H ≤ 2 * S.H - t
     have h' : t ≤ S.H := h
-    omega
+    exact Nat.le_sub_of_add_le (by rw [Nat.two_mul]; exact Nat.add_le_add_left h' _)
   | .tm _ t, ⟨_, ht⟩, h => by
     show S.H ≤ 2 * S.H - t - 1
     have h' : t + 1 ≤ S.H := h
-    omega
+    rw [Nat.sub_sub]; exact Nat.le_sub_of_add_le (by rw [Nat.two_mul]; exact Nat.add_le_add_left h' _)
 
 theorem refl_upper {S : Slab} : ∀ {l : SLink}, SLIn S l → Upper S l → Lower S (refl S l)
   | .sp _ t, ⟨_, ht⟩, h => by
     show 2 * S.H - t ≤ S.H
     have h' : S.H ≤ t := h
-    omega
+    exact Nat.sub_le_of_le_add (by rw [Nat.two_mul]; exact Nat.add_le_add_left h' _)
   | .tm _ t, ⟨_, ht⟩, h => by
     show 2 * S.H - t - 1 + 1 ≤ S.H
     have h' : S.H ≤ t := h
-    omega
+    rw [Nat.sub_one_add_one (Nat.pos_iff_ne_zero.mp (Nat.sub_pos_of_lt ht))]; exact Nat.sub_le_of_le_add (by rw [Nat.two_mul]; exact Nat.add_le_add_left h' _)
 
 theorem refl_face {S : Slab} : ∀ {l : SLink}, Face S l → refl S l = l
   | .sp l t, h => by
     have h' : t = S.H := h
     show SLink.sp l (2 * S.H - t) = .sp l t
-    rw [show 2 * S.H - t = t by omega]
+    rw [show 2 * S.H - t = t by rw [h', Nat.two_mul, Nat.add_sub_cancel]]
   | .tm _ _, h => False.elim h
 
 theorem plower_or_pupper (S : Slab) : ∀ p : SPlaq, PLower S p ∨ PUpper S p
@@ -184,7 +184,7 @@ theorem plower_or_pupper (S : Slab) : ∀ p : SPlaq, PLower S p ∨ PUpper S p
     show t + 1 ≤ S.H ∨ S.H ≤ t
     by_cases h : t + 1 ≤ S.H
     · exact Or.inl h
-    · exact Or.inr (by omega)
+    · exact Or.inr (Nat.le_of_lt_succ (Nat.lt_of_not_le h))
 
 theorem plower_pupper_iff_face (S : Slab) : ∀ p : SPlaq, PLower S p ∧ PUpper S p ↔ PFaceS S p
   | .sp _ t => ⟨fun ⟨a, b⟩ => Nat.le_antisymm a b, fun h => ⟨Nat.le_of_eq h, Nat.le_of_eq h.symm⟩⟩
@@ -192,23 +192,23 @@ theorem plower_pupper_iff_face (S : Slab) : ∀ p : SPlaq, PLower S p ∧ PUpper
       show False
       have a' : t + 1 ≤ S.H := a
       have b' : S.H ≤ t := b
-      omega, fun h => False.elim h⟩
+      exact Nat.not_succ_le_self t (Nat.le_trans a' b'), fun h => False.elim h⟩
 
 theorem reflP_lower {S : Slab} : ∀ {p : SPlaq}, SPIn S p → PLower S p → PUpper S (reflP S p)
   | .sp _ t, ⟨_, ht⟩, h => by
     show S.H ≤ 2 * S.H - t
     have h' : t ≤ S.H := h
-    omega
+    exact Nat.le_sub_of_add_le (by rw [Nat.two_mul]; exact Nat.add_le_add_left h' _)
   | .tm _ _ t, ⟨_, ht⟩, h => by
     show S.H ≤ 2 * S.H - t - 1
     have h' : t + 1 ≤ S.H := h
-    omega
+    rw [Nat.sub_sub]; exact Nat.le_sub_of_add_le (by rw [Nat.two_mul]; exact Nat.add_le_add_left h' _)
 
 theorem reflP_face {S : Slab} : ∀ {p : SPlaq}, PFaceS S p → reflP S p = p
   | .sp q t, h => by
     have h' : t = S.H := h
     show SPlaq.sp q (2 * S.H - t) = .sp q t
-    rw [show 2 * S.H - t = t by omega]
+    rw [show 2 * S.H - t = t by rw [h', Nat.two_mul, Nat.add_sub_cancel]]
   | .tm _ _ _, h => False.elim h
 
 /-! ## Plaquette links -/
@@ -222,7 +222,7 @@ theorem vin_bump {B : Box} {v : V3} {d : Ax} (hv : VIn B v) (hd : v.get d < B.hi
   show B.lo.get i ≤ (v.set d (v.get d + 1)).get i ∧ (v.set d (v.get d + 1)).get i ≤ B.hi.get i
   rw [V3.get_set]
   by_cases h : i = d
-  · subst h; rw [if_pos rfl]; exact ⟨by omega, by omega⟩
+  · subst h; rw [if_pos rfl]; exact ⟨Nat.le_succ_of_le hd'.1, hd⟩
   · rw [if_neg h]; exact hi
 
 theorem plaqLinksS_in {S : Slab} : ∀ {p : SPlaq}, SPIn S p → ∀ l ∈ plaqLinksS p, SLIn S l
@@ -234,9 +234,9 @@ theorem plaqLinksS_in {S : Slab} : ∀ {p : SPlaq}, SPIn S p → ∀ l ∈ plaqL
     have hv := hvd.1
     have hd := hvd.2
     rcases hl with rfl | rfl | rfl | rfl
-    · exact ⟨hvd, by omega⟩
+    · exact ⟨hvd, Nat.le_of_lt ht⟩
     · exact ⟨vin_bump hv hd, ht⟩
-    · exact ⟨hvd, by omega⟩
+    · exact ⟨hvd, ht⟩
     · exact ⟨hv, ht⟩
 
 theorem plaqLinksS_lower {S : Slab} : ∀ {p : SPlaq}, PLower S p → ∀ l ∈ plaqLinksS p, Lower S l
@@ -247,7 +247,7 @@ theorem plaqLinksS_lower {S : Slab} : ∀ {p : SPlaq}, PLower S p → ∀ l ∈ 
     have h' : t + 1 ≤ S.H := h
     simp only [plaqLinksS, List.mem_cons, List.not_mem_nil, or_false] at hl
     rcases hl with rfl | rfl | rfl | rfl
-    · show t ≤ S.H; omega
+    · show t ≤ S.H; exact Nat.le_of_succ_le h'
     · exact h'
     · exact h'
     · exact h'
@@ -262,7 +262,7 @@ theorem plaqLinksS_upper {S : Slab} : ∀ {p : SPlaq}, PUpper S p → ∀ l ∈ 
     rcases hl with rfl | rfl | rfl | rfl
     · exact h'
     · exact h'
-    · show S.H ≤ t + 1; omega
+    · show S.H ≤ t + 1; exact Nat.le_succ_of_le h'
     · exact h'
 
 theorem plaqLinksS_face {S : Slab} : ∀ {p : SPlaq}, PFaceS S p → ∀ l ∈ plaqLinksS p, Face S l
@@ -283,11 +283,11 @@ theorem refl_mem_plaqLinksS {S : Slab} : ∀ {p : SPlaq}, SPIn S p →
     rcases hl with rfl | rfl | rfl | rfl
     · right; right; left
       show SLink.sp ⟨v, d⟩ (2 * S.H - t) = .sp ⟨v, d⟩ (2 * S.H - t - 1 + 1)
-      rw [show 2 * S.H - t - 1 + 1 = 2 * S.H - t by omega]
+      rw [show 2 * S.H - t - 1 + 1 = 2 * S.H - t from Nat.sub_one_add_one (Nat.pos_iff_ne_zero.mp (Nat.sub_pos_of_lt ht))]
     · right; left; rfl
     · left
       show SLink.sp ⟨v, d⟩ (2 * S.H - (t + 1)) = .sp ⟨v, d⟩ (2 * S.H - t - 1)
-      rw [show 2 * S.H - (t + 1) = 2 * S.H - t - 1 by omega]
+      rw [show 2 * S.H - (t + 1) = 2 * S.H - t - 1 from (Nat.sub_sub _ _ _).symm]
     · right; right; right; rfl
 
 /-! ## Weight partition across the fixed face -/

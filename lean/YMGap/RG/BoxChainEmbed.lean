@@ -77,16 +77,16 @@ theorem chainX_eq (W s H₀ : Nat) : chainX W s H₀ = 2 * chainH W s H₀ := by
   show centralExtent (chainR W s H₀) + 1 = _
   unfold centralExtent
   simp only [chainH, chainR]
-  omega
+  simp only [Nat.two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 theorem chain_center (W s H₀ : Nat) : chainA W s + H₀ = chainR W s H₀ + 1 := by
-  simp only [chainA, chainR]; omega
+  simp only [chainA, chainR]; simp only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 theorem chain_width (W s H₀ : Nat) : W ≤ chainX W s H₀ := by
-  rw [chainX_eq]; simp only [chainH, chainR]; omega
+  rw [chainX_eq]; simp only [chainH, chainR]; exact Nat.le.intro (k := s + H₀ + 1 + (W + s + H₀ + 1)) (by simp only [Nat.two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm])
 
 theorem chain_fit (W s H₀ : Nat) : (W + 1) + chainLen s H₀ ≤ chainX W s H₀ := by
-  rw [chainX_eq]; simp only [chainH, chainR, chainLen]; omega
+  rw [chainX_eq]; simp only [chainH, chainR, chainLen]; exact Nat.le.intro (k := W + 1) (by simp only [Nat.two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm])
 
 /-! ### The clipped chain face set (exactly the repo's `chainIds`) -/
 
@@ -101,7 +101,7 @@ theorem chainFaces_physical (W s H₀ : Nat) :
 theorem chainFaces_selected (W s H₀ : Nat) :
     chainFaces W s H₀ = selectedIds (chainR W s H₀) W (W + 1) (s + H₀) := by
   unfold chainFaces selectedIds
-  rw [show chainLen s H₀ = 2 * (s + H₀) by simp only [chainLen]; omega]
+  rw [show chainLen s H₀ = 2 * (s + H₀) by simp only [chainLen]; simp only [Nat.two_mul, Nat.add_comm, Nat.add_left_comm]]
 
 /-- Box-slab plaquettes of the chain. -/
 def chainU (W s H₀ : Nat) : List SPlaq := (chainFaces W s H₀).map (cubePlaq (chainX W s H₀))
@@ -163,7 +163,7 @@ theorem chain_rp {w : Q'} (hw0 : (0 : Q') < w) (hw1 : w < (1 : Q')) (K W s H₀ 
   unfold chainWeight chainU
   rw [chainFaces_selected]
   exact cube_window_rp_chain hw0 hw1 K (chainR W s H₀) (chainH W s H₀) W (W + 1) (s + H₀)
-    (chainX_eq W s H₀) hK (by simp only [chainR]; omega)
+    (chainX_eq W s H₀) hK (by simp only [chainR]; simp only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm])
 
 theorem toBoxC_adm (W s H₀ : Nat) (e : WindowExpression W) (he : Within H₀ e) :
     CubeAdm (chainR W s H₀) (chainH W s H₀) (chainX_eq W s H₀) (toBoxC W s H₀ e) :=

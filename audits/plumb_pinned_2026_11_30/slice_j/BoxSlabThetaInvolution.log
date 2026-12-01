@@ -1,0 +1,55 @@
+@YMGap.RG.SlabForm.range_map_pi_perm : ∀ {B : Nat}
+  (σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution B),
+  (List.map (YMGap.RG.SlabForm.piC σ) (List.range (4 * B))).Perm (List.range (4 * B))
+@YMGap.RG.SlabForm.parity_reindex : ∀ {B : Nat}
+  (σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution B) (sel : Nat → Bool),
+  YMGap.RG.SlabForm.SelCompat σ sel →
+    ∀ (m : List Nat),
+      YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.selectedExponentParity (4 * B) sel
+          (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.reindexQuaternionExponents σ m) =
+        YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.selectedExponentParity (4 * B) sel m
+@YMGap.RG.SlabForm.thetaGen_involutive : ∀ {B : Nat}
+  (σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution B) (sel : Nat → Bool),
+  YMGap.RG.SlabForm.SelCompat σ sel →
+    ∀ (p : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+      YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv B
+        (YMGap.RG.SlabForm.thetaGen σ sel (YMGap.RG.SlabForm.thetaGen σ sel p)) p
+YMGap.RG.SlabForm.timeSel_compat : ∀ (R H : Nat),
+  YMGap.RG.SlabForm.SelCompat (YMGap.RG.SlabForm.timeReflBlocks R H) YMGap.RG.SlabForm.timeSel
+YMGap.RG.SlabForm.Theta_involutive : ∀ (R H : Nat) (p : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+  YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv (R * (2 * H + 1) * 4)
+    (YMGap.RG.SlabForm.Theta R H (YMGap.RG.SlabForm.Theta R H p)) p
+YMGap.RG.SlabForm.haar_Theta_Theta : ∀ (R H : Nat) (p : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+  YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks (R * (2 * H + 1) * 4) p →
+    (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar (R * (2 * H + 1) * 4)
+          (YMGap.RG.SlabForm.Theta R H (YMGap.RG.SlabForm.Theta R H p))).eqv
+      (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar (R * (2 * H + 1) * 4) p)
+YMGap.RG.SlabForm.thetaSymmetricWeight_holds : ∀ (R H : Nat)
+  (W : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly), YMGap.RG.SlabForm.ThetaSymmetricWeight R H W
+YMGap.RG.SlabForm.windowForm_add_right' : ∀ (R H : Nat)
+  (W F G G' : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+  (YMGap.RG.SlabForm.windowForm R H W F (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyAdd G G')).eqv
+    (YMGap.RG.SlabForm.windowForm R H W F G + YMGap.RG.SlabForm.windowForm R H W F G')
+YMGap.RG.SlabForm.windowForm_symm : ∀ (R H : Nat) {W F G : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.RG.SlabForm.ThetaInvariantWeight R H W →
+    YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks (R * (2 * H + 1) * 4) W →
+      YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks (R * (2 * H + 1) * 4) F →
+        YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks (R * (2 * H + 1) * 4) G →
+          (YMGap.RG.SlabForm.windowForm R H W F G).eqv (YMGap.RG.SlabForm.windowForm R H W G F)
+YMGap.RG.SlabForm.windowSymmetry_of_invariant : ∀ (R H : Nat)
+  {W : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.RG.SlabForm.ThetaInvariantWeight R H W →
+    YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks (R * (2 * H + 1) * 4) W →
+      YMGap.RG.SlabForm.WindowSymmetry_OPEN R H W
+        (YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks (R * (2 * H + 1) * 4))
+'YMGap.RG.SlabForm.range_map_pi_perm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.parity_reindex' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.thetaGen_involutive' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.timeSel_compat' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.Theta_involutive' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.haar_Theta_Theta' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.thetaSymmetricWeight_holds' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.windowForm_add_right'' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.windowForm_symm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.SlabForm.windowSymmetry_of_invariant' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.27s user=1.06s sys=0.22s cpu%=100 peakRSS=1334.1MiB

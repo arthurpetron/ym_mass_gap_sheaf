@@ -140,62 +140,146 @@ theorem cut_iff (B : Box) (i : Ax) (n : Nat) : Cut B i n ↔ B.lo.get i ≤ n �
   Iff.rfl
 
 
+/-! ### Coordinate helpers for `V3.set` (explicit-term proofs of the half/face lemmas) -/
+
+private theorem get_set_self (v : V3) (i : Ax) (n : Nat) : (v.set i n).get i = n := by
+  cases i <;> rfl
+
+private theorem get_set_of_ne (v : V3) {i j : Ax} (n : Nat) (h : j ≠ i) :
+    (v.set i n).get j = v.get j := by
+  rw [V3.get_set, if_neg h]
+
+private theorem gs_le_of {a v : V3} {i j : Ax} {n : Nat} (hv : v.get j ≤ a.get j) (hi : v.get i ≤ n) :
+    v.get j ≤ (a.set i n).get j := by
+  by_cases hj : j = i
+  · subst hj; rw [get_set_self]; exact hi
+  · rw [get_set_of_ne _ _ hj]; exact hv
+
+private theorem gs_lt_of {a v : V3} {i j : Ax} {n : Nat} (hv : v.get j < a.get j) (hi : v.get i < n) :
+    v.get j < (a.set i n).get j := by
+  by_cases hj : j = i
+  · subst hj; rw [get_set_self]; exact hi
+  · rw [get_set_of_ne _ _ hj]; exact hv
+
+private theorem gs_ge_of {a v : V3} {i j : Ax} {n : Nat} (hv : a.get j ≤ v.get j) (hi : n ≤ v.get i) :
+    (a.set i n).get j ≤ v.get j := by
+  by_cases hj : j = i
+  · subst hj; rw [get_set_self]; exact hi
+  · rw [get_set_of_ne _ _ hj]; exact hv
+
+private theorem lt_gs_of_ne {a v : V3} {i j : Ax} {n : Nat} (hv : v.get j < a.get j) (hne : j ≠ i) :
+    v.get j < (a.set i n).get j := by
+  rw [get_set_of_ne _ _ hne]; exact hv
+
+private theorem le_of_gs {a v : V3} {i j : Ax} {n : Nat} (h : v.get j ≤ (a.set i n).get j)
+    (hn : n ≤ a.get i) : v.get j ≤ a.get j := by
+  by_cases hj : j = i
+  · subst hj; rw [get_set_self] at h; exact Nat.le_trans h hn
+  · rw [get_set_of_ne _ _ hj] at h; exact h
+
+private theorem lt_of_gs {a v : V3} {i j : Ax} {n : Nat} (h : v.get j < (a.set i n).get j)
+    (hn : n ≤ a.get i) : v.get j < a.get j := by
+  by_cases hj : j = i
+  · subst hj; rw [get_set_self] at h; exact Nat.lt_of_lt_of_le h hn
+  · rw [get_set_of_ne _ _ hj] at h; exact h
+
+private theorem ge_of_gs {a v : V3} {i j : Ax} {n : Nat} (h : (a.set i n).get j ≤ v.get j)
+    (hn : a.get i ≤ n) : a.get j ≤ v.get j := by
+  by_cases hj : j = i
+  · subst hj; rw [get_set_self] at h; exact Nat.le_trans hn h
+  · rw [get_set_of_ne _ _ hj] at h; exact h
+
+private theorem gs_self_le {a v : V3} {i : Ax} {n : Nat} (h : v.get i ≤ (a.set i n).get i) :
+    v.get i ≤ n := by
+  rw [get_set_self] at h; exact h
+
+private theorem gs_self_lt {a v : V3} {i : Ax} {n : Nat} (h : v.get i < (a.set i n).get i) :
+    v.get i < n := by
+  rw [get_set_self] at h; exact h
+
+private theorem gs_self_ge {a v : V3} {i : Ax} {n : Nat} (h : (a.set i n).get i ≤ v.get i) :
+    n ≤ v.get i := by
+  rw [get_set_self] at h; exact h
+
+private theorem vin_bump {B : Box} {v : V3} {f : Ax} (hv : VIn B v) (h : v.get f < B.hi.get f) :
+    VIn B (v.bump f) := fun j => by
+  unfold V3.bump
+  by_cases hj : j = f
+  · subst hj; rw [get_set_self]; exact ⟨Nat.le_succ_of_le (hv j).1, h⟩
+  · rw [get_set_of_ne _ _ hj]; exact hv j
+
+private theorem bump_get_ne {v : V3} {f j : Ax} (h : j ≠ f) : (v.bump f).get j = v.get j := by
+  unfold V3.bump; exact get_set_of_ne _ _ h
+
+private theorem pd_fst_ne_snd (p : PD) : p.fst ≠ p.snd := by
+  cases p <;> decide
+
 theorem lin_split {B : Box} {i : Ax} {n : Nat} (hc : Cut B i n) (l : Link) :
     LIn B l ↔ LIn (left B i n) l ∨ LIn (right B i n) l := by
-  obtain ⟨⟨x, y, z⟩, d⟩ := l
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  simp only [Cut] at hc
+  obtain ⟨v, d⟩ := l
+  obtain ⟨hlo, hhi⟩ := hc
   constructor
-  · intro h
-    by_cases hh : V3.get ⟨x, y, z⟩ i < n
-    · left
-      cases i <;> cases d <;>
-        simp only [LIn, vin_iff, left, right, V3.get, V3.set] at * <;> (try and_intros) <;> omega
-    · right
-      cases i <;> cases d <;>
-        simp only [LIn, vin_iff, left, right, V3.get, V3.set] at * <;> (try and_intros) <;> omega
-  · intro h
-    rcases h with h | h <;> cases i <;> cases d <;>
-      simp only [LIn, vin_iff, left, right, V3.get, V3.set] at * <;> (try and_intros) <;> omega
+  · rintro ⟨hv, hd⟩
+    by_cases hh : v.get i < n
+    · exact Or.inl ⟨fun j => ⟨(hv j).1, gs_le_of (hv j).2 (Nat.le_of_lt hh)⟩, gs_lt_of hd hh⟩
+    · exact Or.inr ⟨fun j => ⟨gs_ge_of (hv j).1 (Nat.le_of_not_lt hh), (hv j).2⟩, hd⟩
+  · rintro (⟨hv, hd⟩ | ⟨hv, hd⟩)
+    · exact ⟨fun j => ⟨(hv j).1, le_of_gs (hv j).2 hhi⟩, lt_of_gs hd hhi⟩
+    · exact ⟨fun j => ⟨ge_of_gs (hv j).1 hlo, (hv j).2⟩, hd⟩
 
 theorem lin_both {B : Box} {i : Ax} {n : Nat} (l : Link) :
     LIn (left B i n) l ∧ LIn (right B i n) l ↔ LFace B i n l := by
-  obtain ⟨⟨x, y, z⟩, d⟩ := l
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  constructor <;> intro h <;> cases i <;> cases d <;>
-    simp only [LFace, LIn, vin_iff, left, right, V3.get, V3.set, ne_eq, reduceCtorEq,
-      not_false_eq_true, true_and, and_true, not_true_eq_false, false_and, and_false] at * <;>
-    (try and_intros) <;> omega
+  obtain ⟨v, d⟩ := l
+  constructor
+  · rintro ⟨⟨hvl, hdl⟩, ⟨hvr, hdr⟩⟩
+    have hle : v.get i ≤ n := gs_self_le (hvl i).2
+    have hge : n ≤ v.get i := gs_self_ge (hvr i).1
+    refine ⟨⟨fun j => ⟨(hvl j).1, (hvr j).2⟩, hdr⟩, ?_, Nat.le_antisymm hle hge⟩
+    intro hdi
+    change v.get d < (B.hi.set i n).get d at hdl
+    change d = i at hdi
+    rw [hdi] at hdl
+    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (gs_self_lt hdl) hge)
+  · rintro ⟨⟨hv, hd⟩, hdi, hvi⟩
+    exact ⟨⟨fun j => ⟨(hv j).1, gs_le_of (hv j).2 (Nat.le_of_eq hvi)⟩, lt_gs_of_ne hd hdi⟩,
+      ⟨fun j => ⟨gs_ge_of (hv j).1 (Nat.le_of_eq hvi.symm), (hv j).2⟩, hd⟩⟩
 
 theorem pin_split {B : Box} {i : Ax} {n : Nat} (hc : Cut B i n) (q : Plaq) :
     PIn B q ↔ PIn (left B i n) q ∨ PIn (right B i n) q := by
-  obtain ⟨⟨x, y, z⟩, p⟩ := q
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  simp only [Cut] at hc
+  obtain ⟨v, p⟩ := q
+  obtain ⟨hlo, hhi⟩ := hc
   constructor
-  · intro h
-    by_cases hh : V3.get ⟨x, y, z⟩ i < n
-    · left
-      cases i <;> cases p <;>
-        simp only [PIn, vin_iff, left, right, V3.get, V3.set, PD.fst, PD.snd] at * <;>
-        (try and_intros) <;> omega
-    · right
-      cases i <;> cases p <;>
-        simp only [PIn, vin_iff, left, right, V3.get, V3.set, PD.fst, PD.snd] at * <;>
-        (try and_intros) <;> omega
-  · intro h
-    rcases h with h | h <;> cases i <;> cases p <;>
-      simp only [PIn, vin_iff, left, right, V3.get, V3.set, PD.fst, PD.snd] at * <;>
-      (try and_intros) <;> omega
+  · rintro ⟨hv, h1, h2⟩
+    by_cases hh : v.get i < n
+    · exact Or.inl ⟨fun j => ⟨(hv j).1, gs_le_of (hv j).2 (Nat.le_of_lt hh)⟩, gs_lt_of h1 hh,
+        gs_lt_of h2 hh⟩
+    · exact Or.inr ⟨fun j => ⟨gs_ge_of (hv j).1 (Nat.le_of_not_lt hh), (hv j).2⟩, h1, h2⟩
+  · rintro (⟨hv, h1, h2⟩ | ⟨hv, h1, h2⟩)
+    · exact ⟨fun j => ⟨(hv j).1, le_of_gs (hv j).2 hhi⟩, lt_of_gs h1 hhi, lt_of_gs h2 hhi⟩
+    · exact ⟨fun j => ⟨ge_of_gs (hv j).1 hlo, (hv j).2⟩, h1, h2⟩
 
 theorem pin_both {B : Box} {i : Ax} {n : Nat} (q : Plaq) :
     PIn (left B i n) q ∧ PIn (right B i n) q ↔ PFace B i n q := by
-  obtain ⟨⟨x, y, z⟩, p⟩ := q
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  constructor <;> intro h <;> cases i <;> cases p <;>
-    simp only [PFace, PIn, vin_iff, left, right, V3.get, V3.set, PD.fst, PD.snd, ne_eq,
-      reduceCtorEq, not_false_eq_true, true_and, and_true, not_true_eq_false, false_and,
-      and_false] at * <;> (try and_intros) <;> omega
+  obtain ⟨v, p⟩ := q
+  constructor
+  · rintro ⟨⟨hvl, h1l, h2l⟩, ⟨hvr, h1r, h2r⟩⟩
+    have hle : v.get i ≤ n := gs_self_le (hvl i).2
+    have hge : n ≤ v.get i := gs_self_ge (hvr i).1
+    refine ⟨⟨fun j => ⟨(hvl j).1, (hvr j).2⟩, h1r, h2r⟩, ?_, ?_, Nat.le_antisymm hle hge⟩
+    · intro hdi
+      change v.get p.fst < (B.hi.set i n).get p.fst at h1l
+      change p.fst = i at hdi
+      rw [hdi] at h1l
+      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (gs_self_lt h1l) hge)
+    · intro hdi
+      change v.get p.snd < (B.hi.set i n).get p.snd at h2l
+      change p.snd = i at hdi
+      rw [hdi] at h2l
+      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (gs_self_lt h2l) hge)
+  · rintro ⟨⟨hv, h1, h2⟩, hf, hs, hvi⟩
+    exact ⟨⟨fun j => ⟨(hv j).1, gs_le_of (hv j).2 (Nat.le_of_eq hvi)⟩, lt_gs_of_ne h1 hf,
+        lt_gs_of_ne h2 hs⟩,
+      ⟨fun j => ⟨gs_ge_of (hv j).1 (Nat.le_of_eq hvi.symm), (hv j).2⟩, h1, h2⟩⟩
 
 /-- The halves are sub-boxes. -/
 theorem lin_left_sub {B : Box} {i : Ax} {n : Nat} (hc : Cut B i n) {l : Link}
@@ -205,27 +289,27 @@ theorem lin_right_sub {B : Box} {i : Ax} {n : Nat} (hc : Cut B i n) {l : Link}
     (h : LIn (right B i n) l) : LIn B l := (lin_split hc l).mpr (Or.inr h)
 
 theorem plaqLinks_in {B : Box} {q : Plaq} (h : PIn B q) : ∀ l ∈ plaqLinks q, LIn B l := by
-  obtain ⟨⟨x, y, z⟩, p⟩ := q
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
+  obtain ⟨hv, h1, h2⟩ := h
   intro l hl
-  cases p <;>
-    simp only [plaqLinks, PD.fst, PD.snd, V3.bump, V3.get, V3.set, List.mem_cons,
-      List.not_mem_nil, or_false] at hl <;>
-    rcases hl with rfl | rfl | rfl | rfl <;>
-    simp only [PIn, LIn, vin_iff, V3.get, PD.fst, PD.snd] at * <;> (try and_intros) <;> omega
+  simp only [plaqLinks, List.mem_cons, List.not_mem_nil, or_false] at hl
+  rcases hl with rfl | rfl | rfl | rfl
+  · exact ⟨hv, h1⟩
+  · exact ⟨vin_bump hv h1,
+      Nat.lt_of_le_of_lt (Nat.le_of_eq (bump_get_ne (Ne.symm (pd_fst_ne_snd q.p)))) h2⟩
+  · exact ⟨vin_bump hv h2, Nat.lt_of_le_of_lt (Nat.le_of_eq (bump_get_ne (pd_fst_ne_snd q.p))) h1⟩
+  · exact ⟨hv, h2⟩
 
 theorem plaqLinks_face {B : Box} {i : Ax} {n : Nat} {q : Plaq} (h : PFace B i n q) :
     ∀ l ∈ plaqLinks q, LFace B i n l := by
-  obtain ⟨⟨x, y, z⟩, p⟩ := q
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
+  obtain ⟨hP, hf, hs, hvi⟩ := h
   intro l hl
-  cases i <;> cases p <;>
-    simp only [plaqLinks, PD.fst, PD.snd, V3.bump, V3.get, V3.set, List.mem_cons,
-      List.not_mem_nil, or_false] at hl <;>
-    rcases hl with rfl | rfl | rfl | rfl <;>
-    simp only [PFace, LFace, PIn, LIn, vin_iff, V3.get, PD.fst, PD.snd, ne_eq,
-      reduceCtorEq, not_false_eq_true, true_and, and_true, not_true_eq_false, false_and,
-      and_false, false_implies, implies_true] at * <;> (try and_intros) <;> omega
+  have hl' := plaqLinks_in hP l hl
+  simp only [plaqLinks, List.mem_cons, List.not_mem_nil, or_false] at hl
+  rcases hl with rfl | rfl | rfl | rfl
+  · exact ⟨hl', hf, hvi⟩
+  · exact ⟨hl', hs, (bump_get_ne (Ne.symm hf)).trans hvi⟩
+  · exact ⟨hl', hf, (bump_get_ne (Ne.symm hs)).trans hvi⟩
+  · exact ⟨hl', hs, hvi⟩
 
 /-- A plaquette of the left half that is not in `Σ` is not in the right half. -/
 theorem pin_left_not_right {B : Box} {i : Ax} {n : Nat} {q : Plaq}
@@ -308,41 +392,85 @@ theorem splitAxis_none {B : Box} (h : splitAxis B = none) : ∀ i, B.ext i ≤ 1
     · rw [if_neg h1] at h
       by_cases h2 : 2 ≤ B.ext .a2
       · rw [if_pos h2] at h; cases h
-      · intro i; cases i <;> omega
+      · intro i
+        cases i
+        · exact Nat.le_of_lt_succ (Nat.lt_of_not_le h0)
+        · exact Nat.le_of_lt_succ (Nat.lt_of_not_le h1)
+        · exact Nat.le_of_lt_succ (Nat.lt_of_not_le h2)
 
 theorem left_valid {B : Box} {i : Ax} {n : Nat} (hv : B.Valid) (hc : Cut B i n) :
-    (left B i n).Valid := by
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  have h0 := hv .a0; have h1 := hv .a1; have h2 := hv .a2
-  simp only [Cut] at hc
-  intro j
-  cases i <;> cases j <;> simp only [left, V3.get, V3.set] at * <;> omega
+    (left B i n).Valid :=
+  fun j => gs_le_of (hv j) hc.1
 
 theorem right_valid {B : Box} {i : Ax} {n : Nat} (hv : B.Valid) (hc : Cut B i n) :
-    (right B i n).Valid := by
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  have h0 := hv .a0; have h1 := hv .a1; have h2 := hv .a2
-  simp only [Cut] at hc
-  intro j
-  cases i <;> cases j <;> simp only [right, V3.get, V3.set] at * <;> omega
+    (right B i n).Valid :=
+  fun j => gs_ge_of (hv j) hc.2
 
 theorem mid_inside {B : Box} {i : Ax} (hv : B.Valid) (h2 : 2 ≤ B.ext i) :
     B.lo.get i < mid B i ∧ mid B i < B.hi.get i := by
   have := hv i
   unfold mid; unfold Box.ext at *
-  constructor <;> omega
+  have hpos : 0 < (B.hi.get i - B.lo.get i) / 2 := Nat.div_pos h2 (by decide)
+  constructor
+  · exact Nat.lt_add_of_pos_right hpos
+  · exact Nat.lt_of_lt_of_le
+      (Nat.add_lt_add_left (Nat.div_lt_self (Nat.lt_of_lt_of_le (by decide) h2) (by decide)) _)
+      (Nat.le_of_eq (Nat.add_sub_of_le this))
+
+private theorem sum3_lt {f g : Ax → Nat} (hle : ∀ j, f j ≤ g j) (i : Ax) (hlt : f i < g i) :
+    f .a0 + f .a1 + f .a2 < g .a0 + g .a1 + g .a2 := by
+  cases i
+  · exact Nat.add_lt_add_of_lt_of_le (Nat.add_lt_add_of_lt_of_le hlt (hle _)) (hle _)
+  · exact Nat.add_lt_add_of_lt_of_le (Nat.add_lt_add_of_le_of_lt (hle _) hlt) (hle _)
+  · exact Nat.add_lt_add_of_le_of_lt (Nat.add_le_add (hle _) (hle _)) hlt
+
+private theorem ext_le_sumExt (B : Box) (i : Ax) : B.ext i ≤ sumExt B := by
+  unfold sumExt
+  cases i
+  · exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
+  · exact Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _)
+  · exact Nat.le_add_left _ _
+
+private theorem ext_left_le {B : Box} {i : Ax} (j : Ax) :
+    (left B i (mid B i)).ext j ≤ B.ext j := by
+  unfold Box.ext left
+  by_cases hj : j = i
+  · subst hj
+    rw [get_set_self]
+    unfold mid Box.ext
+    rw [Nat.add_sub_cancel_left]
+    exact Nat.div_le_self _ _
+  · rw [get_set_of_ne _ _ hj]; exact Nat.le_refl _
+
+private theorem ext_right_le {B : Box} {i : Ax} (j : Ax) :
+    (right B i (mid B i)).ext j ≤ B.ext j := by
+  unfold Box.ext right
+  by_cases hj : j = i
+  · subst hj
+    rw [get_set_self]
+    unfold mid
+    exact Nat.sub_le_sub_left (Nat.le_add_right _ _) _
+  · rw [get_set_of_ne _ _ hj]; exact Nat.le_refl _
 
 theorem sumExt_left {B : Box} {i : Ax} (hv : B.Valid) (h2 : 2 ≤ B.ext i) :
     sumExt (left B i (mid B i)) < sumExt B := by
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  have h0 := hv .a0; have h1 := hv .a1; have h3 := hv .a2
-  cases i <;> simp only [sumExt, mid, left, Box.ext, V3.get, V3.set] at * <;> omega
+  have hlt : (left B i (mid B i)).ext i < B.ext i := by
+    have hm := mid_inside hv h2
+    unfold Box.ext left
+    rw [get_set_self]
+    exact Nat.sub_lt_sub_right (Nat.le_of_lt hm.1) hm.2
+  exact sum3_lt (f := fun j => (left B i (mid B i)).ext j) (g := fun j => B.ext j)
+    ext_left_le i hlt
 
 theorem sumExt_right {B : Box} {i : Ax} (hv : B.Valid) (h2 : 2 ≤ B.ext i) :
     sumExt (right B i (mid B i)) < sumExt B := by
-  obtain ⟨⟨lx, ly, lz⟩, ⟨hx, hy, hz⟩⟩ := B
-  have h0 := hv .a0; have h1 := hv .a1; have h3 := hv .a2
-  cases i <;> simp only [sumExt, mid, right, Box.ext, V3.get, V3.set] at * <;> omega
+  have hm := mid_inside hv h2
+  have hlt : (right B i (mid B i)).ext i < B.ext i := by
+    unfold Box.ext right
+    rw [get_set_self]
+    exact Nat.sub_lt_sub_left (Nat.lt_trans hm.1 hm.2) hm.1
+  exact sum3_lt (f := fun j => (right B i (mid B i)).ext j) (g := fun j => B.ext j)
+    (ext_right_le) i hlt
 
 theorem dyTree_valid : ∀ f B, B.Valid → ValidTree (dyTree f B)
   | 0, _, hv => hv
@@ -363,7 +491,7 @@ theorem dyTree_unit : ∀ f B, B.Valid → sumExt B ≤ f → UnitLeaves (dyTree
     simp only [dyTree, GTree.leaves, List.mem_cons, List.not_mem_nil, or_false] at hB'
     subst hB'
     have : sumExt B' = 0 := Nat.le_zero.mp hs
-    cases i <;> simp only [sumExt] at this <;> omega
+    exact Nat.le_trans (ext_le_sumExt B' i) (by rw [this]; decide)
   | f + 1, B, hv, hs => by
     unfold dyTree
     cases hsp : splitAxis B with
@@ -380,9 +508,9 @@ theorem dyTree_unit : ∀ f B, B.Valid → sumExt B ≤ f → UnitLeaves (dyTree
       simp only [GTree.leaves, List.mem_append] at hB'
       rcases hB' with h | h
       · exact dyTree_unit f _ (left_valid hv hc)
-          (by have := sumExt_left hv h2; omega) B' h
+          (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (sumExt_left hv h2) hs)) B' h
       · exact dyTree_unit f _ (right_valid hv hc)
-          (by have := sumExt_right hv h2; omega) B' h
+          (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (sumExt_right hv h2) hs)) B' h
 
 theorem cube_valid (W : Nat) : (cube W).Valid := by
   intro i; cases i <;> exact Nat.zero_le _
@@ -394,7 +522,8 @@ theorem cubeTree_valid (W : Nat) : ValidTree (cubeTree W) := dyTree_valid _ _ (c
 /-- **Every leaf of the gluing tree of `(W,W,W)` has all extents `≤ 1`.** -/
 theorem cubeTree_unitLeaves (W : Nat) : UnitLeaves (cubeTree W) :=
   dyTree_unit _ _ (cube_valid W) (by
-    simp only [sumExt, cube, box, Box.ext, V3.get]; omega)
+    simp only [sumExt, cube, box, Box.ext, V3.get]
+    exact Nat.le_of_eq (by rw [Nat.sub_zero, show 3 * W = (2 + 1) * W from rfl, Nat.add_mul, Nat.two_mul, Nat.one_mul]))
 
 /-- The tree of `(2,2,2)` computed: 8 unit cubes. -/
 theorem cubeTree_two_leaves : (cubeTree 2).leaves.length = 8 := by decide

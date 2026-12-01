@@ -77,12 +77,12 @@ theorem enc_lt {T R r t k : Nat} (hr : r < R) (ht : t ≤ T) (hk : k < 4) :
   unfold enc
   have h1 : r * (T + 1) + t < R * (T + 1) := by
     have : r * (T + 1) + t < (r + 1) * (T + 1) := by
-      rw [Nat.succ_mul]; omega
+      rw [Nat.succ_mul]; exact Nat.add_lt_add_left (Nat.lt_succ_of_le ht) _
     exact Nat.lt_of_lt_of_le this (Nat.mul_le_mul_right _ hr)
   have h2 : r * (T + 1) + t + 1 ≤ R * (T + 1) := h1
   have h3 : (r * (T + 1) + t + 1) * 4 ≤ R * (T + 1) * 4 := Nat.mul_le_mul_right 4 h2
   rw [Nat.add_mul] at h3
-  omega
+  exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left hk _) (by rw [Nat.one_mul] at h3; exact h3)
 
 theorem decR_lt {T R b : Nat} (hb : b < R * (T + 1) * 4) : decR T b < R := by
   unfold decR
@@ -101,18 +101,19 @@ theorem reflT_le {T t k : Nat} (ht : t ≤ T) : reflT T t k ≤ T := by
   by_cases hk : k = 3
   · rw [if_pos hk]
     by_cases h : t < T
-    · rw [if_pos h]; omega
+    · rw [if_pos h]; exact Nat.le_trans (Nat.sub_le _ _) (Nat.sub_le _ _)
     · rw [if_neg h]; exact ht
-  · rw [if_neg hk]; omega
+  · rw [if_neg hk]; exact Nat.sub_le _ _
 
 theorem reflT_reflT {T t k : Nat} (ht : t ≤ T) : reflT T (reflT T t k) k = t := by
   unfold reflT
   by_cases hk : k = 3
   · rw [if_pos hk, if_pos hk]
     by_cases h : t < T
-    · rw [if_pos h, if_pos (by omega : T - 1 - t < T)]; omega
+    · rw [if_pos h, if_pos (Nat.lt_of_le_of_lt (Nat.sub_le _ _) (Nat.sub_one_lt (Nat.pos_iff_ne_zero.mp (Nat.lt_of_le_of_lt (Nat.zero_le _) h))) : T - 1 - t < T)]
+      exact Nat.sub_sub_self (Nat.le_sub_one_of_lt h)
     · rw [if_neg h, if_neg h]
-  · rw [if_neg hk, if_neg hk]; omega
+  · rw [if_neg hk, if_neg hk]; exact Nat.sub_sub_self ht
 
 def reflBlock (T b : Nat) : Nat := enc T (decR T b) (reflT T (decT T b) (decK b)) (decK b)
 
@@ -162,16 +163,16 @@ theorem timeReflBlocks_slink (R N : Nat) (S : Slab) :
     unfold reflBlock
     rw [h1, h2, h3]
     unfold reflT
-    rw [if_pos rfl, if_pos ht, show 2 * S.H - 1 - t = 2 * S.H - t - 1 by omega]
+    rw [if_pos rfl, if_pos ht, show 2 * S.H - 1 - t = 2 * S.H - t - 1 by rw [Nat.sub_sub, Nat.sub_sub, Nat.add_comm 1 t]]
 
 theorem vIdx_lt {N : Nat} {v : V3} (hx : v.x < N) (hy : v.y < N) (hz : v.z < N) :
     vIdx N v < N * N * N := by
   unfold vIdx
   have h1 : v.x * N + v.y < N * N := by
-    have : v.x * N + v.y < (v.x + 1) * N := by rw [Nat.succ_mul]; omega
+    have : v.x * N + v.y < (v.x + 1) * N := by rw [Nat.succ_mul]; exact Nat.add_lt_add_left hy _
     exact Nat.lt_of_lt_of_le this (Nat.mul_le_mul_right _ hx)
   have h2 : (v.x * N + v.y) * N + v.z < (v.x * N + v.y + 1) * N := by
-    rw [Nat.succ_mul]; omega
+    rw [Nat.succ_mul]; exact Nat.add_lt_add_left hz _
   exact Nat.lt_of_lt_of_le h2 (Nat.mul_le_mul_right _ h1)
 
 /-- Every in-slab link of a box inside `[0,N)³` has a block index below the block count. -/
@@ -179,11 +180,13 @@ theorem slinkIdx_lt {N : Nat} {S : Slab} (hN : S.B.hi.x < N ∧ S.B.hi.y < N ∧
     ∀ {l : SLink}, SLIn S l → slinkIdx N (2 * S.H) l < N * N * N * (2 * S.H + 1) * 4
   | .sp l t, ⟨⟨hv, _⟩, ht⟩ => by
     have h := (vin_iff _ _).mp hv
-    exact enc_lt (vIdx_lt (by omega) (by omega) (by omega)) ht
+    exact enc_lt (vIdx_lt (Nat.lt_of_le_of_lt h.1.2 hN.1) (Nat.lt_of_le_of_lt h.2.1.2 hN.2.1)
+      (Nat.lt_of_le_of_lt h.2.2.2 hN.2.2)) ht
       (Nat.lt_succ_of_lt (Ax.toK_lt l.d))
   | .tm v t, ⟨hv, ht⟩ => by
     have h := (vin_iff _ _).mp hv
-    exact enc_lt (vIdx_lt (by omega) (by omega) (by omega)) (Nat.le_of_lt ht) (by decide)
+    exact enc_lt (vIdx_lt (Nat.lt_of_le_of_lt h.1.2 hN.1) (Nat.lt_of_le_of_lt h.2.1.2 hN.2.1)
+      (Nat.lt_of_le_of_lt h.2.2.2 hN.2.2)) (Nat.le_of_lt ht) (by decide)
 
 /-! ## The reflection on polynomials -/
 

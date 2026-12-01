@@ -1,0 +1,38 @@
+@YMGap.RG.BoxChain.boxScalar : {w : YMGap.Constructive.Q'} →
+  0 < w →
+    w < 1 →
+      (W : Nat) →
+        Nat →
+          Nat →
+            YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W →
+              YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W → YMGap.Constructive.Q'
+YMGap.RG.BoxChain.boxNum_eq : ∀ (w : YMGap.Constructive.Q') (K W s H₀ : Nat)
+  (e f : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W),
+  YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within H₀ e →
+    (YMGap.RG.BoxChain.boxNum w K W s H₀ e f).eqv
+      (YMGap.Continuum.BF4ExactSlabPolynomialInsertionLimit.numerator w
+        (YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks
+            (YMGap.RG.BoxChain.chainX W s H₀)).length
+        (YMGap.RG.BoxChain.chainX W s H₀) (YMGap.RG.BoxChain.chainFaces W s H₀)
+        (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.placedPolynomial (YMGap.RG.BoxChain.chainX W s H₀)
+          (YMGap.RG.BoxChain.chainA W s) ((YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.mirror H₀ e).mul f))
+        K)
+@YMGap.RG.BoxChain.boxScalar_eq : ∀ {w : YMGap.Constructive.Q'} (hw0 : 0 < w) (hw1 : w < 1) (W H₀ s : Nat)
+  (e f : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W),
+  YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within H₀ e →
+    YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within (2 * H₀)
+        ((YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.mirror H₀ e).mul f) →
+      (YMGap.RG.BoxChain.boxScalar hw0 hw1 W H₀ s e f).eqv
+        (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindowTimeLimit.originalWindowScalar hw0 hw1 (2 * H₀)
+          ((YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.mirror H₀ e).mul f) s s s)
+@YMGap.RG.BoxChain.boxScalar_nonneg : ∀ {w : YMGap.Constructive.Q'} (hw0 : 0 < w) (hw1 : w < 1) (W H₀ s : Nat)
+  (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression W),
+  YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within H₀ e → 0 ≤ YMGap.RG.BoxChain.boxScalar hw0 hw1 W H₀ s e e
+'YMGap.RG.BoxChain.boxZ_eq' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.boxZ_pos' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.boxScalar' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.boxNum_eq' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.boxScalar_eq_finite' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.boxScalar_eq' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxChain.boxScalar_nonneg' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.66s user=1.44s sys=0.22s cpu%=100 peakRSS=1380.7MiB

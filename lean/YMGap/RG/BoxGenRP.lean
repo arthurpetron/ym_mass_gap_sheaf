@@ -112,14 +112,19 @@ private theorem parity_zero (coordinates : Nat) (selected : Nat → Bool) (m : L
           exact ih (fun j hj => hx j (List.mem_cons_of_mem i hj))
   exact step _ (fun i hi => hm i (List.mem_range.mp hi))
 
+/-- Constructive `x < k * n → x / k < n` (core `Nat.div_lt_of_lt_mul` pulls in `Classical.choice`). -/
+private theorem div_lt_of_lt_mul_c {x k n : Nat} (h : x < k * n) : x / k < n :=
+  Nat.lt_of_not_le (fun hn => Nat.lt_irrefl x
+    (Nat.lt_of_lt_of_le h (Nat.le_trans (Nat.mul_le_mul_left k hn) (Nat.mul_div_le x k))))
+
 theorem fixed_reindex_exponent (G : Geo σ sel lo fx) {m : List Nat}
     (hm : ∀ b, b < n → ¬ fx b = true → BlockZero m b) {i : Nat} (hi : i < 4 * n) :
     exponentAt (reindexQuaternionExponents σ m) i = exponentAt m i := by
   rw [exponentAt_reindexQuaternionExponents σ m hi]
-  have hblock : i / 4 < n := by omega
+  have hblock : i / 4 < n := div_lt_of_lt_mul_c hi
   have hc : i % 4 < 4 := Nat.mod_lt _ (by decide)
   by_cases h : fx (i / 4) = true
-  · rw [G.fx_fix _ hblock h, show 4 * (i / 4) + i % 4 = i by omega]
+  · rw [G.fx_fix _ hblock h, Nat.div_add_mod i 4]
   · have hr : ¬ fx (σ.map (i / 4)) = true := by
       intro h'
       apply h
@@ -127,7 +132,7 @@ theorem fixed_reindex_exponent (G : Geo σ sel lo fx) {m : List Nat}
       have e := G.fx_fix _ hb' h'
       rw [σ.involutive _ hblock] at e
       rw [e]; exact h'
-    rw [hm _ (σ.map_lt _ hblock) hr _ hc, ← show 4 * (i / 4) + i % 4 = i by omega,
+    rw [hm _ (σ.map_lt _ hblock) hr _ hc, ← Nat.div_add_mod i 4,
       hm _ hblock h _ hc]
 
 theorem reindex_fixed (G : Geo σ sel lo fx) : ∀ p : RatPoly, LFx (n := n) fx p →
@@ -146,8 +151,8 @@ theorem sign_fixed (G : Geo σ sel lo fx) : ∀ p : RatPoly, LFx (n := n) fx p �
         intro i hi hs
         have hn : ¬ fx (i / 4) = true := fun h => by
           rw [G.fx_sel i hi h] at hs; exact Bool.noConfusion hs
-        have he := hp t List.mem_cons_self (i / 4) (by omega) hn (i % 4) (Nat.mod_lt _ (by decide))
-        rw [show 4 * (i / 4) + i % 4 = i by omega] at he
+        have he := hp t List.mem_cons_self (i / 4) (div_lt_of_lt_mul_c hi) hn (i % 4) (Nat.mod_lt _ (by decide))
+        rw [Nat.div_add_mod i 4] at he
         exact he
       change signSelectedTerm _ _ t :: signSelectedPolynomial _ _ p = t :: p
       rw [sign_fixed G p (fun s hs => hp s (List.mem_cons_of_mem t hs))]
@@ -375,7 +380,7 @@ theorem masked_local (f : Nat → Bool) (m : List Nat) (c : Q') :
   intro t ht b hb hn i hi
   have he := List.mem_singleton.mp ht
   subst t
-  rw [mask_exponent f m (by omega), show (4 * b + i) / 4 = b by omega, if_neg hn]
+  rw [mask_exponent f m (Nat.lt_of_lt_of_le (Nat.add_lt_add_left hi _) (by rw [← Nat.mul_succ]; exact Nat.mul_le_mul_left 4 hb)), show (4 * b + i) / 4 = b by rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt hi, Nat.zero_add], if_neg hn]
 
 structure OTerm (n : Nat) (lo fx : Nat → Bool) where
   term : RatTerm
@@ -392,11 +397,11 @@ theorem term_split (G : Geo σ sel lo fx) (t : OTerm n lo fx) :
     · intro i hi
       change exponentAt (monoMul (mask n lo t.term.1) (mask n fx t.term.1)) i = _
       rw [YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.exponentAt_monoMul, mask_exponent lo t.term.1 hi, mask_exponent fx t.term.1 hi]
-      have hb : i / 4 < n := by omega
+      have hb : i / 4 < n := div_lt_of_lt_mul_c hi
       cases hl : lo (i / 4)
       · cases hf : fx (i / 4)
         · have hz := t.zero (i / 4) hb hl hf (i % 4) (Nat.mod_lt _ (by decide))
-          rw [show 4 * (i / 4) + i % 4 = i by omega] at hz
+          rw [Nat.div_add_mod i 4] at hz
           show 0 + 0 = exponentAt t.term.1 i
           rw [hz]
         · show 0 + exponentAt t.term.1 i = exponentAt t.term.1 i

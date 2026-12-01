@@ -1,0 +1,52 @@
+YMGap.RG.PinnedHalfR1.GlueTree : Type
+'YMGap.RG.PinnedHalfR1.GlueTree' does not depend on any axioms
+YMGap.RG.PinnedHalfR1.PinnedLadderModel : Type
+'YMGap.RG.PinnedHalfR1.PinnedLadderModel' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.OPEN_BASE : YMGap.RG.PinnedHalfR1.PinnedLadderModel → YMGap.Constructive.Q' → Prop
+'YMGap.RG.PinnedHalfR1.OPEN_BASE' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.OPEN_IF : YMGap.RG.PinnedHalfR1.PinnedLadderModel → YMGap.Constructive.Q' → Prop
+'YMGap.RG.PinnedHalfR1.OPEN_IF' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.PinnedR1_OPEN : YMGap.Constructive.Q' → Prop
+'YMGap.RG.PinnedHalfR1.PinnedR1_OPEN' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.tree_pinned : ∀ (M : YMGap.RG.PinnedHalfR1.PinnedLadderModel) (a0 : YMGap.Constructive.Q'),
+  YMGap.RG.PinnedHalfR1.OPEN_BASE M a0 →
+    YMGap.RG.PinnedHalfR1.OPEN_IF M a0 → ∀ (t : YMGap.RG.PinnedHalfR1.GlueTree), M.Fac t true a0
+'YMGap.RG.PinnedHalfR1.tree_pinned' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.R1_ge2 : ∀ (M : YMGap.RG.PinnedHalfR1.PinnedLadderModel) (a0 : YMGap.Constructive.Q'),
+  YMGap.RG.PinnedHalfR1.OPEN_BASE M a0 →
+    YMGap.RG.PinnedHalfR1.OPEN_IF M a0 → ∀ (W : Nat), 2 ≤ W → YMGap.RG.WidthLadder.TS779 W a0
+'YMGap.RG.PinnedHalfR1.R1_ge2' depends on axioms: [propext, Quot.sound]
+@YMGap.RG.PinnedHalfR1.R1_ge2_of_OPEN : ∀ {a0 : YMGap.Constructive.Q'},
+  YMGap.RG.PinnedHalfR1.PinnedR1_OPEN a0 → ∀ (W : Nat), 2 ≤ W → YMGap.RG.WidthLadder.TS779 W a0
+'YMGap.RG.PinnedHalfR1.R1_ge2_of_OPEN' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.le_max'_left : ∀ (p q : YMGap.Constructive.Q'), p ≤ p.max' q
+'YMGap.RG.PinnedHalfR1.le_max'_left' depends on axioms: [propext]
+YMGap.RG.PinnedHalfR1.le_max'_right : ∀ (p q : YMGap.Constructive.Q'), q ≤ p.max' q
+'YMGap.RG.PinnedHalfR1.le_max'_right' depends on axioms: [propext]
+@YMGap.RG.PinnedHalfR1.R1_all : ∀ {a0 : YMGap.Constructive.Q'},
+  YMGap.RG.PinnedHalfR1.PinnedR1_OPEN a0 →
+    YMGap.RG.W1CertLadder.Width0VacuumNull_OPEN →
+      YMGap.RG.W1CertLadder.W1SpectralModel_OPEN →
+        ∀ (W : Nat), YMGap.RG.WidthLadder.TS779 W (YMGap.RG.W1Cert.etaR.max' a0)
+'YMGap.RG.PinnedHalfR1.R1_all' depends on axioms: [propext, Quot.sound]
+@YMGap.RG.PinnedHalfR1.hfine_eta_of_R1 : ∀ {a0 : YMGap.Constructive.Q'},
+  YMGap.RG.PinnedHalfR1.PinnedR1_OPEN a0 →
+    YMGap.RG.W1CertLadder.Width0VacuumNull_OPEN →
+      YMGap.RG.W1CertLadder.W1SpectralModel_OPEN →
+        YMGap.RG.RouteG.hfine_Tmin_779_eta_OPEN (YMGap.RG.W1Cert.etaR.max' a0)
+'YMGap.RG.PinnedHalfR1.hfine_eta_of_R1' depends on axioms: [propext, Quot.sound]
+@YMGap.RG.PinnedHalfR1.hfine_eta_of_R1_from2 : ∀ {a0 : YMGap.Constructive.Q'},
+  YMGap.RG.PinnedHalfR1.PinnedR1_OPEN a0 →
+    YMGap.RG.W1CertLadder.Width0VacuumNull_OPEN →
+      YMGap.RG.W1CertLadder.W1SpectralModel_OPEN →
+        YMGap.RG.RouteG.hfine_Tmin_779_eta_OPEN (YMGap.RG.W1Cert.etaR.max' a0)
+'YMGap.RG.PinnedHalfR1.hfine_eta_of_R1_from2' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.T5_of_R1 : YMGap.RG.PinnedHalfR1.PinnedR1_OPEN (YMGap.Constructive.Q'.mkPos 1 5 ⋯) →
+  YMGap.RG.W1CertLadder.Width0VacuumNull_OPEN →
+    YMGap.RG.W1CertLadder.W1SpectralModel_OPEN → YMGap.RG.Robust3ScheduleTmin.hfine_Tmin_779_OPEN
+'YMGap.RG.PinnedHalfR1.T5_of_R1' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfR1.etaV_of_R1 : YMGap.RG.PinnedHalfR1.PinnedR1_OPEN (YMGap.Constructive.Q'.mkPos 958 1000 ⋯) →
+  YMGap.RG.W1CertLadder.Width0VacuumNull_OPEN →
+    YMGap.RG.W1CertLadder.W1SpectralModel_OPEN → YMGap.RG.RouteG.hfine_Tmin_779_eta_OPEN YMGap.RG.RouteG.etaV
+'YMGap.RG.PinnedHalfR1.etaV_of_R1' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=3.93s user=3.69s sys=0.24s cpu%=100 peakRSS=1700.3MiB

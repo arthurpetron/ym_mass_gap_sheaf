@@ -1,0 +1,20 @@
+@YMGap.RG.BoxCube.boxCubeForm_eqv : ∀ {w : YMGap.Constructive.Q'} (hw0 : 0 < w) (hw1 : w < 1) {W : Nat}
+  (x y : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonIntrinsicForm.IntrinsicExpression W),
+  (YMGap.RG.BoxCube.boxCubeForm hw0 hw1 x y).Equiv
+    (YMGap.Continuum.BF4WilsonAllNomeReflectedForm.intrinsicForm hw0 hw1 x y)
+@YMGap.RG.BoxCube.boxCubeCore : {w : YMGap.Constructive.Q'} → 0 < w → w < 1 → Nat → YMGap.RG.BoxForm.FormCore
+YMGap.RG.BoxCube.cubeComparison : YMGap.RG.BoxForm.CubeComparison_OPEN YMGap.RG.BoxCube.boxCoreFamily
+  YMGap.RG.BoxCube.toBoxCube
+@YMGap.RG.BoxCube.BoxChainMixing_OPEN : {w : YMGap.Constructive.Q'} → 0 < w → w < 1 → Prop
+'YMGap.RG.BoxCube.qcauchyCongr' depends on axioms: [propext]
+'YMGap.RG.BoxCube.QMhat_congr' does not depend on any axioms
+'YMGap.RG.BoxCube.boxSeq_eq' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxCauchy' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxCubeForm_eqv' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxCubeForm_nonneg' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxCubeCore' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxCoreFamily' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.toBoxCube' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.cubeComparison' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.BoxChainMixing_OPEN' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=3.19s user=2.93s sys=0.26s cpu%=100 peakRSS=1717.4MiB

@@ -53,7 +53,7 @@ theorem pe_lin (a : Int) (c d : Nat → Int) (x : Int) :
   | N + 1 => by
     simp only [pe, pe_lin a c d x N]
     simp only [Int.sub_mul, Int.mul_add, Int.mul_assoc]
-    omega
+    simp only [Int.sub_eq_add_neg, Int.neg_add, Int.add_assoc, Int.add_comm, Int.add_left_comm]
 
 theorem pe_shift (c : Nat → Int) (x : Int) : ∀ N, pe (shiftc c) (N + 1) x = x * pe c N x
   | 0 => by simp [pe, shiftc]
@@ -70,15 +70,15 @@ theorem pe_ext (c : Nat → Int) (x : Int) (N : Nat) (hc : ∀ i, N ≤ i → c 
     rw [pe_ext c x N hc k, hc (N + k) (Nat.le_add_right N k), Int.zero_mul, Int.add_zero]
 
 theorem coef_deg_pair : ∀ n, (∀ i, n < i → coef n i = 0) ∧ (∀ i, n + 1 < i → coef (n + 1) i = 0)
-  | 0 => ⟨fun i hi => by simp [coef]; omega, fun i hi => by simp [coef]; omega⟩
+  | 0 => ⟨fun i hi => by simp [coef]; exact Nat.ne_of_gt hi, fun i hi => by simp [coef]; exact Nat.ne_of_gt hi⟩
   | n + 1 => by
     obtain ⟨h0, h1⟩ := coef_deg_pair n
     refine ⟨h1, fun i hi => ?_⟩
     cases i with
-    | zero => omega
+    | zero => exact absurd hi (Nat.not_lt_zero _)
     | succ j =>
       show 2 * coef (n + 1) j - coef n (j + 1) = 0
-      rw [h1 j (by omega), h0 (j + 1) (by omega)]; rfl
+      rw [h1 j (Nat.lt_of_succ_lt_succ hi), h0 (j + 1) (Nat.lt_succ_of_lt (Nat.lt_of_succ_lt (Nat.lt_of_succ_lt_succ hi)))]; rfl
 
 theorem coef_deg (n i : Nat) (h : n < i) : coef n i = 0 := (coef_deg_pair n).1 i h
 
@@ -92,7 +92,7 @@ theorem cheb_eval_pair (x : Int) : ∀ n,
     have e1 : x * pe (coef (n + 1)) (n + 2) x = pe (shiftc (coef (n + 1))) (n + 3) x :=
       (pe_shift _ x (n + 2)).symm
     have e2 : pe (coef n) (n + 1) x = pe (coef n) (n + 3) x :=
-      (pe_ext (coef n) x (n + 1) (fun i hi => coef_deg n i (by omega)) 2).symm
+      (pe_ext (coef n) x (n + 1) (fun i hi => coef_deg n i hi) 2).symm
     have e3 : pe (coef (n + 2)) (n + 3) x
         = pe (fun i => 2 * shiftc (coef (n + 1)) i - coef n i) (n + 3) x := by
       have : coef (n + 2) = fun i => 2 * shiftc (coef (n + 1)) i - coef n i :=
@@ -127,22 +127,26 @@ theorem negOne_pow_parity : ∀ n : Nat, (-1 : Int) ^ n = if n % 2 = 0 then 1 el
   | n + 1 => by
     rw [negOne_pow_succ, negOne_pow_parity n]
     by_cases h : n % 2 = 0
-    · have h' : ¬ (n + 1) % 2 = 0 := by omega
+    · have h' : ¬ (n + 1) % 2 = 0 := by rw [Nat.add_mod, h]; decide
       rw [if_pos h, if_neg h']
-    · have h' : (n + 1) % 2 = 0 := by omega
+    · have h' : (n + 1) % 2 = 0 := by rw [Nat.add_mod, Nat.mod_two_ne_zero.mp h]
       rw [if_neg h, if_pos h', Int.neg_neg]
 
 theorem coef_parity_pair : ∀ n, (∀ i, (i + n) % 2 = 1 → coef n i = 0) ∧
     (∀ i, (i + (n + 1)) % 2 = 1 → coef (n + 1) i = 0)
-  | 0 => ⟨fun i hi => by simp [coef]; omega, fun i hi => by simp [coef]; omega⟩
+  | 0 => ⟨fun i hi => by simp [coef]; intro h; subst h; exact absurd hi (by decide),
+    fun i hi => by simp [coef]; intro h; subst h; exact absurd hi (by decide)⟩
   | n + 1 => by
     obtain ⟨h0, h1⟩ := coef_parity_pair n
     refine ⟨h1, fun i hi => ?_⟩
     cases i with
-    | zero => show - coef n 0 = 0; rw [h0 0 (by omega)]; rfl
+    | zero => show - coef n 0 = 0; rw [h0 0 ((Nat.add_mod_right (0 + n) 2).symm.trans hi)]; rfl
     | succ j =>
       show 2 * coef (n + 1) j - coef n (j + 1) = 0
-      rw [h1 j (by omega), h0 (j + 1) (by omega)]; rfl
+      have e1 : j + 1 + (n + 1 + 1) = j + (n + 1) + 1 + 1 := by simp only [Nat.add_comm, Nat.add_left_comm]
+      have e2 : j + 1 + (n + 1 + 1) = j + 1 + n + 1 + 1 := by simp only [Nat.add_comm, Nat.add_left_comm]
+      rw [h1 j ((Nat.add_mod_right (j + (n + 1)) 2).symm.trans (e1 ▸ hi)),
+        h0 (j + 1) ((Nat.add_mod_right (j + 1 + n) 2).symm.trans (e2 ▸ hi))]; rfl
 
 def negx (c : Nat → Int) (i : Nat) : Int := (-1) ^ i * c i
 
@@ -153,8 +157,10 @@ theorem coef_reflect (s : Nat) : negx (coef s) = fun i => (-1) ^ s * coef s i :=
   · rw [(coef_parity_pair s).1 i h, Int.mul_zero, Int.mul_zero]
   · rw [negOne_pow_parity i, negOne_pow_parity s]
     by_cases hi : i % 2 = 0
-    · rw [if_pos hi, if_pos (by omega)]
-    · rw [if_neg hi, if_neg (by omega)]
+    · rw [if_pos hi, if_pos (by
+        have e : (i + s) % 2 = s % 2 := by rw [Nat.add_mod, hi, Nat.zero_add, Nat.mod_mod]
+        rw [e] at h; exact Nat.mod_two_ne_one.mp h)]
+    · rw [if_neg hi, if_neg (fun hs => h (by rw [Nat.add_mod, Nat.mod_two_ne_zero.mp hi, hs]))]
 
 theorem cheb_eval (s : Nat) (x : Int) : cheb s x = pe (coef s) (s + 1) x := (cheb_eval_pair x s).1
 

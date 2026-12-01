@@ -398,7 +398,7 @@ theorem completedInner_time_sum (m n : Nat) (x y : C.Completion) :
 
 theorem completedInner_time_balance (n : Nat) (x y : C.Completion) :
     C.completedInner (T.completedTime n x) y = C.completedInner x (T.completedTime n y) := by
-  simpa only [completedTime_zero, Nat.add_zero] using T.completedInner_time_sum n 0 x y
+  have h := T.completedInner_time_sum n 0 x y; simp only [completedTime_zero, Nat.add_zero] at h; exact h
 
 theorem representativeInner_time_contraction (n : Nat) (X : C.seminorm.Cauchy) :
     leEv (R ((T.nonexpansive n).mapCauchy X) ((T.nonexpansive n).mapCauchy X)) (R X X) := by

@@ -69,14 +69,14 @@ def wilsonCore (width : Nat) : FormCore where
 private theorem advanced_unit_right {width : Nat} (n : Nat) (x : IntrinsicExpression width) :
     Equiv (intrinsicForm hw0 hw1 x (advance n (unit width))) (intrinsicForm hw0 hw1 x (unit width)) := by
   let H := x.radius + n
-  have hx : x.radius ≤ H := by omega
+  have hx : x.radius ≤ H := Nat.le_add_right _ _
   have hun : (advance n (unit width)).radius ≤ H := by
     change 0 + n ≤ H
-    omega
+    exact Nat.add_le_add_right (Nat.zero_le _) n
   have hu : (unit width).radius ≤ H := Nat.zero_le _
   have hl := intrinsicForm_chart hw0 hw1 x (advance n (unit width)) H hx hun
   have hr := intrinsicForm_chart hw0 hw1 x (unit width) H hx hu
-  exact hl.trans (by simpa only [chart_advance_unit, chart_unit] using hr.symm)
+  exact hl.trans (by have h := hr.symm; simp only [chart_advance_unit, chart_unit] at h ⊢; exact h)
 
 private theorem advanced_unit_left {width : Nat} (n : Nat) (x : IntrinsicExpression width) :
     Equiv (intrinsicForm hw0 hw1 (advance n (unit width)) x) (intrinsicForm hw0 hw1 (unit width) x) :=

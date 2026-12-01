@@ -75,11 +75,17 @@ theorem reflBlock_dec (H b : Nat) :
     (reflT (2 * H) (decT (2 * H) b) (decK b)) (decK b) (reflT_le (decT_le _ b)) (decK_lt b)
   exact ⟨h2, h3⟩
 
+/-- Constructive half of `Nat.sub_lt_iff_lt_add` (the core iff pulls in `Classical.choice`). -/
+private theorem lt_add_of_sub_lt_c {a b c : Nat} (hb : b ≤ a) (h : a - b < c) : a < c + b := by
+  have h2 := Nat.add_lt_add_right h b
+  rw [Nat.sub_add_cancel hb] at h2
+  exact h2
+
 /-- **The box time reflection satisfies the generic site-RP geometry.** -/
 theorem boxGeo (R H : Nat) : Geo (timeReflBlocks R H) timeSel (boxLo H) (boxFx H) where
   disj := fun b _ h => by
     have h' := of_decide_eq_true h
-    exact decide_eq_false (fun ⟨_, h2⟩ => by omega)
+    exact decide_eq_false (fun ⟨_, h2⟩ => Nat.ne_of_lt h' h2)
   lo_refl := fun b _ h => by
     have h' : decT (2 * H) (reflBlock (2 * H) b) < H := of_decide_eq_true h
     rw [(reflBlock_dec H b).1] at h'
@@ -89,16 +95,20 @@ theorem boxGeo (R H : Nat) : Geo (timeReflBlocks R H) timeSel (boxLo H) (boxFx H
     · rw [if_pos hk] at h'
       have hge : H ≤ decT (2 * H) b := by
         by_cases hlt : decT (2 * H) b < 2 * H
-        · rw [if_pos hlt] at h'; omega
-        · rw [if_neg hlt] at h'; omega
-      exact ⟨decide_eq_false (by omega), decide_eq_false (fun ⟨h1, _⟩ => h1 hk)⟩
+        · rw [if_pos hlt] at h'
+          have h3 := Nat.succ_le_of_lt (lt_add_of_sub_lt_c (Nat.le_sub_one_of_lt hlt) h')
+          rw [Nat.succ_eq_add_one, Nat.sub_one_add_one (Nat.pos_iff_ne_zero.mp (Nat.lt_of_le_of_lt (Nat.zero_le _) hlt)), Nat.two_mul] at h3
+          rw [Nat.two_mul]; exact Nat.le_of_add_le_add_left h3
+        · rw [if_neg hlt] at h'; exact absurd (Nat.lt_of_lt_of_le h' (Nat.le_mul_of_pos_left H (by decide))) hlt
+      exact ⟨decide_eq_false (Nat.not_lt.mpr hge), decide_eq_false (fun ⟨h1, _⟩ => h1 hk)⟩
     · rw [if_neg hk] at h'
-      exact ⟨decide_eq_false (by omega), decide_eq_false (fun ⟨_, h2⟩ => by omega)⟩
+      exact ⟨decide_eq_false (fun hT => Nat.lt_asymm hT (Nat.lt_of_add_lt_add_left (n := H) (by rw [← Nat.two_mul]; exact lt_add_of_sub_lt_c ht h'))),
+        decide_eq_false (fun ⟨_, h2⟩ => Nat.lt_irrefl H (by rw [h2, Nat.two_mul, Nat.add_sub_cancel] at h'; exact h'))⟩
   fx_fix := fun b _ h => by
     obtain ⟨hk, ht⟩ := of_decide_eq_true h
     show enc (2 * H) (decR (2 * H) b) (reflT (2 * H) (decT (2 * H) b) (decK b)) (decK b) = b
     have e : reflT (2 * H) (decT (2 * H) b) (decK b) = decT (2 * H) b := by
-      unfold reflT; rw [if_neg hk, ht]; omega
+      unfold reflT; rw [if_neg hk, ht, Nat.two_mul, Nat.add_sub_cancel]
     rw [e]
     exact enc_dec _ b
   fx_sel := fun c _ h => by
@@ -131,11 +141,11 @@ theorem link_lower {N : Nat} {S : Slab} : ∀ {l : SLink}, SLIn S l → Lower S 
     obtain ⟨hT, hK⟩ := bi_sp_dec N S.H l ht
     by_cases h : t < S.H
     · exact Or.inl (decide_eq_true (by rw [hT]; exact h))
-    · exact Or.inr (decide_eq_true ⟨by rw [hK]; exact Ax.toK_ne3 l.d, by rw [hT]; omega⟩)
+    · exact Or.inr (decide_eq_true ⟨by rw [hK]; exact Ax.toK_ne3 l.d, by rw [hT]; exact Nat.le_antisymm hl' (Nat.le_of_not_lt h)⟩)
   | .tm v t, ⟨_, ht⟩, hl => by
     have hl' : t + 1 ≤ S.H := hl
     obtain ⟨hT, _⟩ := bi_tm_dec N S.H v (Nat.le_of_lt ht)
-    exact Or.inl (decide_eq_true (by rw [hT]; omega))
+    exact Or.inl (decide_eq_true (by rw [hT]; exact hl'))
 
 /-- Face links live on `boxFx` blocks. -/
 theorem link_face {N : Nat} {S : Slab} : ∀ {l : SLink}, SLIn S l → Face S l →
@@ -157,7 +167,7 @@ structure QLoc (n : Nat) (P : Nat → Prop) (q : PolyQuaternion) : Prop where
 theorem QLoc.coord {n : Nat} {P : Nat → Prop} {b : Nat} (hb : P b) :
     QLoc n P (PolyQuaternion.coordinateVariable b) := by
   have h : ∀ j, j < 4 → P ((4 * b + j) / 4) := fun j hj => by
-    rw [show (4 * b + j) / 4 = b by omega]; exact hb
+    rw [show (4 * b + j) / 4 = b by rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt hj, Nat.zero_add]]; exact hb
   exact ⟨BlockLocal.coordinate _ (h 0 (by decide)), BlockLocal.coordinate _ (h 1 (by decide)),
     BlockLocal.coordinate _ (h 2 (by decide)), BlockLocal.coordinate _ (h 3 (by decide))⟩
 
@@ -216,15 +226,15 @@ theorem map_congr_range' {f g : Nat → Q'} : ∀ (a m : Nat),
   | _, 0, _ => rfl
   | a, m + 1, h => by
     show f a :: (List.range' (a + 1) m).map f = g a :: (List.range' (a + 1) m).map g
-    rw [h a (Nat.le_refl a) (by omega),
-      map_congr_range' (a + 1) m (fun s h1 h2 => h s (by omega) (by omega))]
+    rw [h a (Nat.le_refl a) (Nat.lt_add_of_pos_right (Nat.succ_pos m)),
+      map_congr_range' (a + 1) m (fun s h1 h2 => h s (Nat.le_of_succ_le h1) (Nat.lt_of_lt_of_le h2 (Nat.le_of_eq (by rw [Nat.add_assoc, Nat.add_comm 1 m]))))]
 
 /-- The box character sum with heat coefficients is the repo heat prefix. -/
 theorem charSum_heat (w : Q') (K : Nat) (x : RatPoly) :
     charSum 0 (heatCs w K) x = heatPrefix w K x := by
   unfold heatPrefix heatCs
   rw [List.range_eq_range', fps_charSum]
-  rw [map_congr_range' 0 (K + 1) (fun s _ h => coeffAt_heatKernelPacket (by omega))]
+  rw [map_congr_range' 0 (K + 1) (fun s _ h => coeffAt_heatKernelPacket (by rw [Nat.zero_add] at h; exact h))]
 
 theorem oriented_supported {n b : Nat} (hb : b < n) (r : Bool) :
     Supported n (orientedCoordinateQuaternion b r) := by
@@ -423,11 +433,12 @@ theorem reflP_upper {S : Slab} : ∀ {p : SPlaq}, SPIn S p → PUpper S p → PL
   | .sp _ t, ⟨_, ht⟩, hu => by
     have hu' : S.H ≤ t := hu
     show 2 * S.H - t ≤ S.H
-    omega
+    exact Nat.sub_le_of_le_add (by rw [Nat.two_mul]; exact Nat.add_le_add_left hu' _)
   | .tm _ _ t, ⟨_, ht⟩, hu => by
     have hu' : S.H ≤ t := hu
     show 2 * S.H - t - 1 + 1 ≤ S.H
-    omega
+    rw [Nat.sub_one_add_one (Nat.pos_iff_ne_zero.mp (Nat.sub_pos_of_lt ht))]
+    exact Nat.sub_le_of_le_add (by rw [Nat.two_mul]; exact Nat.add_le_add_left hu' _)
 
 theorem reflP_nonface {S : Slab} {p : SPlaq} (hp : SPIn S p) (hf : ¬ PFaceS S p) :
     ¬ PFaceS S (reflP S p) := fun h => by

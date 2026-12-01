@@ -79,24 +79,26 @@ theorem pow4_base : 4 * 779 ^ 27 ≤ 1000 ^ 27 := Nat.le_of_ble_eq_true rfl
 theorem pow4 : ∀ m, 4 * 779 ^ (m + 27) ≤ 1000 ^ (m + 27)
   | 0 => by rw [Nat.zero_add]; exact pow4_base
   | m + 1 => by
-    rw [show m + 1 + 27 = (m + 27) + 1 by omega, Nat.pow_succ 779 (m + 27),
+    rw [Nat.add_right_comm m 1 27, Nat.pow_succ 779 (m + 27),
       Nat.pow_succ 1000 (m + 27)]
     exact step4 _ _ (pow4 m)
 
 /-- `(t+2)² ≤ 2(t+1)²` for `t ≥ 2`. -/
 theorem sq_ratio (t : Nat) (ht : 2 ≤ t) : (t + 2) * (t + 2) ≤ 2 * ((t + 1) * (t + 1)) := by
-  have h3 : 3 * (t + 1) ≤ (t + 1) * (t + 1) := Nat.mul_le_mul_right (t + 1) (by omega)
+  have h3 : 3 * (t + 1) ≤ (t + 1) * (t + 1) := Nat.mul_le_mul_right (t + 1) (Nat.succ_le_succ ht)
   have e1 : (t + 2) * (t + 2) = (t + 1) * (t + 1) + 2 * (t + 1) + 1 := by
-    rw [show t + 2 = (t + 1) + 1 by omega, Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
-    omega
-  rw [e1]; omega
+    rw [show t + 2 = (t + 1) + 1 from rfl, Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
+    simp only [Nat.two_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+  rw [e1]
+  have e3 : 3 * (t + 1) = 2 * (t + 1) + (t + 1) := Nat.succ_mul 2 (t + 1)
+  rw [e3] at h3
+  rw [Nat.add_assoc, Nat.two_mul ((t + 1) * (t + 1))]
+  exact Nat.add_le_add_left (Nat.le_trans (Nat.add_le_add_left (Nat.succ_le_succ (Nat.zero_le t)) _) h3) _
 
 theorem expo (t : Nat) : (t + 1) * (t + 1 + 2) = t * (t + 2) + (2 * t + 3) := by
-  have h1 : (t + 1) * (t + 1 + 2) = t * t + 4 * t + 3 := by
-    simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]; omega
-  have h2 : t * (t + 2) = t * t + 2 * t := by
-    simp only [Nat.mul_add]; omega
-  rw [h1, h2]; omega
+  rw [Nat.add_mul, Nat.one_mul, Nat.add_right_comm t 1 2, Nat.mul_add t (t + 2) 1, Nat.mul_one, Nat.two_mul]
+  show t * (t + 2) + t + (t + 2 + 1) = t * (t + 2) + (t + t + (2 + 1))
+  simp only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
 
 theorem ratio_abs (r s P Q A B : Nat) (hs : r ≤ 2 * s) (h4 : 4 * A ≤ B) :
     2 * (r * (P * A)) * (1 * Q) ≤ s * P * (1 * (1 * (Q * B))) := by
@@ -123,8 +125,8 @@ theorem ratio_nat (j : Nat) :
         (1 * (1 * 1000 ^ ((j + 13) * (j + 13 + 2)))) := by
   have ek : (j + 13) * (j + 13 + 2) = (j + 12) * (j + 12 + 2) + (2 * (j + 12) + 3) := expo (j + 12)
   have h4 := pow4 (2 * j)
-  rw [show 2 * j + 27 = 2 * (j + 12) + 3 by omega] at h4
-  have hs : (j + 13 + 1) * (j + 13 + 1) ≤ 2 * ((j + 12 + 1) * (j + 12 + 1)) := sq_ratio (j + 12) (by omega)
+  rw [show 2 * j + 27 = 2 * (j + 12) + 3 from rfl] at h4
+  have hs : (j + 13 + 1) * (j + 13 + 1) ≤ 2 * ((j + 12 + 1) * (j + 12 + 1)) := sq_ratio (j + 12) (Nat.le_trans (by decide : 2 ≤ 12) (Nat.le_add_left 12 j))
   rw [ek, Nat.pow_add 779 ((j + 12) * (j + 12 + 2)) (2 * (j + 12) + 3),
     Nat.pow_add 1000 ((j + 12) * (j + 12 + 2)) (2 * (j + 12) + 3)]
   exact ratio_abs _ _ _ _ _ _ hs h4
@@ -162,7 +164,7 @@ theorem le_sub {a b : Q'} (h : (0 : Q') ≤ b + -a) : a ≤ b := by
   rw [Int.neg_mul] at h'
   generalize b.num * (a.den : Int) = X at h'
   generalize a.num * (b.den : Int) = Y at h' ⊢
-  omega
+  exact Int.le_of_sub_nonneg (by rw [Int.sub_eq_add_neg]; exact h')
 
 theorem nn_of_eqv {a b : Q'} (h : a ≈ b) (ha : (0 : Q') ≤ a) : (0 : Q') ≤ b :=
   Q'.le_trans' _ _ _ ha (Q'.le_of_eqv h)
@@ -173,14 +175,14 @@ theorem le_of_eqv_nn {a b E : Q'} (h : (b + -a) ≈ E) (hE : (0 : Q') ≤ E) : a
 theorem le_of_two {a b E : Q'} (h : (Q'.ofInt 2 * (b + -a)) ≈ E) (hE : (0 : Q') ≤ E) : a ≤ b := by
   have h2 : (0 : Q') ≤ Q'.ofInt 2 * (b + -a) := nn_of_eqv (Q'.eqv_symm h) hE
   have hn : (0 : Int) ≤ 2 * (b + -a).num := (Q'.zero_le_iff_num_nonneg _).mp h2
-  exact le_sub ((Q'.zero_le_iff_num_nonneg _).mpr (by omega))
+  exact le_sub ((Q'.zero_le_iff_num_nonneg _).mpr (Int.le_of_mul_le_mul_left (a := 2) (by rw [Int.mul_zero]; exact hn) (by decide)))
 
 theorem sq_nn (y : Q') : (0 : Q') ≤ y * y :=
   (Q'.zero_le_iff_num_nonneg _).mpr (by
     show (0 : Int) ≤ y.num * y.num
     by_cases h : (0 : Int) ≤ y.num
     · exact Int.mul_nonneg h h
-    · exact Int.mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega))
+    · exact Int.mul_nonneg_of_nonpos_of_nonpos (Int.le_of_lt (Int.lt_of_not_ge h)) (Int.le_of_lt (Int.lt_of_not_ge h)))
 
 theorem ofNat_nn (k : Nat) : (0 : Q') ≤ Q'.ofNat k :=
   (Q'.zero_le_iff_num_nonneg _).mpr (Int.natCast_nonneg k)
@@ -307,7 +309,7 @@ private theorem coeff_ok : ∀ t, t ≤ 6 → (mD * Q'.ofInt (sc t)) ≈ coeffW 
   | 4, _ => by decide
   | 5, _ => by decide
   | 6, _ => by decide
-  | _ + 7, h => absurd h (by omega)
+  | _ + 7, h => absurd h (Nat.not_le.mpr (Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 7 _)))
 
 private theorem fpart_eqv (x : Q') : ∀ n, n ≤ 6 →
     (mD * eval (fun _ => x) (Fpart n)) ≈ chSum (coeffW W1Cert.wQ) x n
@@ -326,7 +328,7 @@ private theorem fpart_eqv (x : Q') : ∀ n, n ≤ 6 →
       (.mul (.var 0) (.add (.var 1) (.mul (.var 2) (.var 3))))
       (.add (.mul (.var 0) (.var 1)) (.mul (.mul (.var 0) (.var 2)) (.var 3))) (by decide)
       (fun | 0 => mD | 1 => eval (fun _ => x) (Fpart n) | 2 => Q'.ofInt (sc (n + 1)) | _ => chebQ (n + 1) x))
-      (Q'.add_eqv_congr' (fpart_eqv x n (by omega))
+      (Q'.add_eqv_congr' (fpart_eqv x n (Nat.le_of_succ_le h))
         (Q'.mul_eqv_congr_right _ _ _ (coeff_ok (n + 1) h)))
 
 /-- The Bernstein-certified truncation is the partial sum `f_6`. -/
@@ -383,10 +385,10 @@ theorem tail_le_epsT0 (n : Nat) : tailSum n ≤ W1Cert.epsT0 := by
   refine Q'.le_trans' _ _ (W1Cert.epsT0) ?_ W1Cert.epsT0_ge_tail
   by_cases hn : n ≤ 5
   · have h := tail_mono n (5 - n)
-    rw [show n + (5 - n) = 0 + 5 by omega] at h
+    rw [show n + (5 - n) = 0 + 5 from (Nat.add_sub_of_le hn).trans (Nat.zero_add 5).symm] at h
     exact Q'.le_trans' _ _ _ h (Q'.le_trans' _ _ _
       (Q'.add_le_self_of_nonneg _ _ (Q'.mul_nonneg _ _ (ofNat_nn 2) (term_nn _))) (tail_inv 0))
-  · rw [show n = (n - 5) + 5 by omega]
+  · rw [show n = (n - 5) + 5 from (Nat.sub_add_cancel (Nat.le_of_lt (Nat.lt_of_not_le hn))).symm]
     exact Q'.le_trans' _ _ _
       (Q'.add_le_self_of_nonneg _ _ (Q'.mul_nonneg _ _ (ofNat_nn 2) (term_nn _))) (tail_inv (n - 5))
 
@@ -416,7 +418,7 @@ theorem partial_ge {x : Q'} (hx1 : Q'.ofInt (-1) ≤ x) (hx2 : x ≤ Q'.ofInt 1)
 /-- **`CharTailLower_OPEN` holds for every heat-kernel partial sum `f_K`, `K ≥ 6`.** -/
 theorem charTailLower_fK (K : Nat) (hK : 6 ≤ K) : CharTailLower_OPEN (fK K) := by
   intro x h1 h2
-  obtain ⟨n, rfl⟩ : ∃ n, K = n + 6 := ⟨K - 6, by omega⟩
+  obtain ⟨n, rfl⟩ : ∃ n, K = n + 6 := ⟨K - 6, (Nat.sub_add_cancel hK).symm⟩
   exact Q'.le_trans' _ _ _ (Q'.le_of_eqv (fT_eqv x))
     (Q'.le_trans' _ _ _ (partial_ge h1 h2 n) (Q'.add_le_add_left _ _ _ (tail_le_epsT0 n)))
 

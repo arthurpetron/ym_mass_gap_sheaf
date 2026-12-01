@@ -115,7 +115,7 @@ theorem sup_var {n c : Nat} (hc : c < 4 * n) : SupportedQuaternionBlocks n (poly
   show (YMGap.Continuum.RingNormaliser.varMono c).length ≤ 4 * n
   unfold YMGap.Continuum.RingNormaliser.varMono
   rw [List.length_append, List.length_replicate, List.length_singleton]
-  omega
+  exact hc
 
 structure QSup (n : Nat) (q : PolyQuaternion) : Prop where
   s : SupportedQuaternionBlocks n q.scalar
@@ -123,8 +123,12 @@ structure QSup (n : Nat) (q : PolyQuaternion) : Prop where
   j : SupportedQuaternionBlocks n q.jPart
   k : SupportedQuaternionBlocks n q.kPart
 
+private theorem four_mul_add_lt {b n j : Nat} (hb : b < n) (hj : j < 4) : 4 * b + j < 4 * n :=
+  Nat.lt_of_lt_of_le (Nat.add_lt_add_left hj _) (by rw [← Nat.mul_succ]; exact Nat.mul_le_mul_left 4 hb)
+
 theorem QSup.coord {n b : Nat} (hb : b < n) : QSup n (PolyQuaternion.coordinateVariable b) :=
-  ⟨sup_var (by omega), sup_var (by omega), sup_var (by omega), sup_var (by omega)⟩
+  ⟨sup_var (four_mul_add_lt (j := 0) hb (by decide)), sup_var (four_mul_add_lt hb (by decide)),
+    sup_var (four_mul_add_lt hb (by decide)), sup_var (four_mul_add_lt hb (by decide))⟩
 
 theorem QSup.conj {n : Nat} {q : PolyQuaternion} (h : QSup n q) : QSup n (PolyQuaternion.conj q) :=
   ⟨h.s, sup_neg h.i, sup_neg h.j, sup_neg h.k⟩
@@ -267,8 +271,9 @@ def tempB (b : Nat) : Bool := decide (b % 4 = 3)
 theorem timeSel_shift (R H b j : Nat) (hj : j < 4) :
     timeSel (4 * (timeReflBlocks R H).map b + j) = decide (b % 4 = 3 ∧ j ≠ 0) := by
   unfold timeSel
-  rw [show (4 * (timeReflBlocks R H).map b + j) / 4 = (timeReflBlocks R H).map b by omega,
-    show (4 * (timeReflBlocks R H).map b + j) % 4 = j by omega]
+  rw [show (4 * (timeReflBlocks R H).map b + j) / 4 = (timeReflBlocks R H).map b by
+      rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt hj, Nat.zero_add],
+    show (4 * (timeReflBlocks R H).map b + j) % 4 = j by rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hj]]
   show decide (reflBlock (2 * H) b % 4 = 3 ∧ j ≠ 0) = _
   rw [reflBlock_mod4]
 
@@ -281,7 +286,7 @@ theorem Theta_var (R H b j : Nat) (hb : b < R * (2 * H + 1) * 4) (hj : j < 4) :
       (timeReflBlocks R H) b hb j hj)
   have hlt : 4 * (timeReflBlocks R H).map b + j < 4 * (R * (2 * H + 1) * 4) := by
     have := (timeReflBlocks R H).map_lt b hb
-    omega
+    exact four_mul_add_lt this hj
   rw [YMGap.Continuum.SU2QuaternionCoordinateConjugation.signSelectedPolynomial_var _ _ _ hlt,
     timeSel_shift R H b j hj] at h
   exact h
@@ -471,11 +476,11 @@ theorem plaq_reflect (cs : List Q') {p : SPlaq} (hp : SPIn S p) :
     show RatPolyCoeffEqv _ (charSum 0 cs (word (bi N S.H (.sp ⟨v, d⟩ (2 * S.H - t - 1)))
       (bi N S.H (.tm (v.bump d) (2 * S.H - t - 1))) (bi N S.H (.sp ⟨v, d⟩ (2 * S.H - t - 1 + 1)))
       (bi N S.H (.tm v (2 * S.H - t - 1))) false false true true).scalar)
-    rw [show 2 * S.H - t - 1 + 1 = 2 * S.H - t by omega]
+    rw [show 2 * S.H - t - 1 + 1 = 2 * S.H - t from Nat.sub_one_add_one (Nat.pos_iff_ne_zero.mp (Nat.sub_pos_of_lt ht))]
     show RatPolyCoeffEqv (charSum 0 cs (word (bi N S.H (.sp ⟨v, d⟩ (2 * S.H - (t + 1))))
       (bi N S.H (.tm (v.bump d) (2 * S.H - t - 1))) (bi N S.H (.sp ⟨v, d⟩ (2 * S.H - t)))
       (bi N S.H (.tm v (2 * S.H - t - 1))) false false true true).scalar) _
-    rw [show 2 * S.H - (t + 1) = 2 * S.H - t - 1 by omega]
+    rw [show 2 * S.H - (t + 1) = 2 * S.H - t - 1 from (Nat.sub_sub _ _ _).symm]
     exact RatPolyCoeffEqv.refl _
 
 end Slab

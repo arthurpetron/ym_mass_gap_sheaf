@@ -62,7 +62,7 @@ theorem decode_linkIdx (N : Nat) (l : Link) (hy : l.v.y < N) (hz : l.v.z < N) :
     decode N (linkIdx N l) = l := by
   obtain ⟨⟨x, y, z⟩, d⟩ := l
   simp only at hy hz
-  have hN : 0 < N := by omega
+  have hN : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le _) hy
   have hd : d.toNat < 3 := by cases d <;> decide
   have e1 : (d.toNat + 3 * (z + N * (y + N * x))) % 3 = d.toNat := by
     rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hd]
@@ -121,7 +121,7 @@ theorem pinFrom_exp (ζ : Nat → Option Q') :
   | e :: es, k, j + 1 => by
     unfold pinFrom
     have ih := pinFrom_exp ζ es (k + 1) j
-    have hk : k + (j + 1) = k + 1 + j := by omega
+    have hk : k + (j + 1) = k + 1 + j := (Nat.add_assoc k j 1).symm.trans (Nat.add_right_comm k j 1)
     rw [hk]
     cases ζ k <;> exact ih
 

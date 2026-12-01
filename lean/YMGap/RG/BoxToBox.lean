@@ -77,18 +77,18 @@ theorem mem4 {α : Type} {x a b c d : α} (h : x ∈ [a, b, c, d]) :
 
 theorem sp_in0 {X H a b c d : Nat} (ha : a ≤ X) (hb : b ≤ X + 1) (hc : c ≤ X + 1)
     (hd : d ≤ 2 * H) : SLIn (cubeSlab X H) (.sp ⟨⟨a, b, c⟩, .a0⟩ d) :=
-  ⟨⟨(vin_iff _ _).mpr ⟨⟨Nat.zero_le _, show a ≤ X + 1 by omega⟩, ⟨Nat.zero_le _, hb⟩,
-    ⟨Nat.zero_le _, hc⟩⟩, show a < X + 1 by omega⟩, hd⟩
+  ⟨⟨(vin_iff _ _).mpr ⟨⟨Nat.zero_le _, Nat.le_succ_of_le ha⟩, ⟨Nat.zero_le _, hb⟩,
+    ⟨Nat.zero_le _, hc⟩⟩, Nat.lt_succ_of_le ha⟩, hd⟩
 
 theorem sp_in1 {X H a b c d : Nat} (ha : a ≤ X + 1) (hb : b ≤ X) (hc : c ≤ X + 1)
     (hd : d ≤ 2 * H) : SLIn (cubeSlab X H) (.sp ⟨⟨a, b, c⟩, .a1⟩ d) :=
-  ⟨⟨(vin_iff _ _).mpr ⟨⟨Nat.zero_le _, ha⟩, ⟨Nat.zero_le _, show b ≤ X + 1 by omega⟩,
-    ⟨Nat.zero_le _, hc⟩⟩, show b < X + 1 by omega⟩, hd⟩
+  ⟨⟨(vin_iff _ _).mpr ⟨⟨Nat.zero_le _, ha⟩, ⟨Nat.zero_le _, Nat.le_succ_of_le hb⟩,
+    ⟨Nat.zero_le _, hc⟩⟩, Nat.lt_succ_of_le hb⟩, hd⟩
 
 theorem sp_in2 {X H a b c d : Nat} (ha : a ≤ X + 1) (hb : b ≤ X + 1) (hc : c ≤ X)
     (hd : d ≤ 2 * H) : SLIn (cubeSlab X H) (.sp ⟨⟨a, b, c⟩, .a2⟩ d) :=
   ⟨⟨(vin_iff _ _).mpr ⟨⟨Nat.zero_le _, ha⟩, ⟨Nat.zero_le _, hb⟩,
-    ⟨Nat.zero_le _, show c ≤ X + 1 by omega⟩⟩, show c < X + 1 by omega⟩, hd⟩
+    ⟨Nat.zero_le _, Nat.le_succ_of_le hc⟩⟩, Nat.lt_succ_of_le hc⟩, hd⟩
 
 theorem tm_in {X H a b c d : Nat} (ha : a ≤ X + 1) (hb : b ≤ X + 1) (hc : c ≤ X + 1)
     (hd : d < 2 * H) : SLIn (cubeSlab X H) (.tm ⟨a, b, c⟩ d) :=
@@ -110,10 +110,14 @@ theorem conv_in {X H : Nat} (hX : X = 2 * H) {l : Z4Link}
     rcases mem4 he with rfl | rfl | rfl | rfl <;>
     dsimp only [dirsOf, addE, conv] <;>
     first
-    | (refine sp_in0 ?_ ?_ ?_ ?_ <;> omega)
-    | (refine sp_in1 ?_ ?_ ?_ ?_ <;> omega)
-    | (refine sp_in2 ?_ ?_ ?_ ?_ <;> omega)
-    | (refine tm_in ?_ ?_ ?_ ?_ <;> omega)
+    | (refine sp_in0 ?_ ?_ ?_ ?_ <;>
+        (first | exact ha' | exact hb' | exact hc' | exact Nat.le_of_lt_succ ha' | exact Nat.le_of_lt_succ hb' | exact Nat.le_of_lt_succ hc' | exact Nat.le_of_lt ha' | exact Nat.le_of_lt hb' | exact Nat.le_of_lt hc' | (rw [← hX]; exact hadm) | (rw [← hX]; exact Nat.le_of_lt hadm)))
+    | (refine sp_in1 ?_ ?_ ?_ ?_ <;>
+        (first | exact ha' | exact hb' | exact hc' | exact Nat.le_of_lt_succ ha' | exact Nat.le_of_lt_succ hb' | exact Nat.le_of_lt_succ hc' | exact Nat.le_of_lt ha' | exact Nat.le_of_lt hb' | exact Nat.le_of_lt hc' | (rw [← hX]; exact hadm) | (rw [← hX]; exact Nat.le_of_lt hadm)))
+    | (refine sp_in2 ?_ ?_ ?_ ?_ <;>
+        (first | exact ha' | exact hb' | exact hc' | exact Nat.le_of_lt_succ ha' | exact Nat.le_of_lt_succ hb' | exact Nat.le_of_lt_succ hc' | exact Nat.le_of_lt ha' | exact Nat.le_of_lt hb' | exact Nat.le_of_lt hc' | (rw [← hX]; exact hadm) | (rw [← hX]; exact Nat.le_of_lt hadm)))
+    | (refine tm_in ?_ ?_ ?_ ?_ <;>
+        (first | exact ha' | exact hb' | exact hc' | exact Nat.le_of_lt_succ ha' | exact Nat.le_of_lt_succ hb' | exact Nat.le_of_lt_succ hc' | exact Nat.le_of_lt ha' | exact Nat.le_of_lt hb' | exact Nat.le_of_lt hc' | (rw [← hX]; exact hadm) | (rw [← hX]; exact Nat.le_of_lt hadm)))
 
 /-- Decoder for box-slab link indices. -/
 def slinkDec (N T b : Nat) : SLink :=
@@ -124,7 +128,7 @@ def slinkDec (N T b : Nat) : SLink :=
   | _ => .tm ⟨decR T b / N / N, decR T b / N % N, decR T b % N⟩ (decT T b)
 
 theorem divmod {q z N : Nat} (hz : z < N) : (q * N + z) / N = q ∧ (q * N + z) % N = z := by
-  have hN : 0 < N := by omega
+  have hN : 0 < N := Nat.lt_of_le_of_lt (Nat.zero_le _) hz
   rw [Nat.mul_comm q N]
   exact ⟨by rw [Nat.mul_add_div hN, Nat.div_eq_of_lt hz, Nat.add_zero],
     by rw [Nat.mul_add_mod, Nat.mod_eq_of_lt hz]⟩
@@ -145,7 +149,7 @@ theorem slinkDec_idx {X H : Nat} : ∀ {l : SLink}, SLIn (cubeSlab X H) l →
     have hz' : v.z ≤ X + 1 := hz
     have hk : Ax.toK ax < 4 := by cases ax <;> decide
     obtain ⟨h1, h2, h3⟩ := dec_enc (2 * H) (vIdx (X + 2) v) t (Ax.toK ax) ht hk
-    obtain ⟨g1, g2, g3⟩ := vdec (N := X + 2) (v := v) (by omega) (by omega)
+    obtain ⟨g1, g2, g3⟩ := vdec (N := X + 2) (v := v) (Nat.lt_succ_of_le hy') (Nat.lt_succ_of_le hz')
     show slinkDec (X + 2) (2 * H) (enc (2 * H) (vIdx (X + 2) v) t (Ax.toK ax)) = _
     unfold slinkDec
     rw [h1, h2, h3, g1, g2, g3]
@@ -155,7 +159,7 @@ theorem slinkDec_idx {X H : Nat} : ∀ {l : SLink}, SLIn (cubeSlab X H) l →
     have hy' : v.y ≤ X + 1 := hy
     have hz' : v.z ≤ X + 1 := hz
     obtain ⟨h1, h2, h3⟩ := dec_enc (2 * H) (vIdx (X + 2) v) t 3 (Nat.le_of_lt ht) (by decide)
-    obtain ⟨g1, g2, g3⟩ := vdec (N := X + 2) (v := v) (by omega) (by omega)
+    obtain ⟨g1, g2, g3⟩ := vdec (N := X + 2) (v := v) (Nat.lt_succ_of_le hy') (Nat.lt_succ_of_le hz')
     show slinkDec (X + 2) (2 * H) (enc (2 * H) (vIdx (X + 2) v) t 3) = _
     unfold slinkDec
     rw [h1, h2, h3, g1, g2, g3]
@@ -272,9 +276,12 @@ theorem emb_sel {X H : Nat} (hX : X = 2 * H) (i : Nat)
     timeSel (4 * (emb X H hX).block i + k) = correctedSlabTimeVectorCoordinate X (4 * i + k) := by
   rw [emb_block hi]
   unfold timeSel correctedSlabTimeVectorCoordinate
-  rw [show (4 * pi X H (correctedSlabLinkAt X i) + k) / 4 = pi X H (correctedSlabLinkAt X i) by omega,
-    show (4 * pi X H (correctedSlabLinkAt X i) + k) % 4 = k by omega,
-    show (4 * i + k) / 4 = i by omega, show (4 * i + k) % 4 = k by omega]
+  rw [show (4 * pi X H (correctedSlabLinkAt X i) + k) / 4 = pi X H (correctedSlabLinkAt X i) by
+      rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt hk, Nat.zero_add],
+    show (4 * pi X H (correctedSlabLinkAt X i) + k) % 4 = k by rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hk],
+    show (4 * i + k) / 4 = i by
+      rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt hk, Nat.zero_add],
+    show (4 * i + k) % 4 = k by rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hk]]
   apply decide_eq_decide.mpr
   exact ⟨fun h => ⟨(kind3 (X + 2) (2 * H) _).mp h.1, h.2⟩,
     fun h => ⟨(kind3 (X + 2) (2 * H) _).mpr h.1, h.2⟩⟩

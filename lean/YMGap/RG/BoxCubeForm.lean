@@ -101,7 +101,7 @@ theorem joint_within (x y : IntrinsicExpression W) :
     Within (2 * max x.radius y.radius)
       (WindowExpression.mul (mirror (max x.radius y.radius) (chart (max x.radius y.radius) x))
         (chart (max x.radius y.radius) y)) :=
-  ⟨mirror_within _ _, within_mono (by omega) _ (chart_within _ y (Nat.le_max_right _ _))⟩
+  ⟨mirror_within _ _, within_mono (Nat.le_mul_of_pos_left _ (by decide)) _ (chart_within _ y (Nat.le_max_right _ _))⟩
 
 /-- The box Gibbs scalars of the charts of `x, y` (padding = cutoff index `s`). -/
 def boxSeq (x y : IntrinsicExpression W) : Nat → Q' := fun s =>

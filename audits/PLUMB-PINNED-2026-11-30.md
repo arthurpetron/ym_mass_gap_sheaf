@@ -410,3 +410,17 @@ Axioms: every printed declaration ⊆ `[propext, Quot.sound]` (`qcauchyCongr`: `
   coefficients. Trusted Prop kept: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
 - **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆
   `[propext, Quot.sound]` (`czero_le_ofQ'_pos`: `[propext]`).
+
+## Slice j — de-tactic sweep (2026-12-01)
+
+- All `omega` (211 tokens) and `simpa` (3) removed from the 28 branch-new RG modules; replaced by explicit core terms
+  (`Nat.lt_of_lt_of_le`, `Nat.add_le_add`, `Nat.succ_le_succ`, div/mod lemmas, `decide` on closed goals, `simp only`
+  with explicit AC lemma lists). **No statement changes**; only new `private` helpers were added
+  (BoxGeometry coordinate helpers, BoxEmbedTheta `blk_*`, BoxSlabWilsonWeight `four_mul_add_lt`,
+  `div_lt_of_lt_mul_c` ×3, BoxRP `lt_add_of_sub_lt_c`).
+- Core `Nat.div_lt_of_lt_mul` / `Nat.sub_lt_iff_lt_add` depend on `Classical.choice`; constructive private replacements are used.
+- Recheck grep: grind/aesop/`decide := true`/sorry/native_decide/simp?/simp_all/linarith/norm_num = 0.
+  Remaining config: `set_option maxRecDepth` (FminCertificate, FminTail, PinnedHalfBirkhoff, W1CertRational) and
+  `decide +kernel` (kernel-checked, no extra axioms) — unchanged.
+- Axioms: all 392 printed declarations ⊆ `[propext, Quot.sound]`; 50 lost `Quot.sound` and/or `propext`, none gained
+  (`plumb_pinned_2026_11_30/slice_j/pin_axioms.diff`). Logs and stats in `plumb_pinned_2026_11_30/slice_j/`.

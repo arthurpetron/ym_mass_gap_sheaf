@@ -54,13 +54,13 @@ theorem ph_mono (a b c d : Int) (_hb : 0 < b) (_hd : 0 < d) (_h1 : b ≤ a) (hxy
   have e2 : (c - d) * (a + b) = a * c + c * b - (a * d + b * d) := by
     rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_comm c a, Int.mul_comm d a, Int.mul_comm d b]
   rw [e1, e2, Int.mul_comm b c]
-  omega
+  exact Int.sub_le_sub (Int.add_le_add_left hxy _) (Int.add_le_add_right hxy _)
 
 /-- `τ = (R−1)/(R+1) ≤ 7051/17051` for every `1 ≤ R = a/b ≤ 12051/5000` (from `ph_mono`). -/
 theorem ph_tau_le (a b : Int) (hb : 0 < b) (h1 : b ≤ a) (hR : a * 5000 ≤ 12051 * b) :
     (a - b) * 17051 ≤ 7051 * (a + b) := by
   have h := ph_mono a b 12051 5000 hb (by decide) h1 hR
-  simpa using h
+  exact h
 
 /-- Fourth power over `Nat`: `x·17051 ≤ 7051·y → x⁴·50000 ≤ 1463·y⁴` (with `ph_birkhoff_eta`). -/
 theorem ph_tau4_nat (x y : Nat) (h : x * 17051 ≤ 7051 * y) : x ^ 4 * 50000 ≤ 1463 * y ^ 4 := by
@@ -82,7 +82,7 @@ theorem ph_tau4_nat (x y : Nat) (h : x * 17051 ≤ 7051 * y) : x ^ 4 * 50000 ≤
 theorem ph_tau4_le (a b : Nat) (hb : 0 < b) (h1 : b ≤ a) (hR : a * 5000 ≤ 12051 * b) :
     (a - b) ^ 4 * 50000 ≤ 1463 * (a + b) ^ 4 := by
   apply ph_tau4_nat
-  have hi := ph_tau_le (a : Int) (b : Int) (by omega) (by omega) (by omega)
+  have hi := ph_tau_le (a : Int) (b : Int) (Int.ofNat_lt.mpr hb) (Int.ofNat_le.mpr h1) (Int.ofNat_le.mpr hR)
   have hsub : ((a - b : Nat) : Int) = (a : Int) - (b : Int) := Int.ofNat_sub h1
   have : (((a - b) * 17051 : Nat) : Int) ≤ ((7051 * (a + b) : Nat) : Int) := by
     rw [Int.natCast_mul, Int.natCast_mul, hsub, Int.natCast_add]

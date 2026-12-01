@@ -1,0 +1,54 @@
+@YMGap.RG.Slab.refl_refl : ∀ {S : YMGap.RG.Slab.Slab} {l : YMGap.RG.Slab.SLink},
+  YMGap.RG.Slab.SLIn S l → YMGap.RG.Slab.refl S (YMGap.RG.Slab.refl S l) = l
+@YMGap.RG.Slab.refl_in : ∀ {S : YMGap.RG.Slab.Slab} {l : YMGap.RG.Slab.SLink},
+  YMGap.RG.Slab.SLIn S l → YMGap.RG.Slab.SLIn S (YMGap.RG.Slab.refl S l)
+@YMGap.RG.Slab.reflP_reflP : ∀ {S : YMGap.RG.Slab.Slab} {p : YMGap.RG.Slab.SPlaq},
+  YMGap.RG.Slab.SPIn S p → YMGap.RG.Slab.reflP S (YMGap.RG.Slab.reflP S p) = p
+YMGap.RG.Slab.lower_upper_iff_face : ∀ (S : YMGap.RG.Slab.Slab) (l : YMGap.RG.Slab.SLink),
+  YMGap.RG.Slab.Lower S l ∧ YMGap.RG.Slab.Upper S l ↔ YMGap.RG.Slab.Face S l
+@YMGap.RG.Slab.refl_lower : ∀ {S : YMGap.RG.Slab.Slab} {l : YMGap.RG.Slab.SLink},
+  YMGap.RG.Slab.SLIn S l → YMGap.RG.Slab.Lower S l → YMGap.RG.Slab.Upper S (YMGap.RG.Slab.refl S l)
+@YMGap.RG.Slab.refl_upper : ∀ {S : YMGap.RG.Slab.Slab} {l : YMGap.RG.Slab.SLink},
+  YMGap.RG.Slab.SLIn S l → YMGap.RG.Slab.Upper S l → YMGap.RG.Slab.Lower S (YMGap.RG.Slab.refl S l)
+@YMGap.RG.Slab.refl_face : ∀ {S : YMGap.RG.Slab.Slab} {l : YMGap.RG.Slab.SLink},
+  YMGap.RG.Slab.Face S l → YMGap.RG.Slab.refl S l = l
+@YMGap.RG.Slab.reflP_lower : ∀ {S : YMGap.RG.Slab.Slab} {p : YMGap.RG.Slab.SPlaq},
+  YMGap.RG.Slab.SPIn S p → YMGap.RG.Slab.PLower S p → YMGap.RG.Slab.PUpper S (YMGap.RG.Slab.reflP S p)
+@YMGap.RG.Slab.plaqLinksS_in : ∀ {S : YMGap.RG.Slab.Slab} {p : YMGap.RG.Slab.SPlaq},
+  YMGap.RG.Slab.SPIn S p → ∀ (l : YMGap.RG.Slab.SLink), l ∈ YMGap.RG.Slab.plaqLinksS p → YMGap.RG.Slab.SLIn S l
+@YMGap.RG.Slab.plaqLinksS_lower : ∀ {S : YMGap.RG.Slab.Slab} {p : YMGap.RG.Slab.SPlaq},
+  YMGap.RG.Slab.PLower S p → ∀ (l : YMGap.RG.Slab.SLink), l ∈ YMGap.RG.Slab.plaqLinksS p → YMGap.RG.Slab.Lower S l
+@YMGap.RG.Slab.plaqLinksS_face : ∀ {S : YMGap.RG.Slab.Slab} {p : YMGap.RG.Slab.SPlaq},
+  YMGap.RG.Slab.PFaceS S p → ∀ (l : YMGap.RG.Slab.SLink), l ∈ YMGap.RG.Slab.plaqLinksS p → YMGap.RG.Slab.Face S l
+@YMGap.RG.Slab.refl_mem_plaqLinksS : ∀ {S : YMGap.RG.Slab.Slab} {p : YMGap.RG.Slab.SPlaq},
+  YMGap.RG.Slab.SPIn S p →
+    ∀ (l : YMGap.RG.Slab.SLink),
+      l ∈ YMGap.RG.Slab.plaqLinksS p → YMGap.RG.Slab.refl S l ∈ YMGap.RG.Slab.plaqLinksS (YMGap.RG.Slab.reflP S p)
+YMGap.RG.Slab.slab_plaq_partition_perm : ∀ (S : YMGap.RG.Slab.Slab) (U : List YMGap.RG.Slab.SPlaq),
+  (YMGap.RG.Slab.splaqsOf U S).Perm
+    (YMGap.RG.Slab.splaqsLowerOff U S ++ YMGap.RG.Slab.splaqsUpperOff U S ++ YMGap.RG.Slab.splaqsFace U S)
+YMGap.RG.Slab.slabWeight_split : ∀ (S : YMGap.RG.Slab.Slab) (U : List YMGap.RG.Slab.SPlaq)
+  (w : YMGap.RG.Slab.SPlaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+  YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPolyEqv
+    (YMGap.RG.Slab.slabWeight w (YMGap.RG.Slab.splaqsOf U S))
+    (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+      (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+        (YMGap.RG.Slab.slabWeight w (YMGap.RG.Slab.splaqsLowerOff U S))
+        (YMGap.RG.Slab.slabWeight w (YMGap.RG.Slab.splaqsUpperOff U S)))
+      (YMGap.RG.Slab.slabWeight w (YMGap.RG.Slab.splaqsFace U S)))
+'YMGap.RG.Slab.refl_refl' depends on axioms: [propext]
+'YMGap.RG.Slab.refl_in' depends on axioms: [propext]
+'YMGap.RG.Slab.reflP_reflP' depends on axioms: [propext]
+'YMGap.RG.Slab.lower_upper_iff_face' does not depend on any axioms
+'YMGap.RG.Slab.refl_lower' depends on axioms: [propext]
+'YMGap.RG.Slab.refl_upper' depends on axioms: [propext]
+'YMGap.RG.Slab.refl_face' depends on axioms: [propext]
+'YMGap.RG.Slab.reflP_lower' depends on axioms: [propext]
+'YMGap.RG.Slab.plaqLinksS_in' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Slab.plaqLinksS_lower' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Slab.plaqLinksS_upper' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Slab.plaqLinksS_face' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Slab.refl_mem_plaqLinksS' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Slab.slab_plaq_partition_perm' depends on axioms: [propext]
+'YMGap.RG.Slab.slabWeight_split' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.03s user=0.92s sys=0.11s cpu%=101 peakRSS=867.3MiB

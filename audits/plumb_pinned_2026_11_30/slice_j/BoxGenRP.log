@@ -1,0 +1,63 @@
+@YMGap.RG.GenRP.Geo : {n : Nat} →
+  YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution n →
+    (Nat → Bool) → (Nat → Bool) → (Nat → Bool) → Prop
+@YMGap.RG.GenRP.cond_weighted_square : ∀ {n : Nat}
+  {σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution n} {sel lo fx : Nat → Bool},
+  YMGap.RG.GenRP.Geo σ sel lo fx →
+    ∀ (p W : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly) (hp : YMGap.RG.GenRP.LOne lo fx p),
+      YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks n p →
+        YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks n W →
+          YMGap.RG.GenRP.LFx fx W →
+            (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar n
+                  (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                    (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul (YMGap.RG.GenRP.Th σ sel p) p) W)).eqv
+              (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar n
+                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                  (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul (YMGap.RG.GenRP.condPoly n lo fx p hp)
+                    (YMGap.RG.GenRP.condPoly n lo fx p hp))
+                  W))
+@YMGap.RG.GenRP.grp : ∀ {n : Nat}
+  {σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution n} {sel lo fx : Nat → Bool},
+  YMGap.RG.GenRP.Geo σ sel lo fx →
+    ∀ (p W : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+      YMGap.RG.GenRP.LOne lo fx p →
+        YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks n p →
+          YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks n W →
+            YMGap.RG.GenRP.LFx fx W →
+              ∀ (cert : YMGap.Continuum.QuaternionHaarSquareCertificate.Certificate n W),
+                0 ≤
+                  YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar n
+                    (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                      (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul (YMGap.RG.GenRP.Th σ sel p) p) W)
+'YMGap.RG.GenRP.Th_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.haar_Th' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.Th_add' depends on axioms: [propext]
+'YMGap.RG.GenRP.Th_mul_prefix' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.Th_prefix' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.local_mono' depends on axioms: [propext]
+'YMGap.RG.GenRP.fixed_reindex_exponent' depends on axioms: [propext]
+'YMGap.RG.GenRP.reindex_fixed' depends on axioms: [propext]
+'YMGap.RG.GenRP.sign_fixed' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.Th_fixed' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.Th_lower_local' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.upper_disjoint' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.lo_fx_disjoint' depends on axioms: [propext]
+'YMGap.RG.GenRP.pairing_factor' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.separated_pair' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.weighted_separated_pair' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.weighted_row' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.weighted_sum_pairing' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.lowerSum_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.upperSum_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.boundarySum_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.lowerSum_reflection' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.mask_exponent' depends on axioms: [propext]
+'YMGap.RG.GenRP.masked_supported' depends on axioms: [propext]
+'YMGap.RG.GenRP.masked_local' depends on axioms: [propext]
+'YMGap.RG.GenRP.term_split' depends on axioms: [propext]
+'YMGap.RG.GenRP.pieces' depends on axioms: [propext]
+'YMGap.RG.GenRP.pieces_pin' depends on axioms: [propext]
+'YMGap.RG.GenRP.cond_weighted_square' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.condPoly_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.GenRP.grp' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.92s user=1.70s sys=0.23s cpu%=100 peakRSS=1249.3MiB

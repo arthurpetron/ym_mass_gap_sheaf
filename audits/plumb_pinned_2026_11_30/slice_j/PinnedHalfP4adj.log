@@ -1,0 +1,8 @@
+YMGap.RG.PinnedHalfP4adj.p4adj_eta : 1000 * (250000 - 3903) ^ 2 ≤ 958 * (250000 + 3903) ^ 2
+YMGap.RG.PinnedHalfP4adj.P4adjTauBound_TRUSTED : (Θ : Type) → (Θ → Nat × Nat) → Prop
+@YMGap.RG.PinnedHalfP4adj.p4adj_eta_of_tau : ∀ {Θ : Type} {tau : Θ → Nat × Nat},
+  YMGap.RG.PinnedHalfP4adj.P4adjTauBound_TRUSTED Θ tau → ∀ (θ : Θ), 1000 * (tau θ).fst ^ 2 ≤ 958 * (tau θ).snd ^ 2
+'YMGap.RG.PinnedHalfP4adj.p4adj_eta' does not depend on any axioms
+'YMGap.RG.PinnedHalfP4adj.sq_le_sq_of_le' depends on axioms: [propext]
+'YMGap.RG.PinnedHalfP4adj.p4adj_eta_of_tau' depends on axioms: [propext]
+TIMEV exit=0 wall=0.29s user=0.21s sys=0.08s cpu%=100 peakRSS=443.9MiB

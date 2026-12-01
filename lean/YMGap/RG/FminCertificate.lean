@@ -148,7 +148,7 @@ theorem bern_nonneg (x : Q') (h1 : Q'.ofInt (-1) ≤ x) (h2 : x ≤ Q'.ofInt 1) 
     have := List.all_eq_true.mp this i hmem
     have hb : 0 ≤ Bc i := of_decide_eq_true this
     show (0 : Int) * 1 ≤ Bc i * 1
-    omega
+    exact Int.mul_le_mul_of_nonneg_right hb (by decide)
   intro n hn
   induction n with
   | zero =>

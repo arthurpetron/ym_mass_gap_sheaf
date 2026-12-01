@@ -46,26 +46,32 @@ theorem nodup_range_c : ∀ n : Nat, (List.range n).Nodup
     intro a ha b hb
     have ha' := List.mem_range.mp ha
     have hb' := List.mem_singleton.mp hb
-    omega
+    rw [hb']; exact Nat.ne_of_lt ha'
 
 def piC (c : Nat) : Nat := 4 * σ.map (c / 4) + c % 4
 
 theorem piC_div (c : Nat) : piC σ c / 4 = σ.map (c / 4) := by
-  unfold piC; omega
+  unfold piC; rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt (Nat.mod_lt _ (by decide)), Nat.zero_add]
 
 theorem piC_mod (c : Nat) : piC σ c % 4 = c % 4 := by
-  unfold piC; omega
+  unfold piC; rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_mod]
+
+/-- Constructive `x < k * n → x / k < n` (core `Nat.div_lt_of_lt_mul` pulls in `Classical.choice`). -/
+private theorem div_lt_of_lt_mul_c {x k n : Nat} (h : x < k * n) : x / k < n :=
+  Nat.lt_of_not_le (fun hn => Nat.lt_irrefl x
+    (Nat.lt_of_lt_of_le h (Nat.le_trans (Nat.mul_le_mul_left k hn) (Nat.mul_div_le x k))))
 
 theorem piC_lt {c : Nat} (hc : c < 4 * B) : piC σ c < 4 * B := by
-  have h1 : c / 4 < B := by omega
+  have h1 : c / 4 < B := div_lt_of_lt_mul_c hc
   have h2 := σ.map_lt (c / 4) h1
-  unfold piC; omega
+  unfold piC
+  exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left (Nat.mod_lt _ (by decide)) _) (by rw [← Nat.mul_succ]; exact Nat.mul_le_mul_left 4 h2)
 
 theorem piC_piC {c : Nat} (hc : c < 4 * B) : piC σ (piC σ c) = c := by
-  have h1 : c / 4 < B := by omega
+  have h1 : c / 4 < B := div_lt_of_lt_mul_c hc
   have h := σ.involutive (c / 4) h1
   show 4 * σ.map (piC σ c / 4) + piC σ c % 4 = c
-  rw [piC_div, piC_mod, h]; omega
+  rw [piC_div, piC_mod, h]; exact Nat.div_add_mod c 4
 
 theorem range_map_pi_perm : ((List.range (4 * B)).map (piC σ)).Perm (List.range (4 * B)) := by
   apply YMGap.Continuum.Z4CanonicalPolymerUniverse.perm_of_nodup_mem_iff

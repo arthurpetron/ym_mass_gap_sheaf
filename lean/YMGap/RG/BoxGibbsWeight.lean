@@ -96,7 +96,7 @@ theorem mem_enumPlaqs {A : Box} {q : Plaq} (h : VIn A q.v) : q ∈ enumPlaqs A :
   have h' := (vin_iff A _).mp h
   simp only at h'
   simp only [enumPlaqs, List.mem_flatMap, List.mem_range]
-  refine ⟨x, by omega, y, by omega, z, by omega, ?_⟩
+  refine ⟨x, Nat.lt_succ_of_le h'.1.2, y, Nat.lt_succ_of_le h'.2.1.2, z, Nat.lt_succ_of_le h'.2.2.2, ?_⟩
   cases p <;> simp
 
 def plaqsOf (U : List Plaq) (B : Box) : List Plaq := U.filter fun q => decide (PIn B q)

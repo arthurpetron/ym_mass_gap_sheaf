@@ -63,9 +63,24 @@ theorem xl_filter (f g : Nat → Bool) : ∀ L : List Nat,
       show xor (f c) (xl (L.map f)) = xor (f c) (xl ((L.filter g).map f))
       rw [ih]
 
+private theorem blk_div' (b c : Nat) : (4 * b + c % 4) / 4 = b := by
+  rw [Nat.add_comm, Nat.add_mul_div_left _ _ (by decide), Nat.div_eq_of_lt (Nat.mod_lt _ (by decide)), Nat.zero_add]
+
+private theorem blk_mod (b c : Nat) : (4 * b + c % 4) % 4 = c % 4 := by
+  rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_mod]
+
+private theorem blk_lt' {b n : Nat} (c : Nat) (hb : b < n) : 4 * b + c % 4 < 4 * n :=
+  Nat.lt_of_lt_of_le (Nat.add_lt_add_left (Nat.mod_lt _ (by decide)) _)
+    (by rw [← Nat.mul_succ]; exact Nat.mul_le_mul_left 4 hb)
+
 section Embed
 
 variable {s t : Nat} (E : BlockEmbedding s t)
+
+/-- Constructive `x < k * n → x / k < n` (core `Nat.div_lt_of_lt_mul` pulls in `Classical.choice`). -/
+private theorem div_lt_of_lt_mul_c {x k n : Nat} (h : x < k * n) : x / k < n :=
+  Nat.lt_of_not_le (fun hn => Nat.lt_irrefl x
+    (Nat.lt_of_lt_of_le h (Nat.le_trans (Nat.mul_le_mul_left k hn) (Nat.mul_div_le x k))))
 
 /-- **Parity transport.** The selected-coordinate parity of an embedded monomial equals
 the source parity, when the selections agree on embedded coordinates. -/
@@ -82,7 +97,7 @@ theorem parity_embed (selT selS : Nat → Bool)
     have hc' := List.mem_range.mp hc
     have hn : c / 4 ∉ E.image := of_decide_eq_false hg
     show (selT c && decide (exponentAt (E.exponents M) c % 2 = 1)) = false
-    rw [E.exponent_pin M hc', E.index_not_mem hn, exponentAt_zero M _ (by omega)]
+    rw [E.exponent_pin M hc', E.index_not_mem hn, exponentAt_zero M _ (Nat.le_trans hM (Nat.le_add_right _ _))]
     cases selT c <;> rfl
   have hperm : ((List.range (4 * t)).filter g).Perm ((List.range (4 * s)).map ρ) := by
     apply YMGap.Continuum.Z4CanonicalPolymerUniverse.perm_of_nodup_mem_iff
@@ -91,31 +106,33 @@ theorem parity_embed (selT selS : Nat → Bool)
       intro a ha b hb hab
       have ha' := List.mem_range.mp ha
       have hb' := List.mem_range.mp hb
-      have hia : a / 4 < s := by omega
-      have hib : b / 4 < s := by omega
+      have hia : a / 4 < s := div_lt_of_lt_mul_c ha'
+      have hib : b / 4 < s := div_lt_of_lt_mul_c hb'
       have hab' : 4 * E.block (a / 4) + a % 4 = 4 * E.block (b / 4) + b % 4 := hab
-      have h1 : E.block (a / 4) = E.block (b / 4) := by omega
-      have h2 : a % 4 = b % 4 := by omega
+      have h1 : E.block (a / 4) = E.block (b / 4) := by rw [← blk_div' (E.block (a / 4)) a, hab', blk_div']
+      have h2 : a % 4 = b % 4 := by rw [← blk_mod (E.block (a / 4)) a, hab', blk_mod]
       have h3 : a / 4 = b / 4 := by rw [← E.index_block hia, ← E.index_block hib, h1]
-      omega
+      exact calc a = 4 * (a / 4) + a % 4 := (Nat.div_add_mod a 4).symm
+        _ = 4 * (b / 4) + b % 4 := by rw [h2, h3]
+        _ = b := Nat.div_add_mod b 4
     · intro c
       rw [List.mem_filter, List.mem_range, List.mem_map]
       constructor
       · rintro ⟨hc, hg⟩
         have hin : c / 4 ∈ E.image := of_decide_eq_true hg
         have hix := E.index_lt hin
-        refine ⟨4 * E.index (c / 4) + c % 4, List.mem_range.mpr (by omega), ?_⟩
+        refine ⟨4 * E.index (c / 4) + c % 4, List.mem_range.mpr (blk_lt' c hix), ?_⟩
         show 4 * E.block ((4 * E.index (c / 4) + c % 4) / 4) + (4 * E.index (c / 4) + c % 4) % 4 = c
-        rw [show (4 * E.index (c / 4) + c % 4) / 4 = E.index (c / 4) by omega,
-          show (4 * E.index (c / 4) + c % 4) % 4 = c % 4 by omega, E.block_index hin]
-        omega
+        rw [show (4 * E.index (c / 4) + c % 4) / 4 = E.index (c / 4) from blk_div' _ c,
+          show (4 * E.index (c / 4) + c % 4) % 4 = c % 4 from blk_mod _ c, E.block_index hin]
+        exact Nat.div_add_mod c 4
       · rintro ⟨c', hc', rfl⟩
         have hc'' := List.mem_range.mp hc'
-        have hi : c' / 4 < s := by omega
+        have hi : c' / 4 < s := div_lt_of_lt_mul_c hc''
         have hlt := E.block_lt hi
-        refine ⟨show 4 * E.block (c' / 4) + c' % 4 < 4 * t by omega, decide_eq_true ?_⟩
+        refine ⟨show 4 * E.block (c' / 4) + c' % 4 < 4 * t from blk_lt' c' hlt, decide_eq_true ?_⟩
         show (4 * E.block (c' / 4) + c' % 4) / 4 ∈ E.image
-        rw [show (4 * E.block (c' / 4) + c' % 4) / 4 = E.block (c' / 4) by omega]
+        rw [show (4 * E.block (c' / 4) + c' % 4) / 4 = E.block (c' / 4) from blk_div' _ c']
         exact E.block_mem hi
   show xl ((List.range (4 * t)).map f) = _
   rw [xl_filter f g _ hoff, xl_perm (hperm.map f), List.map_map]
@@ -123,16 +140,16 @@ theorem parity_embed (selT selS : Nat → Bool)
   apply List.map_congr_left
   intro c hc
   have hc' := List.mem_range.mp hc
-  have hi : c / 4 < s := by omega
+  have hi : c / 4 < s := div_lt_of_lt_mul_c hc'
   have hk : c % 4 < 4 := Nat.mod_lt _ (by decide)
   have hlt := E.block_lt hi
   show (selT (4 * E.block (c / 4) + c % 4) &&
       decide (exponentAt (E.exponents M) (4 * E.block (c / 4) + c % 4) % 2 = 1)) =
     (selS c && decide (exponentAt M c % 2 = 1))
-  rw [hsel _ hi _ hk, E.exponent_pin M (by omega),
-    show (4 * E.block (c / 4) + c % 4) / 4 = E.block (c / 4) by omega,
-    show (4 * E.block (c / 4) + c % 4) % 4 = c % 4 by omega, E.index_block hi,
-    show 4 * (c / 4) + c % 4 = c by omega]
+  rw [hsel _ hi _ hk, E.exponent_pin M (blk_lt' c hlt),
+    show (4 * E.block (c / 4) + c % 4) / 4 = E.block (c / 4) from blk_div' _ c,
+    show (4 * E.block (c / 4) + c % 4) % 4 = c % 4 from blk_mod _ c, E.index_block hi,
+    show 4 * (c / 4) + c % 4 = c from Nat.div_add_mod c 4]
 
 /-- Exponent vectors: `τ`-reindexing after embedding = embedding after `σ`-reindexing. -/
 theorem exps_theta (τ : QuaternionBlockInvolution t) (σ : QuaternionBlockInvolution s)
@@ -140,11 +157,11 @@ theorem exps_theta (τ : QuaternionBlockInvolution t) (σ : QuaternionBlockInvol
     (m : List Nat) (hm : m.length ≤ 4 * s) (c : Nat) (hc : c < 4 * t) :
     exponentAt (reindexQuaternionExponents τ (E.exponents m)) c =
       exponentAt (E.exponents (reindexQuaternionExponents σ m)) c := by
-  have hb : c / 4 < t := by omega
+  have hb : c / 4 < t := div_lt_of_lt_mul_c hc
   have hτ := τ.map_lt (c / 4) hb
-  rw [exponentAt_reindexQuaternionExponents τ _ hc, E.exponent_pin _ (by omega), E.exponent_pin _ hc,
-    show (4 * τ.map (c / 4) + c % 4) / 4 = τ.map (c / 4) by omega,
-    show (4 * τ.map (c / 4) + c % 4) % 4 = c % 4 by omega]
+  rw [exponentAt_reindexQuaternionExponents τ _ hc, E.exponent_pin _ (blk_lt' c hτ), E.exponent_pin _ hc,
+    show (4 * τ.map (c / 4) + c % 4) / 4 = τ.map (c / 4) from blk_div' _ c,
+    show (4 * τ.map (c / 4) + c % 4) % 4 = c % 4 from blk_mod _ c]
   by_cases hin : c / 4 ∈ E.image
   · have hi := E.index_lt hin
     have hσ := σ.map_lt _ hi
@@ -152,9 +169,9 @@ theorem exps_theta (τ : QuaternionBlockInvolution t) (σ : QuaternionBlockInvol
       have h := hblock _ hi
       rw [E.block_index hin] at h
       exact h
-    rw [hmap, E.index_block hσ, exponentAt_reindexQuaternionExponents σ m (by omega),
-      show (4 * E.index (c / 4) + c % 4) / 4 = E.index (c / 4) by omega,
-      show (4 * E.index (c / 4) + c % 4) % 4 = c % 4 by omega]
+    rw [hmap, E.index_block hσ, exponentAt_reindexQuaternionExponents σ m (blk_lt' c hi),
+      show (4 * E.index (c / 4) + c % 4) / 4 = E.index (c / 4) from blk_div' _ c,
+      show (4 * E.index (c / 4) + c % 4) % 4 = c % 4 from blk_mod _ c]
   · have hout : τ.map (c / 4) ∉ E.image := by
       intro h
       apply hin
@@ -163,8 +180,8 @@ theorem exps_theta (τ : QuaternionBlockInvolution t) (σ : QuaternionBlockInvol
       rw [E.block_index h, τ.involutive _ hb] at h2
       rw [h2]
       exact E.block_mem (σ.map_lt _ hj)
-    rw [E.index_not_mem hout, E.index_not_mem hin, exponentAt_zero m _ (by omega),
-      exponentAt_zero _ _ (by rw [reindex_length]; omega)]
+    rw [E.index_not_mem hout, E.index_not_mem hin, exponentAt_zero m _ (Nat.le_trans hm (Nat.le_add_right _ _)),
+      exponentAt_zero _ _ (by rw [reindex_length]; exact Nat.le_add_right _ _)]
 
 /-- **Reflection transport through the embedding** (prefix level, any supported `p`). -/
 theorem theta_embed (τ : QuaternionBlockInvolution t) (σ : QuaternionBlockInvolution s)
@@ -207,12 +224,12 @@ theorem exponents_padded (m : List Nat) (hm : m.length ≤ 4 * s) :
   funext c
   by_cases hin : c.val / 4 ∈ E.image
   · have hi := E.index_lt hin
-    rw [exponentAt_reindexQuaternionExponents _ _ (by omega),
-      show (4 * E.index (c.val / 4) + c.val % 4) / 4 = E.index (c.val / 4) by omega,
-      show (4 * E.index (c.val / 4) + c.val % 4) % 4 = c.val % 4 by omega]
+    rw [exponentAt_reindexQuaternionExponents _ _ (blk_lt' c.val hi),
+      show (4 * E.index (c.val / 4) + c.val % 4) / 4 = E.index (c.val / 4) from blk_div' _ c.val,
+      show (4 * E.index (c.val / 4) + c.val % 4) % 4 = c.val % 4 from blk_mod _ c.val]
     rfl
-  · rw [E.index_not_mem hin, exponentAt_zero m _ (by omega),
-      exponentAt_zero _ _ (by rw [reindex_length]; omega)]
+  · rw [E.index_not_mem hin, exponentAt_zero m _ (Nat.le_trans hm (Nat.le_add_right _ _)),
+      exponentAt_zero _ _ (by rw [reindex_length]; exact Nat.le_add_right _ _)]
 
 theorem polynomial_padded : ∀ p : RatPoly, SupportedQuaternionBlocks s p →
     E.polynomial (reindexQuaternionPolynomial (identityQuaternionBlockInvolution s) p) = E.polynomial p
