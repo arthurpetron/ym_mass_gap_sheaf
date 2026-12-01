@@ -8328,3 +8328,4 @@ import YMGap.RG.BoxSlabGeometry
 import YMGap.RG.BoxSlabWindowForm
 import YMGap.RG.BoxGibbsHaarEqv
 import YMGap.RG.BoxSlabThetaInvolution
+import YMGap.RG.BoxSlabWilsonWeight
