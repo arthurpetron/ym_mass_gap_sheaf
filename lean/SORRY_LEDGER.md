@@ -1,5 +1,29 @@
 # Sorry Ledger
 
+## OPEN named hypotheses: widths 0 and 1 of the width ladder (W1 certificate, W0 triviality) (2026-11-30 PST)
+
+`lean/YMGap/RG/W1CertRational.lean` (PROVED, kernel `decide`, no OPEN items): every exact-rational
+post-matrix step of `scripts/w1cert/certificate_C46_t6.json` (ladder-math f0e44584, LADDER-INPUTS
+§4.2), plus the cube spin-network enumeration `cube_count_C47` (322 admissible labellings with
+c <= 46, none with c = 47, so C' >= 48). Note: the certificate's eps_M = 1.27301e-9, so the rounded
+"eps_M <= 1.27e-9" is false (`epsM_not_le_127`); `epsM_le` gives eps_M <= 1.2731e-9.
+
+`lean/YMGap/RG/W1CertLadder.lean`: OPEN Prop defs (NOT axioms, no sorry) `MatrixBlock_OPEN`
+(l0 <= lambda0(A), lambda1(A) <= mu1: Python-exact Rayleigh/PSD certificates on the float matrix,
+float error bound (F)/eps_M), `BlockSchur_OPEN` (theta-Schur block lemma at the certificate's d, beta),
+`W1_G1G2_Bridge_OPEN` (G1: the repo's width-1 B/T is the L2(Haar) OS form with T = M^{1/2} K M^{1/2};
+G2: carrier density; used only as lambda1(S) <= r lambda0(S) => TS779 1 (r^4)), the structure
+`W1SpectralModel` (fields: the three above plus `interlace` lambda0(A) <= lambda0(S_<=6) and the
+face-truncation sandwich `trunc1`, `trunc0`), `W1SpectralModel_OPEN := Nonempty W1SpectralModel`, and
+`Width0VacuumNull_OPEN` (the repo-side Haar backtracking identity at width 0: every vacuum-complement
+vector of the width-0 completion is B-null). PROVED consumers: `w1_ratio_of_model`,
+`TS779_one_of_model` (TS779 1 (337/100000)), `TS779_one_of_W1Model` (any eta >= 337/100000),
+`TS779_zero_of_null` (TS779 0 a for EVERY a), `h0_of_Width0`, `h1_of_W1Model`,
+`hfine_eta_of_from2_w01`, `hfine_eta_of_ladder2_w01`, `T5_of_ladder2_w01`, `hfine_etaV_of_ladder2_w01`.
+All U(1)-TRUE (plumbing; not non-abelian evidence). Axioms within {propext, Quot.sound}. Nothing
+dropped from the OPEN list: widths 0 and 1 are now reduced to these named inputs instead of raw
+`TS779 0 eta`, `TS779 1 eta`. Targeted direct `lean` checks only (box, 1 thread, -M 8192); root not rebuilt.
+
 ## OPEN named hypotheses: width ladder / gluing / curvature placeholder (2026-11-30 UTC)
 
 `LadderBase_OPEN:81`, `LadderDoubling_OPEN:85`, `WidthMono_OPEN:90`, `WidthGluing_OPEN:94` and
