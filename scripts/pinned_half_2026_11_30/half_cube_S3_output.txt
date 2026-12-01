@@ -1,0 +1,8 @@
+   singlet sector (penalised run): ratios 0.06466 0.03947, labels [0. 0. 0.], singlet gap m = 2.73854
+S=3 theta=0.0000: full gap m = 2.19565; stabilizer-singlet gap m = nan  (887s)
+   top: 1.00000[J(J+1)=0.00], 0.11129[J(J+1)=2.00], 0.11129[J(J+1)=2.00], 0.11129[J(J+1)=2.00], 0.11129[J(J+1)=2.00], 0.08298[J(J+1)=2.00], 0.08298[J(J+1)=2.00], 0.08298[J(J+1)=2.00], 0.06766[J(J+1)=2.00], 0.06766[J(J+1)=2.00]
+  [S3 th0.000] cpu 886.3s rss 401MiB load1 1.71 MemAvailable 11.20GiB
+   singlet sector (penalised run): ratios 0.08495 0.08495, labels [0. 0. 0.], singlet gap m = 2.46575
+S=3 theta=3.1416: full gap m = 1.69260; stabilizer-singlet gap m = 2.46575  (1085s)
+   top: 1.00000[J(J+1)=0.00], 0.18404[J(J+1)=2.00], 0.18404[J(J+1)=2.00], 0.18404[J(J+1)=2.00], 0.08495[J(J+1)=0.00], 0.08494[J(J+1)=0.00], 0.07998[J(J+1)=2.00], 0.07998[J(J+1)=2.00], 0.07333[J(J+1)=2.00], 0.07333[J(J+1)=2.00]
+  [S3 th3.142] cpu 1969.3s rss 401MiB load1 2.54 MemAvailable 11.21GiB

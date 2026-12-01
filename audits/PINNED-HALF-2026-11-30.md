@@ -24,7 +24,7 @@ per-link heat kernel w^{s(s+2)} on doubled spin s, T = M^{1/2} K M^{1/2}, m = -l
 | N1 | 2+1D half-square: static pinned full gap 2.4715 (lowest = **J=1 boundary-adjoint**), singlet 3.0655; 1x1 box 3.7429; glued 2x1 box 3.6736 | **NUMERIC** (S-converged to 1e-8) | U(1): 2.3477 / box 3.0709 / glued 2.9867; Z2: 2.5513 / 3.2729 / 3.1843 | true (qualitative) |
 | N2 | 2+1D n = 1 pinned strips, transverse L = 1,2,3: SU(2) full 2.4715, 2.2978, 2.2077; singlet 3.0655, 2.8649, 2.7568 (band-like decrease, saturating) | **NUMERIC** | U(1) 2.348, 2.159, 2.060, 2.008, 1.980, 1.963 (L=1..6); Z2 2.551 .. 2.090 (L=8) | true |
 | N3 | Steering (zeta rotating by exp(i alpha sigma3) per step): SU(2) rate falls monotonically 2.4715 -> 2.1826 at alpha = pi | **NUMERIC** | U(1) 2.348 -> 2.139 (non-monotone: up to 2.593 at alpha = 0.26) | true |
-| N4 | 3+1D half-cube (cube with one face pinned), static theta scan, SU(2) (S = 2): full gap 2.198 (theta=0) ... 1.691 (theta=pi); stabilizer-singlet gap 2.759 (0), 2.206, 2.179, 1.844, 1.718 (0.9 pi) and 2.463 at theta = pi exactly | **NUMERIC** (S = 2; S = 3 check §3.4) | worst static bc = **centre twist** theta -> pi: inf_theta m = 1.69 vs cube m(1) = 3.20 | true (U(1): 2.026 -> 1.508, also worst at pi) |
+| N4 | 3+1D half-cube (cube with one face pinned), static theta scan, SU(2) (S = 2): full gap 2.198 (theta=0) ... 1.691 (theta=pi); stabilizer-singlet gap 2.759 (0), 2.206, 2.179, 1.844, 1.718 (0.9 pi) and 2.463 at theta = pi exactly | **NUMERIC** (S = 2; S = 3 check §3.4: theta=0 2.1957, theta=pi 1.6926) | worst static bc = **centre twist** theta -> pi: inf_theta m = 1.69 vs cube m(1) = 3.20 | true (U(1): 2.026 -> 1.508, also worst at pi) |
 | N5 | Z2 thick halves (n,1,1), n = 1..4: pinned rate saturates exponentially fast in n (confined beta = 0.35: 1.762, 1.702, 1.697, 1.697); transverse growth (1,2,2) lowers it to 1.359 | **NUMERIC** (exact diag.) | Sigma flux -1 *raises* the Z2 gap (1.914 vs 1.762) | Z2 illustration only |
 | C1 | "Sigma-charged sectors are Casimir-suppressed, so the singlet gap governs" | **FALSIFIED** (N1, N4: charged J=1 states are the lowest excitations) | 2.47 vs 3.07; 1.69 vs 2.46 | — |
 | C2 | "Centre symmetry protects the pinned half" | **FALSIFIED** (N4: the centre twist theta = pi is the most adversarial static bc) | — | — |
@@ -160,7 +160,15 @@ static T_1(1). Rotations are unitary and positivity-preserving.
 - SU(2) runs at S = 2; the S = 3 check is in §3.4.
 
 ### 3.4 S = 3 convergence check of N4
-S3_PLACEHOLDER
+`half_cube_S3_output.txt`, S = 3 (810,000 states, matrix-free Lanczos):
+
+| theta | full S=2 | full S=3 | singlet S=2 | singlet S=3 |
+|---|---|---|---|---|
+| 0 | 2.19774 | 2.19565 | 2.75864 | 2.73854 |
+| pi | 1.69139 | 1.69260 | 2.46346 | 2.46575 |
+
+- Changes are <= 0.1% (full gap) and <= 0.7% (singlet), so the N4 conclusions stand.
+- The planned theta = 0.95 pi leg (complex, about 40 CPU-min more) was stopped deliberately to stay within budget.
 
 ### 3.5 Z2 thick halves (N5): `abelian_halves_output.txt`
 - Isotropic beta = 0.35, confined (q_k = e^{-2beta}, q_p = tanh beta):
@@ -250,7 +258,7 @@ subtraction; the plumbing bot may prefer Int.
 - Every job: `prlimit --as=1073741824`, OMP_NUM_THREADS=1, `python -P`, one heavy job at a time.
 - Peak RSS: 694 MiB (dense L = 1, S = 20); 330 MiB for the strips; about 300 MiB for the half-cube.
 - CPU: half-square 12 s; strips + glued 93 s; U(1)/Z2 < 15 s; steering 2 s; half-cube S = 2 scan 644 s;
-  half-cube S = 3 S3_CPU.
+  half-cube S = 3 33 CPU-min (two theta values; RSS 401 MiB).
 - Monitor lines (load1, MemAvailable) are in the outputs. MemAvailable >= 3.9 GiB at every sample, load1 <= 2.6
   (other tenants).
 - No Lean, no Mac, no push, nothing sent.
