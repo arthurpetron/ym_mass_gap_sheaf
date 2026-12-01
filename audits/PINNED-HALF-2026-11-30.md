@@ -324,11 +324,11 @@ resource lines are in the outputs.
 - **NUMERIC** (`base/two_step_birkhoff_output.txt`, `base/refine_p4_output.txt`):
   - Kernel G = K D K is evaluated in the Peter–Weyl basis (S = 10, conventions validated pointwise in
     `base/test_dmat.py`).
-  - Sup log cross-ratio: sampled over 302 points, then Nelder–Mead refined over 7 starts.
-  - Results: 3.835 (theta = 0), 4.032 (pi/2), 4.433 (pi), so tau <= ~0.803 and the per-step rate is >= ~0.109
-    (eta per two steps ~ 0.65).
-  - At theta = pi the sup equals 2 log(max G / min G) = 2 log 9.14, i.e. it is attained at the diagonal/antipodal
-    configuration. This makes a rigorous bound at theta near pi easy: only sup G and inf G over SU(2)^2 are needed.
+  - Sup log cross-ratio: grid-sampled, then Nelder–Mead refined. The refined values are lower bounds on the true sup,
+    so the true two-step Birkhoff rate is <= the quoted rate (numerically close to it).
+  - Results: 3.835 (theta = 0), 4.032 (pi/2), 4.433 (pi): tau ~ 0.803, per-step rate ~ 0.109 (eta per two steps ~ 0.65).
+  - Always Delta(G) <= 2 log(max G / min G). At theta = pi this crude bound is nearly tight (2 log(0.6081/0.06649) = 4.43
+    vs refined 4.433), so a rigorous bound near theta = pi needs only sup G and inf G over SU(2)^2.
   - Near theta = 0, max G / min G = 231 >> sqrt(cross-ratio), so the crude bound fails there and a genuine
     cross-ratio certificate over (SU(2)^2)^2 would be needed.
 - **Why not certified tonight.**
