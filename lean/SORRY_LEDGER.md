@@ -20,6 +20,24 @@ Rayleigh / Courant-Fischer (rank-one deflation) principles, and the identificati
 L = {c <= 46}. The optional lambda0(A) <= u0 PSD certificate (used only inside BlockSchur_OPEN) was NOT
 kernel-checked. All U(1)-TRUE. Axioms within {propext, Quot.sound}. Targeted direct `lean` checks only
 (box, 1 thread, -M 8192); root not rebuilt.
+## OPEN named hypotheses: pinned-half reduction R1 (2026-11-30 PST)
+
+`lean/YMGap/RG/PinnedHalfBirkhoff.lean` (PROVED, no OPEN items; U(1)-true): exact integer arithmetic of the
+half-square Birkhoff certificate (PINNED-HALF §2.4/§6, pinned-half 1126f3f0): `ph_birkhoff_R` (R <= 12051/5000,
+cleared, decide), `ph_birkhoff_eta` ((7051/17051)^4 <= 1463/50000), `ph_mono` (Moebius monotonicity over Int),
+`ph_tau_le`, `ph_tau4_nat`, `ph_tau4_le` (eta_pin <= 1463/50000 for all 1 <= R <= 12051/5000), `ladder_budget_base`,
+`ph_budget`. NOT formalised: the infinite character tail bound `phTail`, radial monotonicity of f_q, and
+Birkhoff-Hopf (P6); the 2+1D half-square does not discharge OPEN_BASE (3+1D pinned cube).
+
+`lean/YMGap/RG/PinnedHalfR1.lean`: OPEN structure `PinnedLadderModel` (abstract factor predicates `Fac`, `IFac`
+on binary gluing trees, the R1 `step` (paper-PROVED covariance split, not formalised), the root `halves W`, and
+a `bridge` identifying the unpinned root factor with `TS779 W`), Prop defs `OPEN_BASE M a0` (U(1)-true),
+`OPEN_IF M a0` (U(1)-FALSE), `PinnedR1_OPEN a0 := exists M, OPEN_BASE M a0 /\ OPEN_IF M a0`. Abstract because the
+repo has no anisotropic boxes, pinned faces, interface trajectories or conditional laws. PROVED consumers:
+`tree_pinned` (min-induction), `R1_ge2`, `R1_ge2_of_OPEN`, `R1_all` (TS779 W (max' (337/100000) a0) for all W,
+with `Width0VacuumNull_OPEN`, `W1SpectralModel_OPEN`), `hfine_eta_of_R1`, `hfine_eta_of_R1_from2`, `T5_of_R1`
+(a0 = 1/5 -> hfine_Tmin_779_OPEN), `etaV_of_R1` (a0 = 958/1000 -> etaV head input). No doubling, no width
+monotonicity used. Axioms within {propext, Quot.sound}. Targeted direct `lean` checks only; root not rebuilt.
 
 ## OPEN named hypotheses: widths 0 and 1 of the width ladder (W1 certificate, W0 triviality) (2026-11-30 PST)
 

@@ -1,0 +1,50 @@
+# PLUMB-PINNED (2026-11-30): pinned-half Birkhoff arithmetic and reduction R1 in Lean
+
+Base: local `plumb-w1cert-2026-11-30` tip `19a0b281` (on origin/main 51e180a7; has `W1CertLadder`; W1Psd not needed).
+Branch `plumb-pinned-2026-11-30`, not pushed. Math: `pinned-half-2026-11-30` (1126f3f0),
+`audits/PINNED-HALF-2026-11-30.md` §4–§6, `scripts/pinned_half_2026_11_30/lean_ready_birkhoff.lean.txt`.
+
+## `YMGap.RG.PinnedHalfBirkhoff` — PROVED, U(1)-TRUE (imports nothing from YMGap)
+- `ph_birkhoff_R : 5000 * (phP0 + phTail) + 12051 * (phPpiOdd + phTail) ≤ 12051 * phPpiEven` — decide; no axioms
+- `ph_birkhoff_eta : 7051 ^ 4 * 50000 ≤ 1463 * 17051 ^ 4` — decide; no axioms
+- `ph_mono : ∀ (a b c d : Int), 0 < b → 0 < d → b ≤ a → a * d ≤ c * b → (a - b) * (c + d) ≤ (c - d) * (a + b)` — [propext, Quot.sound]
+- `ph_tau_le : ∀ (a b : Int), 0 < b → b ≤ a → a * 5000 ≤ 12051 * b → (a - b) * 17051 ≤ 7051 * (a + b)` — [propext, Quot.sound]
+- `ph_tau4_nat : ∀ (x y : Nat), x * 17051 ≤ 7051 * y → x ^ 4 * 50000 ≤ 1463 * y ^ 4` — [propext]
+- `ph_tau4_le : ∀ (a b : Nat), 0 < b → b ≤ a → a * 5000 ≤ 12051 * b → (a - b) ^ 4 * 50000 ≤ 1463 * (a + b) ^ 4` — [propext, Quot.sound]
+- `ladder_budget_base : 337 * 1000 ≤ 958 * 100000` — no axioms
+- `ph_budget : 1463 * 1000 ≤ 958 * 50000 ∧ 1463 * 5 ≤ 1 * 50000` — no axioms
+Not formalised: `phTail` ≥ the infinite tail, radial monotonicity of f_q on S³, Birkhoff–Hopf (P6). These give the
+exact arithmetic of P7, not P7 itself. The 2+1D half-square says nothing about OPEN-BASE (3+1D pinned cube).
+
+## `YMGap.RG.PinnedHalfR1`
+Named OPEN (structure / Prop defs; not axioms):
+- `structure PinnedLadderModel` — `Fac : GlueTree → Bool → Q' → Prop`, `IFac : GlueTree → GlueTree → Bool → Q' → Prop`,
+  `step : ∀ l r p a, Fac l true a → Fac r true a → IFac l r p a → Fac (glue l r) p a` (R1 step, paper-PROVED, group-blind,
+  U(1)-true), `halves : Nat → GlueTree × GlueTree`, `bridge : ∀ W a, 2 ≤ W → Fac (glue (halves W).1 (halves W).2) false a → TS779 W a`.
+- `OPEN_BASE M a0 := M.Fac GlueTree.leaf true a0` — U(1)-true.
+- `OPEN_IF M a0 := ∀ l r p, M.IFac l r p a0` — **U(1)-FALSE** (the non-abelian content).
+- `PinnedR1_OPEN a0 := ∃ M, OPEN_BASE M a0 ∧ OPEN_IF M a0`.
+Factor form: `a0 = e^{-4 m0}` is a rational stand-in; `a0 = 958/1000` ⟺ `m0 ≥ 0.01073`, `a0 = 1/5` ⟺ `m0 ≥ 0.4024`.
+
+Why abstract: the repo's only width-indexed spectral notion is `TS779 W a` on cubic slabs; it has no anisotropic boxes,
+pinned faces, interface trajectories, conditional laws E[·|ζ_Σ], pinned rates g(B;P) or interface rates m^Σ_*. So the
+min-induction is proved against these minimal named objects; the R1 step and the root identification are the
+named analytic inputs. Pinned face SETS are collapsed to a Bool (nonempty or not), with `Fac t true a` meaning "for
+all nonempty pinned sets and all their trajectories".
+
+PROVED (all U(1)-true as implications; axioms [propext, Quot.sound], `le_max'_*` [propext]):
+- `tree_pinned : ∀ M a0, OPEN_BASE M a0 → OPEN_IF M a0 → ∀ t, M.Fac t true a0`
+- `R1_ge2 : ∀ M a0, OPEN_BASE M a0 → OPEN_IF M a0 → ∀ W, 2 ≤ W → TS779 W a0`; `R1_ge2_of_OPEN : PinnedR1_OPEN a0 → ∀ W, 2 ≤ W → TS779 W a0`
+- `le_max'_left : p ≤ p.max' q`, `le_max'_right : q ≤ p.max' q`
+- `R1_all : PinnedR1_OPEN a0 → Width0VacuumNull_OPEN → W1SpectralModel_OPEN → ∀ W, TS779 W (etaR.max' a0)`
+- `hfine_eta_of_R1`, `hfine_eta_of_R1_from2 : … → hfine_Tmin_779_eta_OPEN (etaR.max' a0)`
+- `T5_of_R1 : PinnedR1_OPEN (1/5) → Width0VacuumNull_OPEN → W1SpectralModel_OPEN → hfine_Tmin_779_OPEN`
+- `etaV_of_R1 : PinnedR1_OPEN (958/1000) → Width0VacuumNull_OPEN → W1SpectralModel_OPEN → hfine_Tmin_779_eta_OPEN etaV`
+No dyadic summability, no width monotonicity, no `LadderBase2_OPEN` used.
+
+## Build (box; Lean 4.29.1; `lean -s 65536 -M 8192 -j 1`; one process; no other lean running)
+Dependency oleans: hard-link copy of the verified 0d5242ca closure (unchanged at 51e180a7: no `lean/` diff) plus the
+19a0b281 W1Cert oleans. Logs in `audits/plumb_pinned_2026_11_30/`.
+- `PinnedHalfBirkhoff`: wall 0.62 s, CPU 100 %, peak RSS 461 MiB.
+- `PinnedHalfR1`: wall 4.49 s, CPU 99 %, peak RSS 1678 MiB.
+`YMGap.lean` (two import lines) not rebuilt; no full audit.
