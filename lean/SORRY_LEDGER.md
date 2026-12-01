@@ -68200,3 +68200,32 @@ claimed by these checks.
 - **still OPEN**: `BoxForm.CubeTwoStepComparison_OPEN` (G4d/e, paused), `WindowReflectionPositivity_OPEN` for non-heat face
   coefficients.  Trusted Prop kept: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
 - **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
+
+#### Plumb-pinned slice h — honesty addendum (2026-12-01)
+
+- The carrier of `boxCubeCore` / `boxCoreFamily` is `IntrinsicExpression W` (repo chart labels), and `toBoxCube` is the identity on it.
+- The Cauchy modulus and sampling indices of `boxCubeForm` are the repo's (`originalJointCauchy`, transported by
+  `qcauchyCongr` / `QMhat_congr`); they are not derived from the box measure.
+- Hence the substantive content of `cubeComparison` is **`BoxChain.boxScalar_eq`**: at each padding `s`, the box quaternion-Haar
+  window integral (normalised by the box partition) equals the repo window scalar `originalWindowScalar (2H₀) (mirror H₀ e · f) s s s`.
+  `cubeComparison` itself repackages that identity through the shared modulus; it is not an independent box construction of
+  the completion.
+
+#### Plumb-pinned slice i: G4d–e — `FormIsometry`, box time, `bridge_of_box`, `CubeTwoStepComparison_OPEN` discharged (2026-12-01)
+
+- **files**: `lean/YMGap/RG/{BoxFormIsometry,BoxCubeTwoStep}.lean`
+- **proved (U(1)-true)**: `BoxForm.FormIsometry` (map with `C₂.form (φx) (φy) ≈ C₁.form x y`, unit null), `distSq_eqv`, `mapCauchy`,
+  `mapClose`, `completionMap`, `completedInner_map`, `unitState_map`, `vacuum_map`, `completedTime_map`, **`twoStep_of_isometry`**
+  (`T₂.TwoStepFactor a → T₁.TwoStepFactor a` for time-intertwining isometries); `BoxCube.iso`, `iso'`, `boxCubeTime`
+  (box time = repo `advance` on labels; laws transported via `boxCubeForm_eqv`), `boxSeq_advance` (box scalars of
+  `(x, advance n y)` = `boxScalar` of `chart M x`, `chart (M−n) y`), `boxTimeFamily`, `boxTwoStep_def`,
+  **`bridge_of_box W a : (boxTimeFamily (cube W)).TwoStepFactor a → TS779 W a`**, `ts779_to_box`,
+  **`cubeTwoStep : CubeTwoStepComparison_OPEN boxCoreFamily boxTimeFamily`**.
+- **non-definitional check**: `fun h => h : (boxTimeFamily (cube W)).TwoStepFactor a → TS779 W a` is rejected (type mismatch);
+  the bridge uses `boxScalar_eq` (via `boxCubeForm_eqv`) through `FormIsometry`. Same caveat as the slice-h addendum
+  (carrier `IntrinsicExpression`, repo modulus).
+- **discharged**: `BoxForm.CubeTwoStepComparison_OPEN` for the box Gibbs family.
+- **still OPEN**: `BoxCube.BoxChainMixing_OPEN` (out of scope, unused), `WindowReflectionPositivity_OPEN` for non-heat face
+  coefficients. Trusted Prop kept: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆
+  `[propext, Quot.sound]` (`czero_le_ofQ'_pos`: `[propext]`).
