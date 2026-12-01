@@ -707,3 +707,39 @@ Labels: C_R, C_L are the collective Casimirs at the x=1 and x=0 faces.
 ### 16.5 Resources
 - Static spectra: 7 s. Trajectory and greedy run: 807 s CPU (13.5 min). Collective test: 2 s.
 - RSS <= 86 MiB, MemAvailable >= 10.2 GiB, load1 <= 2.4. One heavy job at a time, each run < 20 CPU-min.
+
+## 17. Round 5: trajectory-uniform maximal correlation for P2opp (2026-12-01)
+
+Outcome: **not certified.** Route (ii) with 8-step blocks is the one viable route found (NUMERIC). Route (i) is obstructed (PROVED). No Lean witness this round.
+
+### 17.1 Structural lemmas
+- **(PROVED, U(1)-true) Tensorisation.** For a product of independent Markov kernels, the maximal correlation is the max of the factors' maximal correlations (Witsenhausen). This does not apply to P2opp: the potentials couple the links, and the trajectory reweights α_u = D_u·Kα_{u−1} are not products.
+- **(PROVED, U(1)-true) Reweight obstruction to route (i).** The sup over arbitrary positive reweights of the L² maximal correlation of a reweighted kernel equals the Birkhoff coefficient τ (cap theorem A3). A trajectory-uniform maximal-correlation bound that holds over all adversarial reweights is therefore no better than the Birkhoff bound. For coupled reweights, Birkhoff is extensive across links (doubled-link example, §16). So per-link tensorisation cannot be made uniform over steering without using the specific structure of the reweights.
+- **(PROVED, U(1)-true) Quotient at central twists.** At θ ∈ {0, π}² the Stab(ζ) collective translations z_a → z_a g and z_a → h z_a are exact symmetries. The gauge-invariant quotient is the Stab-singlet sector. Also (π,π) ≡ (0,0), because the two central twists cancel in f(z4 b1 z1⁻¹ b0).
+
+### 17.2 Route (ii): sampled k-step Birkhoff diameters (NUMERIC, U(1)-false)
+Script: `base/p2opp/kstep_birkhoff.py`, output in `kstep_birkhoff_output.txt`.
+- Model: Peter–Weyl with s ≤ 2 per link. Block B = K M_1 K … M_{k−1} K.
+- Δ is a **lower bound** from the maximal log cross-ratio over 60×60 sampled configurations (identity, collective translations, link-wise antipodes, random).
+- "Route ceiling" is the per-step rate −log(τ)/k, where τ = tanh(Δ/4). It is the best this block length could certify.
+- Calibration at k = 2 against the cubature: 23% relative error. s ≤ 2 is too coarse at k = 2. At k ≥ 4 the s = 3 weight is w^{4·15} ≈ 3·10⁻⁷, so truncation is negligible there.
+
+| k | static (0,0) | static (π/2,π/2) | steering Rx/Lx at (π/2,π/2) | free (M=1) |
+|---|---|---|---|---|
+| 2 | Δ ≥ 18.5, ceiling 1e-4 | 18.7, 1e-4 | 17.5, 2e-4 | 14.6, 7e-4 |
+| 4 | 6.30, 0.0215 | 7.68, **0.0108** | 7.16, 0.0140 | 2.94, 0.117 |
+| 8 | 1.60, 0.121 | 2.81, 0.0625 | 2.84, 0.0615 | 0.145, 0.414 |
+
+Reading:
+- 4-step blocks are borderline: the ceiling of 0.0108 at (π/2,π/2) is right at the target 0.01073, and Δ is only sampled from below. So **4-step blocks are expected to fail** as a certificate.
+- 8-step blocks leave a margin of about 6× (sampled Δ ≈ 2.8, versus the Δ ≤ 4·artanh(e^{−8·0.01073}) ≈ 7.3 that the target needs).
+- **Remaining certifiable target (OPEN):** sup over trajectories (θ_u, steering)_{u<8} of Δ(B_8) ≤ 7.3, i.e. ρ_min(B_8) ≥ e^{−3.65}.
+  - A rigorous version needs (a) an interval bound on the pointwise kernel of B_8 over (S³)⁴×(S³)⁴, and (b) a compact sup over 7 intermediate potentials with Lipschitz control in the steering parameters.
+  - The P4adj log-Lipschitz cone method does not scale to this: 24-dim configuration space × 7 steering parameters, far beyond the 20-CPU-min limit.
+  - Most plausible certifiable form: an operator bound on the singlet quotient (L² gap ≥ 0.136/step numerically, §16), combined with a one-time Birkhoff/L∞ conversion. This is the suggested next round.
+
+### 17.3 P3U side task
+Not done. A k-step block for P3U carries a 2-link (6-dim) intermediate state. The cubature kernel at n = 20 is already 9801² per link pair, and an s ≤ 4 Peter–Weyl model was not built within limits. P3U stays at 0.0076/step (NUMERIC, 2-step Birkhoff, U(1)-false). By analogy with P2opp, longer blocks are expected to raise it.
+
+### 17.4 Resources
+One run, 167 CPU-s, peak RSS 198 MiB, MemAvailable ≥ 11.0 GiB, load ≤ 1.7.

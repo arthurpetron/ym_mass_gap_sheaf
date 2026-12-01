@@ -1,0 +1,16 @@
+k=2 calibration (0,0): max rel. error PW(s<=2) vs cubature: 0.23099697211139703  min G 0.01956778834081555
+k=2 static (0,0)                : sampled Delta >=  18.457, tau >= 0.99980, rate/step <= 0.0001  (5s)
+k=2 static (pi/2,pi/2)          : sampled Delta >=  18.666, tau >= 0.99982, rate/step <= 0.0001  (5s)
+k=2 steer (pi/2,pi/2) Rx/Lx     : sampled Delta >=  17.487, tau >= 0.99968, rate/step <= 0.0002  (6s)
+k=2 free diffusion (M = 1)      : sampled Delta >=  14.560, tau >= 0.99862, rate/step <= 0.0007  (0s)
+  [k=2] cpu 18s rss 198MiB MemAvailable 11.3GiB load1 1.10
+k=4 static (0,0)                : sampled Delta >=   6.295, tau >= 0.91762, rate/step <= 0.0215  (15s)
+k=4 static (pi/2,pi/2)          : sampled Delta >=   7.678, tau >= 0.95787, rate/step <= 0.0108  (15s)
+k=4 steer (pi/2,pi/2) Rx/Lx     : sampled Delta >=   7.156, tau >= 0.94565, rate/step <= 0.0140  (15s)
+k=4 free diffusion (M = 1)      : sampled Delta >=   2.936, tau >= 0.62557, rate/step <= 0.1173  (0s)
+  [k=4] cpu 63s rss 198MiB MemAvailable 11.0GiB load1 1.66
+k=8 static (0,0)                : sampled Delta >=   1.595, tau >= 0.37893, rate/step <= 0.1213  (34s)
+k=8 static (pi/2,pi/2)          : sampled Delta >=   2.813, tau >= 0.60638, rate/step <= 0.0625  (34s)
+k=8 steer (pi/2,pi/2) Rx/Lx     : sampled Delta >=   2.843, tau >= 0.61118, rate/step <= 0.0615  (36s)
+k=8 free diffusion (M = 1)      : sampled Delta >=   0.145, tau >= 0.03635, rate/step <= 0.4143  (0s)
+  [k=8] cpu 167s rss 198MiB MemAvailable 11.0GiB load1 1.23
