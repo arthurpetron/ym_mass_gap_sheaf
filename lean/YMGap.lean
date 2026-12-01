@@ -8320,3 +8320,4 @@ import YMGap.RG.PinnedHalfR1
 import YMGap.RG.CentreFlipChebyshev
 import YMGap.RG.FminCertificate
 import YMGap.RG.BoxGeometry
+import YMGap.RG.BoxGibbsWeight
