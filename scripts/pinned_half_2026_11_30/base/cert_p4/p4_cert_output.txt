@@ -1,0 +1,6 @@
+[start] cpu 0s rss 27MiB MemAvailable 11.0GiB load1 1.22
+cubature orthonormality error (chi_a chi_b, a,b <= 16): 1.5543122344752192e-15
+[level 0 done] cpu 0s rss 32MiB MemAvailable 11.0GiB load1 1.22
+level 0: 20480 leaves certified, 0 (theta,x) cells refined; min rho_hat 0.10969
+records 20480, failing 0, gmin 6.1989e-02, diag min 7.5647e-02
+[end] cpu 0s rss 40MiB MemAvailable 11.0GiB load1 1.22
