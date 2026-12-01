@@ -1,0 +1,256 @@
+# PINNED-HALF (2026-11-30): pinned-half rates, adversarial boundary conditions, and what the gluing ladder really needs
+
+Box-only math + numerics. Branch `pinned-half-2026-11-30` off `f0e44584` (ladder-math). No Lean build, nothing pushed,
+`docs/pdf_references` untouched. Scripts and raw outputs: `scripts/pinned_half_2026_11_30/`.
+
+Tags: **PROVED** (paper proof here), **CERTIFIED** (computer-assisted, rigorous error), **NUMERIC** (converged float
+computation, no rigorous error), **CONJECTURE**, **FALSIFIED**. Each item is also tagged **U(1)-true** (the matched U(1):
+q = w^3, Villain beta_V = 0.667 satisfies it as well, so it is not non-abelian evidence) or **U(1)-false**.
+Conventions as in `audits/LADDER-INPUTS-2026-11-30.md`: w = 779/1000, f(U) = sum_s (s+1) w^{s(s+2)} chi_s(U),
+per-link heat kernel w^{s(s+2)} on doubled spin s, T = M^{1/2} K M^{1/2}, m = -log(lambda_1/lambda_0), factor eta = e^{-4m}.
+
+## 0. Summary
+
+| # | item | tag | key numbers | U(1) |
+|---|---|---|---|---|
+| P1 | Precise definition of the pinned-half operator T_1(zeta), static and trajectory pinned rates (§1) | definition | — | — |
+| P2 | Gauge covariance: T_1(g.zeta) = U_g T_1(zeta) U_g^{-1}; static spectra depend only on the gauge class [zeta] (for a 1-plaquette Sigma: one angle theta in [0,pi]; for a tree Sigma: nothing) | **PROVED** | — | true |
+| P3 | Tree-Sigma trajectories = static zeta = 1 plus a deterministic Sigma-vertex rotation per step (unitary, cone-preserving) | **PROVED** | — | true |
+| P4 | Sigma-vertex kinetic = heat kernel on the Sigma-vertex charge: perpendicular links act as w^{4 J_x(J_x+1)} on the coupled representation at x | **PROVED** | — | true (U(1): q^{Q_x^2}) |
+| P5 | Reachability: the trajectory-sup pinned rate is <= the static *full-space* gap (all Sigma-charge sectors), not the singlet gap | **PROVED** (sketch §2.5) | — | true |
+| P6 | Birkhoff/Hilbert-metric bound, uniform over **all** interface trajectories: tau(T_1(zeta)) = tau(K_W) | **PROVED** (cites Birkhoff–Hopf) | — | true |
+| P7 | Half-square (2+1D, n = 1, L = 1): trajectory-uniform pinned rate >= 0.8831, eta_pin <= 1463/50000 = 0.02926 | **CERTIFIED** (exact rationals, Lean-ready) | R = f_{w^3}(0)/f_{w^3}(pi) <= 12051/5000 | true (U(1): rate >= 1.555) |
+| P8 | Birkhoff route for larger halves | **FALSIFIED** as a route (volume-dependent): ungauged R1 = 520.5 per link, rate 0.0038 at 1 link, 7e-6 at 2, 3e-11 at 4 | — | true |
+| N1 | 2+1D half-square: static pinned full gap 2.4715 (lowest = **J=1 boundary-adjoint**), singlet 3.0655; 1x1 box 3.7429; glued 2x1 box 3.6736 | **NUMERIC** (S-converged to 1e-8) | U(1): 2.3477 / box 3.0709 / glued 2.9867; Z2: 2.5513 / 3.2729 / 3.1843 | true (qualitative) |
+| N2 | 2+1D n = 1 pinned strips, transverse L = 1,2,3: SU(2) full 2.4715, 2.2978, 2.2077; singlet 3.0655, 2.8649, 2.7568 (band-like decrease, saturating) | **NUMERIC** | U(1) 2.348, 2.159, 2.060, 2.008, 1.980, 1.963 (L=1..6); Z2 2.551 .. 2.090 (L=8) | true |
+| N3 | Steering (zeta rotating by exp(i alpha sigma3) per step): SU(2) rate falls monotonically 2.4715 -> 2.1826 at alpha = pi | **NUMERIC** | U(1) 2.348 -> 2.139 (non-monotone: up to 2.593 at alpha = 0.26) | true |
+| N4 | 3+1D half-cube (cube with one face pinned), static theta scan, SU(2) (S = 2): full gap 2.198 (theta=0) ... 1.691 (theta=pi); stabilizer-singlet gap 2.759 (0), 2.206, 2.179, 1.844, 1.718 (0.9 pi) and 2.463 at theta = pi exactly | **NUMERIC** (S = 2; S = 3 check §3.4) | worst static bc = **centre twist** theta -> pi: inf_theta m = 1.69 vs cube m(1) = 3.20 | true (U(1): 2.026 -> 1.508, also worst at pi) |
+| N5 | Z2 thick halves (n,1,1), n = 1..4: pinned rate saturates exponentially fast in n (confined beta = 0.35: 1.762, 1.702, 1.697, 1.697); transverse growth (1,2,2) lowers it to 1.359 | **NUMERIC** (exact diag.) | Sigma flux -1 *raises* the Z2 gap (1.914 vs 1.762) | Z2 illustration only |
+| C1 | "Sigma-charged sectors are Casimir-suppressed, so the singlet gap governs" | **FALSIFIED** (N1, N4: charged J=1 states are the lowest excitations) | 2.47 vs 3.07; 1.69 vs 2.46 | — |
+| C2 | "Centre symmetry protects the pinned half" | **FALSIFIED** (N4: the centre twist theta = pi is the most adversarial static bc) | — | — |
+| C3 | "Gauge-rotating the pinned boundary reduces sup over zeta to static zeta" | **FALSIFIED** (N3: steering lowers the rate) | 2.47 -> 2.18 | — |
+| R1 | **Reduction theorem**: summability of delta_k is not needed; a uniform positive lower bound m_0 on (a) the pinned unit cube and (b) the smoothed interface rate of every glued, face-pinned box gives TS779 W e^{-4 m_0} for every W | **PROVED** (§4, given the definitions; group-blind) | m_0 >= 0.0107 suffices for eta = 0.958, m_0 >= 0.402 for 1/5 | implication true; hypothesis (b) **U(1)-false** |
+| O1 | Minimal OPEN remainder: the interface bound OPEN-IF(m_0) plus the pinned base OPEN-BASE(m_0) (§5) | **OPEN** | — | IF: U(1)-false; BASE: U(1)-true |
+
+Bottom line. The pinned-half rate is finite and O(1) on every small box I could compute (>= 1.69 in rate units, i.e.
+eta_pin <= 1.2e-3, far inside the 0.958 budget), the adversary is a centre flux through Sigma plus steering, and the
+boundary-adjoint (Sigma-charged) states are what it excites. None of this is non-abelian evidence: U(1) behaves the
+same at these sizes. The only trajectory-uniform *rigorous* bound (Birkhoff, P6/P7) is volume-dependent. The
+structural gain is R1: the ladder can be closed by a *uniform interface-rate* bound with m_0 >= 0.0107; no dyadic
+summability and no width monotonicity are needed. That interface bound is the whole non-abelian content and is OPEN.
+
+## 1. Definitions on the carrier (P1)
+
+Box B = B_1 glued_i B_2 along the face Sigma (sites with x_i = n and the in-plane links of that face). Temporal gauge;
+internal links only (fringe links decouple, LADDER L0).
+
+- Dynamic links of the half: E_1' = E(B_1) \ E(Sigma). Interior vertices V_1^int = V(B_1) \ V(Sigma).
+- Pinned Hilbert space H_1 = L^2(SU(2)^{E_1'}, Haar)^{G(V_1^int)}: Gauss law at interior vertices only. The Sigma
+  vertices carry no Gauss law: states may carry boundary charge J_x at x in Sigma.
+- For zeta in SU(2)^{E(Sigma)}: M_1(zeta) = product of f(U_p) over plaquettes p of B_1 not contained in Sigma
+  (Sigma links evaluated at zeta). K_1 = product of per-link heat kernels on E_1'.
+  **T_1(zeta) = M_1(zeta)^{1/2} K_1 M_1(zeta)^{1/2}** on H_1.
+- Trajectory propagator for zeta = (zeta_u): P_zeta(s,t) = prod_{u=s}^{t-1} M_1(zeta_{u+1})^{1/2} K_1 M_1(zeta_u)^{1/2}.
+- **Static pinned rates.** m_full(zeta) = log(lambda_0/lambda_1) of T_1(zeta) on H_1.
+  m_sing(zeta) is the same on H_1^{Stab(zeta)}, the sector seen by gauge-invariant observables of B when zeta is held
+  fixed (Stab = Sigma-vertex gauge transformations fixing zeta).
+- **Pinned-half rate (trajectory).** m^pin(B_1; Sigma) = sup{m : for all gauge-invariant local F, G of B there is C
+  with |Cov(F_0, G_t | zeta)| <= C e^{-m t} for all t and all trajectories zeta}. This is the sup over boundary
+  conditions in the LADDER §5.1 split.
+- **Gauge-fixed coordinates used in the code** (P3/P4). Gauge-fix every perpendicular link (Sigma vertex x to interior
+  v) to 1 using the gauge at v. Each remaining far link becomes W = U_{xv} V U_{wy}^{-1}, transported to Sigma.
+  - The perpendicular-link heat kernel becomes a heat-kernel random rotation at the Sigma vertex x. It acts jointly
+    on all W's at x.
+  - Averaged, this is sum_J w^{4J(J+1)} P_J on the coupled representation at x (P4: the increment h acts as
+    D(h) on every index at x; integrate against k(h)).
+  - Side plaquettes become f(zeta_e W_e^{-1}).
+
+## 2. Proved structure
+
+### 2.1 P2 gauge covariance (PROVED, U(1)-true)
+For g in G(V(Sigma)), U_g (acting on H_1 by the Sigma-vertex part of the gauge action) maps M_1(zeta) to
+M_1(g.zeta) and commutes with K_1 (bi-invariant heat kernel), so T_1(g.zeta) = U_g T_1(zeta) U_g^{-1}. Spectra depend on
+[zeta] only. A 1x1 Sigma (the cube's face): [zeta] = conjugacy class of the Sigma plaquette, angle theta in [0, pi]
+(zeta_0 = zeta_1 = zeta_2 = 1, zeta_3 = exp(i theta sigma3)). A tree Sigma (every 2+1D Sigma): every zeta ~ 1.
+
+### 2.2 P3 trajectories on a tree Sigma (PROVED, U(1)-true)
+zeta_u = g_u . 1 with g_u in G(V(Sigma)), so P_zeta(s,t) = U_{g_t} [prod_u T_1(1) U_{g_u^{-1} g_{u+1}}] U_{g_s}^{-1}.
+Adversarial trajectories are therefore exactly adversarial sequences of Sigma-vertex rotations interleaved with the
+static T_1(1). Rotations are unitary and positivity-preserving.
+
+### 2.3 P6 Birkhoff (PROVED, cites Birkhoff–Hopf; U(1)-true)
+- Diagonal positive factors do not change cross-ratios, so the projective diameter of D_1 K D_2 equals that of K.
+  Rotations are Hilbert-metric isometries.
+- Hence for every trajectory the contraction of P_zeta(0,t) in the Hilbert metric of the positive cone is
+  <= tau^t, with tau = tanh(Delta(K_W)/4) <= (R-1)/(R+1), R = sup K_W / inf K_W, K_W the gauge-fixed kinetic kernel.
+- The Dobrushin coefficient is <= the Birkhoff coefficient (Seneta 1981, Thm 3.12), and |lambda_1|/lambda_0 <= tau
+  (Hopf). So conditional covariances of bounded observables decay at rate >= -log tau, uniformly in zeta, and the static
+  spectral ratio is <= tau.
+
+### 2.4 P7 certified half-square (CERTIFIED, U(1)-true)
+- 2+1D half with n = 1, transverse 1: K_W(W,W') = f_{w^3}(W W'^{-1}) exactly (three class-law heat kernels compose).
+- f_{w^3} is radially decreasing on S^3 (classical; grid-checked on 2e5 points). Hence:
+  - R = f_{w^3}(0)/f_{w^3}(pi) in [2.4100447848, +tail]; tail < 6e-31 (`birkhoff.py`, exact Fractions).
+  - R <= 12051/5000, tau <= 7051/17051 = 0.41350, rate >= 0.8831, eta_pin = tau^4 <= 1463/50000.
+- This holds for every interface trajectory (time-dependent, arbitrary weight). It is the only trajectory-uniform
+  rigorous pinned bound in hand. True values: static full 2.4715, steering inf >= ... <= 2.18 (N3).
+
+### 2.5 P5 reachability (PROVED, sketch; U(1)-true)
+- Take zeta = 1 for t < 0 and t > n, with one Sigma-vertex rotation g at time 0 and one h at time n.
+- Then, for gauge-invariant F (before 0) and G (after n), the conditional covariance is
+  <U_g phi_F, (T/lambda_0)^n U_h phi_G> minus its ground-state part, with phi_F, phi_G stabilizer-singlets.
+- U_g of a singlet has components in every sector J that occurs at the Sigma vertices (for the half-square,
+  tr(gW) has a J = 1 part). So the decay rate is at most the full-space static gap.
+- Consequence: the relevant pinned gap is m_full, i.e. including the boundary-adjoint ("gluelump-like") states, not
+  m_sing.
+
+### 2.6 Centre-flux transport (PROVED, SU(2) statement; its U(1) analogue holds for every angle, so U(1)-true)
+- In the half-cube, the unitary (V psi)(W) = psi(..., -W_e, ...) flips the sign of the arguments of the two
+  plaquettes containing W_e (side e and the far face), because chi_s(-U) = (-1)^s chi_s(U).
+- Hence a theta = pi pinned Sigma plaquette is unitarily equivalent to theta = 0 with any single other face of the
+  half-cube twisted.
+- A pinned centre flux through Sigma is therefore one frustrated plaquette that can sit anywhere on the half's
+  boundary. This is the mechanism behind N4: vortex placement is quasi-degenerate, so the gap is small.
+
+## 3. Numerics (all NUMERIC; machinery validated)
+
+**Machinery** (`rotor.py`, `network.py`, tests `test_*.py`):
+- Peter–Weyl basis sqrt(s+1) D^{s/2}_{mm'}; chi_1 multiplication via closed-form j x 1/2 Clebsch–Gordan; exact
+  compression of f, f(zeta W^{-1}) and loop potentials via the CG product rule (`Ymat`).
+- Generators checked: [G_x, G_y] = G_z. f commutes with conjugation. <0|f(loop)|0> = 1. Two independent L = 1
+  implementations agree to 1e-15.
+- Convergence in the spin cutoff S is extremely fast: 2+1D L = 3 gives the same 5 digits at S = 3, 4, 5. This is the
+  w^{s(s+2)} kinetic damping, multiplied by the vertex Casimirs.
+
+### 3.1 2+1D, n = 1 (N1, N2): `half_square_output.txt`, `strips_2p1_output.txt`, `u1_chains_output.txt`
+
+| object | SU(2) full | SU(2) singlet | U(1) | Z2 |
+|---|---|---|---|---|
+| pinned half-square (L = 1) | 2.47150 (J = 1) | 3.06549 | 2.34768 | 2.55130 |
+| pinned strip L = 2 | 2.29784 | 2.86490 | 2.15924 | 2.34299 |
+| pinned strip L = 3 | 2.20768 | 2.75677 | 2.05968 | 2.22581 |
+| 1x1 box (gauge-invariant) | — | 3.74286 | 3.07087 | 3.27293 |
+| glued 2x1 box (gauge-invariant) | — | 3.67355 | 2.98670 | 3.18434 |
+
+- The gluing bound m_B >= min(m^pin, m^Sigma) is consistent but loose by about 1.2 in rate at the first gluing
+  (3.67 actual vs <= 2.47 pinned).
+- In factor space this is harmless (e^{-4 x 2.47} = 5e-5).
+
+### 3.2 Steering (N3): `steer_output.txt`
+- The periodic protocol rotates zeta by exp(i alpha sigma3) per step. The rate falls from 2.4715 (alpha = 0) to
+  2.1826 (alpha = pi).
+- The nu-cost of the protocol is -log(f(alpha)/f(0)) per step: 6.25 at alpha = pi. The adversary is expensive but
+  the sup ignores weights.
+- U(1): 2.348 -> 2.139.
+
+### 3.3 3+1D half-cube, static theta scan (N4): `half_cube_S2_output.txt`, `abelian_halves_output.txt`
+
+| theta | SU(2) full | SU(2) stabilizer-singlet | U(1) |
+|---|---|---|---|
+| 0 | 2.19774 (J = 1) | 2.75864 (SU(2)-singlet) | 2.02641 |
+| pi/4 | 2.05357 | 2.20588 (U(1)-singlet) | 2.03677 |
+| pi/2 | 1.89646 | 2.17864 | 1.91801 |
+| 3pi/4 | 1.75460 | 1.84435 | 1.62889 |
+| 0.9 pi | 1.70272 | 1.71823 | — |
+| pi | 1.69139 | 2.46346 (SU(2)-singlet; the J = 1, M = 0 level 1.691 is the theta -> pi limit of the U(1)-singlet gap) | 1.50754 |
+
+- inf over static zeta of the singlet-relevant gap is about 1.69, against the cube's own gap of about 3.20 (float)
+  and >= 1.42 (certified).
+- Worst static boundary condition: Sigma plaquette at the centre element.
+- SU(2) runs at S = 2; the S = 3 check is in §3.4.
+
+### 3.4 S = 3 convergence check of N4
+S3_PLACEHOLDER
+
+### 3.5 Z2 thick halves (N5): `abelian_halves_output.txt`
+- Isotropic beta = 0.35, confined (q_k = e^{-2beta}, q_p = tanh beta):
+  - (n,1,1) for n = 1..4: 1.762, 1.702, 1.697, 1.697.
+  - (1,2,2): 1.359.
+- beta = 0.60, deconfined: 3.354, 3.287, 3.282, 3.282; (1,2,2): 2.812.
+- SU(2)-matched weights: 1.936, 1.810, 1.781, 1.775; (1,2,2): 1.524.
+- At transverse size 1 the dependence on the glued extent n is summable (quasi-1D).
+- Transverse growth is the real loss, and it cannot be tested at sizes the box can diagonalise.
+
+## 4. Reduction theorem (R1, PROVED given the definitions, group-blind)
+
+**Definitions.**
+- For a box B and a set P of its faces, write g(B;P) for the trajectory pinned rate of B with faces P pinned
+  (definition of §1, sup over the P-trajectories). Write g(B;∅) = m(B), the gauge-invariant gap.
+- For a gluing B = B_1 glued_Sigma B_2 with outer pinned faces P, write m^Sigma_*(B;P) for the decay rate, uniform
+  over P-trajectories, of Cov_nu(E[F|zeta_Sigma], E[G_t|zeta_Sigma]) over gauge-invariant local F, G. Here nu is the
+  law of the Sigma trajectory under the P-pinned law of B.
+
+**Step.** g(B;P) >= min(g(B_1; P_1 ∪ {Sigma}), g(B_2; P_2 ∪ {Sigma}), m^Sigma_*(B;P)).
+- Proof: apply the covariance split of LADDER §5.1 to the P-pinned law.
+- Given zeta_Sigma, the halves are independent inhomogeneous chains. The conditional covariance of an observable on
+  both halves therefore decays at the slower of the two half rates (second singular value of A (x) B is
+  max(s1(A)s2(B), s2(A)s1(B))).
+- The second term decays at m^Sigma_* by definition.
+
+**Theorem.** Suppose the following hold:
+- BASE(m_0): g((1,1,1); P) >= m_0 for every nonempty face set P.
+- IF(m_0): m^Sigma_*(B;P) >= m_0 for every box B in the binary gluing tree of (W,W,W) (anisotropic boxes, as in
+  LADDER §3.3) and every P.
+
+Then by induction on the gluing tree, m(W,W,W) >= min(m(1,1,1), m_0) for every W, i.e.
+TS779 W max(337/100000, e^{-4 m_0}).
+
+**What this changes.**
+- No dyadic summability is needed: the losses delta_k of LADDER §5 are replaced by one uniform rate.
+- No width monotonicity is needed.
+- The required rate is tiny: m_0 >= -(1/4) log 0.958 = 0.01073 for eta = 0.958, and m_0 >= 0.4024 for 1/5.
+
+**Caveat (honest).** If m^Sigma is instead defined by window-local interface observables, the crude truncation argument
+only gives m_B >= m^pin m^Sigma / (m^pin + 2 m^Sigma). That form would lose a factor of 3 per gluing and not iterate.
+R1 avoids this by defining m^Sigma_* on the smoothed functionals E[.|zeta] directly, which moves all the difficulty
+into IF.
+
+## 5. Minimal OPEN remainder
+
+- **OPEN-IF(m_0)** (U(1)-false; this is the non-abelian content). For every box B = B_1 glued_Sigma B_2 in the gluing
+  tree and every outer face set P, and for all gauge-invariant local F, G, there is C_{F,G,B}, independent of t and
+  of the P-trajectory, with |Cov_nu(E[F|zeta_Sigma], E[G_t|zeta_Sigma])| <= C e^{-m_0 t}, for some fixed
+  m_0 >= 0.01073.
+  - In U(1) (Coulomb side) this fails: pinned boxes have photon rate ~ c/size.
+  - The natural non-abelian input is a uniform bound on centre-flux (vortex) free energy through Sigma, R2-type.
+    N4 shows that the centre flux is exactly what the adversary uses.
+- **OPEN-BASE(m_0)** (U(1)-true; finite but not yet certified). g((1,1,1);P) >= m_0 for all nonempty P, uniformly
+  over trajectories.
+  - NUMERIC: static inf about 1.69 (one face).
+  - Birkhoff is too weak for 8 dynamic links: R up to 521^4.
+  - A certificate needs a trajectory-uniform finite-dimensional bound, e.g. a joint-spectral-radius certificate on the
+    S <= 3 Peter–Weyl truncation plus a tail. This is feasible in principle; only 0.0107 is needed against about
+    1.69 numerically.
+- Everything else (P2–P7, R1) is proved or certified above.
+
+## 6. Lean-ready statements (for the Lean plumbing bot; plain text, Mathlib-free, `decide` only, no native_decide)
+
+The full numeric definitions are in `scripts/pinned_half_2026_11_30/lean_ready_birkhoff.lean.txt`, generated by
+`lean_ready_gen.py`; both inequalities were re-checked in exact Python integers.
+```lean
+-- (B1) half-square Birkhoff ratio, cleared denominators; phP0, phPpiEven, phPpiOdd, phTail defined in the .txt file
+theorem ph_birkhoff_R : 5000 * (phP0 + phTail) + 12051 * (phPpiOdd + phTail) ≤ 12051 * phPpiEven := by decide
+-- (B2) ((R-1)/(R+1))^4 at R = 12051/5000 is (7051/17051)^4 <= 1463/50000
+theorem ph_birkhoff_eta : 7051^4 * 50000 ≤ 1463 * 17051^4 := by decide
+-- (B3) monotone Moebius map, cross-multiplied form over Nat (x = a/b >= 1, y = c/d, x <= y):
+theorem ph_mono (a b c d : Nat) (hb : 0 < b) (hd : 0 < d) (h1 : b ≤ a) (hxy : a * d ≤ c * b) :
+    (a - b) * (c + d) ≤ (c - d) * (a + b)
+-- (R1-budget) the reduction needs only m_0 with e^{-4 m_0} <= 958/1000; at the certified base:
+theorem ladder_budget_base : (337 : Nat) * 1000 ≤ 958 * 100000 := by decide
+-- (CF) centre flip of characters: Chebyshev U_s(-x) = (-1)^s U_s(x), as polynomials (induction on s, recursion
+--      U_{s+2} = 2x U_{s+1} - U_s); this is the finite identity behind §2.6.
+-- (R1-step) abstract: for reals/rationals, min-induction: if g B ≥ min (g B1) (min (g B2) i) and all leaves ≥ m0 and all
+--      interface values i ≥ m0 then g B ≥ m0 (structural recursion on the binary gluing tree).
+```
+(B1)+(B2)+(B3)+P6 give: the half-square pinned contraction is <= 7051/17051 per step, uniformly in zeta, i.e. a
+factor <= 1463/50000. P6 itself (Birkhoff–Hopf) is analysis and is not Lean-ready. B3 needs care with Nat
+subtraction; the plumbing bot may prefer Int.
+
+## 7. Resources
+- Every job: `prlimit --as=1073741824`, OMP_NUM_THREADS=1, `python -P`, one heavy job at a time.
+- Peak RSS: 694 MiB (dense L = 1, S = 20); 330 MiB for the strips; about 300 MiB for the half-cube.
+- CPU: half-square 12 s; strips + glued 93 s; U(1)/Z2 < 15 s; steering 2 s; half-cube S = 2 scan 644 s;
+  half-cube S = 3 S3_CPU.
+- Monitor lines (load1, MemAvailable) are in the outputs. MemAvailable >= 3.9 GiB at every sample, load1 <= 2.6
+  (other tenants).
+- No Lean, no Mac, no push, nothing sent.
