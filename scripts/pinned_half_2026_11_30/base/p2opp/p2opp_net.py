@@ -39,8 +39,14 @@ class P2:
         if key not in s.cache: s.cache[key] = twisted_loop(s.S, t0, t1)
         s.tw = s.cache[key]
     def M(s, x):
-        for P in s.base: x = P(x)
-        return s.tw(x)
+        # Hermitian symmetrisation of the product of (individually Hermitian) compressed plaquette operators:
+        # (P4 P3 P2 P1 + P1 P2 P3 P4)/2; differs from either order only at the truncation edge s = S.
+        y = x
+        for P in s.base: y = P(y)
+        y = s.tw(y)
+        z = s.tw(x)
+        for P in reversed(s.base): z = P(z)
+        return 0.5 * (y + z)
     def Kh(s, x): return x * s.net.w ** (s.net.diagK / 2)
     def Sop(s, x): return s.Kh(s.M(s.Kh(x)))          # K^1/2 M K^1/2  (spectrum = T's)
     def coll(s, x, a, side):
