@@ -606,3 +606,104 @@ theorem p4adj_eta : 1000 * (250000 - 3903)^2 ≤ 958 * (250000 + 3903)^2 := by d
 - MemAvailable >= 10.7 GiB and load1 <= 2.2 at all logged samples. One heavy job at a time.
 - The checker's leaf sample contains the worst leaf twice (two records tie at rho_hat = 0.109685538) and one random
   leaf.
+
+## 16. P2opp: slow mode or weak method? (round 4)
+Scripts: `scripts/pinned_half_2026_11_30/base/p2opp/`, with outputs alongside.
+- Model: Peter–Weyl, spins s <= 2 per link (38416 states).
+  - K = prod_a w^{cas(z_a)}; M = f(z1 z2^-1) f(z2 z3^-1) f(z3 z4^-1) f(z4 b1 z1^-1 b0).
+  - The product of compressed plaquette operators is Hermitian-symmetrised. Without this, the adjoint test fails at
+    the truncation edge; with it, it passes to 2e-15 and the gaps move by < 1e-3.
+- Truncation: S = 2 only. For the half-cube, S = 2 vs S = 3 differed by about 0.1% (§3.4); this was not re-checked here.
+
+### 16.1 (a) Static spectra (NUMERIC, SU(2), S = 2)
+Labels: C_R, C_L are the collective Casimirs at the x=1 and x=0 faces.
+
+| (theta0, theta1) | m_full | lowest level, (C_R, C_L) | m in the collective-singlet sector |
+|---|---|---|---|
+| (0, 0) | 0.2892 | (3/4, 3/4): the (1/2,1/2) multiplet | > 1.576 (none in the top 10) |
+| (pi, pi) | 0.2892 | (3/4, 3/4) | > 1.576 |
+| (0, pi) | 0.4582 | (3/4, 3/4) | > 0.826 |
+| (pi/2, pi/2) | 0.1649 | mixed: Stab is only U(1)^2, collective SU(2) broken | > 0.986 (SU(2)-singlet label; the physical U(1)^2-neutral sector was not separated) |
+
+### 16.2 (a) k-step contraction along trajectories, including steering (NUMERIC)
+- Steering: a collective rotation at the x=1 or x=0 face per step, i.e. a time-dependent Sigma-vertex gauge rotation
+  (note P3).
+- Proxy: r_k = sigma_2/sigma_1 of the k-step propagator. For static trajectories this equals (lambda_1/lambda_0)^k
+  exactly, and that was checked.
+- Per-step rate = -log(r_k)/k:
+
+| trajectory | k=2 | k=4 | k=8 |
+|---|---|---|---|
+| static (0,0) | 0.289 | 0.289 | 0.289 |
+| static (pi/2,pi/2) | 0.165 | 0.165 | 0.165 |
+| (pi/2,pi/2) + steer Rx(pi/2) | 0.185 | 0.340 | 0.337 |
+| (pi/2,pi/2) + steer Rx(pi/4) | 0.169 | 0.197 | 0.287 |
+| alternate (0,0)/(pi,pi) + steer | 0.289 | 0.289 | 0.289 |
+| **(pi/2,pi/2), steer alternating Rx/Lx** | 0.185 | **0.146** | **0.136** |
+| greedy adversary (12-letter alphabet), k = 4, repeated to 8 | — | 0.208 | 0.216 |
+
+- **Result (NUMERIC):** the worst trajectory found has an L^2 per-step rate of 0.136, 13 times the R1 threshold
+  0.01073, and even that is in the full space including Stab non-singlets.
+- No trajectory-uniform slow mode was found. Steering lowers the rate below the static minimum (0.165 -> 0.136),
+  as in N3, but stays far from 0.
+
+### 16.3 (b) The collective mode
+- **PROVED, U(1)-true.**
+  - The common translation z_a -> z_a g (all four links, x=1 end) is a Sigma-vertex gauge transformation at the x=1
+    face. It fixes the pinned links iff g commutes with the x=1 face holonomy b1, so it is exactly the x=1 part of
+    Stab(zeta). The same holds at x=0 with z_a -> h z_a.
+  - For theta_i in {0, pi} (central holonomy), it commutes with M and K (checked numerically: [M, R] = 5e-16;
+    ~0.4 at pi/2), and Stab = SU(2) x SU(2).
+  - Gauge-invariant observables of B, with zeta held fixed, are Stab-invariant, so they live in the
+    collective-singlet sector, which T preserves.
+  - Steering rotations at central theta lie in Stab and commute with T, so they act trivially on that sector.
+  - **The collective mode is a gauge (stabilizer) direction, quotiented out by the gauge-invariant carrier at central
+    holonomies.**
+- **NUMERIC.** The lowest full-space excitation, m = 0.289, is exactly the (j_R, j_L) = (1/2, 1/2) collective
+  multiplet: a charge line through the box from the x=0 face to the x=1 face. It is a Stab non-singlet and invisible
+  to gauge-invariant observables. In the singlet sector the static gap is > 1.58.
+- At non-central theta the collective rotations are not symmetries (Stab = U(1) x U(1)). The mode is then pinned by
+  the potential: the gap is 0.165 static and >= 0.136 under steering (NUMERIC).
+- **The round-3 explanation is FALSIFIED (NUMERIC).** It said "the two-step Birkhoff failure is carried by the
+  collective mode". In `collective_test_output.txt`, rho along pure collective translations y = h x g is 5.7e-3 to
+  5.2e-2, the same as for unrelated pairs (6.6e-3 to 8.9e-2). The optimised minimum 3e-5 (§14) is generic, not
+  collective.
+- **Correct explanation (heuristic, NUMERIC-consistent).**
+  - The Hilbert projective metric is **extensive** over weakly coupled factors (Delta adds over tensor factors),
+    while L^2 gaps are not (s_2(A (x) B) = max(s_1 s_2, s_2 s_1)).
+  - For 4 decoupled links with k kinetic steps, rho_min ~ R_k^{-4}, where R_k = f_{w^k}(1)/f_{w^k}(-1):
+
+    | k | R_k | rho_min | tau | Birkhoff rate per step |
+    |---|---|---|---|---|
+    | 2 | 7.87 | 2.6e-4 (observed 3e-5, same order) | 0.9995 | 2.6e-4 |
+    | 4 | 1.497 | — | 0.668 | 0.10 |
+    | 8 | 1.020 | — | 0.040 | 0.40 |
+
+  - So **longer Birkhoff blocks should work**. Pointwise k-step kernels of the real P2opp (k >= 3) were not
+    computed: the time-chain contraction costs N^{k-1}.
+
+### 16.4 (c) Consequences for R1
+- **P2opp is unavoidable (PROVED, combinatorial).**
+  - In any binary gluing tree of a box with side >= 3 along an axis, some unit cube has gluing interfaces on both of
+    its faces along that axis. Its left face is cut at one level and its right face at an ancestor level, so
+    BASE(m_0) is needed for P2opp.
+  - It already arises only at the leaf (base) level, so neither "different gluing order" nor "P2opp only at leaves"
+    removes it.
+- **No genuine obstruction found (NUMERIC).** L^2 trajectory rates are >= 0.136 in the full space and >= 0.8 static
+  in the gauge-invariant sector.
+- **Recommended change: the method, not R1's statement.**
+  - R1 needs covariance decay of bounded gauge-invariant F, G, and its step already uses second singular values.
+    Uniform decay of the **maximal correlation** of the pinned conditional chain therefore suffices for BASE and is
+    not extensive in the number of links.
+  - Either certify BASE for multi-link patterns by (i) L^2 maximal correlation on the Stab-quotient, or (ii) Birkhoff
+    with k-step blocks, k >= 4–8.
+  - The P4adj Birkhoff certificate (§13) implies the covariance statement directly and stays valid.
+- **OPEN:** a trajectory-uniform bound on the maximal correlation of the Doob-transformed (trajectory-dependent)
+  pinned chain. The per-step normalised kernels depend on the whole trajectory through the forward/backward ground
+  states, so the static gap does not bound it by itself. Steering N3/§16.2 shows this matters at the 20% level.
+- **Tags:** U(1)-true for the structural statements (Stab argument, extensivity, unavoidability). The numerics are
+  SU(2) only; U(1) was not run.
+
+### 16.5 Resources
+- Static spectra: 7 s. Trajectory and greedy run: 807 s CPU (13.5 min). Collective test: 2 s.
+- RSS <= 86 MiB, MemAvailable >= 10.2 GiB, load1 <= 2.4. One heavy job at a time, each run < 20 CPU-min.

@@ -1,0 +1,5 @@
+(t0,t1)=(0.00,0.00): collective: min 5.65e-03 median 5.17e-02; unrelated: min 6.62e-03 median 4.17e-02; collective+eps: min 6.35e-03 median 5.14e-02
+   x = identity, y = x g with g = i sigma3 (pi rotation): rho = 3.01e-02
+(t0,t1)=(3.14,3.14): collective: min 1.96e-02 median 4.62e-02; unrelated: min 1.83e-02 median 8.85e-02; collective+eps: min 1.46e-02 median 4.77e-02
+   x = identity, y = x g with g = i sigma3 (pi rotation): rho = 3.01e-02
+cpu 2.305358761
