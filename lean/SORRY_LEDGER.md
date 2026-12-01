@@ -68278,3 +68278,21 @@ claimed by these checks.
   no `omega`/`simpa`; axioms ⊆ `{propext, Quot.sound}` (none used).
 - **U(1) tag**: U(1)-true (pure ordered-field arithmetic).
 
+#### Plumb-baseif slice c: penalised tree_pinned (2026-12-01)
+
+- **files**: `lean/YMGap/RG/TreePinnedPenalised.lean` (import-free; self-contained RN order).
+- **proved (U(1)-true as an implication)**: `accum_ge_one`; `tree_pinned_penalised`.
+  Under `OPEN_BASE M a0` (`Fac leaf a0`) and `OPEN_IF M a0` (`∀ l r, IFac l r a0`),
+  every glue tree `t` satisfies `Fac t (a0 * accum t)`, where `accum leaf = 1` and
+  `accum (glue l r) = max(accum l, accum r) * pen l r` with `pen ≥ 1` (a larger
+  factor is a weaker bound).  The unpenalised `PinnedHalfR1.tree_pinned` is the
+  special case `pen ≡ 1` (so `accum ≡ 1`).
+- **OPEN / residual**: `OPEN_BASE` and `OPEN_IF` are named hypotheses, not axioms.
+  Wiring `PenalisedModel` to `PinnedLadderModel` is deferred (the width-ladder
+  `step` field has no penalty).
+- **#print axioms**: `tree_pinned_penalised`, `accum_ge_one`: `[propext]`.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`,
+  no `omega`/`simpa`; axioms ⊆ `{propext, Quot.sound}`.
+- **U(1) tag**: U(1)-true as an implication (pure order/arithmetic).  A later
+  wiring to a physical R1-w moment bound would inherit that bound's U(1) tag.
+

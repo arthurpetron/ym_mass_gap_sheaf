@@ -93,3 +93,38 @@ concrete transfer map are not supplied.
 |---|---|---|---|
 | LorentzStep | 0.31 s | 0.19 s | 434 MiB |
 
+## Slice c — penalised tree_pinned
+
+**Status.** Abstract min-induction with a bounded multiplicative penalty per
+glue, in factor form.  Conditional on `OPEN_BASE` and `OPEN_IF`.
+
+**Files.** `lean/YMGap/RG/TreePinnedPenalised.lean`.
+
+**Exact Lean statements.**
+- `structure RN` (`n / d` with `0 < d`); `le`, `mul`, `one`, `max'`.
+- `inductive GlueTree | leaf | glue`.
+- `structure PenalisedModel` with `Fac`, `IFac`, `pen`, `pen_ge_one`,
+  `fac_mono`, `ifac_mono`, and
+  `step : ∀ l r a, Fac l a → Fac r a → IFac l r a → Fac (glue l r) (a.mul (pen l r))`.
+- `OPEN_BASE M a0 := M.Fac GlueTree.leaf a0`.
+- `OPEN_IF M a0 := ∀ l r, M.IFac l r a0`.
+- `accum M leaf = RN.one`;
+  `accum M (glue l r) = (max' (accum M l) (accum M r)).mul (M.pen l r)`.
+- `accum_ge_one (M) : ∀ t, RN.one.le (accum M t)`.
+- `tree_pinned_penalised (M) (a0) (hb : OPEN_BASE M a0) (hi : OPEN_IF M a0) :
+    ∀ t, M.Fac t (a0.mul (accum M t))`.
+
+**#print axioms.** `tree_pinned_penalised`, `accum_ge_one`: `[propext]`.
+
+**OPEN / residual.** `OPEN_BASE`, `OPEN_IF` (named hypotheses).  No wiring yet
+to `PinnedLadderModel` / R1-w.
+
+**U(1) tag.** U(1)-true as an implication (pure order/arithmetic).
+
+**Grep.** omega / simpa / Classical / sorry / native_decide = 0.
+
+**Build stats** (box, `lean -s 65536 -M 8192 -j 1`):
+| file | wall | user | peak RSS |
+|---|---|---|---|
+| TreePinnedPenalised | 0.50 s | 0.38 s | 452 MiB |
+
