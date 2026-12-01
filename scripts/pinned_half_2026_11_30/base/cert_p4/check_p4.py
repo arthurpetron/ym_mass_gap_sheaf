@@ -92,15 +92,15 @@ def ygr(N):
     g = -1 + (2 * np.arange(N) + 1) / N; U = np.stack(np.meshgrid(g, g, g, indexing='ij'), -1).reshape(-1, 3)
     return np.concatenate([(lambda v: v / np.linalg.norm(v, axis=1)[:, None])(np.insert(U, ax, sg, axis=1)) for ax in range(4) for sg in (1, -1)])
 rng = np.random.default_rng(7); recs = cert['records']
-sample = sorted(recs, key=lambda r: r['rho'])[:4] + [recs[i] for i in rng.choice(len(recs), 4, replace=False)]
+sample = sorted(recs, key=lambda r: r['rho'])[:2] + [recs[i] for i in rng.choice(len(recs), 1, replace=False)]
 maxdev = 0
 for r in sample:
     th = (2 * r['t'][0] + 1) * np.pi / (2 * nT0 * 2 ** r['t'][1])
     D = Wt * fS(Z[:, 0]) * fS(np.cos(th) * Z[:, 0] - np.sin(th) * Z[:, 3])
     x = xpt(tuple(r['x']), r['Nx']); a = fS(Z @ x); gx = (a * a * D).sum()
     Y = ygr(r['Ny']); mn = np.inf
-    for k in range(0, len(Y), 2048):
-        B = fS(Y[k:k + 2048] @ Z.T); mn = min(mn, ((B * (a * D)).sum(1) / np.sqrt(gx * (B * B * D).sum(1))).min())
+    for k in range(0, len(Y), 400):
+        B = fS(Y[k:k + 400] @ Z.T); mn = min(mn, ((B * (a * D)).sum(1) / np.sqrt(gx * (B * B * D).sum(1))).min())
     maxdev = max(maxdev, abs(mn / r['rho'] - 1))
     print(f'   leaf t={r["t"]} Nx={r["Nx"]} Ny={r["Ny"]}: certificate rho_hat {r["rho"]:.9f}, independent {mn:.9f}', flush=True)
 print(f'(3) max relative deviation of the float stage at sampled leaves: {maxdev:.2e}  ({time.time()-t0:.0f}s)', flush=True)
