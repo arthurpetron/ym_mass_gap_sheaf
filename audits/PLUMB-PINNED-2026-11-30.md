@@ -48,3 +48,11 @@ Dependency oleans: hard-link copy of the verified 0d5242ca closure (unchanged at
 - `PinnedHalfBirkhoff`: wall 0.62 s, CPU 100 %, peak RSS 461 MiB.
 - `PinnedHalfR1`: wall 4.49 s, CPU 99 %, peak RSS 1678 MiB.
 `YMGap.lean` (two import lines) not rebuilt; no full audit.
+
+## Addendum: centre flip (CF), `YMGap.RG.CentreFlipChebyshev` — PROVED, U(1)-true
+- `cheb_neg : ∀ (s : Nat) (x : Int), cheb s (-x) = (-1) ^ s * cheb s x` — [propext]
+- `cheb_eval : ∀ (s : Nat) (x : Int), cheb s x = pe (coef s) (s + 1) x` — [propext, Quot.sound]
+- `coef_parity_pair`, `coef_reflect : ∀ (s : Nat), negx (coef s) = fun i => (-1) ^ s * coef s i` — [propext, Quot.sound]
+- `cheb_neg_of_coef : ∀ (s : Nat) (x : Int), cheb s (-x) = (-1) ^ s * cheb s x` (via coefficients) — [propext, Quot.sound]
+Build: wall 1.27 s, CPU 100 %, peak RSS 467 MiB (`lean -s 65536 -M 8192 -j 1`). R1 feasibility report:
+`audits/PLUMB-PINNED-R1-FEASIBILITY-2026-11-30.md`.

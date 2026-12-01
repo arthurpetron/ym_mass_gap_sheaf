@@ -20,6 +20,14 @@ Rayleigh / Courant-Fischer (rank-one deflation) principles, and the identificati
 L = {c <= 46}. The optional lambda0(A) <= u0 PSD certificate (used only inside BlockSchur_OPEN) was NOT
 kernel-checked. All U(1)-TRUE. Axioms within {propext, Quot.sound}. Targeted direct `lean` checks only
 (box, 1 thread, -M 8192); root not rebuilt.
+## Centre flip of characters (2026-11-30 PST): PROVED, no OPEN items
+
+`lean/YMGap/RG/CentreFlipChebyshev.lean` (U(1)-true; finite algebra): `cheb_neg : cheb s (-x) = (-1)^s * cheb s x`
+for all s and all x : Int (induction on the recurrence U0 = 1, U1 = 2x, U(n+2) = 2x U(n+1) - U n); integer coefficient
+functions `coef` with `cheb_eval` (cheb s x = pe (coef s) (s+1) x), `coef_parity_pair`, `coef_reflect`
+(negx (coef s) = (-1)^s * coef s) and `cheb_neg_of_coef` (evaluation identity re-derived from the coefficient
+identity). Axioms within {propext, Quot.sound}. Feasibility of a substantive R1: audits/PLUMB-PINNED-R1-FEASIBILITY-2026-11-30.md.
+
 ## OPEN named hypotheses: pinned-half reduction R1 (2026-11-30 PST)
 
 `lean/YMGap/RG/PinnedHalfBirkhoff.lean` (PROVED, no OPEN items; U(1)-true): exact integer arithmetic of the
