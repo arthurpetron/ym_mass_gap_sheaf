@@ -56,3 +56,38 @@ Dependency oleans: hard-link copy of the verified 0d5242ca closure (unchanged at
 - `cheb_neg_of_coef : ∀ (s : Nat) (x : Int), cheb s (-x) = (-1) ^ s * cheb s x` (via coefficients) — [propext, Quot.sound]
 Build: wall 1.27 s, CPU 100 %, peak RSS 467 MiB (`lean -s 65536 -M 8192 -j 1`). R1 feasibility report:
 `audits/PLUMB-PINNED-R1-FEASIBILITY-2026-11-30.md`.
+
+## Slice c (2026-11-30, late): G9 + G1 + G2 + G6 + G3 (paused at ~1.4k lines)
+New files only (plus import lines in `YMGap.lean`); no existing proof touched. All printed declarations
+⊆ `[propext, Quot.sound]`; no `sorry` / `Classical` / `native_decide`. Logs (box only, gitignored): `audits/plumb_pinned_2026_11_30/<Module>.log`.
+Build: box, Lean 4.29.1, `lean -s 65536 -M 8192 -j 1`, one process.
+
+| file | piece | lines | wall | CPU | peak RSS |
+|---|---|---|---|---|---|
+| `RG/FminCertificate.lean` | G9 | 260 | 4.77 s | 100 % | 527 MiB |
+| `RG/BoxGeometry.lean` | G1 | 425 | 8.02 s | 100 % | 622 MiB |
+| `RG/BoxGibbsWeight.lean` | G2 | 235 | 1.21 s | 100 % | 855 MiB |
+| `RG/BoxHalvesIndependence.lean` | G6 | 437 | 1.48 s | 100 % | 1181 MiB |
+| `RG/BoxFormCore.lean` | G3.1 | 476 | 1.48 s | 100 % | 1452 MiB |
+| `RG/BoxFormWilson.lean` | G3.2 | 194 | 3.10 s | 99 % | 1672 MiB |
+| `RG/BoxSlabGeometry.lean` | G3.3 | 391 | 1.61 s | 100 % | 863 MiB |
+| `RG/BoxSlabWindowForm.lean` | G3.4 | 349 | 1.43 s | 100 % | 1179 MiB |
+
+- **G9** (`YMGap.RG.Fmin`, U(1)-true): `fmin_add_epsT0_le_fT` — Bernstein certificate (degree 6, one patch,
+  `decide` on the ring normaliser) that `fmin + epsT0 ≤ fT x` on `[−1,1]` for the 7-term truncated character
+  polynomial `fT`; `fT_neg_one_margin` (margin ≥ 1.8e-5 at `x=−1`, via CF `cheb_neg`). Named OPEN:
+  `CharTailLower_OPEN f := ∀ x∈[−1,1], fT x ≤ f x + epsT0` (the same character-tail input W1Cert's truncation
+  already uses); `fmin_le_f_of_tail`. Replaces the Python grid+Lipschitz provenance of `W1Cert.fmin`.
+- **G1** (`YMGap.RG.Box3`, U(1)-true): boxes/faces/halves, `lin_split`, `pin_split`, `pin_left_not_right`,
+  gluing tree `cubeTree_box/valid/unitLeaves`, `cubeTree_two_leaves`.
+- **G2** (U(1)-true): `plaq_partition_perm`, `gibbsWeight_split` (RatPolyEqv).
+- **G6** (U(1)-true): `pin_local`, `halves_independent_pinned`, `conditional_factorization`,
+  `halves_independent_given_face`, `integrand_eqv`. Gap: Haar invariance under `RatPolyEqv` not proved, so G2 (function
+  level) and G6 (syntactic product order) are linked only by `integrand_eqv`.
+- **G3** (U(1)-true): generic `FormCore`/`TimeData` completion & time step; Wilson instance definitionally the repo's
+  (`TS779_iff_core` Iff.rfl); slab `B × [0,2H]` with reflection/halves/face (`refl_refl`, `refl_lower`,
+  `refl_mem_plaqLinksS`, `slabWeight_split`); block involution `timeReflBlocks`, `timeReflBlocks_slink`,
+  `Theta`, `haar_Theta`, `haar_Theta_mul`, `windowForm_add_left/right`.
+  Named OPEN: `CubeComparison_OPEN`, `CubeTwoStepComparison_OPEN` (G4), `WindowReflectionPositivity_OPEN`,
+  `WindowSymmetry_OPEN`, hypothesis-Prop `ThetaSymmetricWeight` — all U(1)-true.
+  (`cubeComparison_consistent` only shows the G4 Props are satisfiable by the repo's own cube core; it is not G4.)

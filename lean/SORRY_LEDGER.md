@@ -68107,3 +68107,15 @@ All printed declarations remain within `[propext, Quot.sound]`; there is no
 enlarged heartbeat budget, Rust computation, or trusted external computation.
 The root aggregator imports the module.  No aggregate or full-root audit is
 claimed by these checks.
+
+#### Plumb-pinned slice c: G9/G1/G2/G6 + G3 start (2026-11-30)
+
+- **files**: `lean/YMGap/RG/{FminCertificate,BoxGeometry,BoxGibbsWeight,BoxHalvesIndependence,BoxFormCore,BoxFormWilson,BoxSlabGeometry,BoxSlabWindowForm}.lean`
+- **proved declarations (selection)**: `Fmin.fmin_add_epsT0_le_fT`, `Fmin.fmin_le_f_of_tail`,
+  `Box3.cubeTree_valid`, `Box3.cubeTree_unitLeaves`, `Box3.plaq_partition_perm`, `Box3.gibbsWeight_split`,
+  `Box3.halves_independent_given_face`, `Box3.conditional_factorization`, `BoxForm.FormCore.completedInner_cauchySchwarz`,
+  `BoxForm.TimeData.completedTime_add`, `BoxForm.TS779_iff_core`, `Slab.slabWeight_split`, `Slab.refl_mem_plaqLinksS`,
+  `SlabForm.timeReflBlocks_slink`, `SlabForm.haar_Theta`, `SlabForm.haar_Theta_mul`, `SlabForm.windowForm_add_left`.
+- **named OPEN Props (not axioms; all U(1)-true)**: `Fmin.CharTailLower_OPEN`, `BoxForm.CubeComparison_OPEN`,
+  `BoxForm.CubeTwoStepComparison_OPEN`, `SlabForm.WindowReflectionPositivity_OPEN`, `SlabForm.WindowSymmetry_OPEN`.
+- **constructive or propositional**: no `sorry`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
