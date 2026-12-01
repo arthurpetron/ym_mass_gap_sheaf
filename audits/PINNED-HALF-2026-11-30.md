@@ -331,14 +331,14 @@ resource lines are in the outputs.
     vs refined 4.433), so a rigorous bound near theta = pi needs only sup G and inf G over SU(2)^2.
   - Near theta = 0, max G / min G = 231 >> sqrt(cross-ratio), so the crude bound fails there and a genuine
     cross-ratio certificate over (SU(2)^2)^2 would be needed.
-- **Why not certified tonight.**
-  - A Lipschitz grid on the 12-dim cross-ratio domain is infeasible: about 3e8 points per SU(2) factor.
-  - The spectral-expansion bound |G - G_00| <= ... needs |remainder| < G_00, which fails (G varies by 231x).
-  - A certificate route that should work: the log-Lipschitz cone method (Liverani). Show that K maps the positive
-    cone into the cone C_L of log-L-Lipschitz functions (L = sup |grad log k|, a 1-dim exact computation), that
-    multiplication by D_theta maps C_L to C_{L + L_D}, and bound the projective diameter of K(C_{L+L_D}) inside C_L
-    by a 1-dim heat-kernel estimate. All of these are 1-dim series in theta, certifiable in the w1cert style.
-  - This is the concrete next step for OPEN-BASE (P4adj first, then the patterns with more links).
+- **Why it was not certified in round 2 (superseded by §13).**
+  - A plain Lipschitz grid on the 12-dim cross-ratio domain was not attempted.
+  - The round-2 note said "about 3e8 points per SU(2) factor"; that figure was not derived and is withdrawn.
+  - What made the certificate feasible (§13): the exact identity Delta = -2 log min rho, which turns a 12-dim cross
+    ratio into a 6-dim two-point minimum; U(1) symmetry (5 dims); one log-Lipschitz constant L_k for x, y and theta;
+    and an exact-degree cubature for G. That gives 20480 cells x 32768 y-nodes, about 3.4 CPU-min.
+  - The log-Lipschitz cone route proposed here was **not** needed in this form; the Lipschitz step of §13.2 is its
+    elementary version.
 
 ### 9.4 Status
 - OPEN-BASE remains **OPEN**. For P4adj it is NUMERIC with a 10x margin over 0.01073.
@@ -355,8 +355,15 @@ resource lines are in the outputs.
   - (b) Coulomb: e^{-c L/A};
   - (c) confinement: e^{-c L e^{-rho A}}.
 - The electric-flux free energy is e^{-F_el} = 1 - e^{-F_mg(-1)}. Tomboulis–Yaffe prove (reflection positivity)
-  <tr U(C)> <= (e^{-F_el})^{A_C/A}. So (c) => area law, and failure of (c) => loss of confinement (KT state that both
-  directions are rigorous).
+  <tr U(C)> <= (e^{-F_el})^{A_C/A}. So (c) => area law. This direction is rigorous and is stated as such by KT ("confining behavior (c) for the
+  vortex free energy implies area-law ... a sufficient condition").
+  - For necessity, KT's own wording (abstract, and the paragraph after their (4)) is narrower. Constraining the measure
+    to forbid thick vortices gives behaviour (a) ([7] in KT), and perimeter law for the Wilson loop in that constrained
+    model was proven for large beta ([8] in KT).
+  - So "thick vortices are necessary for confinement at weak coupling" is rigorous only in this constrained-model
+    sense. It is **not** a theorem that failure of (c) in the unconstrained theory implies loss of the area law.
+  - KT's abstract does call the condition "rigorously known ... necessary and sufficient"; we read that in the
+    constrained sense above.
 - Tomboulis 2007 obtains (c) by interpolating Migdal–Kadanoff upper/lower bounds under decimation. Ito–Seiler show
   that the step "A(alpha) > A^+(alpha)" (their (3.5)) is proved only where high-temperature expansions converge. So
   the claimed all-coupling result is not established.
@@ -481,8 +488,11 @@ Tags: (P) = PROVED by hand in this note; (M) = machine-checked in exact rational
    - Each log cross-ratio is phi(x,y) + phi(x',y') - phi(x,y') - phi(x',y) with phi = log rho <= 0, so it is
      <= -2 log min rho.
    - Hence Delta(G) <= -2 log rho_min and tau(G) = tanh(Delta/4) <= (1 - rho_min)/(1 + rho_min).
-   - This reduces the 12-dim cross-ratio sup to a 6-dim two-point minimum. Numerically it loses almost nothing:
-     -2 log rho_min = 3.76 / 4.01 / 4.40 vs the sampled Delta = 3.83 / 4.03 / 4.43 at theta = 0 / pi/2 / pi.
+   - This reduces the 12-dim cross-ratio sup to a 6-dim two-point minimum, and loses **nothing**: the cross-ratio at
+     (x, y, x', y') = (x, x, y, y) equals 1/rho(x,y)^2, so Delta(G) = -2 log rho_min **exactly** for every symmetric PSD
+     kernel G (PROVED).
+   - Numerically -2 log rho_min = 3.76 / 4.01 / 4.40 at theta = 0 / pi/2 / pi. The round-2 sampled Delta of
+     3.83 / 4.03 / 4.43 came from another sample set; it agrees within sampling.
 3. (P) **Symmetry.** Conjugation by the U(1) commuting with b_theta preserves D_theta and K, so x can be taken on the
    half great 2-sphere {x2 = 0, x1 >= 0}; y ranges over all of S^3; theta in [0, pi].
 4. (P) **Lipschitz.**
