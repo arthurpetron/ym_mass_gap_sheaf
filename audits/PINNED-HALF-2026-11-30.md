@@ -543,3 +543,66 @@ theorem p4adj_eta : 1000 * (250000 - 3903)^2 ≤ 958 * (250000 + 3903)^2 := by d
 -- they are checked by check_p4.py.  The L_k interval lemma per interval is a single Nat inequality of the same shape
 -- and could be emitted per interval if a Lean audit of the constants is wanted.
 ```
+
+## 14. Multi-link patterns: two-step trajectory-uniform estimates (NUMERIC)
+`base/traj/pattern_rho.py`, outputs `*_output.txt`.
+- Method: the same exact Birkhoff identity Delta(K D K) = -2 log rho_min.
+- rho_min is estimated by Powell minimisation over (x, y) from random starts, on a grid of adversaries plus random
+  ones. Integrals use Hopf cubature with the full f; convergence was checked between two degrees (agreement 1e-15
+  for P3U, 5e-9 for P2opp).
+- A numerical min is an **upper** estimate of rho_min, so the true two-step tau is at least the quoted value: the
+  quoted rates are optimistic.
+- Validation: P4adj reproduces the certificate's grid (rho_min ~ 0.1090 at theta = pi vs grid 0.1097).
+
+| pattern | adversary parameters | worst found | two-step tau | rate per step | eta | vs 0.958 | tag |
+|---|---|---|---|---|---|---|---|
+| P4adj (1 link) | theta | theta = pi | 0.803 | 0.109 | 0.646 | passes (certified §13: 0.9395) | CERTIFIED |
+| P3U (2 links, no interior vertex) | (A,B) in SU(2)^2 / conj, 3 params | A ~ 1, B ~ -1 (and others at 0.0076) | 0.9849 | 0.0076 | 0.970 | **fails** | NUMERIC |
+| P2opp (4 links, ring) | (theta0, theta1) | (pi, pi) | 0.99995 | ~3e-5 | 0.9999 | **fails** | NUMERIC |
+| P3corner (3 links, 1 interior vertex) | 3 params | — | not computed | — | — | — | OPEN |
+| P2adj (5 links, 2 interior vertices) | 2 classes + relative | — | not computed | — | — | — | OPEN |
+| P1 half-cube (8 links, 4 interior vertices) | theta | — | not computed (static gap >= 1.69, §3.3) | — | — | — | OPEN |
+
+- **Reading.**
+  - Two-step Birkhoff blocks, which suffice for P4adj, are numerically **insufficient** for P3U and badly so for P2opp.
+    Since Delta = -2 log rho_min is exact, this is a property of the two-step block itself, not of the rho-bound:
+    the route "two-step Birkhoff" is FALSIFIED (NUMERIC) for P3U and P2opp, U(1)-true.
+  - P2opp, heuristic (CONJECTURE): at theta1 = 0 the potential is invariant under the common right translation
+    z_a -> z_a g of all four links. Along that mode only K mixes, and the Birkhoff diameter of a 4-fold product of
+    heat kernels after two steps is large (rho ~ (k2(-1)/k2(1))^4-ish ~ 1e-4). The worst case found, (pi, pi), is just as
+    small, so the twist does not remove the slow mode.
+- **Does the certificate method extend?**
+  - **Machinery: yes**, for every pattern without interior vertices (P3U, P2opp). That machinery is: exact Delta = -2 log
+    rho_min for symmetric PSD blocks, U(1)/translation reductions, one log-Lipschitz constant per variable, and
+    exact-degree cubature. The only additions are a 2-link (P3U) or 4-link ring (P2opp) cubature contraction and the
+    larger adversary space. For P3U it is a 12-dim (x, y) domain plus 3 adversary dimensions, so cell counts grow
+    like (1/h)^15. That is beyond this box for a direct grid and needs symmetry/monotonicity reductions first.
+  - **Block length: no.** Two-step blocks cannot work there. Longer blocks K D_1 K D_2 K ... are needed; their kernels
+    are not symmetric PSD for unequal D's, so the exact rho identity is lost and a genuine cross-ratio bound is
+    required again.
+  - **Interior vertices** (P3corner, P2adj, P1): the Gauss-law projection adds one SU(2) integral per interior vertex
+    to each pointwise kernel value. With the current code this is beyond 20 CPU-min per run even numerically, so they
+    are OPEN.
+- **OPEN-BASE status after round 3:**
+  - P∅ certified earlier (m >= 1.42; no pins, no adversary).
+  - P4adj CERTIFIED trajectory-uniformly (m >= 0.01561).
+  - P3U and P2opp: two-step route numerically fails; longer blocks needed.
+  - P3corner, P2adj, P1: no trajectory-uniform estimate.
+  - Hypothesis (a) of R1 therefore remains **OPEN**, now for 5 of the 6 nontrivial classes.
+  - The §8 table entries A5–A7 are superseded by §13–§14.
+
+## 15. Resources (round 3)
+- All runs: 1 GiB address-space cap, OMP/OpenBLAS threads = 1, `python -P`.
+
+| step | CPU | RSS | notes |
+|---|---|---|---|
+| exact constants | 62 s | — | |
+| certificate float stage | 205 s | 510 MiB | |
+| checker | 1002 s | 531 MiB | of which 3 independent leaf recomputations about 970 s |
+| P4adj numerics | 9 s | — | |
+| P3U numerics | 99 s | 807 MiB | |
+| P2opp numerics | 156 s | 184 MiB | |
+
+- MemAvailable >= 10.7 GiB and load1 <= 2.2 at all logged samples. One heavy job at a time.
+- The checker's leaf sample contains the worst leaf twice (two records tie at rho_hat = 0.109685538) and one random
+  leaf.
