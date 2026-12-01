@@ -68296,3 +68296,23 @@ claimed by these checks.
 - **U(1) tag**: U(1)-true as an implication (pure order/arithmetic).  A later
   wiring to a physical R1-w moment bound would inherit that bound's U(1) tag.
 
+#### Plumb-baseif slice d: half-block cosine bound (2026-12-01)
+
+- **files**: `lean/YMGap/RG/HalfBlockCosine.lean` (import-free).
+- **proved (U(1)-true, conditional on RhoLower)**: `cauchy_schwarz`
+  (`⟨a,b⟩² ≤ |a|² |b|²` on Nat vectors); `le_of_sq_le`; `two_mul_le_sq_add`;
+  `half_block_cosine_of_rhoLower`.  Under `hB : B x y = dot n (L x) (R y)` and
+  `RhoLower` (`ρn² · |L_x|² · |R_y|² ≤ ρd² · B(x,y)²` for all pairs), the
+  cleared Hilbert cross-ratio
+  `B(x,y) B(x',y') ρn² ≤ B(x,y') B(x',y) ρd²` holds (`CrossRatioLe`, i.e.
+  `CR ≤ 1/ρ_min²`).  Square roots are avoided by comparing squares.  This is
+  the Nat form of `Δ(B) ≤ −2 log ρ_min` (PINNED-HALF §13.2 step 2); the log
+  form is not separately formalised.
+- **OPEN / residual**: `RhoLower` is a named hypothesis (`_of_rhoLower`), not
+  an axiom.  A concrete kernel's cosine lower bound is not proved here.
+- **#print axioms**: `le_of_sq_le`: no axioms; `two_mul_le_sq_add`,
+  `cauchy_schwarz`, `half_block_cosine_of_rhoLower`: `[propext]`
+  (via `Nat.add_sub_of_le`).
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`,
+  no `omega`/`simpa`; axioms ⊆ `{propext, Quot.sound}`.
+- **U(1) tag**: U(1)-true (Cauchy–Schwarz; group-blind).

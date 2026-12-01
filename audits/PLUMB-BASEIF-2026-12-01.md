@@ -128,3 +128,38 @@ to `PinnedLadderModel` / R1-w.
 |---|---|---|---|
 | TreePinnedPenalised | 0.50 s | 0.38 s | 452 MiB |
 
+## Slice d — half-block cosine bound
+
+**Status.** Cleared Nat form of the half-block Hilbert cross-ratio bound
+`CR ≤ 1/ρ_min²`, from Cauchy–Schwarz and a cosine lower bound.  Conditional
+on `RhoLower`.
+
+**Files.** `lean/YMGap/RG/HalfBlockCosine.lean`.
+
+**Exact Lean statements.**
+- `dot n a b := sum_{i<n} a i * b i`; `nsq n a := sum_{i<n} a i * a i`.
+- `cauchy_schwarz n a b : dot n a b * dot n a b ≤ nsq n a * nsq n b`.
+- `le_of_sq_le {a b} : a * a ≤ b * b → a ≤ b`.
+- `RhoLower ρn ρd NL NR B :=
+    ∀ x y, ρn * ρn * NL x * NR y ≤ ρd * ρd * B x y * B x y`.
+- `CrossRatioLe ρn ρd B x y x' y' :=
+    B x y * B x' y' * (ρn * ρn) ≤ B x y' * B x' y * (ρd * ρd)`.
+- `half_block_cosine_of_rhoLower n L R ρn ρd B
+    (hB : ∀ x y, B x y = dot n (L x) (R y))
+    (hρ : RhoLower ρn ρd (fun x => nsq n (L x)) (fun y => nsq n (R y)) B)
+    (x y x' y') : CrossRatioLe ρn ρd B x y x' y'`.
+
+**#print axioms.** `le_of_sq_le`: no axioms.  `two_mul_le_sq_add`,
+`cauchy_schwarz`, `half_block_cosine_of_rhoLower`: `[propext]`.
+
+**OPEN / residual.** `RhoLower` (named hypothesis).  The logarithmic writing
+`Δ(B) ≤ −2 log ρ_min` is the same inequality and is not a separate theorem.
+
+**U(1) tag.** U(1)-true (Cauchy–Schwarz; group-blind).
+
+**Grep.** omega / simpa / Classical / sorry / native_decide = 0.
+
+**Build stats** (box, `lean -s 65536 -M 8192 -j 1`):
+| file | wall | user | peak RSS |
+|---|---|---|---|
+| HalfBlockCosine | 0.89 s | 0.78 s | 467 MiB |
