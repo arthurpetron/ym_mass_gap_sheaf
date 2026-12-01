@@ -60,3 +60,36 @@ in the data/cert files; `decide +kernel` on the numeral identities.
 Existing statements in `PinnedHalfP4adj.lean` were not changed, except a
 module-doc addendum pointing at the cert file and recording the docs-only residual.
 
+## Slice b — rational one-step cone / Lorentz lemma
+
+**Status.** Decide-free cleared-denominator arithmetic for “a nonnegative matrix
+mapping a Lorentz cone of aperture `κ` into the subcone of aperture `τ κ`
+contracts by `τ`”.  Conditional on the mapping inequality `mappedLe` and the
+open-cone inequality `coneOpen` (inputs not proved here).
+
+**Files.** `lean/YMGap/RG/LorentzStep.lean`.
+
+**Exact Lean statements.**
+- `coneOpen c0n c0d bn bd kn kd : Prop := bn * kn * c0d < c0n * bd * kd`.
+- `mappedLe c0n c0d bn bd rn rd kn kd tn td : Prop :=
+    (bn * rd * kd + rn * kn * bd) * (td * kd) * (c0d * bd * kd)
+      ≤ (bd * rd * kd) * (tn * kn) * (c0n * bd * kd - bn * kn * c0d)`.
+- `apertureLe` and `contractionLe` are definitionally `mappedLe`.
+- `lorentz_step ... (_hc0 : 0 < c0d) ... (_hopen : coneOpen ...) (hmap : mappedLe ...) : apertureLe ...`.
+- `lorentz_step_iff ... : mappedLe ... ↔ apertureLe ...`.
+- `lorentz_contraction ... : contractionLe ...`.
+
+**#print axioms.** All three printed theorems: no axioms.
+
+**OPEN / residual.** None as arithmetic.  The numerical inputs `(b,r,c0,κ,τ)` of a
+concrete transfer map are not supplied.
+
+**U(1) tag.** U(1)-true (pure ordered-field arithmetic).
+
+**Grep.** omega / simpa / Classical / sorry / native_decide = 0.
+
+**Build stats** (box, `lean -s 65536 -M 8192 -j 1`):
+| file | wall | user | peak RSS |
+|---|---|---|---|
+| LorentzStep | 0.31 s | 0.19 s | 434 MiB |
+

@@ -68261,3 +68261,20 @@ claimed by these checks.
   axioms ⊆ `{propext, Quot.sound}` (`p4adj_eta_const_witness`: `[propext]`; the other printed
   declarations of this slice: no axioms).
 
+#### Plumb-baseif slice b: rational one-step cone / Lorentz lemma (2026-12-01)
+
+- **files**: `lean/YMGap/RG/LorentzStep.lean` (import-free; no width-ladder oleans required).
+- **proved (U(1)-true)**: `coneOpen` (`c0 > b κ`, cleared: `bn*kn*c0d < c0n*bd*kd`);
+  `mappedLe` / `apertureLe` / `contractionLe` (definitionally equal):
+  `(bn*rd*kd + rn*kn*bd) * (td*kd) * (c0d*bd*kd) ≤ (bd*rd*kd) * (tn*kn) * (c0n*bd*kd - bn*kn*c0d)`;
+  `lorentz_step`, `lorentz_step_iff`, `lorentz_contraction`.  From `coneOpen` and
+  `mappedLe` (`(b + r κ) ≤ τ κ (c0 − b κ)`), the image aperture
+  `κ' = (b+rκ)/(c0−bκ)` satisfies `κ' ≤ τ κ`.  The two cleared inequalities are
+  the same proposition, so the implication is `id`.  Decide-free Nat arithmetic.
+- **OPEN / residual**: none as arithmetic.  Instantiating `(b,r,c0,κ,τ)` from a
+  concrete transfer map is future work (those inputs are not proved here).
+- **#print axioms**: `lorentz_step`, `lorentz_step_iff`, `lorentz_contraction`: no axioms.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`,
+  no `omega`/`simpa`; axioms ⊆ `{propext, Quot.sound}` (none used).
+- **U(1) tag**: U(1)-true (pure ordered-field arithmetic).
+
