@@ -89,7 +89,7 @@ Code: `../base_models.py` (models plus conventions in the docstring), `../base_g
 |---|---|---|---|---|---|
 | **P3U** | 2 links, no interior vertex, M = f(z1) f(z2) f(B z1 A z2⁻¹) | (A,B) mod conjugation: 3 params, 333-point grid + 5 Nelder–Mead starts | **0.5285** (flat valley where the loop holonomy class is π, e.g. A = −1, B = 1) | 1.0653 (A = B = 1) | S = 4 → 6: 0.528527 → 0.528519 |
 | **P3corner** | gauge u_x = 1: 2 links + vertex Casimir | one class θ ∈ [0,π] | **1.0282** (θ = π), monotone in θ | 1.8396 (θ = 0) | S = 4/6/8 agree to 1e−5 |
-| **P2adj** | 4 links (a, b, c' = mc, e' = me) + vertex Casimir (c',e') + Gauss law at v0 (Casimir penalty, labels = 0 checked) | one class θ ∈ [0,π] (only the 4-cycle holonomy enters) | **1.1745** (θ = π), monotone | 1.6603 (θ = 0) | S = 2 only; S = 3 at θ = π: see below (PENDING if missing) |
+| **P2adj** | 4 links (a, b, c' = mc, e' = me) + vertex Casimir (c',e') + Gauss law at v0 (Casimir penalty, labels = 0 checked) | one class θ ∈ [0,π] (only the 4-cycle holonomy enters) | **1.1745** (θ = π), monotone | 1.6603 (θ = 0) | S = 2 only. **S = 3 check at θ = π did NOT finish**: I killed it at 19.7 CPU-min, before the 20-min cap, with peak RSS 485 MiB and no eigenvalue returned. The S = 2 value is unverified at the truncation level; for comparison, P1 and P2opp moved ≤ 0.1 % from S = 2 to 3. |
 | P1 (sanity) | ladder half_cube N4 | θ = π | **1.69139 reproduced** (S = 2) | — | — |
 | P2opp (sanity) | — | — | 0.16491 reproduced | — | — |
 
@@ -137,3 +137,24 @@ omitted tail is bounded in sup norm and enters every coefficient as ±4(M+ε)³�
 - A sharper lower bound would need new mathematics. Gibbs–Bogoliubov only shifts the free energy and gives no
   coupling. This was not attempted.
 - CPU < 1 s, peak RSS 23 MiB.
+
+## Resources (CPU from process_time; peak RSS from the getrusage ru_maxrss of each run)
+| run | CPU | peak RSS |
+|---|---|---|
+| p2opp_grid a/b/c (17×17) | 6.6 + 7.5 + 5.3 min | 86 MiB |
+| p2opp_sens | 6.6 min | 80 MiB |
+| p2opp_switch | 0.3 min | 314 MiB |
+| face_jump L4 + L6 (Rust MC) | < 1 min | 3 MiB |
+| birkhoff8_mc | 12.2 min | 181 MiB |
+| base P3corner / P3U / p3u_refine | 2.0 / 3.2 / 3.0 min | 124 / 69 / 94 MiB |
+| base P2adj S = 2 | 14.7 min | 79 MiB |
+| base P2adj S = 3 (killed) | 19.7 min | 485 MiB |
+| p1_sanity | < 0.1 min | 69 MiB |
+| mk_bounds | < 0.1 min | 23 MiB |
+- Total ≈ 81 CPU-min; every run is ≤ 20 CPU-min and ≤ 1 GiB.
+- Min box MemAvailable: 15.7 % (10:30–10:47 PT and briefly at 12:13 PT, caused by other agents' Lean/RAM use). My jobs were
+  SIGSTOPped during those periods; with my jobs running, MemAvailable stayed ≥ 25 % apart from ≤ 30 s sampling latency.
+- Not stored in git (regenerable, about 95 MB): `results/p2opp_grid/*.npz` (`p2opp_grid.py`) and
+  `results/face_jump/*.txt` (`face_jump --seed 11/12`).
+- Optional SU(2) frustrated 2×2×2 block conditional gap (§4.6(ii)): NOT run. It needs a new 6-link model with a 6-fold
+  vertex Casimir, which does not fit the existing two-slot pair_vertex code within the limits.

@@ -1,0 +1,1 @@
+./run_capped.sh: line 22: 998620 Killed                  nice -n 19 prlimit --as=1073741824 --cpu=1200 "${CMD[@]}" > $LOG/$NAME.out 2>&1
