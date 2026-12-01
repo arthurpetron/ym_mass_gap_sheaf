@@ -1,0 +1,3 @@
+P4adj adv=theta=0.000: min rho ~ 0.14688  -> tau(KDK) <= 0.74387, per-step rate >= 0.1479, eta = tau^2 = 0.5533
+P4adj adv=theta=1.571: min rho ~ 0.12834  -> tau(KDK) <= 0.77252, per-step rate >= 0.1291, eta = tau^2 = 0.5968
+P4adj adv=theta=3.142: min rho ~ 0.10901  -> tau(KDK) <= 0.80341, per-step rate >= 0.1094, eta = tau^2 = 0.6455

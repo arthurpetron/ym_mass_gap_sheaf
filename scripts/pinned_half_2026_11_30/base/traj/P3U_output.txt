@@ -1,0 +1,12 @@
+cubature check n=24 vs 20: 0.3355699528678414 0.33556995286784164
+P3U adv=A~0.00 B~0.00 axis-angle 0.00: min rho ~ 0.00931  -> tau(KDK) <= 0.98155, per-step rate >= 0.0093, eta = tau^2 = 0.9634
+P3U adv=A~3.14 B~0.00 axis-angle 0.00: min rho ~ 0.00765  -> tau(KDK) <= 0.98482, per-step rate >= 0.0076, eta = tau^2 = 0.9699
+P3U adv=A~0.00 B~3.14 axis-angle 0.00: min rho ~ 0.00763  -> tau(KDK) <= 0.98486, per-step rate >= 0.0076, eta = tau^2 = 0.9699
+P3U adv=A~3.14 B~3.14 axis-angle 0.00: min rho ~ 0.00909  -> tau(KDK) <= 0.98198, per-step rate >= 0.0091, eta = tau^2 = 0.9643
+P3U adv=A~1.57 B~1.57 axis-angle 0.00: min rho ~ 0.00763  -> tau(KDK) <= 0.98486, per-step rate >= 0.0076, eta = tau^2 = 0.9699
+P3U adv=A~1.57 B~1.57 axis-angle 1.57: min rho ~ 0.00845  -> tau(KDK) <= 0.98324, per-step rate >= 0.0084, eta = tau^2 = 0.9668
+  [P3U grid] cpu 75s rss 807MiB MemAvailable 11.2GiB load1 1.91
+P3U adv=random #0: min rho ~ 0.00825  -> tau(KDK) <= 0.98364, per-step rate >= 0.0082, eta = tau^2 = 0.9676
+P3U adv=random #1: min rho ~ 0.00820  -> tau(KDK) <= 0.98373, per-step rate >= 0.0082, eta = tau^2 = 0.9677
+P3U WORST adv=(0, 3.141592653589793, 0): min rho ~ 0.00763  -> tau(KDK) <= 0.98486, per-step rate >= 0.0076, eta = tau^2 = 0.9699
+  [P3U end] cpu 99s rss 807MiB MemAvailable 11.2GiB load1 2.09
