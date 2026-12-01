@@ -93,7 +93,7 @@ static T_1(1). Rotations are unitary and positivity-preserving.
   - R = f_{w^3}(0)/f_{w^3}(pi) in [2.4100447848, +tail]; tail < 6e-31 (`birkhoff.py`, exact Fractions).
   - R <= 12051/5000, tau <= 7051/17051 = 0.41350, rate >= 0.8831, eta_pin = tau^4 <= 1463/50000.
 - This holds for every interface trajectory (time-dependent, arbitrary weight). It is the only trajectory-uniform
-  rigorous pinned bound in hand. True values: static full 2.4715, steering inf >= ... <= 2.18 (N3).
+  rigorous pinned bound in hand. True values: static full gap 2.4715; steering lowers it to 2.18 (N3).
 
 ### 2.5 P5 reachability (PROVED, sketch; U(1)-true)
 - Take zeta = 1 for t < 0 and t > n, with one Sigma-vertex rotation g at time 0 and one h at time n.
