@@ -444,3 +444,92 @@ theorem cap_eta : 958 * 521^4 ≤ 519^4 * 1000 := by decide
 - MemAvailable >= 11.3 GiB and load1 <= 0.6 at every logged sample.
 - Literature fetched: arXiv 0707.2179, hep-lat/0002004, 0711.4930. Tomboulis–Yaffe 1985 is cited via KT (not
   fetched, paywalled).
+
+---
+
+# Round 3 (2026-11-30, night): P4adj certificate, multi-link estimates, tidy-ups
+
+Scripts: `scripts/pinned_half_2026_11_30/base/cert_p4/` (certificate) and `base/traj/` (multi-link numerics).
+
+## 13. OPEN-BASE for P4adj: CERTIFIED (trajectory-uniform, two-step blocks)
+
+### 13.1 Result
+**CERTIFIED** (U(1)-true: the argument uses positivity, heat-kernel Lipschitz bounds and Cauchy–Schwarz only).
+- For the pattern P4adj (4 faces pinned, complement two adjacent faces; one dynamic link, no Gauss law), every
+  interface trajectory satisfies tau(P_{2n}) <= tau_*^n with tau_* <= 0.969256.
+- Equivalently the per-step pinned rate is m >= -(1/2) log tau_* >= **0.01561** and eta = tau_*^2 = e^{-4m} <= **0.939457**
+  per two steps.
+- Against R1: 0.01561 > 0.01073, i.e. eta <= 0.9395 < 0.958, so the P4adj slot of hypothesis (a) holds with about
+  45% margin in m. The 1/5 target (m_0 >= 0.4024) is not reached: the numerical value of the same bound is about 0.11.
+- Final rational witness (checker output): min rho >= rho_* = 3903/250000, tau_* <= (1-rho_*)/(1+rho_*), and
+  1000 (250000-3903)^2 <= 958 (250000+3903)^2.
+
+### 13.2 Proof chain
+Tags: (P) = PROVED by hand in this note; (M) = machine-checked in exact rationals by `check_p4.py`;
+(F) = float stage, checked only by an independent recomputation.
+
+1. (P, round 2 A2/A4) **Block reduction.**
+   - Group P_zeta = ... (K D_u K) D_{u+1} (K D_{u+2} K) ... into two-step blocks. Diagonal D's between blocks do not
+     change Hilbert-metric contraction, and tau is submultiplicative.
+   - In each block D_u(z) = f(a_u z) f(b_u z). The substitution z -> a_u^{-1} z, applied jointly to x, y, z (K is
+     bi-invariant), maps it to D_theta(z) = f(z) f(b_theta z) with theta the class of b_u a_u^{-1}, without changing tau.
+   - Hence tau(P_{2n}) <= sup_theta tau(G_theta)^n, where G_theta = K D_theta K, i.e.
+     G_theta(x,y) = int f(x z^-1) f(z) f(b_theta z) f(z y^-1) dz.
+2. (P) **rho-bound.**
+   - G(x,y) = <k_x, k_y>_{L^2(D dz)} with k_x(z) = f(x z^{-1}). Cauchy–Schwarz gives
+     rho(x,y) = G(x,y)/sqrt(G(x,x)G(y,y)) <= 1.
+   - Each log cross-ratio is phi(x,y) + phi(x',y') - phi(x,y') - phi(x',y) with phi = log rho <= 0, so it is
+     <= -2 log min rho.
+   - Hence Delta(G) <= -2 log rho_min and tau(G) = tanh(Delta/4) <= (1 - rho_min)/(1 + rho_min).
+   - This reduces the 12-dim cross-ratio sup to a 6-dim two-point minimum. Numerically it loses almost nothing:
+     -2 log rho_min = 3.76 / 4.01 / 4.40 vs the sampled Delta = 3.83 / 4.03 / 4.43 at theta = 0 / pi/2 / pi.
+3. (P) **Symmetry.** Conjugation by the U(1) commuting with b_theta preserves D_theta and K, so x can be taken on the
+   half great 2-sphere {x2 = 0, x1 >= 0}; y ranges over all of S^3; theta in [0, pi].
+4. (P) **Lipschitz.**
+   - log f is L_k-Lipschitz in the bi-invariant geodesic metric (|psi(g) - psi(g')| <= d(g,g')).
+   - Convolution preserves log-Lipschitz bounds, so log G is L_k-Lipschitz in x, in y and in theta (only f(b_theta z)
+     moves, and d(b_theta z, b_theta' z) = |theta - theta'|).
+   - Hence log rho is 2 L_k-Lipschitz in each of x, y and theta.
+   - Gnomonic cells: S^2 cells of half-width h have radius <= sqrt2 h, S^3 cells <= sqrt3 h, because the gnomonic
+     projection is 1-Lipschitz onto the sphere's geodesic metric.
+5. (M) **Constants**, re-derived independently (`check_p4.py` part 1):
+   - L_k <= 1653193/500000 = 3.306386 (independent bound 3.304758; numerical sup 3.2983 at psi = 2.40). Method: 5000
+     c-intervals, C^2 interpolation bounds, Gegenbauer bounds sup|U_s^{(k)}| = U_s^{(k)}(1).
+   - Truncation tails: eps_8 = sum_{s>=9} (s+1) w^{s(s+2)} (s+1) <= 1.85e-9 (U_s itself) and 6.1e-8 (U_s').
+   - sup f <= 4.5575799.
+6. (F) **Float stage** (`p4_cert.py`).
+   - G is computed with f -> f_8 (spins <= 8). The cubature (Hopf coordinates: 33 x 33 equispaced angles x 9-point
+     Gauss–Legendre in u = sin^2 eta) is exact for polynomials of degree <= 32, which is the degree of
+     f_8 D_8 f_8 = 8 + 16 + 8. The exactness was checked numerically: character orthonormality to 1.6e-15.
+   - All cubature weights and terms are positive, so the float rounding is relative and of order 1e-13.
+   - |G - G_8| <= 4 eps_8 (sup f + eps_8)^3 (four factors).
+   - Grid: 16 theta-cells x 5 x 16^2 x-cells x 8 x 16^3 = 32768 y-nodes, giving min rho_hat = 0.109686 (theta-cell
+     next to pi).
+   - **Not machine-checked:** the float stage itself (as in w1cert: the matrix stage is trusted). It was independently
+     recomputed at 3 leaves, including the worst one: own f via sin((s+1)psi)/sin psi to spin 20, own degree-40
+     cubature, own grids. Agreement to 1.2e-12. The checker adds a 1e-6 relative slack, about 1e6 times the observed
+     error.
+7. (M) **Coverage and the exact-rational chain** (`check_p4.py` parts 2 and 4).
+   - Every (theta-cell, x-cell) pair has a leaf (20480 leaves).
+   - The face -x1 is not needed, since a point with x1 >= 0 never has -x1 as its dominant coordinate.
+   - For every leaf: rho >= rho_hat * (1 - E/gmin)/(1 + E/dmin) * (1 - 1e-6) * exp(-2 L_k (sqrt2/16 + sqrt3/16 + pi/32)),
+     with sqrt2, sqrt3 and pi replaced by rational upper bounds and exp by a rational series upper bound.
+     The minimum over leaves is rho_* >= 3903/250000.
+
+### 13.3 What this is, and what it is not
+- It is the **trajectory-uniform** pinned rate in the Birkhoff sense of §1/P6: a sup over all interface trajectories,
+  not a static gap. Via Seneta's Dobrushin <= Birkhoff and Hopf, conditional covariances of bounded observables decay
+  at rate >= 0.01561 per step, uniformly in the trajectory. Odd step counts cost one extra factor of at most 1.
+- It covers **only P4adj**. R1's hypothesis (a) needs the same for all 5 dynamic pattern classes (§9.1).
+- R1's hypothesis (b), the interface rate (OPEN-IF), is untouched.
+- The 1/5 target would need tau_* <= e^{-0.805} = 0.447. Two-step Birkhoff blocks top out at about 0.80, so longer
+  blocks or an L^2 argument would be needed.
+
+### 13.4 Lean-ready
+```lean
+-- final witness (decide-only, Nat): rho_* = 3903/250000, eta = ((1-rho_*)/(1+rho_*))^2 <= 958/1000
+theorem p4adj_eta : 1000 * (250000 - 3903)^2 ≤ 958 * (250000 + 3903)^2 := by decide
+-- the per-leaf chain (20480 leaves) and the L_k bound (5000 intervals) are exact-rational but too large for `decide`;
+-- they are checked by check_p4.py.  The L_k interval lemma per interval is a single Nat inequality of the same shape
+-- and could be emitted per interval if a Lean audit of the constants is wanted.
+```
