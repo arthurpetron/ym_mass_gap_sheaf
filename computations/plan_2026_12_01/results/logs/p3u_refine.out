@@ -1,0 +1,7 @@
+start [6.283 0.    0.   ] -> min gap 0.528527 at [6.2832 0.     0.    ] (22 evals)
+start [0.785 5.498 3.142] -> min gap 0.528527 at [0.7854 5.4978 3.1416] (90 evals)
+start [5.983 0.3   1.   ] -> min gap 0.528527 at [ 6.6087e+00  3.2530e-01 -1.0000e-04] (95 evals)
+start [3.142 3.142 3.142] -> min gap 0.528527 at [3.1451 3.138  3.1416] (115 evals)
+start [3.  3.5 2.5] -> min gap 0.528527 at [2.616  3.6671 3.1416] (84 evals)
+S=6 at best: gap 0.528519
+  [end] cpu 180s rss 94MiB MemAvailable 8.9GiB load1 3.09

@@ -1,0 +1,4 @@
+/workspace/ladder_wt/scripts/pinned_half_2026_11_30/half_cube.py:50: ComplexWarning: Casting complex values to real discards the imaginary part
+  return y.astype(dt) if not cplx else y
+P1 S=2 theta=pi: full gap 1.69139 (expected 1.69139)
+  [end] cpu 1.7s rss 69MiB load1 0.96 MemAvailable 7.17GiB

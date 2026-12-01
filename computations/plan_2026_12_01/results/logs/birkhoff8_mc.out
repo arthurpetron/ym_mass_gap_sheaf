@@ -1,0 +1,8 @@
+k=8 static (pi/2,pi/2) [reference 2.813]         : sampled Delta >= 2.669 (target <= 6.30; tau = 0.5831, rate/step <= 0.0674)  (155s)
+k=8 alt (0,0)/(0,pi)                             : sampled Delta >= 1.200 (target <= 6.30; tau = 0.2913, rate/step <= 0.1542)  (86s)
+k=8 alt (0,pi)/(pi,0)                            : sampled Delta >= 0.573 (target <= 6.30; tau = 0.1423, rate/step <= 0.2437)  (232s)
+k=8 MC-typical #0 (iid MC classes + steering)    : sampled Delta >= 1.390 (target <= 6.30; tau = 0.3342, rate/step <= 0.1370)  (78s)
+k=8 MC-typical #1 (iid MC classes + steering)    : sampled Delta >= 1.597 (target <= 6.30; tau = 0.3792, rate/step <= 0.1212)  (243s)
+k=8 MC-typical #2 (iid MC classes + steering)    : sampled Delta >= 1.737 (target <= 6.30; tau = 0.4088, rate/step <= 0.1118)  (137s)
+k=8 MC-typical #3 (iid MC classes + steering)    : sampled Delta >= 1.707 (target <= 6.30; tau = 0.4026, rate/step <= 0.1137)  (72s)
+  [end] cpu 734s rss 181MiB MemAvailable 7.1GiB load1 1.65

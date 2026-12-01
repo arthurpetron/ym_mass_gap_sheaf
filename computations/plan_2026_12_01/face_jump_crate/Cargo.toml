@@ -1,0 +1,12 @@
+[package]
+name = "ym_simulations"
+version = "0.1.0"
+edition = "2021"
+[lib]
+name = "ym_simulations"
+path = "src/lib.rs"
+[profile.release]
+opt-level = 3
+[[bin]]
+name = "face_jump"
+path = "src/bin/face_jump.rs"

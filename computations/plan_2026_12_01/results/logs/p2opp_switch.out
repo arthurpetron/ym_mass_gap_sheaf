@@ -1,0 +1,15 @@
+(a) gap grid 17x17: min 0.16491 at (0.5000pi, 0.5000pi); max 0.45815; symmetry |gap - gap^T| max 8.16e-15; |gap(t0,t1)-gap(pi-t0,pi-t1)| max 6.99e-15
+(b) Perron angles, no steering: max over grid pairs 61.31 deg; (0,0)-(0,pi) 53.03; (0,0)-(pi/2,pi/2) 36.07; nearest-neighbour max 9.61 deg
+    steering-only angle at (0.00pi,0.00pi): chi=pi/8,pi/4,pi/2,pi -> (L,R) deg [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+    steering-only angle at (0.25pi,0.25pi): chi=pi/8,pi/4,pi/2,pi -> (L,R) deg [[7.83, 7.83], [15.36, 15.36], [28.41, 28.41], [40.21, 40.21]]
+    steering-only angle at (0.50pi,0.50pi): chi=pi/8,pi/4,pi/2,pi -> (L,R) deg [[12.52, 12.52], [24.57, 24.57], [45.47, 45.47], [64.4, 64.4]]
+    steering-only angle at (0.00pi,1.00pi): chi=pi/8,pi/4,pi/2,pi -> (L,R) deg [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+    steering-only angle at (0.25pi,0.75pi): chi=pi/8,pi/4,pi/2,pi -> (L,R) deg [[10.41, 10.41], [20.44, 20.44], [37.84, 37.84], [53.67, 53.67]]
+    steering-only angle at (0.75pi,0.75pi): chi=pi/8,pi/4,pi/2,pi -> (L,R) deg [[7.83, 7.83], [15.36, 15.36], [28.41, 28.41], [40.21, 40.21]]
+(c) MC L6 full    : phi mean 36.49 med 37.16 p90 44.70 max 60.96 deg; eps(>=10deg) 1.000; best kappa 0.452: Lambda = log E K = 1.4475 +- 0.0060 vs budget 0.1542 (need <= 0.0771 for 2x) -> FAIL (loss/budget = 9.39); literal form phi_min 5/10/20 deg: {5: 1.6586649412640047, 10: 1.6585765295780444, 20: 1.6514855756436666}
+(c) MC L6 nosteer : phi mean 17.67 med 16.85 p90 29.65 max 48.47 deg; eps(>=10deg) 0.785; best kappa 0.611: Lambda = log E K = 0.7044 +- 0.0075 vs budget 0.1542 (need <= 0.0771 for 2x) -> FAIL (loss/budget = 4.57); literal form phi_min 5/10/20 deg: {5: 1.0851915910805954, 10: 1.0106063163558188, 20: 0.7055615181327933}
+   (6s)
+(c) MC L4 full    : phi mean 36.62 med 37.14 p90 44.61 max 57.38 deg; eps(>=10deg) 1.000; best kappa 0.452: Lambda = log E K = 1.4456 +- 0.0070 vs budget 0.1542 (need <= 0.0771 for 2x) -> FAIL (loss/budget = 9.37); literal form phi_min 5/10/20 deg: {5: 1.6571723936445417, 10: 1.6571723936445417, 20: 1.6497830004778324}
+(c) MC L4 nosteer : phi mean 17.44 med 16.89 p90 28.74 max 48.96 deg; eps(>=10deg) 0.791; best kappa 0.611: Lambda = log E K = 0.6959 +- 0.0096 vs budget 0.1542 (need <= 0.0771 for 2x) -> FAIL (loss/budget = 4.51); literal form phi_min 5/10/20 deg: {5: 1.0761084689316034, 10: 1.0080191388914324, 20: 0.6951977414953288}
+   (3s)
+  [end] cpu 16s rss 314MiB MemAvailable 10.6GiB load1 1.77

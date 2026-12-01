@@ -1,0 +1,3 @@
+results/p2opp_grid/*.npz
+results/face_jump/*.txt
+__pycache__/
