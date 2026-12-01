@@ -68119,3 +68119,17 @@ claimed by these checks.
 - **named OPEN Props (not axioms; all U(1)-true)**: `Fmin.CharTailLower_OPEN`, `BoxForm.CubeComparison_OPEN`,
   `BoxForm.CubeTwoStepComparison_OPEN`, `SlabForm.WindowReflectionPositivity_OPEN`, `SlabForm.WindowSymmetry_OPEN`.
 - **constructive or propositional**: no `sorry`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
+
+#### Plumb-pinned slice d: G2/G6 at PE level + G3 Θ-involution and Wilson Θ-invariance (2026-11-30)
+
+- **files**: `lean/YMGap/RG/{BoxGibbsHaarEqv,BoxSlabThetaInvolution,BoxSlabWilsonWeight}.lean`
+- **proved (selection, all U(1)-true)**: `Box3.gibbsWeight_split_pe`, `Box3.conditional_factorization_gibbs`,
+  `SlabForm.thetaGen_involutive`, `SlabForm.Theta_involutive`, `SlabForm.thetaSymmetricWeight_holds`,
+  `SlabForm.windowSymmetry_of_invariant`, `SlabForm.ThQ_word`, `SlabForm.reflWord`, `SlabForm.plaq_reflect`,
+  `SlabForm.slabWilsonWeight_theta_invariant`, `SlabForm.windowForm_symm_hc`, `SlabForm.windowSymmetry_wilson`.
+- **discharged**: `SlabForm.ThetaSymmetricWeight` (theorem `thetaSymmetricWeight_holds`); `SlabForm.WindowSymmetry_OPEN`
+  for the slab Wilson weight (`windowSymmetry_wilson`) and for prefix-Θ-invariant supported weights; the slice-c G2/G6
+  syntactic-order gap (`conditional_factorization_gibbs`).
+- **still OPEN (Props, not axioms; U(1)-true)**: `SlabForm.WindowReflectionPositivity_OPEN`, `BoxForm.CubeComparison_OPEN`,
+  `BoxForm.CubeTwoStepComparison_OPEN`, `Fmin.CharTailLower_OPEN`.
+- **constructive or propositional**: no `sorry`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.

@@ -91,3 +91,75 @@ Build: box, Lean 4.29.1, `lean -s 65536 -M 8192 -j 1`, one process.
   Named OPEN: `CubeComparison_OPEN`, `CubeTwoStepComparison_OPEN` (G4), `WindowReflectionPositivity_OPEN`,
   `WindowSymmetry_OPEN`, hypothesis-Prop `ThetaSymmetricWeight` — all U(1)-true.
   (`cubeComparison_consistent` only shows the G4 Props are satisfiable by the repo's own cube core; it is not G4.)
+
+## Slice d (2026-11-30, night): G2/G6 closed at PE level; G3 Θ-involution + Wilson Θ-invariance
+
+New files only (plus import lines in `YMGap.lean`); no existing proof or file touched. All printed declarations
+⊆ `[propext, Quot.sound]`; no `sorry` / `Classical` / `native_decide`. Box only, Lean 4.29.1,
+`lean -s 65536 -M 8192 -j 1`, one process. 43 unmodified repo modules (closure of `SU2HaarAlgebra`, `SU2TorusRPWord`)
+were compiled into the box olean cache; no source edits.
+
+| file | piece | lines | wall | CPU | peak RSS |
+|---|---|---|---|---|---|
+| `RG/BoxGibbsHaarEqv.lean` | G2/G6 | 184 | 1.07 s | 100 % | 1317 MiB |
+| `RG/BoxSlabThetaInvolution.lean` | G3.5 | 290 | 1.49 s | 100 % | 1329 MiB |
+| `RG/BoxSlabWilsonWeight.lean` | G3.6 | 650 | 3.37 s | 100 % | 1353 MiB |
+
+- **(1) G2/G6 gap — closed by rephrasing (U(1)-true).** Pointwise Haar invariance under `RatPolyEqv` is not
+  available (functions on the sphere vs. polynomials; `pin` does not respect pointwise equality off-sphere), so G2
+  is restated on the repo's Haar-moment equivalence `PE n` (`SU2HaarAlgebra`): `gibbsWeight_split_pe`
+  (whole-box Gibbs weight in natural plaquette order `PE`-equals `(W_LeftOff·W_RightOff)·W_Face`), and pinning is a
+  ring hom up to `TE` (`pin_gibbsWeight_TE`, `pin_mul_pe`). `conditional_factorization_gibbs` then states G6 on the
+  literal `gibbsWeight w (plaqsOf U B)`: no syntactic-order mismatch remains.
+- **(2) G3.** `Theta_involutive` (`Θ∘Θ` prefix-eqv id; generic `thetaGen_involutive` + `parity_reindex`).
+  `thetaSymmetricWeight_holds` discharges `ThetaSymmetricWeight` (it was commutativity only). The genuine reflection
+  content is `slabWilsonWeight_theta_invariant`: for every duplicate-free reflection-closed in-slab plaquette list
+  (`reflP_map_perm`), and **every** finite character-sum plaquette weight `w_p = Σ c_s χ_s(Re U_p)` (covers `fT`
+  and heat-kernel weights), `Θ W ~ W` in the Haar-context relation `HC` (∀ supported q, ∫qΘW ≈ ∫qW). Key steps:
+  `ThQ_coord` (Θ on a link quaternion = reflected link, conjugated iff temporal), `ThQ_word`, `reflWord`
+  (`Re(A B̄ C̄ D) ≅ Re(C B Ā D̄)`, so a reflected temporal plaquette has the trace of the plaquette of reflected links),
+  `plaq_reflect`. `windowForm_symm_hc` + `windowSymmetry_wilson` discharge `WindowSymmetry_OPEN` for the Wilson
+  weight on all supported observables (and `windowSymmetry_of_invariant` for prefix-invariant weights).
+- **Not done: `WindowReflectionPositivity_OPEN` remains OPEN (U(1)-true).** Needed: `W ~ A·ΘA·F` with `A` the
+  lower-off weight and `F` the face weight in RPK/SOS form `Σ c_i (G_i)²`, `c_i ≥ 0`, `G_i` polynomials in face links,
+  plus partial Haar over lower blocks (template: `SU2TorusRPCore.RPK/rp_full`, `SU2TorusRPAssembly.rp_conj_assembly`;
+  the slab has no crossing links, so it is simpler than the torus). Caveat: the face weight `fT(Re U_p)` is
+  positive on `[−1,1]` (G9) but is not syntactically SOS in quaternion variables; temporal face plaquettes straddle
+  the plane and must be handled by the character expansion `χ_s(Re(A B C̄ D̄)) = Σ` (Peter–Weyl, matrix coefficients
+  of A,B vs. C,D), which the repo has only for specific spins. Estimate: 1.5–3k lines; deferred.
+
+### Plan: `toBox : IntrinsicExpression W → RatPoly` (no code; H→∞ limit and G4 on HOLD)
+
+*Walked defs.* `IntrinsicExpression base = {radius, expression : WindowExpression base, within}`
+(`BF4ExactSlabFixedSpatialWilsonIntrinsicForm:45`); `WindowExpression` = `one | loop offset (SourceLoop width) spin |
+add | mul | smul` (`…WilsonWindow:50`); the repo already has two semantics: `sourcePolynomial` (chronological blocks
+`liftBoundary (offset·N width) (sourceCharacter …)`) and `placedPolynomial extent start` (literal slab word
+`character extent (edges.map (shiftEntry (start+offset))) spin`, blocks = `listIndexOf` in
+`boundaryCompleteSlabLinks extent` via `orientedCorrectedSlabLinkPolynomial`). `mirror h = mapOffsets (2h − ·)`.
+`SourceLoop` edges are spatial `OrientedBF4Link`s in `baseLinks width` (slice-0 filter of `boundaryCompleteSlabLinks`).
+`intrinsicForm` = repo `form … (max radii) (chart x) (chart y)` (a `CReal` limit — the held part).
+
+*Definition.* `toBox N H (e) := ` structural recursion mirroring `placedPolynomial`, with each loop sent to
+`charSum`-style `characterPolynomial (wordWith (fun ε => orientedCoordinateQuaternion (slinkIdx N (2H) (conv ε.link)) ε.reverse) edges').scalar spin`,
+where `conv : Z4Link → SLink` maps `((a,b,c,d), x0|x1|x2)` ↦ `.sp ⟨(a,b,c), Ax⟩ d` and `((a,b,c,d), x3)` ↦ `.tm (a,b,c) d`.
+Equivalently `toBox = E.polynomial ∘ placedPolynomial (2H) 0` for the block embedding
+`E : BlockEmbedding |bcsl(2H)| (N³(2H+1)4)`, `E.image = bcsl.map (slinkIdx ∘ conv)` (`SU2QuaternionHaarBlockEmbedding`,
+which already proves `E.haar : ∫ E.polynomial p ≈ ∫ p` for supported p).
+
+*Reindexing lemma (core).* `π b := slinkIdx N (2H) (conv (correctedSlabLinkAt (2H) b))`; for `b ∈ correctedSlabLinkBlocks (2H)`:
+(i) `π b < N³(2H+1)4` (from `slinkIdx_lt` + conv preserves box membership);
+(ii) injective on blocks (`boundaryCompleteSlabLinks` nodup via eraseDups + `conv` injective);
+(iii) **reflection compatibility** `π (correctedSlabLinkReflectBlock (2H) b) = (timeReflBlocks N³ H).map (π b)`, from
+`getD_listIndexOf_of_mem` (`Z4HalfTimeReflectionFaceReindex:77`), `timeReflectLink_mem_boundaryCompleteSlabLinks`,
+`conv (timeReflectLink (2H) l) = refl S (conv l)` (case split on the 4 directions; `extent−d` vs `2H−t`,
+`extent−(d+1)` vs `2H−t−1` — the conventions agree exactly with `Slab.refl`), and `timeReflBlocks_slink`.
+
+*Provable (est. lines).* conv + box membership + injectivity + (iii): 180–250. `E.polynomial` hom lemmas
+(`add`/`smul` exact, `mul` and `character` prefix-eqv; exponent-vector merge): 120–180. `toBox_add/mul/smul/one`
+(rfl/prefix): 40. `toBox_supported`: 30. `haar_toBox : ∫ toBox e ≈ ∫ placedPolynomial (2H) 0 e` (E.haar): 30.
+`toBox_mirror : toBox (mirror H e) ~ Θ (toBox e)` (prefix; spatial loops ⇒ no conjugation flips; uses `ThQ_word`
+generalised to lists, ~50): 120. Integrand bridge `windowForm H W (toBox x) (toBox y) ≈` the finite-N, fixed-H
+integrand of repo `form` *if* the repo's slab action equals our `slabWilsonWeight` after `π` (needs
+`correctedSlabPlaquettePolynomial` vs `plaqWordS` orientation check; ~200). Total ≈ 750–1000 lines.
+*Not provable without the held work:* identification with `intrinsicForm` itself (spatial N→∞ / CReal limit) and any
+statement uniform in H.
