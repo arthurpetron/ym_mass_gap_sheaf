@@ -68133,3 +68133,19 @@ claimed by these checks.
 - **still OPEN (Props, not axioms; U(1)-true)**: `SlabForm.WindowReflectionPositivity_OPEN`, `BoxForm.CubeComparison_OPEN`,
   `BoxForm.CubeTwoStepComparison_OPEN`, `Fmin.CharTailLower_OPEN`.
 - **constructive or propositional**: no `sorry`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
+
+#### Plumb-pinned slice e: toBox + cube window reflection positivity (2026-11-30)
+
+- **files**: `lean/YMGap/RG/{BoxEmbedTheta,BoxToBox,BoxToBoxBridge}.lean` (namespace `YMGap.RG.ToBox`).
+- **proved (selection, all U(1)-true)**: `parity_embed`, `exps_theta`, `theta_embed`, `coeff_embed`, `padded_embed`
+  (generic Haar block-embedding transport of the reflection); `conv_in`, `pi_inj`, `pi_lt`, `emb`, `emb_refl`, `emb_sel`,
+  `theta_emb`, `toBox_add/mul/smul/one/supported`, `haar_toBox`, `toBox_mirror`; `plaq_bridge` (orientation check vs
+  `correctedSlabPlaquettePolynomial`), `face_bridge`, `prod_bridge`, `cube_window_rp`, `toBox_admissible`,
+  `cube_window_rp_chain`, `cube_window_rp_toBox`.
+- **discharged**: the cube instance of `SlabForm.WindowReflectionPositivity_OPEN` — box `[0,X+1]³`, `X = adjacentEvenExtent radius = 2H`,
+  heat-kernel character weight on any physical repo face list with lower→upper reflection permutation, admissible class
+  `CubeAdm` = embeddings of one-sided supported repo polynomials (contains every `toBox` window observable).
+- **still OPEN (Props, not axioms; U(1)-true)**: general `SlabForm.WindowReflectionPositivity_OPEN` (non-cube boxes, general
+  coefficient lists, observables outside the image of `emb`), `BoxForm.CubeComparison_OPEN`, `BoxForm.CubeTwoStepComparison_OPEN`,
+  `Fmin.CharTailLower_OPEN`.
+- **constructive or propositional**: no `sorry`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.

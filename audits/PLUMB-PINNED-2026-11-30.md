@@ -163,3 +163,28 @@ integrand of repo `form` *if* the repo's slab action equals our `slabWilsonWeigh
 `correctedSlabPlaquettePolynomial` vs `plaqWordS` orientation check; ~200). Total ≈ 750–1000 lines.
 *Not provable without the held work:* identification with `intrinsicForm` itself (spatial N→∞ / CReal limit) and any
 statement uniform in H.
+
+## Slice e (2026-11-30, night): toBox built; cube window RP transported
+
+Files (namespace `YMGap.RG.ToBox`; imports added to `YMGap.lean` only):
+- `BoxEmbedTheta.lean` (253 lines): for any `BlockEmbedding E : s ↪ t` with `τ ∘ E.block = E.block ∘ σ` and
+  matching sign selections, `theta_embed : QPPE t (signSel selT (reindex τ (E p))) (E (signSel selS (reindex σ p)))`
+  for supported `p`; `padded_embed` transports the repo's padded coefficient equivalence (`ReflectionImage`).
+- `BoxToBox.lean` (375 lines): `cubeBox X = [0,X+1]³`, `conv : Z4Link → SLink`, `pi = slinkIdx (X+2) (2H) ∘ conv`,
+  `conv_in` (needs `X = 2H`), `pi_inj` via an explicit decoder, `emb X H hX : BlockEmbedding (bcsl X).length (NB (X+2) H)`,
+  `emb_refl`/`emb_sel` (reflection + time-selection compatibility), `theta_emb`, `toBox`, `haar_toBox`, `toBox_mirror`.
+- `BoxToBoxBridge.lean` (350 lines): `convP` (p01/p02/p12 ↦ `.sp xy/xz/yz`, p03/p13/p23 ↦ `.tm a0/a1/a2`),
+  `plaq_bridge` (orientation check: repo boundary `(v,a)⁺ (v+a,b)⁺ (v+b,a)⁻ (v,b)⁻` = box word `F F T T`),
+  `face_bridge`, `prod_bridge`, `cube_window_rp`, `cube_window_rp_chain`, `cube_window_rp_toBox`.
+
+RP-transport verdict: the repo's `selectedAction_nonnegative` (site reflection on the even slab
+`adjacentEvenExtent radius = 2(radius+1)`) transports through `emb`: `cube_window_rp` proves the cube instance of
+`WindowReflectionPositivity_OPEN (N³) H W CubeAdm` with `N = X+2`, `X = 2H`, `W = slabWilsonWeight N H (heatCs w K) (ids.map cubePlaq)`.
+Not covered (remaining for the general / anisotropic case): (i) box shape is tied to the time extent
+(`N = X+2 = 2H+2`); anisotropic `B × [0,2H]` needs a repo-side RP on slabs with independent spatial extent,
+or a new RP proof on the box carrier; (ii) weights limited to heat-kernel character coefficients with
+`headCutoff w ≤ K` (general nonnegative `cs` would need the repo's certified expansion for them);
+(iii) admissible class = image of `emb` (observables on box links outside `pi`'s image, e.g. those on box
+corner links at spatial coordinate `X+1` in the transverse directions not used by any repo plaquette, are excluded);
+(iv) the face list must satisfy the repo lower→upper reflection permutation.
+Axioms: every printed declaration ⊆ `[propext, Quot.sound]`; no `Classical`, `sorry`, `native_decide`.
