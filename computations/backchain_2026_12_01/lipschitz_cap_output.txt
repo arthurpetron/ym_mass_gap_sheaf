@@ -1,0 +1,9 @@
+# U(1) per-link kinetic kernel q=0.472729139: log-Lipschitz L_k=1.4230, R=k_max/k_min=13.465
+# no reweight (Haar): rho_max = q^1 normalised coefficient = 0.4727 (any n, tensorisation)
+n=1 links (N=64/link, 64 states)  Lam=1*L_k=1.423:  max rho found=0.6520  (rate -ln rho=0.4277)   Birkhoff cap tau=0.861735 (rate 0.14881)
+n=1 links (N=64/link, 64 states)  Lam=3*L_k=4.269:  max rho found=0.8060  (rate -ln rho=0.2157)   Birkhoff cap tau=0.861735 (rate 0.14881)
+n=2 links (N=24/link, 576 states)  Lam=1*L_k=1.423:  max rho found=0.7068  (rate -ln rho=0.3469)   Birkhoff cap tau=0.989029 (rate 0.01103)
+n=2 links (N=24/link, 576 states)  Lam=3*L_k=4.269:  max rho found=0.8089  (rate -ln rho=0.2120)   Birkhoff cap tau=0.989029 (rate 0.01103)
+n=3 links (N=12/link, 1728 states)  Lam=1*L_k=1.423:  max rho found=0.7067  (rate -ln rho=0.3472)   Birkhoff cap tau=0.999181 (rate 0.00082)
+n=3 links (N=12/link, 1728 states)  Lam=3*L_k=4.269:  max rho found=0.7469  (rate -ln rho=0.2918)   Birkhoff cap tau=0.999181 (rate 0.00082)
+# cpu 584.2s maxrss 159.5 MiB

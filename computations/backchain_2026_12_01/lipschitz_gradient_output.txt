@@ -1,0 +1,10 @@
+# U(1) q=0.472729139, L_k=1.4230
+Lam=1*L_k  n=1 (N=64): rho=0.4727  rate=0.7492  n*(1-rho)=0.527
+Lam=1*L_k  n=2 (N=32): rho=0.6534  rate=0.4255  n*(1-rho)=0.693
+Lam=1*L_k  n=3 (N=16): rho=0.7287  rate=0.3165  n*(1-rho)=0.814
+Lam=1*L_k  n=4 (N=7): rho=0.7694  rate=0.2621  n*(1-rho)=0.922
+Lam=3*L_k  n=1 (N=64): rho=0.4727  rate=0.7492  n*(1-rho)=0.527
+Lam=3*L_k  n=2 (N=32): rho=0.6817  rate=0.3832  n*(1-rho)=0.637
+Lam=3*L_k  n=3 (N=16): rho=0.7764  rate=0.2531  n*(1-rho)=0.671
+Lam=3*L_k  n=4 (N=7): rho=0.8289  rate=0.1876  n*(1-rho)=0.684
+# cpu 40.5s maxrss 556.3 MiB

@@ -16,3 +16,6 @@
 # cpu 1300.0s maxrss 58.7 MiB
 ## 2026-11-29 14:19:52 PST free_MiB=2931 load=2.38 nproc=8 :: u1 0.60653066 13 100 1500 122
 ## 2026-11-29 14:28:47 PST free_MiB=8581 load=1.86 nproc=8 :: u1 0.472729139 9 100 1500 103
+# u1 coupling=0.472729139 L=9 therm=100 units=1500 seed=103 P=0.5 KH=2 beff=0.7470 acc=0.874 samples=3000 -> /workspace/backchain_data/hb_u1_0.4727_L9_s103.npz
+# cpu 121.2s maxrss 45.3 MiB
+## done 2026-11-29 14:30:48 PST
