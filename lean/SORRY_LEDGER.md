@@ -68149,3 +68149,19 @@ claimed by these checks.
   coefficient lists, observables outside the image of `emb`), `BoxForm.CubeComparison_OPEN`, `BoxForm.CubeTwoStepComparison_OPEN`,
   `Fmin.CharTailLower_OPEN`.
 - **constructive or propositional**: no `sorry`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
+
+#### Plumb-pinned slice f: P4adj arithmetic witness + anisotropic window reflection positivity (2026-12-01)
+
+- **files**: `lean/YMGap/RG/{PinnedHalfP4adj,BoxGenRP,BoxRP}.lean`
+- **proved (selection, all U(1)-true)**: `PinnedHalfP4adj.p4adj_eta` (kernel `decide`), `PinnedHalfP4adj.p4adj_eta_of_tau`;
+  `GenRP.grp` (generic site RP on any carrier: block involution σ, sign selection, `lo`/`fx` block predicates with `Geo`),
+  `GenRP.cond_weighted_square`, `GenRP.pairing_factor`, `GenRP.Th_fixed`; `BoxRP.boxGeo`, `BoxRP.plaqCert`,
+  `BoxRP.weightCert`, `BoxRP.theta_lower`, `BoxRP.box_window_rp_core`, `BoxRP.box_window_rp`, `BoxRP.box_window_rp_slab`.
+- **named trusted Prop (not an axiom)**: `PinnedHalfP4adj.P4adjTauBound_TRUSTED` (cubature/float stage of the P4adj certificate).
+- **discharged**: `SlabForm.WindowReflectionPositivity_OPEN` on `B × [0,2H]` with the box `B ⊆ [0,N)³` independent of `H`,
+  heat-kernel character weights (`0<w<1`, `headCutoff w ≤ K`), for (a) `Π_{Pl} w_p · Π_{θPl} w_p · Π_{Pf} w_p` with any
+  lower list `Pl` and face list `Pf`, and (b) the full slab Wilson weight of any reflection-closed duplicate-free universe;
+  admissible class `BoxAdm` = supported polynomials local to lower-half blocks (time label `< H`, spatial links at `H`).
+- **still OPEN (Props, not axioms; U(1)-true)**: `WindowReflectionPositivity_OPEN` for non-heat face coefficients;
+  `BoxForm.CubeComparison_OPEN`, `BoxForm.CubeTwoStepComparison_OPEN`, `Fmin.CharTailLower_OPEN`. G4 and H→∞ held.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.

@@ -188,3 +188,26 @@ or a new RP proof on the box carrier; (ii) weights limited to heat-kernel charac
 corner links at spatial coordinate `X+1` in the transverse directions not used by any repo plaquette, are excluded);
 (iv) the face list must satisfy the repo lower→upper reflection permutation.
 Axioms: every printed declaration ⊆ `[propext, Quot.sound]`; no `Classical`, `sorry`, `native_decide`.
+
+## Slice f (2026-12-01): P4adj witness; anisotropic RP on the box carrier
+
+- `PinnedHalfP4adj.lean` (64 lines): `p4adj_eta : 1000 * (250000 - 3903)^2 ≤ 958 * (250000 + 3903)^2` by kernel `decide`
+  (no axioms). The cubature/float stage (ρ* ≥ 3903/250000, τ ≤ 0.969256 from `cert_p4/check_p4.py`) is trusted and not
+  formalised; it is recorded as the named Prop `P4adjTauBound_TRUSTED`; `p4adj_eta_of_tau` derives the η-inequality from it.
+- `BoxGenRP.lean` (499 lines, namespace `YMGap.RG.GenRP`): generic site reflection positivity on `SU(2)^n` for any block
+  involution σ and sign selection `sel`, with blocks split by Boolean predicates `lo` (strict lower) / `fx` (clean fixed
+  plane) satisfying `Geo` (disjoint; σ maps nothing from `lo ∪ fx` into `lo`; `fx` σ-fixed; `sel` off on `fx`).
+  `grp`: `0 ≤ ∫ Θp · p · W` for supported `p` local to `lo ∪ fx` and supported `W` local to `fx` with a Haar square
+  certificate. Proof = monomial masks (lower × boundary), `haar_product` + Haar invariance of Θ (partial Haar over the
+  strict halves), boundary Θ-invariance, certificate square insertion. Generalises the repo's slab-specific
+  `BF4ExactSlabSite{HaarFactorization,BoundaryReflection,ConditionalSquare,WeightedSquare}`.
+- `BoxRP.lean` (535 lines, namespace `YMGap.RG.BoxRP`): specialisation to the box carrier `NB N H`, σ = `timeReflBlocks`,
+  `sel = timeSel`, `boxLo` = time label `< H`, `boxFx` = spatial links at time `H` (temporal padding slot in neither);
+  `boxGeo`. Weight factorisation lower × Θ(lower) × face (`slabWeight_append`, `theta_lower`), face weight SOS via the
+  heat-kernel character expansion (`charSum_heat`, `plaqCert` = repo `prefixCertificate` on the plaquette word, unit norm
+  and support proven), `box_window_rp_core` (lower coefficients arbitrary), `box_window_rp`, `box_window_rp_slab`.
+- Not via the repo slab: no `emb`, no `selectedAction_nonnegative`; box `S.B` arbitrary inside `[0,N)³`, `S.H` arbitrary.
+- Stretch (general nonnegative face coefficients): NOT done — `Σ c_s χ_s(Re U_p)` with `c_s ≥ 0` is not a nonnegative
+  function in general (e.g. `χ_1 = 2 Re U`), so the face factor needs a certified positive expansion; only the heat-kernel
+  one is available (`prefixCertificate`). Lower/reflected plaquettes already take arbitrary coefficients (`box_window_rp_core`).
+Axioms: every printed declaration ⊆ `[propext, Quot.sound]`; no `Classical`, `sorry`, `native_decide`.
