@@ -8335,3 +8335,4 @@ import YMGap.RG.BoxToBox
 import YMGap.RG.BoxToBoxBridge
 import YMGap.RG.BoxGenRP
 import YMGap.RG.BoxRP
+import YMGap.RG.FminTail
