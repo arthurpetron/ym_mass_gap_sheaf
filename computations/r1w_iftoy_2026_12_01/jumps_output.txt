@@ -1,0 +1,25 @@
+f(0)/f(pi) at w: 520.5409672103623
+normalisation 1.0
+single link, one kinetic step: mean jump 1.031 rad, rms 1.118 rad
+  P(jump >=   5 deg) = 0.9994
+  P(jump >=  10 deg) = 0.9950
+  P(jump >=  15 deg) = 0.9835
+  P(jump >=  20 deg) = 0.9622
+  P(jump >=  30 deg) = 0.8850
+  P(jump >=  45 deg) = 0.6906
+  P(jump >=  60 deg) = 0.4555
+  P(jump >=  90 deg) = 0.1147
+  P(jump >= 120 deg) = 0.0130
+kinetic bridge (single link between two pinned neighbours in time), P(jump from X_{u-1} >= phi):
+  d(X_(u-1),X_(u+1)) =   0 deg:  10deg:0.989 20deg:0.923 30deg:0.780 45deg:0.483 90deg:0.019
+  d(X_(u-1),X_(u+1)) =  45 deg:  10deg:0.992 20deg:0.942 30deg:0.828 45deg:0.569 90deg:0.040
+  d(X_(u-1),X_(u+1)) =  90 deg:  10deg:0.997 20deg:0.975 30deg:0.918 45deg:0.755 90deg:0.131
+  d(X_(u-1),X_(u+1)) = 135 deg:  10deg:0.999 20deg:0.994 30deg:0.976 45deg:0.908 90deg:0.332
+  d(X_(u-1),X_(u+1)) = 180 deg:  10deg:1.000 20deg:0.998 30deg:0.993 45deg:0.963 90deg:0.498
+cone: rate 0.136: q=0.873, max angular gain/step = 3.89 deg
+cone: rate 0.165: q=0.848, max angular gain/step = 4.72 deg
+cone: rate 0.289: q=0.749, max angular gain/step = 8.25 deg
+cone: rate 0.8: q=0.449, max angular gain/step = 22.33 deg
+face-class toy (face plaquette weights + 4 kinetic links), P(|class jump| >= phi):
+   5deg:0.884 10deg:0.770 20deg:0.560 30deg:0.380 45deg:0.187 90deg:0.008
+  P(link-config jump (increment angle) >= phi): 10deg:0.997 20deg:0.979 30deg:0.937 45deg:0.813 90deg:0.274

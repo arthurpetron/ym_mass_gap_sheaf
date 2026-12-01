@@ -1,0 +1,10 @@
+P2opp static min (pi/2,pi/2): g=0.165, budget g-m0=0.1543
+   s=0.100 deg/deg: min_a annealed loss = 0.0981 at a=43.0 deg; verdict PASS; median class jump 23.1 deg -> Perron 2.3 deg
+   s=0.200 deg/deg: min_a annealed loss = 0.2034 at a=40.0 deg; verdict FAIL; median class jump 23.1 deg -> Perron 4.6 deg
+   s=0.294 deg/deg: min_a annealed loss = 0.3121 at a=37.0 deg; verdict FAIL; median class jump 23.1 deg -> Perron 6.8 deg
+   s=0.500 deg/deg: min_a annealed loss = 1.2733 at a=6.0 deg; verdict FAIL; median class jump 23.1 deg -> Perron 11.5 deg
+P2opp (0,0): g=0.289, budget g-m0=0.2783
+   s=0.100 deg/deg: min_a annealed loss = 0.0981 at a=43.0 deg; verdict PASS; median class jump 23.1 deg -> Perron 2.3 deg
+   s=0.200 deg/deg: min_a annealed loss = 0.2034 at a=40.0 deg; verdict PASS; median class jump 23.1 deg -> Perron 4.6 deg
+   s=0.294 deg/deg: min_a annealed loss = 0.3121 at a=37.0 deg; verdict FAIL; median class jump 23.1 deg -> Perron 6.8 deg
+   s=0.500 deg/deg: min_a annealed loss = 1.2733 at a=6.0 deg; verdict FAIL; median class jump 23.1 deg -> Perron 11.5 deg
