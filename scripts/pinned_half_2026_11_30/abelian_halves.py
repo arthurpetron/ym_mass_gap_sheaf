@@ -130,6 +130,7 @@ def z2_half(dims, sigma_flux=None, qk=q, qp=q, glue_axis=0, k=6):
     ev, V = eigsh(op, k=kk, which='LA', tol=1e-12) if N > 64 else np.linalg.eigh(np.array([op.matvec(e) for e in np.eye(N)]))
     if N <= 64: ev, V = ev[::-1][:kk], V[:, ::-1][:, :kk]
     o = np.argsort(-ev); ev = ev[o]; V = V[:, o]
+    global _last_lam0; _last_lam0 = ev[0]
     par = np.array([np.sum(V[:, i] ** 2 * tot_par) for i in range(kk)])
     full = -np.log(ev[1] / ev[0])
     si = [i for i in range(1, kk) if par[i] < 0.5]

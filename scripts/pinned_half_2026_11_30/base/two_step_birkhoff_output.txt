@@ -1,0 +1,10 @@
+structure-blind single step: tau(K) = 0.996165 (rate 0.00384)
+K^2 alone (D = 1): R = 7.8691, tau = 0.77450
+theta=0.000: sampled Delta = 3.8108, tau(KDK) >= 0.74100 -> per-step rate <= 0.1499 (G min 7.515e-02 max 1.736e+01; 1s)
+theta=0.524: sampled Delta = 3.8099, tau(KDK) >= 0.74090 -> per-step rate <= 0.1499 (G min 7.254e-02 max 1.509e+01; 0s)
+theta=1.047: sampled Delta = 3.9170, tau(KDK) >= 0.75274 -> per-step rate <= 0.1420 (G min 6.862e-02 max 1.092e+01; 0s)
+theta=1.571: sampled Delta = 4.0187, tau(KDK) >= 0.76355 -> per-step rate <= 0.1349 (G min 6.445e-02 max 6.916e+00; 0s)
+theta=2.094: sampled Delta = 4.2112, tau(KDK) >= 0.78289 -> per-step rate <= 0.1224 (G min 6.264e-02 max 3.499e+00; 0s)
+theta=2.618: sampled Delta = 4.3562, tau(KDK) >= 0.79653 -> per-step rate <= 0.1137 (G min 6.589e-02 max 1.484e+00; 0s)
+theta=3.142: sampled Delta = 4.4205, tau(KDK) >= 0.80233 -> per-step rate <= 0.1101 (G min 6.649e-02 max 6.081e-01; 0s)
+cpu 3.874480159 rss MiB 106.05078125 MemAvailable GiB 11.312339782714844

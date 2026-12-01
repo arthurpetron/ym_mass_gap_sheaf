@@ -262,3 +262,185 @@ subtraction; the plumbing bot may prefer Int.
 - Monitor lines (load1, MemAvailable) are in the outputs. MemAvailable >= 3.9 GiB at every sample, load1 <= 2.6
   (other tenants).
 - No Lean, no Mac, no push, nothing sent.
+
+---
+
+# Round 2 (2026-11-30, late): OPEN-BASE certificate attempt (A) and vortex free energy vs OPEN-IF (B)
+
+Scripts: `scripts/pinned_half_2026_11_30/base/` and `scripts/pinned_half_2026_11_30/vortex/`. Same box limits;
+resource lines are in the outputs.
+
+## 8. Summary of round 2
+
+| # | item | tag | key numbers | U(1) |
+|---|---|---|---|---|
+| A1 | Pinned-face patterns of the unit cube up to the 48 cube symmetries: 10 classes; 5 have dynamics (|P| = 1; 2 opposite; 2 adjacent; 3 "U"; 3 corner; 4 with adjacent complement = a single free link) | **PROVED** (finite enumeration, `base/patterns.py`) | gauge-fixed SU(2)^4, ^4, ^3, ^2, ^2, ^1 | true |
+| A2 | Adversary parametrisation: after P2/P3, a trajectory is a per-step face-holonomy class plus Sigma-vertex rotations; the rotations commute with K and are cone isometries, so for block certificates only the classes matter (P4adj: one angle theta) | **PROVED** | — | true |
+| A3 | **Cap theorem**: any certificate valid for *arbitrary* per-step positive multipliers (Birkhoff, maximal correlation over reweightings, Doeblin) is capped at tau_B(K_W) = tanh(Delta(K_W)/4); the 2x2 reweighting on {1,-1}^2 attains it | **PROVED** (elementary) | P4adj: R = f(1)/f(pi) >= 520 (Lean-ready), tau >= 519/521, eta >= 0.9847 > 0.958 | true |
+| A3' | Consequence: the plan "JSR on the S <= 3 truncation + generic tail" cannot certify OPEN-BASE for P4adj if the tail or the step treats the potentials as arbitrary multipliers; any certificate must use the *form* of the plaquette potentials | **PROVED** (from A3) | rate cap 0.00384 < 0.01073 | true |
+| A4 | Structure-aware 2-step Birkhoff for P4adj: tau(P_{2n}) <= sup_theta tau(K D_theta K)^n for every trajectory; numerically sup_theta Delta(K D K) = 4.433 (theta = pi), so tau ~ 0.803 and the per-step rate is ~ **0.109** | **PROVED** (reduction) + **NUMERIC** (the sup) | theta = 0: 3.835 / 0.148; pi/2: 4.032 / 0.134; pi: 4.433 / 0.109 | true |
+| A5 | OPEN-BASE at m_0 >= 0.01073 for P4adj | **NUMERIC only** (A4 margin 10x); **not certified**: a rigorous sup of the 12-dim cross-ratio was out of reach on the box (§9.3) | — | true |
+| A6 | OPEN-BASE at m_0 >= 0.4024 (the 1/5 target) | **not reached even numerically** by 2-step blocks (0.109 < 0.402); the static gaps (>= 1.69) suggest longer blocks would do it | — | true |
+| A7 | Patterns other than P4adj (|P| = 1, 2, 3) | **OPEN** (no trajectory-uniform estimate; static values only, §3.3 for |P| = 1) | — | true |
+| B1 | Literature status: Tomboulis–Yaffe (CMP 100 (1985) 313): rigorous <tr U(C)> <= (1 - e^{-F_mg(-1)})^{A_C/A} for reflection-positive actions on periodic boxes; Kovács–Tomboulis (PRL 2000, hep-lat/0002004): numerical evidence that e^{-F_mg} -> 1 (vortex condensation) at weak coupling; Tomboulis (arXiv:0707.2179): claimed proof of confinement for all couplings; Ito–Seiler (arXiv:0711.4930): the key inequality A(alpha) > A^+(alpha) is unproved at large beta | literature (read: KT in full; Tomboulis abstract, sections 1 and 6; Ito–Seiler in full) | — | KT classification: U(1) is case (b) Coulomb |
+| B2 | No known argument goes from a vortex free-energy bound (case (c)) to a mass gap: TY/KT control the Wilson-loop (electric-flux) sector, while the gap lives in the zero-flux sector | **PROVED** as a statement about the literature/argument structure (the implication VF => IF is **OPEN**) | — | — |
+| B3 | Exact bridge statement that would imply OPEN-IF (and OPEN-BASE): a Dobrushin–Shlosman / Martinelli–Olivieri finite-size mixing condition DS(L_0, eps) for the temporal-gauge link system, tested on gauge-invariant observables with the sup over pinned boundary links (§10.2) | **CONJECTURE** (the gauge-invariant version of the DS theorem is itself unproved) | — | DS fails for U(1) Coulomb: **U(1)-false** |
+| B4 | Pinned twist free energy per unit time f_tw(theta) = log(lambda_0(0)/lambda_0(theta)) on reachable boxes | **NUMERIC** | SU(2) half-cube (S=2): f_tw(pi/2) = 0.1517, f_tw(pi) = 0.3445; U(1) half-cube: 0.0883, 0.1973 | at these sizes U(1) and SU(2) are not separated: **U(1)-true** |
+| B5 | Z2 pinned halves: f_tw *grows* with the Sigma area (1 -> 4): 0.0300 -> 0.0447 (beta=0.35), 0.112 -> 0.155 (0.60), 0.121 -> 0.217 (matched) | **NUMERIC** | free outer faces let the flux escape, so pinned free-boundary boxes do not exhibit the KT large-volume regime | illustration |
+| B6 | Positivity piece: for every static class theta, 0 < lambda_0(theta) and the twisted partition function is positive (positive weights); |Z(zeta)| <= Z(1) holds for the character-positive pieces (one pinned link) | **PROVED** for one pinned link; in general **NUMERIC** (U(1) and SU(2): f_tw(theta) >= 0 on every theta tested, monotone in theta) | — | true |
+
+## 9. (A) OPEN-BASE
+
+### 9.1 Patterns (A1, PROVED, U(1)-true)
+`base/patterns_output.txt`: the 64 face subsets fall into 10 classes under the cube group.
+
+| class | dynamic links | interior vertices | gauge-fixed | unpinned plaquettes on dynamic links | pinned cycle rank |
+|---|---|---|---|---|---|
+| none (gauge-invariant cube, certified m >= 1.42) | 12 | 8 | SU(2)^4 | 6 | 0 |
+| 1 face (half-cube) | 8 | 4 | SU(2)^4 | 5 | 1 |
+| 2 opposite | 4 | 0 | SU(2)^4 | 4 | 2 |
+| 2 adjacent | 5 | 2 | SU(2)^3 | 4 | 2 |
+| 3 "U" | 2 | 0 | SU(2)^2 | 3 | 3 |
+| 3 corner | 3 | 1 | SU(2)^2 | 3 | 3 |
+| 4, complement adjacent (P4adj) | 1 | 0 | SU(2)^1 | 2 | 4 |
+| 4 ring, 5, 6 | 0 | 0 | trivial (rate +inf) | 0 | 5 |
+
+### 9.2 Cap theorem (A3, PROVED, U(1)-true)
+- Let K be a positive kernel. For x, x', y, y' put c = K(x,y)K(x',y')/(K(x,y')K(x',y)).
+- The 2x2 law pi_ij proportional to a_i K_ij b_j, with weights optimised, has maximal correlation (sqrt c - 1)/(sqrt c + 1).
+  (A 2x2 table has rank-one deviation; optimising a, b gives the Birkhoff value.)
+- Hence a contraction bound that holds for every choice of positive multipliers between steps is at least
+  sup tanh(log c / 4) = tau_B(K).
+- P4adj: the free link has no Gauss law, so K = k(x y^{-1}) at w with R = f(1)/f(pi) = 520.54 and
+  tau_B = (R-1)/(R+1) >= 519/521. Two-step factor >= 0.9847 > 0.958.
+- Lean-ready: `base/lean_ready_cap.lean.txt` (`cap_R`, `cap_eta`).
+- So the 2+1D P7 trick, which worked only because three heat kernels compose (R = 2.41), fails as soon as a dynamic
+  link has both ends on pinned vertices.
+
+### 9.3 Structure-aware two-step blocks (A4)
+- **PROVED.** Group P_zeta as ... (K D_u K) D_{u+1} (K D_{u+2} K) ... The D's between blocks are diagonal, and the
+  rotations commute with K. So for every trajectory, tau(P_{2n}) <= (sup_{D in family} tau(K D K))^n.
+- For P4adj the family is D_theta(W) = f(W) f(b W), b ~ exp(i theta sigma3) (A2).
+- **NUMERIC** (`base/two_step_birkhoff_output.txt`, `base/refine_p4_output.txt`):
+  - Kernel G = K D K is evaluated in the Peter–Weyl basis (S = 10, conventions validated pointwise in
+    `base/test_dmat.py`).
+  - Sup log cross-ratio: sampled over 302 points, then Nelder–Mead refined over 7 starts.
+  - Results: 3.835 (theta = 0), 4.032 (pi/2), 4.433 (pi), so tau <= ~0.803 and the per-step rate is >= ~0.109
+    (eta per two steps ~ 0.65).
+  - At theta = pi the sup equals 2 log(max G / min G) = 2 log 9.14, i.e. it is attained at the diagonal/antipodal
+    configuration. This makes a rigorous bound at theta near pi easy: only sup G and inf G over SU(2)^2 are needed.
+  - Near theta = 0, max G / min G = 231 >> sqrt(cross-ratio), so the crude bound fails there and a genuine
+    cross-ratio certificate over (SU(2)^2)^2 would be needed.
+- **Why not certified tonight.**
+  - A Lipschitz grid on the 12-dim cross-ratio domain is infeasible: about 3e8 points per SU(2) factor.
+  - The spectral-expansion bound |G - G_00| <= ... needs |remainder| < G_00, which fails (G varies by 231x).
+  - A certificate route that should work: the log-Lipschitz cone method (Liverani). Show that K maps the positive
+    cone into the cone C_L of log-L-Lipschitz functions (L = sup |grad log k|, a 1-dim exact computation), that
+    multiplication by D_theta maps C_L to C_{L + L_D}, and bound the projective diameter of K(C_{L+L_D}) inside C_L
+    by a 1-dim heat-kernel estimate. All of these are 1-dim series in theta, certifiable in the w1cert style.
+  - This is the concrete next step for OPEN-BASE (P4adj first, then the patterns with more links).
+
+### 9.4 Status
+- OPEN-BASE remains **OPEN**. For P4adj it is NUMERIC with a 10x margin over 0.01073.
+- The structure-blind route is **FALSIFIED** (A3).
+- Nothing is yet known trajectory-uniformly for the |P| <= 3 patterns. A single static adversary already gives
+  rates down to 1.69 (|P| = 1), and steering lowers 2+1D rates by about 12% (N3).
+
+## 10. (B) Vortex free energy and OPEN-IF
+
+### 10.1 What is rigorous (B1, B2)
+- Kovács–Tomboulis define the magnetic-flux (vortex) free energy e^{-F_mg(tau)} = Z(tau)/Z: a centre twist tau on a
+  coclosed plaquette set winding a periodic box. In the large-volume limit they distinguish three behaviours:
+  - (a) Higgs: e^{-alpha L};
+  - (b) Coulomb: e^{-c L/A};
+  - (c) confinement: e^{-c L e^{-rho A}}.
+- The electric-flux free energy is e^{-F_el} = 1 - e^{-F_mg(-1)}. Tomboulis–Yaffe prove (reflection positivity)
+  <tr U(C)> <= (e^{-F_el})^{A_C/A}. So (c) => area law, and failure of (c) => loss of confinement (KT state that both
+  directions are rigorous).
+- Tomboulis 2007 obtains (c) by interpolating Migdal–Kadanoff upper/lower bounds under decimation. Ito–Seiler show
+  that the step "A(alpha) > A^+(alpha)" (their (3.5)) is proved only where high-temperature expansions converge. So
+  the claimed all-coupling result is not established.
+  - Ito–Seiler also note that the MK recursion does not distinguish SU(2) from U(1) except through convergence
+    speeds: an RG argument would have to be U(1)-false through rates, not structure.
+- **None of these results bounds a spectral gap.** F_mg and F_el control the twisted and Wilson-loop sectors; the
+  mass gap is the decay rate in the zero-flux sector. A vortex-condensation bound (c) therefore does not imply
+  OPEN-IF by any known argument (B2).
+
+### 10.2 The statement that would imply OPEN-IF (B3, CONJECTURE, U(1)-false)
+- **DS(L_0, eps).** There is L_0 such that for the 4D box Lambda = [0, L_0]^3 x [0, L_0] (time included), in temporal
+  gauge with all boundary links pinned to arbitrary values eta, the following holds: for every boundary link b and
+  every gauge-invariant local observable O supported at distance >= L_0/2 from b,
+  sup_{eta, eta' differing only at b} |E_eta[O] - E_eta'[O]| <= eps ||O||_inf, with eps < eps_DS(L_0, d = 4).
+  Here eps_DS is the Dobrushin–Shlosman / Martinelli–Olivieri finite-size threshold.
+- **Bridge.** For finite-range bounded-spin systems, DS(L_0, eps) implies strong spatial mixing with uniform
+  exponential decay rate m(L_0, eps) > 0 at all scales and for all boundary conditions (DS 1985–87; MO 1994).
+  Applied to the link system with the sup over pinned faces, this gives OPEN-BASE and OPEN-IF with
+  m_0 = m(L_0, eps), and R1 closes the ladder.
+- **Gaps in the bridge.**
+  - (i) The DS/MO theorems are for observables of all kinds. A gauge-invariant-only version, in which gauge-variant
+    influences are allowed to be large, is not in the literature and is OPEN.
+  - (ii) The sup over eta includes the centre twist; N4 and B4 show it is the worst static bc.
+  - (iii) Checking DS at L_0 >= 2 is a 4D finite-volume computation far beyond the box (W = 2 already has 54 links).
+- **Role of the vortex free energy.** The worst-case influence in DS is through the twist sectors, so DS(L_0, eps)
+  requires the twist influence |E_twist[O] - E[O]| to decay in the distance from the twist. In the confined phase (c)
+  this is natural (flux spreads and condenses). In U(1) Coulomb (b) the twist's influence decays only as a power, so
+  DS fails. This is the U(1)-false content.
+- **Conjecture VF => DS.** If e^{-F_mg} satisfies (c) uniformly for all pinned sub-boxes (with the twist through
+  their cross-section), then DS(L_0, eps) holds for large L_0. Status: CONJECTURE. No proof route is known; it is the
+  same multiscale step that Tomboulis attempted.
+
+### 10.3 Numerics (B4, B5): `vortex/vortex_fe_output.txt`
+- f_tw(theta) = log(lambda_0(0)/lambda_0(theta)) is the free energy per unit Euclidean time of a static Sigma twist.
+
+| box | f_tw(pi/2) | f_tw(pi) |
+|---|---|---|
+| SU(2) half-cube (S = 2) | 0.1517 | 0.3445 |
+| U(1) half-cube (N = 3) | 0.0883 | 0.1973 |
+
+- Z2 halves, one zeta = -1:
+
+| weights | (1,1,1) | (2,1,1) | (3,1,1) | (1,2,2) |
+|---|---|---|---|---|
+| beta = 0.35, confined | 0.0300 | 0.0325 | 0.0326 | 0.0447 |
+| beta = 0.60 | 0.1119 | 0.1202 | 0.1208 | 0.1555 |
+| matched | 0.1213 | 0.1404 | 0.1429 | 0.2166 |
+
+- Reading: in pinned boxes with free outer faces the twist is not topologically trapped (it can leave through a free
+  face, §2.6). So f_tw measures a boundary effect and grows with the Sigma area at these sizes; the KT regime (c)
+  needs transversally periodic or pinned-trivial outer faces and much larger cross-sections.
+- At reachable sizes SU(2) and U(1) are **not** separated (U(1)-true). The SU(2) twist is about 1.7x costlier.
+- The test of the U(1)-false statement (decay of twist influence with distance, SU(2) vs U(1)) needs at least
+  (n,2,2) halves with n >= 2 for SU(2). That is out of reach for exact diagonalisation (8+ gauge-fixed SU(2) links)
+  and would need MC with multihistogram reweighting as in KT.
+
+### 10.4 Finite pieces (B6, PROVED, U(1)-true)
+- Positive weights give Z_T(zeta) > 0 and lambda_0(theta) > 0 for every static class, so e^{-F_mg}, the pinned twist
+  ratio, lies in (0, infinity).
+- For a single pinned link g entering one plaquette f(g V): Z(g) = sum_s (s+1) a_s chi_s(g) I_s with
+  I_s = Haar integral of the rest. When the rest is again a heat-kernel convolution, I_s >= 0, so |Z(g)| <= Z(1) and
+  Z(-1) <= Z(1).
+  - Finite identity behind it: chi_s(-g) = (-1)^s chi_s(g) (the Chebyshev parity of §6).
+  - Its consequence: e^{-F_el} = 1 - e^{-F_mg(-1)} lies in [0, 1) whenever Z(-1) > 0.
+- General pinned boxes: NUMERIC only. f_tw(theta) >= 0 and monotone in theta in all runs (U(1) at 5 angles, SU(2)
+  at 3).
+
+## 11. Lean-ready (round 2)
+```lean
+-- (C1),(C2): structure-blind cap for P4adj; definitions in base/lean_ready_cap.lean.txt (w = 779/1000, s <= 12)
+theorem cap_R : 520 * (cpEven + cpTail) ≤ cpEven + cpOdd + 520 * cpOdd := by decide
+theorem cap_eta : 958 * 521^4 ≤ 519^4 * 1000 := by decide
+-- (A1) finite enumeration: the 64 subsets of the 6 cube faces form exactly 10 orbits under the 48-element
+--      cube group (decide over Fin 6 subsets and an explicit list of 48 permutations of the faces).
+-- (A2') two-step grouping, abstract: for positive kernels and Birkhoff coefficient tau (submultiplicative,
+--      invariant under diagonal positive scalings), tau(prod) <= prod tau(blocks): pure order theory, no numerics.
+-- (B-KT) electric flux identity for N = 2: sum_{tau=±1} tau * r(tau) = 1 - r(-1) when r(1) = 1 (trivial algebra).
+-- (B6) chi parity: U_s(-x) = (-1)^s U_s(x) for the Chebyshev recursion U_{s+2} = 2x U_{s+1} - U_s (induction).
+```
+
+## 12. Resources (round 2)
+- All jobs: 1 GiB address-space cap, OMP_NUM_THREADS = 1, `python -P`, one job at a time.
+- Patterns: < 1 s. Two-step scan: 4 s CPU, RSS 106 MiB. Nelder–Mead refinement: 655 s CPU.
+  Twist free energies: 3 s (SU(2) S = 2 at k = 1).
+- MemAvailable >= 11.3 GiB and load1 <= 0.6 at every logged sample.
+- Literature fetched: arXiv 0707.2179, hep-lat/0002004, 0711.4930. Tomboulis–Yaffe 1985 is cited via KT (not
+  fetched, paywalled).

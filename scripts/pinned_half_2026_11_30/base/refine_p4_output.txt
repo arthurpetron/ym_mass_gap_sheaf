@@ -1,0 +1,3 @@
+theta=0.000: refined sup log cross-ratio >= 3.8347, tau >= 0.74369, per-step rate <= 0.1481
+theta=1.571: refined sup log cross-ratio >= 4.0319, tau >= 0.76492, per-step rate <= 0.1340
+theta=3.142: refined sup log cross-ratio >= 4.4326, tau >= 0.80341, per-step rate <= 0.1094
