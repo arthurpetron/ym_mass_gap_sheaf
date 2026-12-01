@@ -1,0 +1,20 @@
+h=Perron(0,0): lam0=3.344958; h pointwise: min 1.7213e-02 max 1.1563e+01 |imag| 7.5e-15
+h=Perron(0,pi): lam0=1.432871; h pointwise: min 3.6068e-02 max 3.8775e+00 |imag| 1.6e-15
+theta grid (t0<=t1 by symmetry is NOT assumed exact; listed points only)
+(0.00pi,0.00pi) gap 0.2892 | h=Perron(0,0): lam0/mu 1.000 r +0.2892 | h=Perron(0,pi): lam0/mu 25.303 r -6.1726 | h=mean: lam0/mu 14.825 r -5.1034
+(0.00pi,0.25pi) gap 0.2888 | h=Perron(0,0): lam0/mu 2.803 r -1.7724 | h=Perron(0,pi): lam0/mu 22.455 r -5.9342 | h=mean: lam0/mu 13.268 r -4.8818
+(0.00pi,0.50pi) gap 0.2905 | h=Perron(0,0): lam0/mu 6.133 r -3.3367 | h=Perron(0,pi): lam0/mu 10.287 r -4.3713 | h=mean: lam0/mu 8.317 r -3.9461
+(0.00pi,0.75pi) gap 0.3113 | h=Perron(0,0): lam0/mu 8.871 r -4.0543 | h=Perron(0,pi): lam0/mu 3.364 r -2.1150 | h=mean: lam0/mu 5.746 r -3.1859
+(0.00pi,1.00pi) gap 0.4582 | h=Perron(0,0): lam0/mu 7.887 r -3.6724 | h=Perron(0,pi): lam0/mu 1.000 r +0.4582 | h=mean: lam0/mu 4.605 r -2.5962
+(0.25pi,0.25pi) gap 0.2217 | h=Perron(0,0): lam0/mu 4.929 r -2.9686 | h=Perron(0,pi): lam0/mu 21.660 r -5.9292 | h=mean: lam0/mu 13.459 r -4.9775
+(0.25pi,0.50pi) gap 0.1871 | h=Perron(0,0): lam0/mu 8.846 r -4.1728 | h=Perron(0,pi): lam0/mu 15.697 r -5.3198 | h=mean: lam0/mu 11.201 r -4.6449
+(0.25pi,0.75pi) gap 0.1901 | h=Perron(0,0): lam0/mu 9.941 r -4.4033 | h=Perron(0,pi): lam0/mu 6.829 r -3.6522 | h=mean: lam0/mu 6.111 r -3.4301
+(0.25pi,1.00pi) gap 0.3113 | h=Perron(0,0): lam0/mu 7.665 r -3.7619 | h=Perron(0,pi): lam0/mu 3.830 r -2.3743 | h=mean: lam0/mu 5.356 r -3.0451
+(0.50pi,0.50pi) gap 0.1649 | h=Perron(0,0): lam0/mu 14.018 r -5.1158 | h=Perron(0,pi): lam0/mu 18.024 r -5.6185 | h=mean: lam0/mu 11.857 r -4.7809
+(0.50pi,0.75pi) gap 0.1871 | h=Perron(0,0): lam0/mu 8.194 r -4.0196 | h=Perron(0,pi): lam0/mu 13.541 r -5.0244 | h=mean: lam0/mu 8.211 r -4.0238
+(0.50pi,1.00pi) gap 0.2905 | h=Perron(0,0): lam0/mu 6.400 r -3.4220 | h=Perron(0,pi): lam0/mu 12.003 r -4.6798 | h=mean: lam0/mu 9.430 r -4.1972
+(0.75pi,0.75pi) gap 0.2217 | h=Perron(0,0): lam0/mu 5.619 r -3.2306 | h=Perron(0,pi): lam0/mu 20.534 r -5.8224 | h=mean: lam0/mu 12.274 r -4.7933
+(0.75pi,1.00pi) gap 0.2888 | h=Perron(0,0): lam0/mu 3.156 r -2.0095 | h=Perron(0,pi): lam0/mu 21.017 r -5.8018 | h=mean: lam0/mu 12.877 r -4.8220
+(1.00pi,1.00pi) gap 0.2892 | h=Perron(0,0): lam0/mu 1.000 r +0.2892 | h=Perron(0,pi): lam0/mu 25.303 r -6.1726 | h=mean: lam0/mu 14.825 r -5.1034
+inf_theta r (optimistic: sampled mu, s<=2): {'h=Perron(0,0)': np.float64(-5.1158), 'h=Perron(0,pi)': np.float64(-6.1726), 'h=mean': np.float64(-5.1034)}  need >= 0.0107
+  [end] cpu 150s rss 245MiB MemAvailable 11.5GiB load1 1.99

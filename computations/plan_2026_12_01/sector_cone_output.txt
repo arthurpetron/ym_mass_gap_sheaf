@@ -1,0 +1,12 @@
+e singlet check |e - Pi_s e| = 1.9869035300720046e-15
+th=(0.00pi,0.00pi): bs/c0 0.0000 bn/c0 0.0000 Nss/c0 0.0809 Nsn/c0 0.0000 Nns/c0 0.0000 Nnn/c0 0.7489 (40s)
+th=(0.00pi,0.25pi): bs/c0 0.0678 bn/c0 0.2661 Nss/c0 0.1156 Nsn/c0 0.0746 Nns/c0 0.0746 Nnn/c0 0.8191 (46s)
+th=(0.00pi,0.50pi): bs/c0 0.2795 bn/c0 0.4846 Nss/c0 0.3150 Nsn/c0 0.2313 Nns/c0 0.2313 Nnn/c0 1.0485 (47s)
+th=(0.00pi,0.75pi): bs/c0 0.6451 bn/c0 0.5052 Nss/c0 0.9178 Nsn/c0 0.3841 Nns/c0 0.3841 Nnn/c0 1.4063 (42s)
+th=(0.00pi,1.00pi): bs/c0 0.9233 bn/c0 0.0000 Nss/c0 1.5337 Nsn/c0 0.0000 Nns/c0 0.0000 Nnn/c0 1.3998 (41s)
+th=(0.25pi,0.25pi): bs/c0 0.1130 bn/c0 0.3571 Nss/c0 0.1541 Nsn/c0 0.1142 Nns/c0 0.1142 Nnn/c0 0.9399 (40s)
+th=(0.25pi,0.50pi): bs/c0 0.2550 bn/c0 0.5152 Nss/c0 0.3109 Nsn/c0 0.2091 Nns/c0 0.2091 Nnn/c0 1.1748 (41s)
+th=(0.50pi,0.50pi): bs/c0 0.2318 bn/c0 0.5402 Nss/c0 0.3074 Nsn/c0 0.1876 Nns/c0 0.1876 Nnn/c0 1.2088 (48s)
+th=(0.25pi,0.75pi): bs/c0 0.4887 bn/c0 0.5779 Nss/c0 0.6516 Nsn/c0 0.3297 Nns/c0 0.3297 Nnn/c0 1.4559 (41s)
+best (ks,kn) = (np.float64(0.3981071705534973), np.float64(0.31622776601683794)), single-step sector-cone rate inf over grid = -1.8070 (need >= 0.0107)
+  [end] cpu 390s rss 83MiB MemAvailable 11.8GiB load1 1.37

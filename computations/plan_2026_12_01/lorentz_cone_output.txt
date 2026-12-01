@@ -1,0 +1,30 @@
+overlap <P(0,0),P(0,pi)> = 0.6014374896469042
+(0.00pi,0.00pi) static gap 0.2892 | e=Perron(0,0): c0/lam0 1.000 b/c0 0.0000 r/c0 0.7489 feas Y | e=Perron(0,pi): c0/lam0 0.398 b/c0 1.1391 r/c0 1.8806 feas N | e=mean: c0/lam0 0.812 b/c0 0.4640 r/c0 0.9221 feas N
+(0.00pi,0.25pi) static gap 0.2888 | e=Perron(0,0): c0/lam0 0.915 b/c0 0.2746 r/c0 0.8191 feas N | e=Perron(0,pi): c0/lam0 0.443 b/c0 1.0322 r/c0 1.6928 feas N | e=mean: c0/lam0 0.796 b/c0 0.4833 r/c0 0.9416 feas N
+(0.00pi,0.50pi) static gap 0.2905 | e=Perron(0,0): c0/lam0 0.713 b/c0 0.5594 r/c0 1.0485 feas N | e=Perron(0,pi): c0/lam0 0.578 b/c0 0.7659 r/c0 1.2934 feas N | e=mean: c0/lam0 0.765 b/c0 0.5117 r/c0 0.9773 feas N
+(0.00pi,0.75pi) static gap 0.3113 | e=Perron(0,0): c0/lam0 0.521 b/c0 0.8194 r/c0 1.4063 feas N | e=Perron(0,pi): c0/lam0 0.809 b/c0 0.4109 r/c0 0.9058 feas N | e=mean: c0/lam0 0.775 b/c0 0.4798 r/c0 0.9456 feas N
+(0.00pi,1.00pi) static gap 0.4582 | e=Perron(0,0): c0/lam0 0.452 b/c0 0.9233 r/c0 1.5337 feas N | e=Perron(0,pi): c0/lam0 1.000 b/c0 0.0000 r/c0 0.6325 feas Y | e=mean: c0/lam0 0.829 b/c0 0.4160 r/c0 0.7631 feas N
+(0.25pi,0.00pi) static gap 0.2888 | e=Perron(0,0): c0/lam0 0.915 b/c0 0.2746 r/c0 0.8191 feas N | e=Perron(0,pi): c0/lam0 0.443 b/c0 1.0322 r/c0 1.6928 feas N | e=mean: c0/lam0 0.796 b/c0 0.4833 r/c0 0.9416 feas N
+(0.25pi,0.25pi) static gap 0.2217 | e=Perron(0,0): c0/lam0 0.852 b/c0 0.3745 r/c0 0.9399 feas N | e=Perron(0,pi): c0/lam0 0.471 b/c0 0.9581 r/c0 1.7018 feas N | e=mean: c0/lam0 0.778 b/c0 0.5008 r/c0 1.0298 feas N
+(0.25pi,0.50pi) static gap 0.1871 | e=Perron(0,0): c0/lam0 0.706 b/c0 0.5748 r/c0 1.1748 feas N | e=Perron(0,pi): c0/lam0 0.557 b/c0 0.7693 r/c0 1.4893 feas N | e=mean: c0/lam0 0.745 b/c0 0.5282 r/c0 1.1133 feas N
+(0.25pi,0.75pi) static gap 0.1901 | e=Perron(0,0): c0/lam0 0.568 b/c0 0.7569 r/c0 1.4559 feas N | e=Perron(0,pi): c0/lam0 0.700 b/c0 0.5392 r/c0 1.1820 feas N | e=mean: c0/lam0 0.744 b/c0 0.5135 r/c0 1.1121 feas N
+(0.25pi,1.00pi) static gap 0.3113 | e=Perron(0,0): c0/lam0 0.521 b/c0 0.8194 r/c0 1.4063 feas N | e=Perron(0,pi): c0/lam0 0.809 b/c0 0.4109 r/c0 0.9058 feas N | e=mean: c0/lam0 0.775 b/c0 0.4798 r/c0 0.9456 feas N
+(0.50pi,0.00pi) static gap 0.2905 | e=Perron(0,0): c0/lam0 0.713 b/c0 0.5594 r/c0 1.0485 feas N | e=Perron(0,pi): c0/lam0 0.578 b/c0 0.7659 r/c0 1.2934 feas N | e=mean: c0/lam0 0.765 b/c0 0.5117 r/c0 0.9773 feas N
+(0.50pi,0.25pi) static gap 0.1871 | e=Perron(0,0): c0/lam0 0.706 b/c0 0.5748 r/c0 1.1748 feas N | e=Perron(0,pi): c0/lam0 0.557 b/c0 0.7693 r/c0 1.4893 feas N | e=mean: c0/lam0 0.745 b/c0 0.5282 r/c0 1.1133 feas N
+(0.50pi,0.50pi) static gap 0.1649 | e=Perron(0,0): c0/lam0 0.702 b/c0 0.5878 r/c0 1.2088 feas N | e=Perron(0,pi): c0/lam0 0.539 b/c0 0.7728 r/c0 1.5740 feas N | e=mean: c0/lam0 0.729 b/c0 0.5438 r/c0 1.1640 feas N
+(0.50pi,0.75pi) static gap 0.1871 | e=Perron(0,0): c0/lam0 0.706 b/c0 0.5748 r/c0 1.1748 feas N | e=Perron(0,pi): c0/lam0 0.557 b/c0 0.7693 r/c0 1.4893 feas N | e=mean: c0/lam0 0.745 b/c0 0.5282 r/c0 1.1133 feas N
+(0.50pi,1.00pi) static gap 0.2905 | e=Perron(0,0): c0/lam0 0.713 b/c0 0.5594 r/c0 1.0485 feas N | e=Perron(0,pi): c0/lam0 0.578 b/c0 0.7659 r/c0 1.2934 feas N | e=mean: c0/lam0 0.765 b/c0 0.5117 r/c0 0.9773 feas N
+(0.75pi,0.00pi) static gap 0.3113 | e=Perron(0,0): c0/lam0 0.521 b/c0 0.8194 r/c0 1.4063 feas N | e=Perron(0,pi): c0/lam0 0.809 b/c0 0.4109 r/c0 0.9058 feas N | e=mean: c0/lam0 0.775 b/c0 0.4798 r/c0 0.9456 feas N
+(0.75pi,0.25pi) static gap 0.1901 | e=Perron(0,0): c0/lam0 0.568 b/c0 0.7569 r/c0 1.4559 feas N | e=Perron(0,pi): c0/lam0 0.700 b/c0 0.5392 r/c0 1.1820 feas N | e=mean: c0/lam0 0.744 b/c0 0.5135 r/c0 1.1121 feas N
+(0.75pi,0.50pi) static gap 0.1871 | e=Perron(0,0): c0/lam0 0.706 b/c0 0.5748 r/c0 1.1748 feas N | e=Perron(0,pi): c0/lam0 0.557 b/c0 0.7693 r/c0 1.4893 feas N | e=mean: c0/lam0 0.745 b/c0 0.5282 r/c0 1.1133 feas N
+(0.75pi,0.75pi) static gap 0.2217 | e=Perron(0,0): c0/lam0 0.852 b/c0 0.3745 r/c0 0.9399 feas N | e=Perron(0,pi): c0/lam0 0.471 b/c0 0.9581 r/c0 1.7018 feas N | e=mean: c0/lam0 0.778 b/c0 0.5008 r/c0 1.0298 feas N
+(0.75pi,1.00pi) static gap 0.2888 | e=Perron(0,0): c0/lam0 0.915 b/c0 0.2746 r/c0 0.8191 feas N | e=Perron(0,pi): c0/lam0 0.443 b/c0 1.0322 r/c0 1.6928 feas N | e=mean: c0/lam0 0.796 b/c0 0.4833 r/c0 0.9416 feas N
+(1.00pi,0.00pi) static gap 0.4582 | e=Perron(0,0): c0/lam0 0.452 b/c0 0.9233 r/c0 1.5337 feas N | e=Perron(0,pi): c0/lam0 1.000 b/c0 0.0000 r/c0 0.6325 feas Y | e=mean: c0/lam0 0.829 b/c0 0.4160 r/c0 0.7631 feas N
+(1.00pi,0.25pi) static gap 0.3113 | e=Perron(0,0): c0/lam0 0.521 b/c0 0.8194 r/c0 1.4063 feas N | e=Perron(0,pi): c0/lam0 0.809 b/c0 0.4109 r/c0 0.9058 feas N | e=mean: c0/lam0 0.775 b/c0 0.4798 r/c0 0.9456 feas N
+(1.00pi,0.50pi) static gap 0.2905 | e=Perron(0,0): c0/lam0 0.713 b/c0 0.5594 r/c0 1.0485 feas N | e=Perron(0,pi): c0/lam0 0.578 b/c0 0.7659 r/c0 1.2934 feas N | e=mean: c0/lam0 0.765 b/c0 0.5117 r/c0 0.9773 feas N
+(1.00pi,0.75pi) static gap 0.2888 | e=Perron(0,0): c0/lam0 0.915 b/c0 0.2746 r/c0 0.8191 feas N | e=Perron(0,pi): c0/lam0 0.443 b/c0 1.0322 r/c0 1.6928 feas N | e=mean: c0/lam0 0.796 b/c0 0.4833 r/c0 0.9416 feas N
+(1.00pi,1.00pi) static gap 0.2892 | e=Perron(0,0): c0/lam0 1.000 b/c0 0.0000 r/c0 0.7489 feas Y | e=Perron(0,pi): c0/lam0 0.398 b/c0 1.1391 r/c0 1.8806 feas N | e=mean: c0/lam0 0.812 b/c0 0.4640 r/c0 0.9221 feas N
+e=Perron(0,0): best kappa 0.4073802778041126, per-step Lorentz-cone rate (inf over grid) = -1.8068  (need >= 0.0107)
+e=Perron(0,pi): best kappa 0.3388441561392027, per-step Lorentz-cone rate (inf over grid) = -2.1445  (need >= 0.0107)
+e=mean: best kappa 0.5754399373371573, per-step Lorentz-cone rate (inf over grid) = -1.1215  (need >= 0.0107)
+  [end] cpu 206s rss 85MiB MemAvailable 11.5GiB load1 1.33

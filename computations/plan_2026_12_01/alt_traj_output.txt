@@ -1,0 +1,21 @@
+alt (0,0)/(0,pi)                       k=2: sigma2/sigma1 = 0.49234, rate/step = 0.3543  (19s)
+alt (0,0)/(pi,0)                       k=2: sigma2/sigma1 = 0.49234, rate/step = 0.3543  (9s)
+cycle (0,0),(0,pi),(pi,pi),(pi,0)      k=2: sigma2/sigma1 = 0.49234, rate/step = 0.3543  (8s)
+alt (0,pi)/(pi/2,pi/2)                 k=2: sigma2/sigma1 = 0.56204, rate/step = 0.2881  (8s)
+alt (0,0)/(0,pi) + steer Rx            k=2: sigma2/sigma1 = 0.49234, rate/step = 0.3543  (8s)
+alt (0,pi)/(pi/2,pi/2) steer Rx/Lx     k=2: sigma2/sigma1 = 0.56204, rate/step = 0.2881  (13s)
+  [k=2] cpu 64s rss 81MiB MemAvailable 10.8GiB load1 1.64
+alt (0,0)/(0,pi)                       k=4: sigma2/sigma1 = 0.25028, rate/step = 0.3463  (15s)
+alt (0,0)/(pi,0)                       k=4: sigma2/sigma1 = 0.25028, rate/step = 0.3463  (15s)
+cycle (0,0),(0,pi),(pi,pi),(pi,0)      k=4: sigma2/sigma1 = 0.25028, rate/step = 0.3463  (15s)
+alt (0,pi)/(pi/2,pi/2)                 k=4: sigma2/sigma1 = 0.31741, rate/step = 0.2869  (15s)
+alt (0,0)/(0,pi) + steer Rx            k=4: sigma2/sigma1 = 0.25028, rate/step = 0.3463  (15s)
+alt (0,pi)/(pi/2,pi/2) steer Rx/Lx     k=4: sigma2/sigma1 = 0.33614, rate/step = 0.2726  (15s)
+  [k=4] cpu 154s rss 81MiB MemAvailable 11.7GiB load1 1.56
+alt (0,0)/(0,pi)                       k=8: sigma2/sigma1 = 0.06492, rate/step = 0.3418  (30s)
+alt (0,0)/(pi,0)                       k=8: sigma2/sigma1 = 0.06492, rate/step = 0.3418  (29s)
+cycle (0,0),(0,pi),(pi,pi),(pi,0)      k=8: sigma2/sigma1 = 0.06492, rate/step = 0.3418  (30s)
+alt (0,pi)/(pi/2,pi/2)                 k=8: sigma2/sigma1 = 0.10174, rate/step = 0.2857  (30s)
+alt (0,0)/(0,pi) + steer Rx            k=8: sigma2/sigma1 = 0.06492, rate/step = 0.3418  (30s)
+alt (0,pi)/(pi/2,pi/2) steer Rx/Lx     k=8: sigma2/sigma1 = 0.11685, rate/step = 0.2684  (31s)
+  [k=8] cpu 334s rss 81MiB MemAvailable 9.7GiB load1 2.18
