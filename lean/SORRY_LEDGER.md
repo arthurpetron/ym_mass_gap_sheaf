@@ -68165,3 +68165,20 @@ claimed by these checks.
 - **still OPEN (Props, not axioms; U(1)-true)**: `WindowReflectionPositivity_OPEN` for non-heat face coefficients;
   `BoxForm.CubeComparison_OPEN`, `BoxForm.CubeTwoStepComparison_OPEN`, `Fmin.CharTailLower_OPEN`. G4 and H→∞ held.
 - **constructive or propositional**: no `sorry`, no `native_decide`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
+
+#### Plumb-pinned slice g: Fmin character tail closed for every heat-kernel partial sum (2026-12-01)
+
+- **files**: `lean/YMGap/RG/FminTail.lean`
+- **proved (U(1)-true, cos-free, over `Q'`)**: `FminTail.cheb_bound` (`−(n+1) ≤ U_n(x) ≤ n+1` on `[−1,1]`, via the Pell
+  invariant `U_{n+1}² − 2x U_{n+1}U_n + U_n² = 1` and explicit sum-of-squares certificates); `FminTail.term_ratio`
+  (`2·term(j+13) ≤ term(j+12)` for ALL `j`, general integer proof via `4·779^(m+27) ≤ 1000^(m+27)`); `FminTail.tail_le_epsT0`
+  (`Σ_{t=7}^{n+6} (t+1)² w^{t(t+2)} ≤ epsT0` for all `n`); `FminTail.charTailLower_fK`, `FminTail.charTailLower_packet`
+  (`CharTailLower_OPEN (fK K)` / `(fPacket K)` for every `K ≥ 6`), `FminTail.fmin_le_fK`, `FminTail.fmin_le_packet`.
+- **discharged**: `Fmin.CharTailLower_OPEN f` for `f = f_K = Σ_{t≤K} (t+1) w^{t(t+2)} U_t`, `w = 779/1000`, every `K ≥ 6`,
+  both as the explicit sum and as the repo packet `coeffAt (heatKernelPacket K wQ)`; `fmin ≤ f_K x` on `[−1,1]` uniformly in K.
+- **not stated**: a limit-level `CharTailLower_OPEN f_∞` — the repo has no CReal/series `f_∞` (only finite packets and the
+  `Q' → Q'` predicate); it follows from the uniform bound by closedness once such an `f_∞` is introduced.
+- **still OPEN (Props, not axioms; U(1)-true)**: `BoxForm.CubeComparison_OPEN`, `BoxForm.CubeTwoStepComparison_OPEN`
+  (G4 plan only, see audit), `WindowReflectionPositivity_OPEN` for non-heat face coefficients.
+- **trusted Prop kept**: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.

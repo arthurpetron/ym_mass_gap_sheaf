@@ -211,3 +211,147 @@ Axioms: every printed declaration ⊆ `[propext, Quot.sound]`; no `Classical`, `
   function in general (e.g. `χ_1 = 2 Re U`), so the face factor needs a certified positive expansion; only the heat-kernel
   one is available (`prefixCertificate`). Lower/reflected plaquettes already take arbitrary coefficients (`box_window_rp_core`).
 Axioms: every printed declaration ⊆ `[propext, Quot.sound]`; no `Classical`, `sorry`, `native_decide`.
+
+## Slice g (2026-12-01): Fmin character tail; G4 plan
+
+- `FminTail.lean` (468 lines, namespace `YMGap.RG.FminTail`): closes `Fmin.CharTailLower_OPEN` for every heat-kernel partial
+  sum `f_K x = Σ_{t≤K} (t+1) w^{t(t+2)} U_t(x)` (`w = 779/1000`, `K ≥ 6`) and for the repo packet
+  `Σ_{t≤K} coeffAt (heatKernelPacket K w) t · U_t(x)` (`fPacket_eq`: they coincide).
+  - Chebyshev bound: cos-free, using the Pell invariant (`inv_cheb`, ring normaliser) and two explicit SOS identities:
+    `2(M−a)` and `2(a+M)` written as sums of nonnegative products (`step_bound`), then induction (`cheb_bound`).
+  - Tail: `term_ratio` holds for all `t ≥ 12` (integer proof; `wpow`, `pow4`, `sq_ratio`). The invariant
+    `tailSum(m+5) + 2·term(m+12) ≤ term 7+…+term 11 + 2·term 12 ≤ epsT0` (`W1Cert.epsT0_ge_tail`) gives
+    `tail_le_epsT0` for all n.
+  - `partial_ge`: `f_6 ≤ f_{n+6} + tailSum n`, from `coeffW t · U_t ≥ −coeffW t·(t+1) = −term t`.
+  - `fT_eqv`: the certificate `fT` is `f_6`.
+- Limit-level: not stated. The repo has no `f_∞` (the predicate is on `Q' → Q'`); the bound is uniform in K.
+
+### G4 plan (no code)
+
+## 0. What the repo objects are (read from source)
+- `intrinsicForm hw0 hw1 x y` (BF4WilsonAllNomeReflectedForm:154) is
+  `commonForm (max rx ry) (chart _ x) (chart _ y)`, and
+  `commonForm H e f = originalJointLimit (2H) (.mul (mirror H e) f)`.
+- `originalJointLimit L e he = ofQ'CauchySeq (fun s => originalWindowScalar L e s s s)`
+  (WilsonWindowJointCauchy:118). `originalWindowScalar L e stage m n` (WilsonWindowTimeLimit:117) is
+  `finiteValue w (width+(m+(L+n))) (chainIds E width 0 (m+(L+n))) (placedPolynomial E m e) stage`, i.e. the
+  normalised heat-kernel expectation (cutoff `headCutoff w + stage`, `numerator * reciprocal`) over the chain faces:
+  spatial base coordinates `< width`, time `0..m+L+n`, with the window placed at time offset `m`.
+- So `intrinsicForm` is a **joint diagonal limit**: heat cutoff `K = headCutoff w + s → ∞` and time padding `m = n = s → ∞`
+  on both sides of a fixed window `2H₀`, with `H₀ = max radius`. The spatial width W stays fixed.
+- `intrinsicForm_chart`: any common chart `H ≥ radii` gives the same value, so the window size is not the issue.
+- `TS779 W a` is `(wilsonTime … W).TwoStepFactor a` (`TS779_iff_core`, `Iff.rfl`), built on `completedInner` = the
+  completion of `intrinsicForm` (`wilson_completedInner`, rfl).
+- `PinnedLadderModel.bridge` (PinnedHalfR1:69) only uses the direction **box factor ⇒ `TS779 W a`**.
+
+## 1. Is H→∞ genuinely needed?
+Yes, as long as the equation targets `intrinsicForm`.
+- `CubeComparison_OPEN` asks for `Equiv` with `intrinsicForm`, and `intrinsicForm` is defined as the limit over
+  padding s → ∞ (and over cutoff s → ∞).
+- A finite-padding box form `windowForm` on `B × [0,2(s+H₀)]` at cutoff K is only the s-th approximant
+  `originalWindowScalar 2H₀ (mirror·f) s s s`. The repo proves convergence (`windowTimeModulus`, `jointTimeThreshold`,
+  `originalJoint_padding`) but not stationarity in s, and finite-T correlations differ in general.
+- A finite-H window form therefore does NOT suffice for the stated OPENs. The window chart can stay finite and fixed
+  (chart-independence); only the ambient time padding and the heat cutoff go to the limit.
+- The limit passage is cheap here, though. It does not need a new box time-limit theorem: the box scalars are proved
+  equal to the repo scalars for each s, and Cauchy-ness is transported from `originalJointCauchy`.
+- The alternative of restating G4 as a finite-H comparison (`∀ s, boxScalar s ≈ originalWindowScalar … s s s`) is the
+  core lemma below. It is strictly weaker than the OPENs, and `bridge` needs the limit form.
+
+## 2. Exact Lean statements (new files only)
+### G4a `RG/BoxChainEmbed.lean` (~450 lines)
+Block embedding of the chain links of the repo ambient slab `E = W+(s+(2H₀+s))` into the anisotropic box slab
+`chainSlab W Hc := ⟨cube W, Hc⟩`, `Hc = s + H₀` (time extent `2Hc = s+2H₀+s`), with `N = W+1`.
+```lean
+def chainSlab (W Hc : Nat) : Slab := ⟨cube W, Hc⟩
+def cconv (E : Nat) : Z4Link → SLink             -- identity on coordinates, time unchanged
+def cemb (W s H₀ : Nat) : BlockEmbedding (chainLinkCount W s H₀) (NB (W+1) (s+H₀))
+theorem cemb_theta (W s H₀ : Nat) (p : RatPoly) (hp : SupportedOnChain p) :
+    PE (NB (W+1) (s+H₀)) (Theta ((W+1)*(W+1)*(W+1)) (s+H₀) (cembPoly p))
+      (cembPoly (repoWindowMirror p))        -- reflection t ↦ 2(s+H₀) − t (spatial), −1 (temporal)
+```
+### G4b `RG/BoxChainBridge.lean` (~350 lines)
+```lean
+def chainU (W s H₀ : Nat) : List SPlaq := (chainIds E W 0 (s+(2*H₀+s))).map (cubePlaqE E)
+theorem chainU_nodup … ; theorem chainU_reflClosed : ∀ p ∈ chainU …, reflP (chainSlab W (s+H₀)) p ∈ chainU …
+def boxScalar (W H₀ : Nat) (e f : WindowExpression W) (he hf) (s : Nat) : Q' :=
+  quaternionHaar (NB (W+1) (s+H₀)) (polyMul (polyMul (Theta … (toBoxC e)) (toBoxC f))
+      (slabWilsonWeight (W+1) (s+H₀) (heatCs w (headCutoff w + s)) (splaqsOf (chainU W s H₀) (chainSlab W (s+H₀)))))
+    * reciprocalTerm …                       -- same normaliser as finiteValue
+theorem boxScalar_eq (s : Nat) :
+    boxScalar W H₀ e f he hf s ≈ originalWindowScalar hw0 hw1 (2*H₀) (.mul (mirror H₀ e) f) _ s s s
+```
+Uses `prod_bridge`/`face_bridge`-style lemmas re-proved for the E-ambient chain, plus `cemb_theta`.
+### G4c `RG/BoxCubeForm.lean` (~350 lines)
+```lean
+def boxCubeCauchy (W : Nat) (x y : IntrinsicExpression W) : QCauchy (boxScalar … x y) -- transported via boxScalar_eq
+def boxCubeForm (W : Nat) (x y : IntrinsicExpression W) : CReal := ofQ'CauchySeq _ (boxCubeCauchy W x y)
+theorem boxCubeForm_eqv (W) (x y) : Equiv (boxCubeForm W x y) (intrinsicForm hw0₇₇₉ hw1₇₇₉ x y)
+theorem boxCubeForm_nonneg (W) (x) : leEv (ofQ' 0) (boxCubeForm W x x)   -- box-native: box_window_rp_slab at each s + limit
+def boxCubeCore (W : Nat) : FormCore      -- Carrier := IntrinsicExpression W (observables = toBox image), form := boxCubeForm;
+                                          -- nonneg box-native; symm/sum/difference/CS/unit transported through boxCubeForm_eqv
+def boxCoreFamily (B : Box) : FormCore := boxCubeCore B.hi.x
+def toBoxCube (W) : IntrinsicExpression W → (boxCoreFamily (cube W)).Carrier := id
+theorem cubeComparison : CubeComparison_OPEN boxCoreFamily toBoxCube
+```
+### G4d `RG/BoxFormIsometry.lean` (~300 lines, generic)
+```lean
+structure FormIsometry (C₁ C₂ : FormCore) where
+  map : C₁.Carrier → C₂.Carrier
+  form_eqv : ∀ x y, Equiv (C₂.form (map x) (map y)) (C₁.form x y)
+  unit_null : Equiv (C₂.distSq (map C₁.unit) C₂.unit) czero
+def FormIsometry.completionMap (φ) : C₁.Completion → C₂.Completion    -- Quotient.lift on Cauchy reps
+theorem completedInner_map (φ) (x y) : C₂.completedInner (φ.completionMap x) (φ.completionMap y) = C₁.completedInner x y
+theorem twoStep_of_isometry (φ) (T₁ T₂) (hint : ∀ n x, Equiv (C₂.distSq (φ.map (T₁.advance n x)) (T₂.advance n (φ.map x))) czero)
+    (a : Q') : T₂.TwoStepFactor a → T₁.TwoStepFactor a
+theorem twoStep_iff_of_surj (φ) … (hsurj : ∀ z, ∃ x, Equiv (C₂.distSq (φ.map x) z) czero) :
+    T₂.TwoStepFactor a ↔ T₁.TwoStepFactor a
+```
+### G4e `RG/BoxCubeTwoStep.lean` (~250 lines)
+```lean
+def boxCubeTime (W : Nat) : TimeData (boxCubeCore W)   -- advance := repo advance (= box time shift of toBox image,
+                                                          -- theorem toBoxC_advance : PE … (toBoxC (advance n e)) (boxShift n (toBoxC e)))
+def boxTimeFamily (B : Box) : TimeData (boxCoreFamily B) := boxCubeTime B.hi.x
+theorem cubeTwoStep : CubeTwoStepComparison_OPEN boxCoreFamily boxTimeFamily
+   -- φ = id : wilsonCore → boxCubeCore, form_eqv := boxCubeForm_eqv; surjective; twoStep_iff_of_surj + TS779_iff_core
+theorem bridge_of_box (W a) : (boxTimeFamily (cube W)).TwoStepFactor a → TS779 W a
+```
+Total ≈ 1700–1900 lines in 5 new files, plus imports and appended ledger/audit.
+
+## 3. Equated repo definitions
+- `boxCubeForm` ≈ `intrinsicForm` (via `commonForm`, `originalJointLimit (2H₀)`, `originalWindowScalar … s s s`,
+  `finiteValue`, `chainIds`, `placedPolynomial`, `heatCs`/`coeffAt (heatKernelPacket)`).
+- `boxCubeCore.completedInner` = `completedInner hw0 hw1 (width := W)` through `completionMap`.
+- `wilson_completedInner` (rfl); `TwoStepFactor` ↔ `WilsonVacuumSqTwoStepFactor` ↔ `TS779` (`TS779_iff_core`,
+  `wilson_twoStep_iff`; the TS779 charts are `chart H x`, `intrinsicForm_chart`).
+- RP input: `box_window_rp_slab` on `chainSlab W (s+H₀)` with `U = chainU` (reflection-closed, duplicate-free),
+  heat cutoff `headCutoff w + s ≥ headCutoff w`.
+- `box_window_rp_core` / `box_window_rp` are the same inequality for explicit lower/face lists. The chain splits as
+  lower layers, their reflection and the face at time `s+H₀`, so `box_window_rp` can serve if `splaqsOf` is avoided.
+
+## 4. Risks
+- **R1 (main): the face set is half-open.** `chainIds` selects faces with spatial base `< W` in all three
+  coordinates, which is NOT the full plaquette set of `cube W` (the far boundary planes are missing).
+  - The honest box core therefore uses `U = chainU`, not "all plaquettes of the box".
+  - If the ladder's `Fac` was meant for the full-box Wilson weight, the comparison with `TS779` is false as stated.
+    The box family must be defined with the repo's clipped face set; if it is not, this needs a decision.
+- **R2: the ambient extent varies with s.** The repo integrand lives on ambient `E = W + 2s + 2H₀`, with block counts
+  that depend on s. `quaternionHaar` must ignore unused blocks.
+  - Handle this with the existing `BlockEmbedding` Haar transport (as in `haar_toBox`), not with E-dependent carriers.
+  - The normaliser (`reciprocalTerm` over chain faces) must match exactly.
+- **R3: Θ centre.** The box reflection is about `t = s+H₀`, and the repo `mirror H₀` is inside the `2H₀` window
+  placed at offset s. `cemb_theta` must prove that these agree. This is a re-run of `theta_emb` with a time offset;
+  index arithmetic of moderate size.
+- **R4: completion transport.** `Completion` is `Quotient completionSetoid` of explicit-modulus Cauchy data, and `RC`
+  is a quotient. `completionMap` needs `Quotient.lift` with `Close` transport. `completedInner_map` must be proved on
+  representatives via `CRealSeminormPairingCompletion` (API size unknown; ~100 lines of slack).
+- **R5: the carrier choice.** `boxCubeCore` has Carrier `IntrinsicExpression W`, i.e. box observables `toBox x`.
+  - A box-native carrier (all `BoxAdm` polynomials) would need a box time-limit theorem (transfer-matrix mixing),
+    which is not available. It is out of scope and is the large item.
+  - The Wilson `cubeComparison_consistent` is tautological; this core is not. Its form is the box Gibbs integral, and
+    positivity comes from box RP. Its algebraic laws, however, are transported from the repo.
+- **R6: time intertwining.** `toBoxC (advance n e)` versus a box time shift. `advance` changes radius/placement, and
+  with Carrier = `IntrinsicExpression` we can take `advance` literally, so this is only needed to call it a box shift.
+- **R7: heat-only coefficients.** U(1)-true; non-heat face coefficients stay excluded, as in slice f.
+
+Axioms: every printed declaration ⊆ `[propext, Quot.sound]` (some `[propext]` or none); no `Classical`, `sorry`, `native_decide`.
