@@ -355,3 +355,29 @@ Total ≈ 1700–1900 lines in 5 new files, plus imports and appended ledger/aud
 - **R7: heat-only coefficients.** U(1)-true; non-heat face coefficients stay excluded, as in slice f.
 
 Axioms: every printed declaration ⊆ `[propext, Quot.sound]` (some `[propext]` or none); no `Classical`, `sorry`, `native_decide`.
+
+## Slice h (2026-12-01): G4a–c, the box chain Gibbs form and `CubeComparison_OPEN`
+
+- **Target (R1):** the CLIPPED repo chain `chainIds X W (W+1) (s+(2H₀+s))` (spatial base `< W`), exactly what `TS779`/
+  `intrinsicForm` use; the full-box Wilson weight is NOT the target (stated at the top of `BoxChainEmbed.lean`).
+- **Padding (R2/R3):** per padding `s` a fixed maximal ambient `X = adjacentEvenExtent (W+s+H₀) = 2H`, chain centred at `H`
+  (start `W+1`, window at `W+1+s`). The slice-e embedding `ToBox.emb` is reused unchanged. No normaliser
+  matching across extents is needed, because the repo's `windowRatio_originalFiniteValue` holds for every `extent ≥ W`, and the
+  box normaliser is the box partition `∫ W_chain` (`boxZ_eq`: = repo `heatProductHaar`).
+- `BoxChainEmbed.lean` (189 lines): geometry, `chainFaces = chainIds = selectedIds r W (W+1) (s+H₀)`, `chainWeight`,
+  `toBoxC`, `theta_toBoxC` (via `theta_emb`), `reflect_toBoxC` (via `placed_reflection` + `padded_embed`), `weight_bridge`
+  (via `prod_bridge`), `chain_rp` (via `cube_window_rp_chain`), `toBoxC_adm`.
+- `BoxChainBridge.lean` (186 lines): `boxNum` (box window form), `boxZ`, `boxScalar = boxNum · boxZ⁻¹`; `boxNum_eq`
+  (Θ ↔ repo reflection at prefix level, mirror at coefficient level, weight at prefix level, Haar transport `emb.haar`);
+  `boxScalar_eq_finite`; `boxScalar_eq`: box scalar ≈ `originalWindowScalar (2H₀) (mirror H₀ e·f) s s s`; `boxScalar_nonneg`.
+- `BoxCubeForm.lean` (243 lines): `boxCubeForm` = limit of the box scalars of the charts. Its Cauchy modulus is the repo's
+  `originalJointCauchy` modulus, transported by `qcauchyCongr`; `QMhat_congr` gives equal reindexing, hence
+  `boxCubeForm_eqv : Equiv (boxCubeForm x y) (intrinsicForm x y)`.
+  - `boxCubeForm_nonneg` is box-native.
+  - The `FormCore` laws symm/sum/difference/CS/unit are transported from the repo.
+  - `cubeComparison : CubeComparison_OPEN boxCoreFamily toBoxCube` at `w = 779/1000` is fully proved.
+- **R5:** the carrier is the chart class (`IntrinsicExpression W`). Box mixing for arbitrary `BoxAdm` observables is the named OPEN
+  `BoxChainMixing_OPEN` (out of scope, unused).
+- Paused before G4d/e (`FormIsometry`, `CubeTwoStepComparison_OPEN`).
+Axioms: every printed declaration ⊆ `[propext, Quot.sound]` (`qcauchyCongr`: `[propext]`; `QMhat_congr`: none); no `Classical`,
+`sorry`, `native_decide`.

@@ -68182,3 +68182,21 @@ claimed by these checks.
   (G4 plan only, see audit), `WindowReflectionPositivity_OPEN` for non-heat face coefficients.
 - **trusted Prop kept**: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
 - **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
+
+#### Plumb-pinned slice h: G4a–c — box chain Gibbs form, `CubeComparison_OPEN` discharged (2026-12-01)
+
+- **files**: `lean/YMGap/RG/{BoxChainEmbed,BoxChainBridge,BoxCubeForm}.lean`
+- **target**: the heat-kernel weight on EXACTLY the repo's CLIPPED chain face set `chainIds` (spatial base `< W`);
+  the full-box Wilson weight of the cube is NOT the target (docstring of `BoxChainEmbed`).
+- **proved (U(1)-true)**: `BoxChain.chainX_eq`, `chainFaces_selected`, `theta_toBoxC`, `reflect_toBoxC`, `weight_bridge`,
+  `chain_rp`, `toBoxC_adm`; `BoxChain.boxZ_eq`, `boxZ_pos`, `boxNum_eq`, `boxScalar_eq_finite`,
+  **`boxScalar_eq`** (`boxScalar s e f ≈ originalWindowScalar (2H₀) (mirror H₀ e · f) s s s`, every padding `s`),
+  `boxScalar_nonneg`; `BoxCube.qcauchyCongr`, `QMhat_congr`, `boxSeq_eq`, `boxCauchy`, **`boxCubeForm_eqv`**
+  (`Equiv (boxCubeForm x y) (intrinsicForm x y)`), `boxCubeForm_nonneg` (box-native), `boxCubeCore : FormCore`,
+  `boxCoreFamily`, `toBoxCube`, **`cubeComparison : CubeComparison_OPEN boxCoreFamily toBoxCube`** (no OPEN hypothesis).
+- **discharged**: `BoxForm.CubeComparison_OPEN` for the box Gibbs family `boxCoreFamily` (carrier = chart observables).
+- **named OPEN (out of scope, not used)**: `BoxCube.BoxChainMixing_OPEN` (joint padding/cutoff limit for arbitrary
+  `BoxAdm` observables of the reference window slab transported by `shiftBlock`).
+- **still OPEN**: `BoxForm.CubeTwoStepComparison_OPEN` (G4d/e, paused), `WindowReflectionPositivity_OPEN` for non-heat face
+  coefficients.  Trusted Prop kept: `PinnedHalfP4adj.P4adjTauBound_TRUSTED`.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no new axiom; every printed declaration ⊆ `[propext, Quot.sound]`.
