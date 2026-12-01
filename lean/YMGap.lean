@@ -8323,3 +8323,4 @@ import YMGap.RG.BoxGeometry
 import YMGap.RG.BoxGibbsWeight
 import YMGap.RG.BoxHalvesIndependence
 import YMGap.RG.BoxFormCore
+import YMGap.RG.BoxFormWilson
