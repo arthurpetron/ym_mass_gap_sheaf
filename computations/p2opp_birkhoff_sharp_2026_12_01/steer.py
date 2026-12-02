@@ -24,7 +24,7 @@ for nm, tr in spec.items():
             rr = minimize(lambda q: -hk(q[None])[0][0], x0, method='L-BFGS-B')
             if -rr.fun > best[0]: best = (-rr.fun, rr.x)
         tl = float(hk(best[1][None])[1][0]); q = best[1].reshape(4, 4); q = q / np.linalg.norm(q, axis=1)[:, None]
-        res[side] = dict(H_kept=float(best[0]), tail_at_argmax=tl, slice_grid=float(hS.max()), random=float(hR.max()), dist_slice=float(np.abs(q[:, :2]).max()))
+        res[side] = dict(argmax=q.tolist(), H_kept=float(best[0]), tail_at_argmax=tl, slice_grid=float(hS.max()), random=float(hR.max()), dist_slice=float(np.abs(q[:, :2]).max()))
     e = np.sqrt((res['U']['H_kept'] + res['U']['tail_at_argmax']) * (res['V']['H_kept'] + res['V']['tail_at_argmax']))
     out = dict(name=nm, m=m, s_ratio_tail=float(s[-1] / s[0]), sides=res, Delta_CS_est=float(4 * np.arctanh(e)) if e < 1 else None, secs=time.time() - t)
     print(json.dumps(out), flush=True); outs.append(out); json.dump(outs, open(f'results/steer_{sys.argv[2]}.json', 'w'), indent=1)

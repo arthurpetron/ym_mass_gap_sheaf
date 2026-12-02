@@ -17,8 +17,8 @@ while kill -0 $PID 2>/dev/null; do
   lean=$(pgrep -f 'lake build|lean --|bin/lean ' | grep -v $$ | head -1)
   cpu=$(ps -o cputime= -p $PID 2>/dev/null)
   echo "$(date +%T) memavail%=$ma load=$(cut -d' ' -f1 /proc/loadavg) rssKB=$rss cpu=$cpu paused=$paused lean=${lean:-none}" >> $LOG/$NAME.res
-  if [ $paused = 0 ] && { awk "BEGIN{exit !($ma<15)}" || [ -n "$lean" ]; }; then kill -STOP $PID; paused=1; echo "PAUSE $(date +%T)" >> $LOG/$NAME.res; fi
-  if [ $paused = 1 ] && awk "BEGIN{exit !($ma>=15)}" && [ -z "$lean" ]; then kill -CONT $PID; paused=0; echo "RESUME $(date +%T)" >> $LOG/$NAME.res; fi
+  if [ $paused = 0 ] && awk "BEGIN{exit !($ma<15)}"; then kill -STOP $PID; paused=1; echo "PAUSE $(date +%T)" >> $LOG/$NAME.res; fi
+  if [ $paused = 1 ] && awk "BEGIN{exit !($ma>=15)}"; then kill -CONT $PID; paused=0; echo "RESUME $(date +%T)" >> $LOG/$NAME.res; fi
   sleep 30 & wait $!
 done
 wait $PID; echo "exit=$? end $(date -Is)" >> $LOG/$NAME.res
