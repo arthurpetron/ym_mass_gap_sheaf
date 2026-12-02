@@ -237,3 +237,6 @@ The slice Hessian of h has eigenvalues down to −0.0037 at the worst corner and
 - The radius is limited by M3 (moment bound ≈ 4.5e4); along these rays the true q''' is surely O(1–10).
 
 **Lean-suitable.** Given the float matrices, the certificate is finite arithmetic: 12 + 66 DFTs of degree ≤8, an 11×11 eigenvalue lower bound (LDLᵀ of Hess − λ'I) and a cubic inequality.
+
+### §9.2 G=80 tube sweep (tube3.py), completed 2026-12-01 18:58 PT  [U(1): rigorous*, s≤2]
+All 153 centres certified; none failed. r ∈ [0.02653, 0.02889], minimum at (−0.24,−0.24); g0_lo_min = 0.00422. Thus h ≤ 0.69 on the transverse tube of radius 0.0265 around the slice at every centre of the a≤b grid on [−0.24,0.24]² (step 0.03).
