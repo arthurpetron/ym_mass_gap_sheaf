@@ -159,3 +159,31 @@ Method: charge blocks (313 blocks, the largest 17124) with a sparse restriction 
 - **Algebra (exact; numerical check 2e-16):** U(1)_k = g·(slice)·h with g = r j^{-1}, h = r^{-1}, r = e^{jπ/4}. So the steered maximiser is on a collective (left g, right h) image of the off-diagonal slice.
   This is consistent with SC holding in the steered frame. The identification of (g, h) with the cumulative steering rotations is not checked.
 - H ≈ 0.6716, so Δ_CS ≈ 3.26, close to the unsteered centre.
+
+## 8. Phase 3: making the slice a certified local maximum (s≤2)
+Files: `moments.py` (arb), `tube.py`.
+### 8.1 Rigorous derivative bounds along transverse rays (proved; arb numbers)
+- Every x with all |α_a| < 1 can be written x = at(s, v): s is on the slice, |v_a| = arcsin|α_a|, and the transverse distance is t = |v|₂. Each link moves along a great circle, i.e. a right translation.
+- On the spin-s_a part of K^{1/2}Φ, the frequencies are ≤ w_a s_a, and Σ w_a s_a ≤ |s|₂.
+- Write g(t) = P_c(x(t)) = ⟨ψ_t, A'ψ_t⟩ with ψ = K^{1/2}Φ and ‖A'‖ ≤ c s₀. Then |g^{(n)}| ≤ c s₀ M_n, where M_n = Σ_j C(n,j) m_j m_{n−j}.
+- The moments m_j = (Σ_{(s_a)} |s|₂^{2j} Π_a (s_a+1)² w^{s_a(s_a+2)})^{1/2} are 16.90, 43.39, 123.5, 375.7, 1199.4. Hence M₂ = 7942, M₃ = 44864, M₄ = 2.63e5.
+- By L3 (ι: α → −α), g is **even**, so g'(0) = 0.
+### 8.2 Certified tube (RIGOROUS, same status as the slice certificates)
+- g(t) ≥ g(0) − c s₀ M₂ t²/2, and g(0) ≥ min_lower from the slice certificate.
+- So at every one of the 153 static centres, **h ≤ 0.69 on the whole tube of transverse radius r = 1.53e-3** around the slice (the worst centre is (−.24,−.24), where min_lower/s₀ = 6.4e-3).
+- This is a uniform tube result. It is not yet the requested "strict local max with Hessian".
+### 8.3 Strict local max: (a) and (b) NOT certified; obstruction quantified
+- The moment bounds are crude by about 10³. The actual |P''| on the slice is about 7 s₀ (numerical Hessian ≤ 0.44, D ≤ 16 s₀), against the crude c s₀ M₂ = 5480 s₀.
+- Certifying the Hessian region (a) needs the Hessian's φ-variation. The crude bound c s₀ M₃ ≈ 3.1e4 s₀ forces a slice grid spacing of about 3e-4 (≈ 1e13 points). Infeasible.
+- A cubic-remainder basin around the maximiser would have radius 3·D·|λ_h|/(H M₃) ≈ 5e-5. That uses the numerical λ_h = 0.033, so it is not certified.
+- **What would work:** exact transverse Taylor coefficients as trig polynomials on the slice, as in the slice certificate.
+  At α = 0, PW functions are quadratic polynomials in the quaternion entries, so the first- and second-order transverse jets are exact via polarisation. That is about 45 einsums per mode, i.e. 8×8 Hessian entries that are trig polynomials of degree ≤ 4. Their coefficient sums replace M₂ and M₃.
+  The 4th-order remainder needs the same treatment, with up to 16 transverse powers per term.
+  Expected gain: roughly 10²–10³ in the constants, giving a tube radius of about 0.03–0.05. That is still a thin tube.
+### 8.4 (c) Off-tube region by branch-and-bound: cost estimate (not run)
+- The crude Lipschitz constant for the Δ ≤ 6.30 target (c = 0.9178) is 0.9178·M₁ s₀ = 1346 s₀. The available margin is D(0.9178 − h) ≈ 0.011 s₀ × 0.24 ≈ 2.7e-3 s₀.
+  So cells of radius about 2e-6 are needed. Even with a 10³ better (coefficient-sum) constant, cells are about 2e-3, and covering the 10-dimensional quotient SU(2)⁴/U(1)² (volume ≈ 3.8e3) needs about 10²⁷ cells.
+- **Infeasible.** A global statement needs a structural argument, not branch-and-bound.
+  Candidate routes:
+  - Write P_c as an even polynomial in the transverse variables α (degree ≤ 16) with slice-dependent coefficients, and prove it is nonnegative by an SOS / matrix-positivity certificate in the α-variables per slice point. That is a 3-parameter family of fixed-size SDPs.
+  - Use a majorisation in |α_a| that exploits the collective α-phase U(1).

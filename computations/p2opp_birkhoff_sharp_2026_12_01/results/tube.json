@@ -1,0 +1,13 @@
+{
+ "M2": 7941.969401738507,
+ "M3": 44864.0075891408,
+ "tube_radius_min": 0.0015304995745858423,
+ "at": [
+  -0.24,
+  -0.24
+ ],
+ "min_lower_over_s0": 0.006418207165085471,
+ "tube_radius_max": 0.0015900734878678293,
+ "strict_local_basin_estimate": 5.159758502372358e-05,
+ "note": "tube: rigorous given slice certs; basin estimate uses numerical Hessian eigenvalue, NOT certified"
+}
