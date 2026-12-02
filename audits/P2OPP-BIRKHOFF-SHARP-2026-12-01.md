@@ -110,6 +110,52 @@ Caveat on mixing models: L2 is proved for the exact positive-kernel model, while
 3. L1 and L2 are abstract lemmas (Hilbert metric / positive kernels), Mathlib-free provable.
 
 ## 6. Resources
-Total about 253 CPU-min across all runs. Every job stayed ≤ 20 CPU-min (max 19.7) and ≤ 1 GiB AS (peak RSS 570 MiB).
+Phase 1 total about 253 CPU-min across all runs. Every job stayed ≤ 20 CPU-min (max 19.7) and ≤ 1 GiB AS (peak RSS 570 MiB).
 The last job was paused by my own monitor during other bots' Lean builds and resumed manually; available RAM never went below about 29%.
 All on the box: ≤ 1 GiB AS per job, 1 thread, nice 19, `python3 -P`, ≤ 20 CPU-min per run; up to 5 concurrent jobs. Pauses were logged when Lean was running or memory was low.
+
+## 7. Phase 2 (17:15–19:00 PT)
+### 7.1 Truncation robustness: s≤3 full-mode CS (`sgen.py`/`s3.py`, NUMERIC)
+Method: charge blocks (313 blocks, the largest 17124) with a sparse restriction of the four 2-link factors. eigsh runs per block until |λ| < cut^{1/7} λ0, so every mode with |s_k| ≥ 1e-7 s0 is kept (141 modes), plus the tail term.
+
+| twist | S | doublet ratio λ1/λ0 | H = sup h | Δ_CS = 4 artanh H | argmax on slice? |
+|---|---|---|---|---|---|
+| centre | 2 | 0.8480 | 0.6767 | 3.29 | yes |
+| centre | 3 | 0.8550 | 0.7387 | **3.79** | yes (dist 0) |
+| (−.25,+.25) | 2 | 0.8464 | 0.6720 | 3.26 | yes |
+| (−.25,+.25) | 3 | 0.8530 | 0.7308 | **3.72** | yes (1e-6) |
+
+- Going from S = 2 to S = 3 raises Δ_CS by about 0.5 (+15%). It stays far below 6.30, and the slice is still where the maximum sits.
+- The sampled 4-point Δ moves by +10% (§4).
+- **s≤4 is not feasible within 1 GiB.** The largest block is 124k states, and the sparse factors alone exceed 1 GiB. RSS reached 700 MiB before the block stage.
+- **Rigorous per-link mode weights** (`tail_weights.py`, arb). Share of s > S:
+
+  | weight | S = 2 | S = 3 | S = 4 |
+  |---|---|---|---|
+  | K^{1/2}-weighted, per link | 9.79% | 1.50% | 0.133% |
+  | end-K weighted, per link | 0.439% | 7.56e-5 | 4.46e-7 |
+  | end-K weighted, 4 links | 1.74% | 3.0e-4 | 1.8e-6 |
+  | end-K amplitude, per link | 6.6% | 0.87% | 0.067% |
+
+- Heuristic extrapolation, not a bound. If the S2→S3 shift (+0.50) scales with the end-K amplitude ratio (about 7.6), the further shift is about 0.07.
+  If it scales with the K^{1/2} amplitude ratio (about 2.6) and continues geometrically, it is about 0.3. So Δ_CS(S = ∞) ≈ 3.9–4.1 at the centre.
+- **Cell size re-estimated via L2 at S = 3.**
+  - If the centre is certified at c = 0.75 (Δ_c = 3.89, above the S = 3 value H = 0.739): the total L1 budget is (6.30 − 3.89)/(4·3.3028) = 0.182, so a static cell L1-radius of 0.026.
+    That is spacing 0.026, about 400 centres (about 200 using the swap symmetry, about 100 also using (θ0,θ1) → (π−θ0, π−θ1)).
+  - With a converged Δ_c ≈ 4.2 (c ≈ 0.78): the budget is 0.159, a radius of 0.023.
+
+### 7.2 Slice conjecture: second-order structure (`hess.py`, NUMERIC)
+- Proved: ι acts as α → −α (α is the {1,i}-component of every link), so h is even in the transverse coordinates. The slice is a critical manifold (L3).
+- Transverse Hessian at the slice maximiser (centre, S = 2): all 8 eigenvalues are negative, −0.076 (×4) and −0.033 (×4). So the slice maximiser is a non-degenerate transverse maximum (numerically).
+- Along the top and bottom transverse eigen-directions, h decreases **monotonically along the whole normal geodesic** (t = 0…π/2): 0.6766 → 0.612 and 0.6766 → 0.567.
+- **But the slice is not transversally maximal everywhere.** At low-h slice points (h0 ≈ 0.19) the top transverse eigenvalue is +0.44.
+  So a "slice is a ridge" argument cannot prove SC. Any proof must use the level structure: only the region near the top level set matters.
+- A **certified** local result (strict local max with an explicit basin radius) was **not** achieved. It needs certified third-order bounds on the transverse expansion.
+  The quadratic part, H_T(φ), has trig-polynomial entries on the slice. Its negativity near the maximiser is certifiable like §3a; a basin radius needs a quartic remainder bound in the 8 transverse variables. This is next work.
+
+### 7.3 Steered j8: the maximiser lies on a rotated slice (`j8_shape.py`)
+- The argmax of h_U and h_V (svds with 40 modes) has q1, q2 ≈ 0 (≤ 2e-4) on every link, i.e. z_a ∈ span{1,k} = U(1)_k.
+  The link angles are ψ ≈ (2.111, 2.046, 2.047, 2.111) for U and (1.816, 1.881, 1.881, 1.816) for V.
+- **Algebra (exact; numerical check 2e-16):** U(1)_k = g·(slice)·h with g = r j^{-1}, h = r^{-1}, r = e^{jπ/4}. So the steered maximiser is on a collective (left g, right h) image of the off-diagonal slice.
+  This is consistent with SC holding in the steered frame. The identification of (g, h) with the cumulative steering rotations is not checked.
+- H ≈ 0.6716, so Δ_CS ≈ 3.26, close to the unsteered centre.
