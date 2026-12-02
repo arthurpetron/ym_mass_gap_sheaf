@@ -101,7 +101,7 @@ Caveat on mixing models: L2 is proved for the exact positive-kernel model, while
   The entries satisfy max |B_3/B_2 − 1| = 0.27 (median 0.14).
   The sampled 4-point Δ on this set goes from 2.95 (S = 2) to **3.23 (S = 3)**, a +10% shift.
   **The s≤2 model is not converged pointwise.** Δ moves by about 10% from S = 2 to S = 3, though it stays far below 6.30.
-  The cell budget (6.17 vs 6.30) is therefore **not** robust to truncation. The static-centre margin (3.39 → about 3.7?) still looks safe.
+  The cell budget (6.17 vs 6.30) is therefore **not** robust to truncation. The static-centre margin probably survives: the S = 3 CS bound was not computed, but a similar +10% shift would give about 3.7, still well under 6.30.
   The next step must be the S = 3 and S = 4 CS bound, not just sampled Δ.
 
 ## 5. Lean-kernel candidates (report only, not handed to bots)
