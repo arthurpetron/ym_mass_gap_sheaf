@@ -187,3 +187,22 @@ Files: `moments.py` (arb), `tube.py`.
   Candidate routes:
   - Write P_c as an even polynomial in the transverse variables α (degree ≤ 16) with slice-dependent coefficients, and prove it is nonnegative by an SOS / matrix-positivity certificate in the α-variables per slice point. That is a 3-parameter family of fixed-size SDPs.
   - Use a majorisation in |α_a| that exploits the collective α-phase U(1).
+
+### §8.5 Second-order jet tube (tube2.py), 2026-12-01 ~17:55 PT  [U(1): rigorous*, s≤2]
+Setup: g = c·D − N with c = 0.69. Along each transverse unit geodesic, g is even (ι-symmetry), so
+g(t) ≥ g0(φ) + ½λ_min(Hess_⊥ g(φ)) t² − c·s₀·M₄ t⁴/24, with M₄ = 2.625e5.
+- g0 is a trig polynomial of degree ≤4 per variable, recovered exactly from a 9³ sample (interpolation check 2e-14). It is lower-bounded on a G³ grid by a second-order Taylor bound (gradient at the node + M2g).
+- Hess_⊥ g comes from a central FD of step 1e-4 on the 9³ grid, with FD error ≤ 3.1e-4 from the moment bounds. It is interpolated, and its error is bounded by Herr.
+- Result (r_cert = largest r with g(t) ≥ 0 for all |t| ≤ r):
+
+| centre (a,b) | G | g0_min | g0_lo_min | λ_min Hess g | Herr | r_cert |
+|---|---|---|---|---|---|---|
+| (0,0) | 48 | 0.00774 | 0.00211 | −0.130 | 0.497 | **0.0226** |
+| (−.25,.25) mp | 48 | 0.00791 | 0.00109 | −0.148 | 0.468 | **0.0191** |
+| (−.24,−.24) worst | 48 | 0.00787 | −0.0023 | −0.512 | 0.445 | 0 |
+| (−.24,−.24) worst | 80 | 0.00787 | 0.00422 | −0.512 | 0.280 | **0.0272** |
+
+Meaning: h ≤ 0.69 on the transverse tube of radius ~0.02 around the slice. That is 12–18× the §8 radius of 1.53e-3, and it holds at the centre, mp and the worst corner. The radius is set almost entirely by g0_lo vs the M₄ term, because ½λ r² is negligible at r ~ 0.02.
+*Rigorous modulo the float-error model, as in §4. The 153-centre sweep at G=80 has NOT been run (about 2 CPU-min per centre). It is a straightforward extension.
+
+NOT achieved: (a) a certified negative-definite transverse Hessian of h near the top level. At the g0-argmin the min eigenvalue of Hess g is only +0.0017 to +0.0020, far below Herr (0.28–0.5). (b) is therefore also not achieved, so "strict local max with basin" stays uncertified. Proving it needs Herr < 1e-3, i.e. an analytic Hessian with coefficient bounds plus G ≳ 10³ near the argmin (a local refinement only), or an interval Newton step around the slice argmax. (c) The global B&B is still infeasible (~1e27 cells; §8.4). With an r = 0.02 tube the outer region still needs ~1e20 cells.
