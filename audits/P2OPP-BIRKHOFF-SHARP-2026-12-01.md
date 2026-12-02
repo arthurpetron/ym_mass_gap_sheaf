@@ -206,3 +206,34 @@ Meaning: h ≤ 0.69 on the transverse tube of radius ~0.02 around the slice. Tha
 *Rigorous modulo the float-error model, as in §4. The 153-centre sweep at G=80 has NOT been run (about 2 CPU-min per centre). It is a straightforward extension.
 
 NOT achieved: (a) a certified negative-definite transverse Hessian of h near the top level. At the g0-argmin the min eigenvalue of Hess g is only +0.0017 to +0.0020, far below Herr (0.28–0.5). (b) is therefore also not achieved, so "strict local max with basin" stays uncertified. Proving it needs Herr < 1e-3, i.e. an analytic Hessian with coefficient bounds plus G ≳ 10³ near the argmin (a local refinement only), or an interval Newton step around the slice argmax. (c) The global B&B is still infeasible (~1e27 cells; §8.4). Cutting out the r = 0.02 tube removes only a negligible fraction of the volume, so the cost is essentially unchanged (not re-estimated in detail).
+
+## §9 Phase 4 (2026-12-01, 18:00–19:15 PT)
+
+### §9.1 Certified strict local max at the slice argmax: exact-DFT jet (lmax.py)  [U(1): rigorous*, s≤2, numerical model h_num]
+- **Chart.** x = at(x̂, ξ), with ξ ∈ ⊕_l T_{x̂_l}S³ (12 dims). Along a ray t ↦ at(x̂, t w), each link moves on a great circle at speed |w_l|, so q = (c − h)·u2 is a trig polynomial in t with frequencies ≤ 2Σ s_l|w_l| (s_l ≤ 2).
+- **Exact derivatives.** The gradient and all 78 Hessian entries come from exact DFT samples: 9 points for one link, and 17 points at speed 1/√2 for two links. There is no finite-difference error, only rounding (allowance 1e-9 per entry).
+- **Gauge.** There is one null direction, the U(1) gauge orbit. q varies by ≤2e-15 along it, so it is removed and we work on the 11-dim transversal.
+- **Remainder.** Along unit rays, |q'''| ≤ 0.69·M3 with M3 = 44864 (moments.py; valid for products of link geodesics with Σw² = 1).
+- **Newton.** After Newton refinement, |∇q| ≈ 1e-12.
+- **Bound.** For every unit ray w ⊥ gauge: q(t) ≥ q(0) − |∇|t + λt²/2 − 0.69·M3·t³/6. It is positive for ρ < t ≤ r_basin.
+
+| centre | h_max (slice argmax) | λ_min Hess q (11-dim) | Hess h eigenvalues (max) | ρ | r_basin | r_conv = λ/(cM3) |
+|---|---|---|---|---|---|---|
+| (0,0) | 0.676651 | 0.1070 | −0.00676 | 2.6e-7 | **1.04e-5** | 3.5e-6 |
+| mp (−.25,.25) | 0.672000 | 0.0819 | −0.00480 | 1.3e-8 | **7.9e-6** | 2.6e-6 |
+| worst (−.24,−.24) | 0.662524 | 0.0648 | −0.00366 | 4.4e-7 | **6.3e-6** | 2.1e-6 |
+| pp (.24,.24) | 0.662524 | 0.0648 | −0.00366 | 6.9e-7 | **6.2e-6** | 2.1e-6 |
+
+(pp equals worst, as the (θ→π−θ) symmetry requires; this is a consistency check.)
+
+ρ is set by the rounding-level |q(0)| ≈ 1e-15; for |ξ| < ρ we only have h ≤ h_max + O(1e-15).
+
+**Statement.** On the 11-dim gauge transversal, x̂ is a strict local maximum of h_num: h_num(x) < h_num(x̂) for ρ ≤ |ξ| ≤ r_basin. Every ray is strictly concave for h, i.e. q is strictly convex, for |ξ| ≤ r_conv. Basin radius at the centre is 1.0e-5 (worst corner 6.2e-6).
+The slice Hessian of h has eigenvalues down to −0.0037 at the worst corner and −0.0068 at the centre; the transverse block is −0.033 / −0.077 as before.
+
+*Caveats:*
+- "rigorous*" means modulo the float spectral data, i.e. this is a statement about the computed s≤2 operator.
+- Transferring it to the exact s≤2 operator with spectral slack η is not done. η·M1 ≈ 7e-6 perturbs the gradient, so the critical point could move by up to ≈ 2·7e-6/λ ≈ 1.4e-4 > r_conv. That transfer needs a better third-derivative constant than the moment bound M3, or a tighter η.
+- The radius is limited by M3 (moment bound ≈ 4.5e4); along these rays the true q''' is surely O(1–10).
+
+**Lean-suitable.** Given the float matrices, the certificate is finite arithmetic: 12 + 66 DFTs of degree ≤8, an 11×11 eigenvalue lower bound (LDLᵀ of Hess − λ'I) and a cubic inequality.
