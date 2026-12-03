@@ -159,7 +159,8 @@ off-diagonal slice circle (any phase, gauge lemma) and links 1,2,3 arbitrary in 
 (3.14e-5). verify_admm.json: λ_min(G_c+L) = 1.6335e-6 (worst block is Q=0, size 630; other blocks 3.5e-6 to 6.2e-6), eig_err = 1.8e-14,
 λ_min(Gram) ≥ 0.046656 (Gershgorin), ||P_V L||_F ≤ 1.0e-15, **g_lower = n(λ_min − eig_err − resid) = 0.00448 > 0**.
 For comparison, the 2-links-on-slice certificate at the same c had g_lower = 0.00811. With one slice link fixed, this certificate covers
-every 2-slice family as a special case (pairs containing link 0; others follow by the cyclic symmetry of the ring, U(1)-true).
+the 2-slice families with link 0 on the slice ({0,1},{0,2},{0,3}) as special cases. Whether other choices of slice link follow
+by a ring symmetry at this twist is NOT checked here; otherwise they need their own S0 run.
 - Float λ_min estimate trajectory: -1.6e-5 (it 350), -2.8e-6 (1100), -6.5e-7 (1950), +2.7e-7 (2600), +1.63e-6 (4650). ρ stayed
   fixed at 4.0e-4 (balanced). The primal moment value (an upper bound for the optimum, not exactly feasible) was 5.39e-6, so the
   relaxation optimum lies in [1.63e-6, about 5.4e-6]; more ADMM iterations would raise the margin.
@@ -171,7 +172,7 @@ every 2-slice family as a special case (pairs containing link 0; others follow b
   resumed the job each time.
 
 ### 7.2 What it would take to extend (not started)
-- **Other twists:** one k=3 run per twist centre; the slice-link choice is covered by the cyclic symmetry. Per centre: G (needs Kern,
+- **Other twists:** one k=3 run per twist centre and per slice-link choice S0 ∈ {0,1,2,3}, unless a ring symmetry identifies them (unchecked). Per centre: G (needs Kern,
   ~the earlier cost), build or vbuild (~10 s), ADMM ~4–5k iterations ≈ 45–50 CPU-min (3 chained capped runs; warm start from a
   neighbouring centre should cut that), verify 2 s. For the 153 centres that is ~120 CPU-h cold, which is feasible but long on this box. Covering
   the box between centres also needs a Lipschitz/perturbation margin in θ (Lemma B1-type bound against g_lower ≈ 0.0045).
