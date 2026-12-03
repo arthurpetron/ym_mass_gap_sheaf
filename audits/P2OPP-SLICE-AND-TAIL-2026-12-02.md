@@ -18,8 +18,7 @@ sup h with any one or any two links free (others on the slice at the argmax) = s
 sup over the whole family {links 2,3 on slice, any phases; links 0,1 free} = 0.67646 (SCS 1e-5), i.e. the slice max.
 min|u0|² over two-free-link families = 0.01126 = the slice minimum (so the small-u0 region sits at the slice too).
 **Rigorous* (s≤2 float model), new:** family certificates at the centre twist, c = 0.80: h ≤ 0.80 for all x with the slice pair
-{2,3}, {0,1}, {0,3} or {1,3} on the slice (any phases) and the other two links arbitrary; also c = 0.9178 for {2,3}. Pairs {1,2}, {0,2}:
-the SDP value is positive (0.017, 0.015) but the SCS dual was not accurate enough to verify within the time cap (§2.4).
+{2,3}, {0,1}, {0,3}, {1,3} or {1,2} on the slice (any phases) and the other two links arbitrary; also c = 0.9178 for {2,3}. Pair {0,2}: SDP value positive (0.015) but the first dual was not accurate enough to verify; warm-started rerun in §2.4.
 **Failed / not achieved:** global SC (no link on the slice) — the full SOS needs a 38 416-dim Gram matrix (U(1)² blocks up to 7620,
 Σn_b² = 2.1e8), and even "one link on slice, three free" (blocks ≤ 630, 2.4M svec, 7.7M nnz) exceeded 1 GiB during assembly.
 No analytic cover of the small-u0 region found. No rigorous tail at S ≤ 4.
@@ -85,7 +84,7 @@ g_lower = n(λ_min − err − resid) > 0.
 | centre | {0,1} | {2,3} | 0.80 | 0.013295 | 4.79e-6 | ~5e-14 | 0.00469 | yes |
 | centre | {0,3} | {1,2} | 0.80 | 0.012715 | 3.88e-6 | ~5e-14 | 0.00380 | yes |
 | centre | {1,3} | {0,2} | 0.80 | 0.012748 | 4.74e-6 | 6e-14 | 0.00465 | yes |
-| centre | {1,2} | {0,3} | 0.80 | 0.0170 | −1.2e-5 | | <0 | NO after 2 cold runs (SCS time limit); warm-started run 3: see below |
+| centre | {1,2} | {0,3} | 0.80 | 0.011505 | 8.06e-6 | 5e-14 | 0.00790 | yes (warm-started 3rd run; 2 cold runs had failed verification) |
 | centre | {0,2} | {1,3} | 0.80 | 0.015360 | −1.3e-6 | | −0.0013 | NO (1 cold run, time limit; warm file saved, not rerun) |
 
 ### 2.5 What blocks the global SC, quantified
@@ -124,3 +123,9 @@ change the box bound.
 3. Verification of a family certificate given the float matrices: blockwise LDLᵀ of G_c + L (≤ 280×280 complex) plus the linear
    relation checks ⟨L, X_M⟩ = 0 — finite rational arithmetic, but large (4653 relations); a smaller candidate is the single-link case.
 4. `tail_nogo` constants (f(e), τ_S) — finite sums with geometric tails.
+
+## 6. Resources
+All jobs on the box: ≤ 1 GiB AS, 1 thread, nice 19, `python3 -P`, ≤ 20 CPU-min each (prlimit). Peak RSS 645 MiB. Each family certificate
+uses ≈ 14–16 CPU-min (SCS indirect, 780 s wall limit, then verification). MemAvailable ranged from 69% down to 19% (the low point was during
+other agents' Lean builds); no job was paused (pause threshold 15%). Up to 3 concurrent jobs; the last runs were one at a time.
+About 3.5 CPU-h in total. Box solvers: SCS 3.3.2 and Clarabel 0.11.1 installed via uv into /workspace/p2opp_pylib (outside the repo, not in the venv).
