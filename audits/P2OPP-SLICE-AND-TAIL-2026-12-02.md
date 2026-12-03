@@ -219,3 +219,32 @@ T(δ) := sup h with ALL links at r_i ≥ δ: 0.6759 (δ=0.1), 0.6705 (0.3), 0.65
 boundary r_i = δ, which is consistent with SC (`opt_r.py T`).
 Lipschitz in link 0 (`lip_h.py`, `lip_g.py`): Λ_h := sup|∇_{link0} h| ≈ 0.471 (attained near the minimal-D region, h ≈ 0.23,
 D = |u0|² ≈ 0.022); sup|∂h/∂ψ| ≈ 0.431. D ranges over [0.022, 13.5] in samples; |∇_{link0} g_c| ≤ ≈ 3.7 (where D ≈ 13.5).
+
+**Interpolation lemma (proved; elementary; U(1)-true).** Let x' differ from x in ONE link by geodesic distance ε (S³ metric). In the
+s≤2 model, u_k(x) = ⟨K^{1/2}Φ(x), V_k⟩ with orthonormal V_k, and K^{1/2}Φ factorises over links. So
+‖K^{1/2}(Φ(x')−Φ(x))‖ ≤ δ := ε · L_φ · ‖k^{1/2}φ‖³, with L_φ = sup‖k^{1/2}∂_vφ‖ = 2.2684 (per link, constant by equivariance, `lphi.py`) and
+‖k^{1/2}φ‖² = 4.1114 per link, so δ = 18.91 ε. Hence √D(x') ≥ √D(x) − δ, and √N(x') ≤ √N(x) + √σ1 δ (√N is a weighted seminorm of K^{1/2}Φ with
+weights ≤ σ1 = (λ1/λ0)^7 = 0.3153; the constant tail term only helps). So if a certificate gives c_k D(x) − N(x) ≥ β at x, then N(x') ≤ c_t D(x')
+whenever F(D) = √c_t(√D − δ) − √(c_k D − β) − √σ1 δ ≥ 0 for all D ≥ β/c_k. (N ≥ 0 forces D ≥ β/c_k, so no separate D_min is needed.)
+**Quantified obstruction (`interp_lemma.py`, `results/interp_lemma.json`).** With c_t = 0.9178:
+| c_k (fixed-ψ certificate) | β | δ_max | ε_max | ψ-grid points on [0, π/2] |
+|---|---|---|---|---|
+| 0.9178 | 0.0045 | 8.9e-5 | 4.7e-6 | 166,438 |
+| 0.85 | 0.0045 | 0.0125 | 6.6e-4 | 1,193 |
+| 0.80 | 0.0045 | 0.0169 | 9.0e-4 | 878 |
+| 0.75 | 0.0045 | 0.0209 | 1.1e-3 | 713 |
+| 0.70 | 0.01 | 0.0367 | 1.9e-3 | 406 |
+Even with a certified D ≥ 1 at the grid points this only falls to 183–343 points. The worst case is always the small-D end (D ≈ β/c_k),
+where a relative change δ/√D is large.
+Cost per fixed-ψ SDP (ψ > 0): one 2744-dim problem with no U(1) splitting. With the Z2×Z2 stabiliser it becomes two real blocks of ≈1372;
+eigh timing on this box is 0.43 s per real 1372 block, against 2.8 s for real 2744 and 2.2 s for complex 1372. So ≈1.4 s per ADMM
+iteration including the moment projection. The projection is P1⊗P1⊗P1, a kron of the per-link 55-dim projector, so the moment span
+never needs to be stored. That gives ≈2 CPU-h per ψ cold (≈5000 iterations), and less warm-started. **So the rigorous ψ-grid route costs about
+10³ CPU-h: out of reach on this box, but not in principle.**
+The numerical Lipschitz constant Λ_h ≈ 0.47 would allow spacing 2(0.9178 − c_k)/Λ_h ≈ 0.50 (for c_k = 0.80), i.e. **5 ψ-points**. The
+factor ~150 between the rigorous δ/ε = 18.9 (Cauchy–Schwarz against the full ‖K^{1/2}ΔΦ‖) and the true sensitivity is the real obstruction.
+What would close it: a **certified Lipschitz/derivative bound in ψ**, e.g. per grid point an SOS certificate of |∂_ψ(c_k D − N)| ≤ Λ_g D + γ,
+which is the same 2744-dim size since ∂_ψφ(q(ψ)) is again a fixed vector. Add a second-order remainder from the degree-4 trig-polynomial
+structure of g in ψ (Bernstein), plus a certified D lower bound near small-D points. Status: not done.
+Status summary for the no-link-on-slice case: **not certified**. The reduction to a 1-parameter family is proved, the per-point
+certificates are feasible at 1 GiB, and the obstruction is the rigorous interpolation constant, quantified above.
