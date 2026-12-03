@@ -5,7 +5,10 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 **U(1) tags:** every statement below is U(1)-true (charge sectors, positivity, moment/SOS arguments contain nothing non-abelian),
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
-## SUMMARY (final, 19:30 PT)
+## SUMMARY (final for 2 Dec 19:30 PT; k=3 run status appended 22:15 PT)
+**k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
+arbitrary", centre twist, target c = 0.9178. Status: STARTED — no result yet (see §7).
+
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
 **Rigorous numbers (arb), `results/tail_nogo.json`:** ‖m‖_∞ = f(e)^4 = 431.46, ‖m‖_∞/λ0 = 164.5 (λ0 numeric). Norm-based
