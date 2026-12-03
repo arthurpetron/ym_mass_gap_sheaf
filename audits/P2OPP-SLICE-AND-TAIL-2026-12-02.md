@@ -54,3 +54,28 @@ one SDP covers all x with links s1, s2 on the slice (any phases) and the other t
 **B2 (end absorption, exact positive model).** With Y = m(Km)^6 ≽ 0 and ‖m^{1/2}Km^{1/2}‖ = λ0:
 |B(x,y) − B^P(x,y)| ≤ (‖m‖_∞ λ0^6 τ_S)^{1/2}(B(x,x)^{1/2}+B(y,y)^{1/2}), τ_S = ‖P_S^⊥K_x‖² (independent of x), where B^P truncates only the two end K's;
 each internal K contributes relative operator error ≤ ‖m‖_∞ w^{c(S+1)}/λ0.
+
+## 2. Goal A results
+### 2.1 Exactness of the moment relaxation (NUMERIC)
+- Single link free, others fixed (xhat + 8 random configurations), c = 0.9178: relaxation min = true min (multistart BFGS) to ≤ 8e-10
+  (`elim1_pilot.py`, `results/elim1_pilot_c0.9178.json`).
+- Two links free (196-dim, unreduced SCS): xhat, rand0, rand1: gaps 2.8e-9, 8e-9, 1e-8 (`elim2_pilot.py`, `results/elim2_pilot_c0.9178.out`;
+  run was cut by the 20-min cap after 3 points, 190–350 s each without symmetry reduction).
+### 2.2 Strong-form SC on sub-families (NUMERIC, `step12.py`, `results/logs/step12.out`)
+With the remaining links at the centre-twist slice argmax x̂: sup h over one free link = 0.6766526 for each of the 4 links;
+over two free links = 0.6766526 for all 6 pairs (one pair hit max_iters at 0.676646). Equal to the slice max 0.676651 (+ tail term).
+Whole family {links 2,3 on slice, any phases; links 0,1 free}: SCS sup = 0.67646 at eps 1e-5 (`fam_speed.py`).
+### 2.3 Small-u0 region (NUMERIC)
+min|u0|²/s0 over the two-free-link families = 0.02876–0.02880 (adjacent pairs) and 0.011264 (pairs {0,2},{1,3}), the latter equal to
+the slice minimum 0.01126. So the region where u0 is small is the slice itself, which is already certified (slice + tube r ≥ 0.0265).
+No analytic bound "h small where u0 small" was found; the data say the opposite region (slice) carries both the max of h and the min of u0.
+### 2.4 Family certificates (RIGOROUS*, s≤2 float model; `fam_cert.py`, `reverify.py`, `results/famcert_*.json`)
+Statement: for the centre twist (π/2, π/2), **h(x) ≤ c for every x ∈ SU(2)^4 with links s1, s2 on the off-diagonal slice (arbitrary phases)
+and the other two links arbitrary.** One SDP per (pair, c): features 14·14·5 = 980, blocks [5,30,105,210,280,...] (real ≤ 560), 4653 moment columns.
+Verification: L = SCS dual projected onto V_F^⊥ (projection residual ‖P_V L‖_F ≤ 8e-18), λ_min(G_c+L) per block with Weyl allowance;
+g_lower = n(λ_min − err − resid) > 0.
+
+| twist | slice pair | free | c | SDP min g | λ_min(G_c+L) | eig err | g_lower | certified |
+|---|---|---|---|---|---|---|---|---|
+| centre | {2,3} | {0,1} | 0.80 | 0.013367 | 4.74e-6 | 5e-14 | 0.00465 | yes |
+| centre | {2,3} | {0,1} | 0.9178 | 0.014259 | 8.28e-6 | 1e-13 | 0.00811 | yes |
