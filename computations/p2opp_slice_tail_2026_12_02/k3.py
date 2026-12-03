@@ -71,9 +71,13 @@ elif cmd == 'solve':
     tag, eps, tlim = sys.argv[2], float(sys.argv[3]), float(sys.argv[4]); d = D(tag)
     sys.path.append('/workspace/p2opp_pylib'); import scs
     A = sp.load_npz(os.path.join(d, 'A.npz')).tocsc(); Ln = np.load(os.path.join(d, 'lin.npz')); n = int(Ln['n'])
-    A = sp.vstack([sp.csr_matrix((Ln['trace'] / n)[None, :]), A]).tocsc(); b = np.zeros(A.shape[0]); b[0] = 1; res('load')
+    A = sp.vstack([sp.csr_matrix((Ln['trace'] / n)[None, :]), A], format='csc'); A.sort_indices()
+    IT = np.int64 if os.environ.get('IDX64', '1') == '1' else np.int32
+    A = sp.csc_matrix((A.data, A.indices.astype(IT), A.indptr.astype(IT)), shape=A.shape); A.has_sorted_indices = True
+    import gc; gc.collect(); b = np.zeros(A.shape[0]); b[0] = 1; res('load')
+    print([l.strip() for l in open('/proc/self/status') if l.startswith(('VmPeak', 'VmSize'))], flush=True)
     solver = scs.SCS(dict(A=A, b=b, c=Ln['obj']), dict(z=1, s=[int(x) for x in Ln['cones']]), eps_abs=eps, eps_rel=eps, verbose=True,
-                     max_iters=100000, time_limit_secs=tlim, linear_solver=scs.LinearSolver.CPU_INDIRECT, acceleration_lookback=20)
+                     max_iters=100000, time_limit_secs=tlim, linear_solver=scs.LinearSolver.CPU_INDIRECT, acceleration_lookback=int(os.environ.get("LOOKBACK", "0")), normalize=os.environ.get("NORMALIZE", "1") == "1")
     ck = os.path.join(d, 'ckpt.npz'); t = time.time()
     if os.path.exists(ck): w = np.load(ck); sol = solver.solve(warm_start=True, x=w['x'], y=w['y'], s=w['s'])
     else: sol = solver.solve()
