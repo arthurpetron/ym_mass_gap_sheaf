@@ -1,0 +1,11 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+  [kern] cpu 40s rss 326MiB MemAvailable 9.7GiB load1 2.13
+2000 evals 0.5250849723815918
+delta 0.1 T 0.6759400354700624 r_i [0.1, 0.1, 0.1, 0.1]
+  [d0.1] cpu 73s rss 326MiB MemAvailable 9.7GiB load1 1.75
+delta 0.3 T 0.6704852201749208 r_i [0.3, 0.3, 0.3, 0.3]
+  [d0.3] cpu 103s rss 326MiB MemAvailable 9.7GiB load1 1.53
+delta 0.5 T 0.6568865306991898 r_i [0.5, 0.5, 0.5, 0.5]
+  [d0.5] cpu 145s rss 326MiB MemAvailable 11.6GiB load1 1.25
+delta 0.7 T 0.6229181594093036 r_i [0.7, 0.7, 0.7, 0.7]
+  [d0.7] cpu 185s rss 326MiB MemAvailable 11.0GiB load1 1.64

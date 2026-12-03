@@ -1,0 +1,6 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+  [kern] cpu 41s rss 326MiB MemAvailable 10.7GiB load1 2.13
+sample max |grad_0 h| 0.41378334656349186 at h 0.17796612864983374
+optimised Lambda_h 0.4713042927195939 r_i [0.022 0.01  0.017 0.037] h [0.23255535] u2 [0.02218469]
+sup |dh/dpsi| (multistart) 0.43055651716139565
+  [end] cpu 270s rss 326MiB MemAvailable 11.5GiB load1 2.17

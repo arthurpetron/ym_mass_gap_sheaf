@@ -1,0 +1,6 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+  [kern] cpu 41s rss 327MiB MemAvailable 10.9GiB load1 1.70
+3000 evals 1.4102602005004883 min u2 sample 0.022240852936805597 max u2 10.627820317770555 max h 0.6536688147706076
+random: max |grad_0 g| 2.281421889654584 max |grad_0 h| 0.4148539776127813
+optimised max |grad_0 g| 3.6905873777724216 r_i [0. 0. 0. 0.] h,u2 [0.67481274] [13.50304438]
+  [end] cpu 120s rss 327MiB MemAvailable 9.7GiB load1 1.78

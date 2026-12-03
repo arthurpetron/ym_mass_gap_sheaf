@@ -1,0 +1,6 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+  [kern] cpu 41s rss 326MiB MemAvailable 9.9GiB load1 2.19
+symmetries (perm, inversion mask) with rel err < 1e-8: 2
+((0, 1, 2, 3), (0, 0, 0, 0), 0.0)
+((0, 1, 2, 3), (1, 1, 1, 1), 2.160136411097704e-15)
+  [end] cpu 43s rss 326MiB MemAvailable 9.9GiB load1 2.09
