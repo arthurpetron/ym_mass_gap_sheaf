@@ -9,7 +9,7 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 **3 Dec status (14:25 PT) — what is CERTIFIED (rigorous*, s≤2 float model, centre twist unless stated; method U(1)-true, numbers SU(2)):**
 - h ≤ 0.9178 for every configuration with AT LEAST ONE link on the slice: S0=0,1,2,3 certified, g_lower = 0.00448 / 0.00125 / 0.00139 / 0.00553.
 - Link 0 on the slice: h ≤ 0.80 (g_lower 0.00480), h ≤ 0.70 (0.00468), **h ≤ 0.68 (0.00485)**. The slice max is 0.6767, so the k=3 relaxation is essentially exact.
-  At c=0.68, S0=1 (g_lower 0.00154) and S0=2 (see §8.1 log) are also certified; S0=3 is running.
+  At c=0.68, S0=1 (g_lower 0.00154) and S0=2 (0.00158) are also certified; S0=3 is running.
 - Link 0 on the slice at the neighbouring twist (π/2+0.02, π/2): h ≤ 0.80, g_lower 0.00538.
 **NOT certified:** the no-link-on-slice case, hence not sup over SU(2)^4, hence nothing feeds L2/Δ.
 Proved, U(1)-true: the reduction to a 1-parameter family ψ (§8.2) and the interpolation lemma (its rigorous grid needs about 10^2–10^3 ψ points).
