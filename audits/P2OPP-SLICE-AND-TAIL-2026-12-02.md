@@ -11,7 +11,8 @@ arbitrary", centre twist, target c = 0.9178. Status (23:05 PT): build done (m=22
 SCS cannot fit in 1 GiB (its m-dependent work alone ~730 MiB at m=2.44e6 real-embedded rows) -> replaced by a custom blockwise
 complex ADMM (k3admm.py; moment columns are mutually orthogonal so P_V is diagonal; RSS 437 MiB, ~0.6 CPU-s/iter). Running; no
 certificate yet; float λ_min estimate per unit trace: -1.6e-5 (it 350) -> -2.8e-6 (it 1100) -> -8.2e-7 (it 1850), rising
-roughly geometrically (extrapolated limit ≈ +1e-6, i.e. likely feasible but thin). Chained capped runs continue. See §7.
+roughly geometrically; float estimate turned POSITIVE at it ≈2400 (+2.7e-7 at it 2600, i.e. n·λ ≈ 7.5e-4) — numerical only,
+rigorous* verify pending at end of the current chained run (23:15 PT). See §7.
 
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
