@@ -7,10 +7,11 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 run status appended 22:15 PT)
 **k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
-arbitrary", centre twist, target c = 0.9178. Status (22:55 PT): build done (m=22851 moment columns, 13 charge blocks, max 630);
+arbitrary", centre twist, target c = 0.9178. Status (23:05 PT): build done (m=22851 moment columns, 13 charge blocks, max 630);
 SCS cannot fit in 1 GiB (its m-dependent work alone ~730 MiB at m=2.44e6 real-embedded rows) -> replaced by a custom blockwise
 complex ADMM (k3admm.py; moment columns are mutually orthogonal so P_V is diagonal; RSS 437 MiB, ~0.6 CPU-s/iter). Running; no
-certificate yet (float λ_min estimate still negative, -1.6e-5 per unit trace at it 350 and rising). See §7.
+certificate yet; float λ_min estimate per unit trace: -1.6e-5 (it 350) -> -2.8e-6 (it 1100) -> -8.2e-7 (it 1850), rising
+roughly geometrically (extrapolated limit ≈ +1e-6, i.e. likely feasible but thin). Chained capped runs continue. See §7.
 
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
@@ -134,3 +135,19 @@ All jobs on the box: ≤ 1 GiB AS, 1 thread, nice 19, `python3 -P`, ≤ 20 CPU-m
 uses ≈ 14–16 CPU-min (SCS indirect, 780 s wall limit, then verification). MemAvailable ranged from 69% down to 19% (the low point was during
 other agents' Lean builds); no job was paused (pause threshold 15%). Up to 3 concurrent jobs; the last runs were one at a time.
 About 3.5 CPU-h in total. Box solvers: SCS 3.3.2 and Clarabel 0.11.1 installed via uv into /workspace/p2opp_pylib (outside the repo, not in the venv).
+
+## 7. k=3 family certificate (one link on the slice, three free) — in progress
+Statement sought (U(1)-true method, SU(2)-specific numbers): h(x) ≤ c for all x with link 0 on the off-diagonal slice circle
+(any phase; gauge lemma fixes φ=0) and links 1,2,3 arbitrary in SU(2); centre twist; s≤2 float model; c = 0.9178.
+- Size: 3 free links → 14^3 = 2744 features; diagonal-U(1) charge blocks [1,9,45,144,327,531,630,531,327,144,45,9,1];
+  22851 Hermitian moment columns (k3.py build, 15 s, 432 MiB).
+- SCS (CPU_INDIRECT, any lookback, normalize on/off, int32/int64) cannot allocate its work within 1 GiB AS: a probe with a trivial A
+  shows SCS's m-dependent overhead alone is ~730 MiB at m = 2.44e6 real-embedded PSD rows. Recorded as a resource failure.
+- Replacement: k3admm.py, ADMM on the moment problem in complex block form (Σ nb² = 1.22e6 entries). Key fact found: the moment
+  columns are mutually orthogonal (Gram diagonal up to 2.5e-12 relative), so P_V is a diagonal rescaling. S = -ρU is PSD by
+  construction; certificate L = P_⊥(S - G_c). Rigorous* verify: λ_min(G_c+L) - eig_err - ||P_V L||_F, with
+  ||P_V L|| ≤ ||V*L|| / sqrt(λ_min(Gram)) (Gershgorin). RSS ≈ 440-470 MiB, ≈0.6 CPU-s/iteration, over-relaxation α=1.6,
+  relative residual balancing for ρ.
+- Progress log: results/k3/c9178/admm_log.jsonl; checkpoint admm_ckpt.npz (Y, U, ρ, it); chain via k3_chain.sh.
+- RAM note: at ~22:58 PT the box MemAvailable fell to 8.8% (an outside host process, ~3.4 GB RSS, not ours); run_capped.sh SIGSTOPped
+  the job and resumed it automatically when RAM recovered (~23:01 PT, 65%).
