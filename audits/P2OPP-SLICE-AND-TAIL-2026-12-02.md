@@ -5,7 +5,7 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 **U(1) tags:** every statement below is U(1)-true (charge sectors, positivity, moment/SOS arguments contain nothing non-abelian),
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
-## INTERIM SUMMARY (written 17:55 PT, before the long certificate runs)
+## INTERIM SUMMARY (updated 19:00 PT)
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
 **Rigorous numbers (arb), `results/tail_nogo.json`:** ‖m‖_∞ = f(e)^4 = 431.46, ‖m‖_∞/λ0 = 164.5 (λ0 numeric). Norm-based
@@ -17,6 +17,9 @@ Bottleneck: multiplication by m amplifies by up to 431 while the comparison scal
 sup h with any one or any two links free (others on the slice at the argmax) = slice max 0.676653 (all 4 / all 6 choices);
 sup over the whole family {links 2,3 on slice, any phases; links 0,1 free} = 0.67646 (SCS 1e-5), i.e. the slice max.
 min|u0|² over two-free-link families = 0.01126 = the slice minimum (so the small-u0 region sits at the slice too).
+**Rigorous* (s≤2 float model), new:** family certificates at the centre twist, c = 0.80: h ≤ 0.80 for all x with the slice pair
+{2,3}, {0,1}, {0,3} or {1,3} on the slice (any phases) and the other two links arbitrary; also c = 0.9178 for {2,3}. Pairs {1,2}, {0,2}:
+the SDP value is positive (0.017, 0.015) but the SCS dual was not accurate enough to verify within the time cap (§2.4).
 **Failed / not achieved:** global SC (no link on the slice) — the full SOS needs a 38 416-dim Gram matrix (U(1)² blocks up to 7620,
 Σn_b² = 2.1e8), and even "one link on slice, three free" (blocks ≤ 630, 2.4M svec, 7.7M nnz) exceeded 1 GiB during assembly.
 No analytic cover of the small-u0 region found. No rigorous tail at S ≤ 4.
@@ -81,7 +84,9 @@ g_lower = n(λ_min − err − resid) > 0.
 | centre | {2,3} | {0,1} | 0.9178 | 0.014259 | 8.28e-6 | 1e-13 | 0.00811 | yes |
 | centre | {0,1} | {2,3} | 0.80 | 0.013295 | 4.79e-6 | ~5e-14 | 0.00469 | yes |
 | centre | {0,3} | {1,2} | 0.80 | 0.012715 | 3.88e-6 | ~5e-14 | 0.00380 | yes |
-| centre | {1,2} | {0,3} | 0.80 | 0.017125 | −1.29e-5 | | −0.0126 | NO (SCS hit time limit; dual not accurate enough) — rerun |
+| centre | {1,3} | {0,2} | 0.80 | 0.012748 | 4.74e-6 | 6e-14 | 0.00465 | yes |
+| centre | {1,2} | {0,3} | 0.80 | 0.0170 | −1.2e-5 | | <0 | NO after 2 cold runs (SCS time limit); warm-started run 3: see below |
+| centre | {0,2} | {1,3} | 0.80 | 0.015360 | −1.3e-6 | | −0.0013 | NO (1 cold run, time limit; warm file saved, not rerun) |
 
 ### 2.5 What blocks the global SC, quantified
 - All four links free: Gram matrix 38 416, U(1)² blocks up to 7620, Σn_b² = 2.07e8 — far beyond 1 GiB.
