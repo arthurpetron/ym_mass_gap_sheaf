@@ -74,9 +74,24 @@ if cmd == 'admm':
             if it % 50 == 0:
                 lb = lmin_blocks(Fv, st, boff); info['lmin_cert_float'] = min(x[0] for x in lb)
             print(it, json.dumps(info), flush=True)
-            rpr = rp / max(np.linalg.norm(X), np.linalg.norm(Y)); rdr = rd / nC; info.update(rpr=rpr, rdr=rdr, rho=rho)
+            rpr = rp / max(np.linalg.norm(X), np.linalg.norm(Y)); rdr = rd / nC; info.update(rpr=rpr, rdr=rdr)
             if rpr > 5 * rdr and it % 50 == 0: rho *= 2; U /= 2          # relative residual balancing (scaled form: U = dual/rho)
             elif rdr > 5 * rpr and it % 50 == 0: rho /= 2; U *= 2
             if it % 50 == 0 or time.process_time() - t0 > budget: save(it, info)
             if time.process_time() - t0 > budget: break
     res('admm')
+if cmd == 'verify':
+    st = structure(); boff = layout(st); n = st['n']; Gb, c, tail, Z = gc_blocks(st); C = flat(Gb); del Gb; Vm, dg = load_V()
+    Gm = sp.load_npz(os.path.join(d, 'Gm.npz')).tocsr(); off = abs(Gm - sp.diags(Gm.diagonal())); lamGm = float(np.min(dg - np.asarray(off.sum(1)).ravel()))
+    w = np.load(os.path.join(d, 'admm_ckpt.npz')); S = -float(w['rho']) * w['U']
+    Sb = [0.5 * (b + b.conj().T) for b in blocks_of(S, st, boff)]; S = flat(Sb); del Sb
+    R = S - C; L = R - Vm @ coef(Vm, dg, R); del R, S
+    L = flat([0.5 * (b + b.conj().T) for b in blocks_of(L, st, boff)])
+    wv = np.real(Vm.T @ np.conj(L)); resid_F = float(np.linalg.norm(wv) / np.sqrt(lamGm))     # ||P_V L||_F <= ||V^* L|| / sqrt(lambda_min(Gm)), Gershgorin
+    lb = lmin_blocks(C + L, st, boff); lm = [x[0] for x in lb]; er = [x[1] for x in lb]; res('verify')
+    out = dict(method='ADMM dual (S=-rho U), L = P_perp(S - G_c), Weyl: lambda_min(G_c+L-P_V L) >= lambda_min(G_c+L) - eig_err - ||P_V L||_F',
+               c=c, n=n, tail=tail, th=[float(t) for t in Z['th']], S0=int(Z['S0']), it=int(w['it']), lamGm_lower=lamGm, lmin=min(lm), lmin_blocks=lm,
+               eig_err=max(er), resid_F=resid_F, g_lower=float(n * (min(lm) - max(er) - resid_F)))
+    out['certified'] = bool(out['g_lower'] > 0)
+    out['statement'] = f"h(x) <= {c} for all x with link {out['S0']} on the off-diagonal slice (any phase, gauge lemma) and the other three links arbitrary in SU(2); static twist {out['th']}; s<=2 float model"
+    json.dump(out, open(os.path.join(d, 'verify_admm.json'), 'w'), indent=1); print(json.dumps({k: v for k, v in out.items() if k != 'lmin_blocks'}, indent=1))
