@@ -7,7 +7,7 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT; YB-32 continuation 3 Dec, see §8 — interim)
 **3 Dec interim (11:35 PT):** (1) link permutations are NOT symmetries of h at the centre (numeric, §8.1) -> slice-link choices
-S0=1,2,3 need their own k=3 certificates; S0=1 certified (g_lower 0.00125), S0=2,3 running. (2) Reduction lemma (proved, U(1)-true): every configuration is
+S0=1,2,3 need their own k=3 certificates; S0=1 (g_lower 0.00125) and S0=2 (0.00139) certified, S0=3 running. (2) Reduction lemma (proved, U(1)-true): every configuration is
 collective-U(1)²-equivalent to one with link 0 at q(ψ) = (sin ψ, 0, cos ψ, 0), ψ ∈ [0, π/2]; so h ≤ c on SU(2)^4 is a 1-parameter family of
 3-free-link problems (ψ=0 = slice, done). Numerics: S(ψ) decreases from 0.6767 (ψ=0) to 0.600 (ψ=π/2); Λ_h ≈ 0.47 (§8.2).
 **k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
@@ -199,7 +199,7 @@ moves the twist; at the centre θ0 = θ1 it maps the problem to itself but fixes
 need their own runs. These are queued (`k3_queue_S0.sh`, warm-started from the S0=0 checkpoint; shared Vm/Gm/lin since the moment
 structure does not depend on S0).
 **Results so far (rigorous*, s≤2 float model, c = 0.9178, centre twist):** S0=0: g_lower = 0.00448 (it 4650). **S0=1: CERTIFIED, g_lower =
-0.00125** (λ_min = 4.55e-7, eig_err 1.7e-14, resid 1.2e-15; it 6190, i.e. 1540 warm-started iterations ≈ 1 chained run). S0=2, S0=3: running.
+0.00125** (λ_min = 4.55e-7, eig_err 1.7e-14, resid 1.2e-15; it 6190, i.e. 1540 warm-started iterations ≈ 1 chained run). **S0=2: CERTIFIED, g_lower = 0.00139** (λ_min 5.07e-7, it 6290). S0=3: running.
 
 ### 8.2 No-link-on-slice: reduction and quantified picture
 **Reduction lemma (proved; U(1)-true).** Write q = z1 + z2 j (z1 = q0 + i q1, z2 = q2 + i q3). The collective symmetry q -> e^{iα} q e^{iβ}
