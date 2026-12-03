@@ -80,7 +80,7 @@ class Fam:
             for c_ in range(N):
                 ln = N - c_; Mr[c_:, c_] = v[li:li + ln]; li += ln
             Mr = Mr / np.sqrt(2); Mr[np.diag_indices(N)] *= np.sqrt(2); Mr = Mr + np.tril(Mr, -1).T
-            out.append(Mr[:nb, :nb] + 1j * Mr[nb:, :nb])
+            out.append((Mr[:nb, :nb] + Mr[nb:, nb:]) + 1j * (Mr[nb:, :nb] - Mr[:nb, nb:]))   # = 2 S_c, the pairing-consistent complex dual
         return out
 def family_G(W, sig, tail, fixed, circ, free):
     """fixed: dict link->quaternion; circ: list of links on slice circle; free: list of free links.  Order of features = increasing link
@@ -109,8 +109,9 @@ def span_project(F, R_blocks):
     # R entries at allk
     ii = (allk // F.n).astype(int); jj = (allk % F.n).astype(int)
     Rfull_entries = np.array([R_blocks[F.bid[a]][F.pos[a], F.pos[b]] if F.bid[a] == F.bid[b] else 0 for a, b in zip(ii, jj)])
-    Gm = np.real((Vc.conj().T @ Vc).toarray()); rhs = np.real(Vc.conj().T @ Rfull_entries)
-    coef = np.linalg.solve(Gm, rhs)
+    from scipy.sparse.linalg import spsolve
+    Gm = (Vc.conj().T @ Vc).real.tocsc(); rhs = np.real(Vc.conj().T @ Rfull_entries)
+    coef = spsolve(Gm, rhs)
     proj_entries = Vc @ coef
     return coef, ii, jj, proj_entries
 def verify(F, Gc_full, sol, n):
