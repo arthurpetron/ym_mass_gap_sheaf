@@ -7,7 +7,10 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 run status appended 22:15 PT)
 **k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
-arbitrary", centre twist, target c = 0.9178. Status: STARTED — no result yet (see §7).
+arbitrary", centre twist, target c = 0.9178. Status (22:55 PT): build done (m=22851 moment columns, 13 charge blocks, max 630);
+SCS cannot fit in 1 GiB (its m-dependent work alone ~730 MiB at m=2.44e6 real-embedded rows) -> replaced by a custom blockwise
+complex ADMM (k3admm.py; moment columns are mutually orthogonal so P_V is diagonal; RSS 437 MiB, ~0.6 CPU-s/iter). Running; no
+certificate yet (float λ_min estimate still negative, -1.6e-5 per unit trace at it 350 and rising). See §7.
 
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
