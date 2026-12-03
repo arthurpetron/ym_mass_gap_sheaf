@@ -6,17 +6,14 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT; YB-32 continuation 3 Dec, see §8 — interim)
-**3 Dec interim (11:35 PT):** (1) link permutations are NOT symmetries of h at the centre (numeric, §8.1) -> slice-link choices
-S0=1,2,3 need their own k=3 certificates; all four S0 certified at c=0.9178; S0=0 also at c=0.80 (g_lower 0.00480) c=0.70 (0.00468) and c=0.68 (0.00485); neighbour twist (0.02,0) at c=0.80 (0.00538) (g_lower 0.00448/0.00125/0.00139/0.00553) => 'any link on the slice' covered. (2) Reduction lemma (proved, U(1)-true): every configuration is
-collective-U(1)²-equivalent to one with link 0 at q(ψ) = (sin ψ, 0, cos ψ, 0), ψ ∈ [0, π/2]; so h ≤ c on SU(2)^4 is a 1-parameter family of
-3-free-link problems (ψ=0 = slice, done). Numerics: S(ψ) decreases from 0.6767 (ψ=0) to 0.600 (ψ=π/2); Λ_h ≈ 0.47 (§8.2).
-**k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
-arbitrary", centre twist, target c = 0.9178. Status (23:05 PT): build done (m=22851 moment columns, 13 charge blocks, max 630);
-SCS cannot fit in 1 GiB (its m-dependent work alone ~730 MiB at m=2.44e6 real-embedded rows) -> replaced by a custom blockwise
-complex ADMM (k3admm.py; moment columns are mutually orthogonal so P_V is diagonal; RSS 437 MiB, ~0.6 CPU-s/iter). Running; no
-certificate yet; float λ_min estimate per unit trace: -1.6e-5 (it 350) -> -2.8e-6 (it 1100) -> -8.2e-7 (it 1850), rising
-roughly geometrically. **RESULT (23:51 PT): CERTIFIED at c = 0.9178 (rigorous*, s≤2 float model), g_lower = 0.00448,**
-λ_min(G_c+L) = 1.634e-6 per unit trace (n = 2744), eig allowance 1.8e-14, projection residual ||P_V L||_F ≤ 1.0e-15. See §7.
+**3 Dec status (14:25 PT) — what is CERTIFIED (rigorous*, s≤2 float model, centre twist unless stated; method U(1)-true, numbers SU(2)):**
+- h ≤ 0.9178 for every configuration with AT LEAST ONE link on the slice: S0=0,1,2,3 certified, g_lower = 0.00448 / 0.00125 / 0.00139 / 0.00553.
+- Link 0 on the slice: h ≤ 0.80 (g_lower 0.00480), h ≤ 0.70 (0.00468), **h ≤ 0.68 (0.00485)**. The slice max is 0.6767, so the k=3 relaxation is essentially exact.
+  At c=0.68, S0=1 is also certified (g_lower 0.00154); S0=2 and S0=3 are running.
+- Link 0 on the slice at the neighbouring twist (π/2+0.02, π/2): h ≤ 0.80, g_lower 0.00538.
+**NOT certified:** the no-link-on-slice case, hence not sup over SU(2)^4, hence nothing feeds L2/Δ.
+Proved, U(1)-true: the reduction to a 1-parameter family ψ (§8.2) and the interpolation lemma (its rigorous grid needs about 10^2–10^3 ψ points).
+Numeric: link permutations are not symmetries (§8.1). S(ψ) decreases from 0.6767 to 0.600. θ-transport with S fixed holds at sampled offsets ≤ 0.04 (§8.3).
 
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
