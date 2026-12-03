@@ -5,6 +5,22 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 **U(1) tags:** every statement below is U(1)-true (charge sectors, positivity, moment/SOS arguments contain nothing non-abelian),
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
+## INTERIM SUMMARY (written 17:55 PT, before the long certificate runs)
+**Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
+(one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
+**Rigorous numbers (arb), `results/tail_nogo.json`:** ‖m‖_∞ = f(e)^4 = 431.46, ‖m‖_∞/λ0 = 164.5 (λ0 numeric). Norm-based
+pointwise kernel error from the end K's: relative ≈ 95 (S=3), 7.3 (S=4), 0.33 (S=5), 0.0089 (S=6); internal-K error over 6 K's:
+2.46 (S=3), 0.158 (S=4), 6.1e-3 (S=5), 1.4e-4 (S=6) [relative bounds use numeric λ0, min|u0|², min B̃]. **So a norm-based
+rigorous tail closes only at S ≥ 6 (S = 5 marginal for static centres, tolerance 0.62); S ≤ 4 cannot be certified this way.**
+Bottleneck: multiplication by m amplifies by up to 431 while the comparison scale is s0·min|u0|² ≈ 0.011 s0.
+**Numeric (not rigorous):** single-link and two-link moment relaxations are exact at all tested points (gaps ≤ 1e-8);
+sup h with any one or any two links free (others on the slice at the argmax) = slice max 0.676653 (all 4 / all 6 choices);
+sup over the whole family {links 2,3 on slice, any phases; links 0,1 free} = 0.67646 (SCS 1e-5), i.e. the slice max.
+min|u0|² over two-free-link families = 0.01126 = the slice minimum (so the small-u0 region sits at the slice too).
+**Failed / not achieved:** global SC (no link on the slice) — the full SOS needs a 38 416-dim Gram matrix (U(1)² blocks up to 7620,
+Σn_b² = 2.1e8), and even "one link on slice, three free" (blocks ≤ 630, 2.4M svec, 7.7M nnz) exceeded 1 GiB during assembly.
+No analytic cover of the small-u0 region found. No rigorous tail at S ≤ 4.
+
 ## 0. Summary
 | item | status |
 |---|---|
