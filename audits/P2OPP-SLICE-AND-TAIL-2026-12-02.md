@@ -268,7 +268,10 @@ certificates are feasible at 1 GiB, and the obstruction is the rigorous interpol
 "one link on the slice" family. So until the no-link-on-slice case (§8.2) is closed, the family certificate does not feed L2. At c = 0.9178 it
 gives zero budget anyway, so the useful question is the smallest c at which the k=3 family closes.
 **c = 0.80, S0 = 0, centre: CERTIFIED (rigorous*), g_lower = 0.00480** (λ_min 1.75e-6, eig_err 1.6e-14, resid 6.4e-16; it 6330, ≈1 warm run from
-c9178). c = 0.70 queued next; then S0 = 1,2,3 at the smallest closing c would be needed for 'any link'.
+c9178). **Neighbouring twist θ = (π/2+0.02, π/2), S0=0, c=0.80: CERTIFIED, g_lower = 0.00538** (λ_min 1.96e-6, it 7940). Warm-started from the centre c=0.80
+dual: the centre dual was ALREADY a float-positive certificate at the neighbour from the first check (λ_min estimate 1.76e-6 at +20 iterations).
+So empirically the h-level transport is far better than the crude bound above (5e-5). Run cost ≈ 1 capped run (≈18 CPU-min, mostly not needed).
+c = 0.70 running; then S0 = 1,2,3 at the smallest closing c would be needed for 'any link'.
 **h-level transport (direct perturbation of the family certificate in θ) is hopeless at this margin.** Positivity of kernels gives
 ‖T_θ' − T_θ‖ ≤ (e^{L|Δθ|_1} − 1)λ0. The Perron vector then moves by ‖ΔV0‖ ≲ ‖ΔT‖/(λ0 − λ1) ≈ L|Δθ|_1/0.152 ≈ 21.7|Δθ|_1. Through the
 interpolation inequality of §8.2 (δ_eff = ‖K^{1/2}Φ‖·‖ΔV0‖ = 16.9‖ΔV0‖ ≤ δ_max ≈ 0.017 for c_k = 0.80), that gives |Δθ|_1 ≲ 5e-5, i.e. ~10^8 centres.
