@@ -7,7 +7,7 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT; YB-32 continuation 3 Dec, see §8 — interim)
 **3 Dec interim (11:35 PT):** (1) link permutations are NOT symmetries of h at the centre (numeric, §8.1) -> slice-link choices
-S0=1,2,3 need their own k=3 certificates; all four S0 certified at c=0.9178 (g_lower 0.00448/0.00125/0.00139/0.00553) => 'any link on the slice' covered. (2) Reduction lemma (proved, U(1)-true): every configuration is
+S0=1,2,3 need their own k=3 certificates; all four S0 certified at c=0.9178; S0=0 also at c=0.80 (g_lower 0.00480) (g_lower 0.00448/0.00125/0.00139/0.00553) => 'any link on the slice' covered. (2) Reduction lemma (proved, U(1)-true): every configuration is
 collective-U(1)²-equivalent to one with link 0 at q(ψ) = (sin ψ, 0, cos ψ, 0), ψ ∈ [0, π/2]; so h ≤ c on SU(2)^4 is a 1-parameter family of
 3-free-link problems (ψ=0 = slice, done). Numerics: S(ψ) decreases from 0.6767 (ψ=0) to 0.600 (ψ=π/2); Λ_h ≈ 0.47 (§8.2).
 **k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
@@ -266,7 +266,9 @@ certificates are feasible at 1 GiB, and the obstruction is the rigorous interpol
 | 0.70 | 3.469 | 0.0306 | 289 | ≈153 |
 **Caveat (decisive):** L2 transports Δ, so it needs sup h over ALL of SU(2)^4 at the centre. The k=3 family certificate bounds h only on the
 "one link on the slice" family. So until the no-link-on-slice case (§8.2) is closed, the family certificate does not feed L2. At c = 0.9178 it
-gives zero budget anyway, so the useful question is the smallest c at which the k=3 family closes (c = 0.80 run queued).
+gives zero budget anyway, so the useful question is the smallest c at which the k=3 family closes.
+**c = 0.80, S0 = 0, centre: CERTIFIED (rigorous*), g_lower = 0.00480** (λ_min 1.75e-6, eig_err 1.6e-14, resid 6.4e-16; it 6330, ≈1 warm run from
+c9178). c = 0.70 queued next; then S0 = 1,2,3 at the smallest closing c would be needed for 'any link'.
 **h-level transport (direct perturbation of the family certificate in θ) is hopeless at this margin.** Positivity of kernels gives
 ‖T_θ' − T_θ‖ ≤ (e^{L|Δθ|_1} − 1)λ0. The Perron vector then moves by ‖ΔV0‖ ≲ ‖ΔT‖/(λ0 − λ1) ≈ L|Δθ|_1/0.152 ≈ 21.7|Δθ|_1. Through the
 interpolation inequality of §8.2 (δ_eff = ‖K^{1/2}Φ‖·‖ΔV0‖ = 16.9‖ΔV0‖ ≤ δ_max ≈ 0.017 for c_k = 0.80), that gives |Δθ|_1 ≲ 5e-5, i.e. ~10^8 centres.
