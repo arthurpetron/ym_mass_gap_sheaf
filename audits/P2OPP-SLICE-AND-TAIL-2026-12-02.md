@@ -12,7 +12,8 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
   **At c=0.68 all four slice-link choices are certified as well: g_lower = 0.00485 / 0.00154 / 0.00158 / 0.00438 (S0=0..3). So h ≤ 0.68 for every
   configuration with at least one link on the slice.** The slice max is 0.6767; the gap is 0.0033.
 - Link 0 on the slice at the neighbouring twist (π/2+0.02, π/2): h ≤ 0.80, g_lower 0.00538.
-**NOT certified:** the no-link-on-slice case, hence not sup over SU(2)^4, hence nothing feeds L2/Δ.
+**Off the slice (§8.4a):** h ≤ 0.68 whenever some link is within geodesic distance 0.0365 of the slice (ψ-transport of the slice duals).
+**NOT certified:** configurations with every link farther than that from the slice, hence not sup over SU(2)^4, hence nothing feeds L2/Δ.
 Proved, U(1)-true: the reduction to a 1-parameter family ψ (§8.2) and the interpolation lemma (its rigorous grid needs about 10^2–10^3 ψ points).
 Numeric: link permutations are not symmetries (§8.1). S(ψ) decreases from 0.6767 to 0.600. θ-transport with S fixed holds at sampled offsets ≤ 0.04 (§8.3).
 
@@ -287,3 +288,14 @@ So ‖F(ψ) − F(ψ')‖ ≤ |ψ − ψ'|·Λ_F with Λ_F = 2Σ_{m=1..4} m‖P_
 |ψ − ψ_k| ≤ (λ_min(F(ψ_k)) − eig_err − resid)/Λ_F.
 **Pointwise values (c = 0.68):** with the ψ=0 dual, λ_min(F(ψ)) stays ≈ unchanged up to ψ = 0.03–0.04 for every S0. For S0=0: 1.766e-6 (ψ=0, which reproduces
 the SDP verify exactly), 1.762e-6 (0.024), 1.08e-6 (0.04), −9.3e-8 (0.05), −6.8e-6 (0.1). For S0=1,2 it is ≈5.5e-7 out to 0.04. The adaptive rigorous covers are in §8.4a.
+
+### 8.4a Adaptive rigorous* ψ-covers (c = 0.68, centre twist; `psi_cover.py`, results/k3/*c68/psi_cover.json)
+| slice link S0 | certified ψ-interval (link S0 at geodesic distance ψ from the slice) | samples | min sampled λ_min |
+|---|---|---|---|
+| 0 | [0, 0.0365] | 6 | ≈1.08e-6 near the end |
+| 1 | [0, 0.0471] | 20 | ≈5.5e-7 |
+| 2 | [0, 0.0484] | 20 | ≈5.7e-7 |
+| 3 | [0, 0.0401] | 7 | ≈1.5e-6 |
+**Certified (rigorous*, s≤2 float model; method U(1)-true):** h ≤ 0.68 for every configuration in which SOME link lies within geodesic distance 0.0365
+of the off-diagonal slice (per link: 0.0365 / 0.0471 / 0.0484 / 0.0401). This is a full-dimensional tube in SU(2)^4: the first certified region off the
+slice. Each cover stops where the transported ψ=0 dual degrades, not where h approaches c (S(ψ) ≈ 0.676 there, and the margin c − S is unchanged).
