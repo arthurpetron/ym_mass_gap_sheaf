@@ -79,6 +79,9 @@ g_lower = n(λ_min − err − resid) > 0.
 |---|---|---|---|---|---|---|---|---|
 | centre | {2,3} | {0,1} | 0.80 | 0.013367 | 4.74e-6 | 5e-14 | 0.00465 | yes |
 | centre | {2,3} | {0,1} | 0.9178 | 0.014259 | 8.28e-6 | 1e-13 | 0.00811 | yes |
+| centre | {0,1} | {2,3} | 0.80 | 0.013295 | 4.79e-6 | ~5e-14 | 0.00469 | yes |
+| centre | {0,3} | {1,2} | 0.80 | 0.012715 | 3.88e-6 | ~5e-14 | 0.00380 | yes |
+| centre | {1,2} | {0,3} | 0.80 | 0.017125 | −1.29e-5 | | −0.0126 | NO (SCS hit time limit; dual not accurate enough) — rerun |
 
 ### 2.5 What blocks the global SC, quantified
 - All four links free: Gram matrix 38 416, U(1)² blocks up to 7620, Σn_b² = 2.07e8 — far beyond 1 GiB.
