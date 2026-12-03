@@ -1,0 +1,33 @@
+{
+ "th": [
+  1.5707963267948966,
+  1.5707963267948966
+ ],
+ "cT": 0.8,
+ "slice_links": [
+  0,
+  3
+ ],
+ "free": [
+  1,
+  2
+ ],
+ "slots": [
+  "free",
+  "free",
+  "circ"
+ ],
+ "n": 980,
+ "tail": 3.143140654741388e-05,
+ "sdp_min_g_normalized": 0.012715448960899349,
+ "status": "solved (inaccurate - reached time_limit_secs)",
+ "iters": 3525,
+ "secs": 1085.237538576126,
+ "lmin": 3.881869464600241e-06,
+ "eig_err": 5.248638854535471e-14,
+ "resid_F": 3.695815393568427e-18,
+ "mu_dual": 0.012723211415111882,
+ "g_lower": 0.003804232023867953,
+ "certified": true,
+ "statement": "h(x) <= 0.8 for all x with links 0,3 on the off-diagonal slice (any phases) and links [1, 2] arbitrary in SU(2), static twist (1.5707963267948966, 1.5707963267948966), s<=2 float model"
+}

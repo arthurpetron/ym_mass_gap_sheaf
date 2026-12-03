@@ -11,7 +11,13 @@ F = Fam(slots); Gc = cT * GD - GN; del GN, GD
 t = time.time()
 A = sp.vstack([sp.csr_matrix((F.trace / n)[None, :]), F.Apsd]).tocsc(); bb = np.zeros(A.shape[0]); bb[0] = 1
 sol = scs.SCS(dict(A=A, b=bb, c=F.lin(Gc)), dict(z=1, s=F.cones), eps_abs=eps, eps_rel=eps, verbose=False, max_iters=4000, time_limit_secs=780,
-              linear_solver=scs.LinearSolver.CPU_INDIRECT, acceleration_lookback=20).solve()
+              linear_solver=scs.LinearSolver.CPU_INDIRECT, acceleration_lookback=20)
+wf = f'results/famcert_{tag}_warm.npz'
+if os.path.exists(wf):
+    ws = np.load(wf); sol = sol.solve(warm_start=True, x=ws['x'], y=ws['y'], s=ws['s'])
+else:
+    sol = sol.solve()
+np.savez(wf, x=sol['x'], y=sol['y'], s=sol['s'])
 ts = time.time() - t; res('sdp')
 np.savez(f'results/famcert_{tag}_dual.npz', y=sol['y'], info=str(sol['info']))
 print('sdp', sol['info']['status'], sol['info']['pobj'], sol['info']['iter'], flush=True)
