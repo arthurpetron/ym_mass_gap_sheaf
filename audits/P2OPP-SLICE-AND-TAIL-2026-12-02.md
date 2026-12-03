@@ -5,14 +5,14 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 **U(1) tags:** every statement below is U(1)-true (charge sectors, positivity, moment/SOS arguments contain nothing non-abelian),
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
-## SUMMARY (final for 2 Dec 19:30 PT; k=3 run status appended 22:15 PT)
+## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT)
 **k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
 arbitrary", centre twist, target c = 0.9178. Status (23:05 PT): build done (m=22851 moment columns, 13 charge blocks, max 630);
 SCS cannot fit in 1 GiB (its m-dependent work alone ~730 MiB at m=2.44e6 real-embedded rows) -> replaced by a custom blockwise
 complex ADMM (k3admm.py; moment columns are mutually orthogonal so P_V is diagonal; RSS 437 MiB, ~0.6 CPU-s/iter). Running; no
 certificate yet; float λ_min estimate per unit trace: -1.6e-5 (it 350) -> -2.8e-6 (it 1100) -> -8.2e-7 (it 1850), rising
-roughly geometrically; float estimate turned POSITIVE at it ≈2400 (+2.7e-7 at it 2600, i.e. n·λ ≈ 7.5e-4) — numerical only,
-rigorous* verify pending at end of the current chained run (23:15 PT). See §7.
+roughly geometrically. **RESULT (23:51 PT): CERTIFIED at c = 0.9178 (rigorous*, s≤2 float model), g_lower = 0.00448,**
+λ_min(G_c+L) = 1.634e-6 per unit trace (n = 2744), eig allowance 1.8e-14, projection residual ||P_V L||_F ≤ 1.0e-15. See §7.
 
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
@@ -152,3 +152,30 @@ Statement sought (U(1)-true method, SU(2)-specific numbers): h(x) ≤ c for all 
 - Progress log: results/k3/c9178/admm_log.jsonl; checkpoint admm_ckpt.npz (Y, U, ρ, it); chain via k3_chain.sh.
 - RAM note: at ~22:58 PT the box MemAvailable fell to 8.8% (an outside host process, ~3.4 GB RSS, not ours); run_capped.sh SIGSTOPped
   the job and resumed it automatically when RAM recovered (~23:01 PT, 65%).
+
+### 7.1 Outcome (23:51 PT, ADMM it 4650, checkpoint results/k3/c9178/admm_ckpt.npz — not committed, 39 MB)
+**Certified (rigorous*, s≤2 float model; method U(1)-true, numbers SU(2)-specific):** h(x) ≤ 0.9178 for every x with link 0 on the
+off-diagonal slice circle (any phase, gauge lemma) and links 1,2,3 arbitrary in SU(2), at the centre twist θ = (π/2, π/2), tail included
+(3.14e-5). verify_admm.json: λ_min(G_c+L) = 1.6335e-6 (worst block is Q=0, size 630; other blocks 3.5e-6 to 6.2e-6), eig_err = 1.8e-14,
+λ_min(Gram) ≥ 0.046656 (Gershgorin), ||P_V L||_F ≤ 1.0e-15, **g_lower = n(λ_min − eig_err − resid) = 0.00448 > 0**.
+For comparison, the 2-links-on-slice certificate at the same c had g_lower = 0.00811. With one slice link fixed, this certificate covers
+every 2-slice family as a special case (pairs containing link 0; others follow by the cyclic symmetry of the ring, U(1)-true).
+- Float λ_min estimate trajectory: -1.6e-5 (it 350), -2.8e-6 (1100), -6.5e-7 (1950), +2.7e-7 (2600), +1.63e-6 (4650). ρ stayed
+  fixed at 4.0e-4 (balanced). The primal moment value (an upper bound for the optimum, not exactly feasible) was 5.39e-6, so the
+  relaxation optimum lies in [1.63e-6, about 5.4e-6]; more ADMM iterations would raise the margin.
+- "rigorous*" caveat, as for §2.4: G_c is computed in floating point from the s≤2 kernel (Kern, cut 1e-7) and λ_min comes from LAPACK
+  with a 10·n·eps·|ev|max allowance. Interval/arb re-evaluation of G_c and of the eigenvalue bound (e.g. via an LDLᵀ of G_c+L−μI
+  in exact/ball arithmetic) has not been done.
+- Resources: ADMM runs 245 + ≈1100×3 CPU-s (each ≤ 1100 CPU-s, under the 20-min cap); RSS 430–470 MiB; verify took 2 CPU-s at 328 MiB.
+  Box MemAvailable dipped to 8.8% at ~22:58 PT and to below 15% again before 23:49 PT (outside host process); run_capped paused and
+  resumed the job each time.
+
+### 7.2 What it would take to extend (not started)
+- **Other twists:** one k=3 run per twist centre; the slice-link choice is covered by the cyclic symmetry. Per centre: G (needs Kern,
+  ~the earlier cost), build or vbuild (~10 s), ADMM ~4–5k iterations ≈ 45–50 CPU-min (3 chained capped runs; warm start from a
+  neighbouring centre should cut that), verify 2 s. For the 153 centres that is ~120 CPU-h cold, which is feasible but long on this box. Covering
+  the box between centres also needs a Lipschitz/perturbation margin in θ (Lemma B1-type bound against g_lower ≈ 0.0045).
+- **No link on the slice:** the 4-free-link SOS (38416 features, Σn_b² ≈ 2.07e8) is out of reach at 1 GiB. Alternatives: (i) a joint
+  SDP with one link on a 1-parameter family of circles (13,720 features) or (ii) a family of unreduced 2744-dimensional k=3 SDPs over
+  a 1-parameter cover of the fourth link's conjugacy class with a perturbation margin. Either is workstation-scale. ADMM memory scales
+  with Σn_b², so (i) needs ~8× the current RSS.
