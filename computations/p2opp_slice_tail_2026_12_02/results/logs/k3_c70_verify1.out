@@ -1,0 +1,21 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+  [verify] cpu 1s rss 328MiB MemAvail 11.5GiB
+{
+ "method": "ADMM dual (S=-rho U), L = P_perp(S - G_c), Weyl: lambda_min(G_c+L-P_V L) >= lambda_min(G_c+L) - eig_err - ||P_V L||_F",
+ "c": 0.7,
+ "n": 2744,
+ "tail": 3.143140654741388e-05,
+ "th": [
+  1.5707963267948966,
+  1.5707963267948966
+ ],
+ "S0": 0,
+ "it": 7960,
+ "lamGm_lower": 0.04665599999999955,
+ "lmin": 1.7039360699436919e-06,
+ "eig_err": 1.3941101388147664e-14,
+ "resid_F": 5.458043621987316e-16,
+ "g_lower": 0.004675600536173421,
+ "certified": true,
+ "statement": "h(x) <= 0.7 for all x with link 0 on the off-diagonal slice (any phase, gauge lemma) and the other three links arbitrary in SU(2); static twist [1.5707963267948966, 1.5707963267948966]; s<=2 float model"
+}
