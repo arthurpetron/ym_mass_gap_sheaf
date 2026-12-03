@@ -250,3 +250,22 @@ which is the same 2744-dim size since ∂_ψφ(q(ψ)) is again a fixed vector. A
 structure of g in ψ (Bernstein), plus a certified D lower bound near small-D points. Status: not done.
 Status summary for the no-link-on-slice case: **not certified**. The reduction to a 1-parameter family is proved, the per-point
 certificates are feasible at 1 GiB, and the obstruction is the rigorous interpolation constant, quantified above.
+
+### 8.3 θ-perturbation: what one centre certificate buys (math; U(1)-true lemmas, SU(2)-specific numbers)
+**Δ-level transport (L2, κ-lemma, L ≤ 3.3028; exact untruncated model).** A static centre with sup_{SU(2)^4} h ≤ c has Δ ≤ 4 artanh(c), and L2 adds
+4κ = 4·7·L·|Δθ|_1. So the L1-radius is ρ(c) = (6.30 − 4 artanh c)/(28 L). A square grid of spacing ρ covers [π/2 ± 0.255]² with ⌈0.51/ρ⌉² centres
+(about half of that with the swap symmetry L3):
+| c at centre | 4 artanh c | ρ (L1) | centres (full) | with swap |
+|---|---|---|---|---|
+| 0.9178 | 6.30 | 0 | ∞ | ∞ |
+| 0.85 | 5.025 | 0.0138 | 1369 | ≈703 |
+| 0.80 | 4.394 | 0.0206 | 625 | ≈325 |
+| 0.75 | 3.892 | 0.0260 | 400 | ≈210 |
+| 0.70 | 3.469 | 0.0306 | 289 | ≈153 |
+**Caveat (decisive):** L2 transports Δ, so it needs sup h over ALL of SU(2)^4 at the centre. The k=3 family certificate bounds h only on the
+"one link on the slice" family. So until the no-link-on-slice case (§8.2) is closed, the family certificate does not feed L2. At c = 0.9178 it
+gives zero budget anyway, so the useful question is the smallest c at which the k=3 family closes (c = 0.80 run queued).
+**h-level transport (direct perturbation of the family certificate in θ) is hopeless at this margin.** Positivity of kernels gives
+‖T_θ' − T_θ‖ ≤ (e^{L|Δθ|_1} − 1)λ0. The Perron vector then moves by ‖ΔV0‖ ≲ ‖ΔT‖/(λ0 − λ1) ≈ L|Δθ|_1/0.152 ≈ 21.7|Δθ|_1. Through the
+interpolation inequality of §8.2 (δ_eff = ‖K^{1/2}Φ‖·‖ΔV0‖ = 16.9‖ΔV0‖ ≤ δ_max ≈ 0.017 for c_k = 0.80), that gives |Δθ|_1 ≲ 5e-5, i.e. ~10^8 centres.
+**So one centre certifies a θ-ball only through L2, i.e. only once a full-SU(2)^4 bound exists there.**
