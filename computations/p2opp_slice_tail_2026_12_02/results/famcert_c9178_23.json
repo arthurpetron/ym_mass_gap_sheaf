@@ -1,0 +1,24 @@
+{
+ "th": [
+  1.5707963267948966,
+  1.5707963267948966
+ ],
+ "cT": 0.9178,
+ "slice_links": [
+  2,
+  3
+ ],
+ "free": [
+  0,
+  1
+ ],
+ "n": 980,
+ "tail": 3.143140654741388e-05,
+ "lmin": 8.276745282133442e-06,
+ "eig_err": 9.930350176174736e-14,
+ "resid_F": 3.0377784612146666e-18,
+ "mu_dual": 0.014258847473099082,
+ "g_lower": 0.008111210279170365,
+ "certified": true,
+ "statement": "h(x) <= 0.9178 for all x with links 2,3 on the off-diagonal slice (any phases), links [0, 1] arbitrary, static twist (1.5707963267948966, 1.5707963267948966), s<=2 float model"
+}
