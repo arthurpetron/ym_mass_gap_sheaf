@@ -79,3 +79,40 @@ g_lower = n(λ_min − err − resid) > 0.
 |---|---|---|---|---|---|---|---|---|
 | centre | {2,3} | {0,1} | 0.80 | 0.013367 | 4.74e-6 | 5e-14 | 0.00465 | yes |
 | centre | {2,3} | {0,1} | 0.9178 | 0.014259 | 8.28e-6 | 1e-13 | 0.00811 | yes |
+
+### 2.5 What blocks the global SC, quantified
+- All four links free: Gram matrix 38 416, U(1)² blocks up to 7620, Σn_b² = 2.07e8 — far beyond 1 GiB.
+- One link on the slice, three free (gauge fixes the slice link, so ONE SDP would cover all x with that link on the slice): 13 blocks
+  [1,9,45,144,327,531,630,…], 2.44M svec rows, 22 851 invariant moment columns, ≈ 7.7M nnz. Assembly exceeded the 1 GiB cap
+  (`step3_try.py`). Estimated SCS cost ≈ 2 s/iteration (cones dominate), 1–3k iterations → 1–2 CPU-h, i.e. 4–6 chained 20-min runs
+  with streamed assembly (int32, no stored columns) and Kern in a separate process. Feasible next step, not run.
+- General position (no link on the slice): gauge sets link 4 = real rotation R(r), r ∈ [0, π/2], no residual U(1): either a
+  1-parameter family of 2744-dim unreduced SDPs (needs grid bridging; the Lipschitz bridge in §2.4-style is ~10⁴–10⁵ cells, infeasible),
+  or a joint SDP with link 4 on the r-circle (13 720 features, no blocks) — workstation scale (tens of GB), not box scale.
+- Lipschitz bridging over a slice phase was estimated infeasible (r ≈ 2e-5 at c = 0.69, ~1e5 cells); the circle-moment trick
+  (Fejér–Riesz/Toeplitz) removes the grid entirely and is what made §2.4 possible.
+
+## 3. Goal B results
+- B1, B2 proved (§1).
+- `tail_nogo.py` (arb, `results/tail_nogo.json`): f(e) = 4.5576, ‖m‖_∞ = 431.46; τ_S = ‖P_S^⊥K_x‖²:
+  3.2e-1 (S=2), 5.5e-3 (S=3), 3.3e-5 (S=4), 6.7e-8 (S=5), 4.9e-11 (S=6).
+  Relative kernel error bounds (end K's; using numeric λ0 = 2.6236, min|u0|²/s0 = 0.01126, min B̃ ≈ 0.25, H = 0.74):
+  95 (S=3), 7.3 (S=4), 0.33 (S=5), 0.0089 (S=6). Internal K's (6 of them): 2.46, 0.158, 6.1e-3, 1.4e-4.
+- Conclusion: with norm/positivity bounds the tail is **rigorously controllable only at S ≥ 6** (S=5 marginal: 0.33+ < 0.62 at static
+  centres, not with cells). S=5 is 68.6M states, S=6 3.8e8 — not computable here. The amplification ‖m‖_∞/λ0 = 164 is the bottleneck;
+  beating it needs pointwise (local) control of m near the configurations where u0 is small, i.e. again a global polynomial inequality —
+  the same moment-SDP machinery as Goal A, applied to the "end-tail ratio". Not attempted.
+- Memory-efficient s≤3/s≤4 enclosures were not run: they would not change the conclusion, since no rigorous S ≤ 4 → ∞ bridge exists.
+- Also not done: rigorous upper bound on the exact λ0 (needs Collatz–Wielandt, a global sup).
+
+## 4. Best rigorous Δ bound on the box
+Unchanged from 2026-12-01: no unconditional bound. Conditional on SC + the s≤2 model: Δ ≤ 6.166 on [π/2 ± 0.255]².
+New: SC is now certified (rigorous*, s≤2) on the 5-dim families "two given links on the slice" at the centre (§2.4), which does not by itself
+change the box bound.
+
+## 5. Lean candidates
+1. Lemma A1 (moment/SOS certificate ⇒ pointwise bound) and the gauge lemma — abstract, Mathlib-free.
+2. Lemma B1 and B2 (positive-operator/CS inequalities).
+3. Verification of a family certificate given the float matrices: blockwise LDLᵀ of G_c + L (≤ 280×280 complex) plus the linear
+   relation checks ⟨L, X_M⟩ = 0 — finite rational arithmetic, but large (4653 relations); a smaller candidate is the single-link case.
+4. `tail_nogo` constants (f(e), τ_S) — finite sums with geometric tails.
