@@ -1,0 +1,31 @@
+  [load] cpu 1s rss 374MiB MemAvail 11.4GiB
+['VmPeak:\t  505864 kB', 'VmSize:\t  282656 kB']
+------------------------------------------------------------------
+	       SCS v3.3.2 - Splitting Conic Solver
+	(c) Brendan O'Donoghue, Stanford University, 2012
+------------------------------------------------------------------
+problem:  variables n: 22851, constraints m: 2443477
+cones: 	  z: primal zero / dual free vars: 1
+	  s: psd vars: 2443476, ssize: 13
+settings: eps_abs: 1.0e-07, eps_rel: 1.0e-07, eps_infeas: 1.0e-07
+	  alpha: 1.50, scale: 1.00e-01, adaptive_scale: 1
+	  max_iters: 100000, normalize: 1, rho_x: 1.00e-06
+	  time_limit_secs: 1.00e+03
+lin-sys:  sparse-indirect-scs
+	  nnz(A): 7739328, nnz(P): 0
+ERROR: normalized work memory allocation failure
+Traceback (most recent call last):
+  File "/workspace/backchain_wt/computations/p2opp_slice_tail_2026_12_02/k3.py", line 79, in <module>
+    solver = scs.SCS(dict(A=A, b=b, c=Ln['obj']), dict(z=1, s=[int(x) for x in Ln['cones']]), eps_abs=eps, eps_rel=eps, verbose=True,
+                     max_iters=100000, time_limit_secs=tlim, linear_solver=scs.LinearSolver.CPU_INDIRECT, acceleration_lookback=int(os.environ.get("LOOKBACK", "0")), normalize=os.environ.get("NORMALIZE", "1") == "1")
+  File "/workspace/p2opp_pylib/scs/__init__.py", line 218, in __init__
+    self._solver = _scs.SCS(
+                   ~~~~~~~~^
+        (m, n),
+        ^^^^^^^
+    ...<9 lines>...
+        **self._settings,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+ValueError: ScsWork allocation error!

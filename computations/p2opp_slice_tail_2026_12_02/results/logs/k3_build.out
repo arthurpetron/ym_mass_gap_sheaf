@@ -1,0 +1,12 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+  [struct] cpu 0s rss 93MiB MemAvail 11.4GiB
+cols 5000 4.1404869556427
+  [b] cpu 5s rss 146MiB MemAvail 11.3GiB
+cols 10000 7.0831618309021
+  [b] cpu 7s rss 163MiB MemAvail 11.3GiB
+cols 15000 9.900395154953003
+  [b] cpu 10s rss 191MiB MemAvail 11.3GiB
+cols 20000 12.182137250900269
+  [b] cpu 13s rss 208MiB MemAvail 11.3GiB
+built m 22851 L 2443476 nnz 7739316 secs 14.34128737449646
+  [build] cpu 15s rss 432MiB MemAvail 11.1GiB
