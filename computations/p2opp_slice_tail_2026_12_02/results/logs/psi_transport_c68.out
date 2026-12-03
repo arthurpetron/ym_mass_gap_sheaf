@@ -1,0 +1,12 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+per-link Y basis: max |offdiag gram| 4.440892098500626e-16
+  [kern] cpu 36s rss 464MiB MemAvail 11.2GiB
+Traceback (most recent call last):
+  File "/workspace/backchain_wt/computations/p2opp_slice_tail_2026_12_02/psi_transport.py", line 35, in <module>
+    Lm = F - G; rv = float(np.linalg.norm(PV(Lm)))                               # ||P_V L||_F (should be ~1e-15 relative)
+                                          ~~^^^^
+  File "/workspace/backchain_wt/computations/p2opp_slice_tail_2026_12_02/psi_transport.py", line 26, in PV
+    T = np.einsum('ab,bjk->ajk', Pi1, T); T = np.einsum('ab,ibk->iak', Pi1, T); T = np.einsum('ab,ijb->ija', Pi1, T)
+  File "/workspace/ym_tmgap_2026-11-15/venv2/lib/python3.13/site-packages/numpy/_core/einsumfunc.py", line 1608, in einsum
+    return c_einsum(*operands, **kwargs)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 115. MiB for an array with shape (196, 196, 196) and data type complex128
