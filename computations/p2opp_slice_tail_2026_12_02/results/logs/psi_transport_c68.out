@@ -1,12 +1,15 @@
 fastphi calibration: ('P', 1.3034521608034802e-15)
 per-link Y basis: max |offdiag gram| 4.440892098500626e-16
-  [kern] cpu 36s rss 464MiB MemAvail 11.2GiB
-Traceback (most recent call last):
-  File "/workspace/backchain_wt/computations/p2opp_slice_tail_2026_12_02/psi_transport.py", line 35, in <module>
-    Lm = F - G; rv = float(np.linalg.norm(PV(Lm)))                               # ||P_V L||_F (should be ~1e-15 relative)
-                                          ~~^^^^
-  File "/workspace/backchain_wt/computations/p2opp_slice_tail_2026_12_02/psi_transport.py", line 26, in PV
-    T = np.einsum('ab,bjk->ajk', Pi1, T); T = np.einsum('ab,ibk->iak', Pi1, T); T = np.einsum('ab,ijb->ija', Pi1, T)
-  File "/workspace/ym_tmgap_2026-11-15/venv2/lib/python3.13/site-packages/numpy/_core/einsumfunc.py", line 1608, in einsum
-    return c_einsum(*operands, **kwargs)
-numpy._core._exceptions._ArrayMemoryError: Unable to allocate 115. MiB for an array with shape (196, 196, 196) and data type complex128
+  [kern+X] cpu 39s rss 349MiB MemAvail 12.1GiB
+{'psi': 0.0, 'lmin': 1.7658316970219453e-06, 'eig_err': 5.88680946981759e-14, 'resid_F': 6.67261936469944e-19, 'g_lower': 0.0048454420150923355, 'certified': True, 'secs': 7.95619797706604}
+  [psi0.0] cpu 46s rss 615MiB MemAvail 11.9GiB
+{'psi': 0.005, 'lmin': 1.7656816988124956e-06, 'eig_err': 5.886809531428232e-14, 'resid_F': 5.619427888159686e-19, 'g_lower': 0.004845030420005892, 'certified': True, 'secs': 7.359825611114502}
+  [psi0.005] cpu 54s rss 615MiB MemAvail 11.9GiB
+{'psi': 0.01, 'lmin': 1.7652283313023527e-06, 'eig_err': 5.886809716212956e-14, 'resid_F': 6.701360404750895e-19, 'g_lower': 0.004843786379557758, 'certified': True, 'secs': 7.672583103179932}
+  [psi0.01] cpu 62s rss 615MiB MemAvail 11.9GiB
+{'psi': 0.02, 'lmin': 1.7633543284332695e-06, 'eig_err': 5.886810454643443e-14, 'resid_F': 6.26968496346157e-19, 'g_lower': 0.004838644115685092, 'certified': True, 'secs': 7.522036790847778}
+  [psi0.02] cpu 69s rss 615MiB MemAvail 11.9GiB
+{'psi': 0.05, 'lmin': -9.319992772646542e-08, 'eig_err': 5.886815591942044e-14, 'resid_F': 5.793925539849811e-19, 'g_lower': -0.0002557407632172308, 'certified': False, 'secs': 8.002465009689331}
+  [psi0.05] cpu 77s rss 615MiB MemAvail 11.9GiB
+{'psi': 0.1, 'lmin': -6.8149189460223274e-06, 'eig_err': 5.886833487587264e-14, 'resid_F': 5.618161464376226e-19, 'g_lower': -0.01870013774942152, 'certified': False, 'secs': 7.748315811157227}
+  [psi0.1] cpu 85s rss 615MiB MemAvail 11.9GiB

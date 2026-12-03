@@ -13,28 +13,32 @@ from famsdp import Kern, mode_tensor, phis_q
 from elimk import single_Y
 st = A.structure(); boff = A.layout(st); n = st['n']; d = A.D(tag); c = float(np.load(os.path.join(d, 'lin.npz'))['c'])
 w = np.load(os.path.join(d, 'admm_ckpt.npz')); Sv = -float(w['rho']) * w['U']; del w
-Sfull = np.zeros((n, n), complex)
-for b, I in enumerate(st['blocks']):
-    Sb = Sv[boff[b]:boff[b + 1]].reshape(len(I), len(I)); Sfull[np.ix_(I, I)] = 0.5 * (Sb + Sb.conj().T)
-del Sv
+Sb = [0.5 * (B + B.conj().T) for B in A.blocks_of(Sv, st, boff)]; del Sv; blocks = st['blocks']
 Ys = single_Y()[0]; Bm = np.array([Y.toarray().ravel() for Y in Ys]).astype(complex)
-nr = np.linalg.norm(Bm, axis=1); Bm /= nr[:, None]; gram = Bm.conj() @ Bm.T
+Bm /= np.linalg.norm(Bm, axis=1)[:, None]; gram = Bm.conj() @ Bm.T
 print('per-link Y basis: max |offdiag gram|', np.abs(gram - np.eye(len(Bm))).max(), flush=True)
-Pi1 = Bm.T @ Bm.conj()                                   # vec(M) -> sum_m <B_m, M> B_m  (complex-linear projector, 196x196)
-def PV(Am):
-    T = Am.reshape(14, 14, 14, 14, 14, 14).transpose(0, 3, 1, 4, 2, 5).reshape(196, 196, 196)
-    T = np.einsum('ab,bjk->ajk', Pi1, T); T = np.einsum('ab,ibk->iak', Pi1, T); T = np.einsum('ab,ijb->ija', Pi1, T)
-    return T.reshape(14, 14, 14, 14, 14, 14).transpose(0, 2, 4, 1, 3, 5).reshape(n, n)
-K = Kern([(np.pi / 2, np.pi / 2)] * 7, cut=1e-7); W, sig = mode_tensor(K, 1.0); tail = (K.cut + 1e-8) * K.NORM2; del K; A.res('kern')
+Pi1 = Bm.T @ Bm.conj()                                   # complex-linear orthogonal projector on vec(14x14), onto span{Y_m}
+def to_T(Am): return np.ascontiguousarray(Am.reshape(14, 14, 14, 14, 14, 14).transpose(0, 3, 1, 4, 2, 5)).reshape(196, -1)
+def from_T(T): return np.ascontiguousarray(T.reshape(14, 14, 14, 14, 14, 14).transpose(0, 2, 4, 1, 3, 5)).reshape(n, n)
+def PVt(T):
+    """apply Π1 on each of the three 196-axes of T (196, 196*196); consumes T."""
+    T = Pi1 @ T                                                         # axis 0
+    T = np.ascontiguousarray(T.reshape(196, 196, 196).transpose(1, 0, 2)).reshape(196, -1); T = Pi1 @ T   # axis 1 (now leading)
+    T = np.ascontiguousarray(T.reshape(196, 196, 196).transpose(2, 1, 0)).reshape(196, -1); T = Pi1 @ T   # axis 2 (leading; order k,i,j)
+    return np.ascontiguousarray(T.reshape(196, 196, 196).transpose(1, 2, 0)).reshape(196, -1)             # back to (i,j,k)
+K = Kern([(np.pi / 2, np.pi / 2)] * 7, cut=1e-7); W, sig = mode_tensor(K, 1.0); tail = (K.cut + 1e-8) * K.NORM2; del K
+Xs = {ps: np.tensordot(W, phis_q(np.array([np.sin(ps), 0, np.cos(ps), 0]))[0], axes=([0], [0])).reshape(n, -1) for ps in psis}; del W; A.res('kern+X')
 sigc = np.where(sig > 0, c, sig); out = dict(tag=tag, c=c, pts=[])
 for ps in psis:
-    t = time.time(); q = np.array([np.sin(ps), 0, np.cos(ps), 0])
-    X = np.tensordot(W, phis_q(q)[0], axes=([0], [0])).reshape(n, -1)
-    G = (X * sigc) @ X.conj().T - tail / n * np.eye(n); G = 0.5 * (G + G.conj().T); del X
-    F = Sfull + PV(G - Sfull); F = 0.5 * (F + F.conj().T)
-    Lm = F - G; rv = float(np.linalg.norm(PV(Lm)))                               # ||P_V L||_F (should be ~1e-15 relative)
-    del G
-    ev = np.linalg.eigvalsh(F); lm = float(ev[0]); er = float(10 * n * np.finfo(float).eps * np.abs(ev).max()); del F, Lm
+    t = time.time(); X = Xs.pop(ps)
+    Dm = (X * sigc) @ X.conj().T; del X; Dm = 0.5 * (Dm + Dm.conj().T); Dm[np.diag_indices(n)] -= tail / n
+    for B, I in zip(Sb, blocks): Dm[np.ix_(I, I)] -= B                 # Dm = G(ψ) - S
+    T = to_T(Dm); del Dm; E = PVt(T)                                     # E = P_V(G - S) in T-layout
+    rv = float(np.linalg.norm(PVt(E.copy()) - E))                        # ||P_V L||_F, L = (S - G) + P_V(G - S): float idempotency defect
+    F = from_T(E); del E
+    for B, I in zip(Sb, blocks): F[np.ix_(I, I)] += B                    # F = S + P_V(G(ψ) - S) = G(ψ) + L(ψ)
+    F = 0.5 * (F + F.conj().T); ev = np.linalg.eigvalsh(F); del F
+    lm = float(ev[0]); er = float(10 * n * np.finfo(float).eps * np.abs(ev).max())
     gl = n * (lm - er - rv); out['pts'].append(dict(psi=ps, lmin=lm, eig_err=er, resid_F=rv, g_lower=gl, certified=bool(gl > 0), secs=time.time() - t))
     print(out['pts'][-1], flush=True); A.res(f'psi{ps}')
 json.dump(out, open(os.path.join(d, f'psi_transport_{sys.argv[2]}.json'), 'w'), indent=1)
