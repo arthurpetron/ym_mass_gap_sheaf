@@ -6,14 +6,17 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT; YB-32 continuation 3 Dec, see §8 — interim)
-**3 Dec status (14:25 PT) — what is CERTIFIED (rigorous*, s≤2 float model, centre twist unless stated; method U(1)-true, numbers SU(2)):**
+**3 Dec status (15:55 PT) — what is CERTIFIED (rigorous*, s≤2 float model, centre twist unless stated; method U(1)-true, numbers SU(2)):**
 - h ≤ 0.9178 for every configuration with AT LEAST ONE link on the slice: S0=0,1,2,3 certified, g_lower = 0.00448 / 0.00125 / 0.00139 / 0.00553.
 - Link 0 on the slice: h ≤ 0.80 (g_lower 0.00480), h ≤ 0.70 (0.00468), **h ≤ 0.68 (0.00485)**. The slice max is 0.6767, so the k=3 relaxation is essentially exact.
   **At c=0.68 all four slice-link choices are certified as well: g_lower = 0.00485 / 0.00154 / 0.00158 / 0.00438 (S0=0..3). So h ≤ 0.68 for every
   configuration with at least one link on the slice.** The slice max is 0.6767; the gap is 0.0033.
 - Link 0 on the slice at the neighbouring twist (π/2+0.02, π/2): h ≤ 0.80, g_lower 0.00538.
-**Off the slice (§8.4a):** h ≤ 0.68 whenever some link is within geodesic distance 0.0365 of the slice (ψ-transport of the slice duals).
-**NOT certified:** configurations with every link farther than that from the slice, hence not sup over SU(2)^4, hence nothing feeds L2/Δ.
+**Off the slice (§8.4a–b), updated 3 Dec 15:55 PT:** h ≤ 0.68 whenever some link is within geodesic distance 0.0365 of the slice (ψ-transport of the slice duals).
+Fixed-ψ full-space dual at ψ=0.06 (link 0) certified, g_lower 0.00459, and its ψ-cover gives **[0.0365, 0.0946]**. So for link 0 the reduction parameter
+ψ ∈ [0, 0.0946] is certified at c = 0.68: about 6% of [0, π/2].
+**NOT certified:** link-0 ψ ∈ (0.0946, π/2], so there is no sup over SU(2)^4 yet and nothing feeds L2/Δ. The ψ-march to close it (`psi_march.sh`, link 0 only) is RUNNING;
+progress is in results/k3/c68/psi_march.log. If it reaches π/2: h ≤ 0.68 on all of SU(2)^4 at the centre, so Δ ≤ 4 artanh 0.68 = 3.317 (rigorous*, s≤2 float model).
 Proved, U(1)-true: the reduction to a 1-parameter family ψ (§8.2) and the interpolation lemma (its rigorous grid needs about 10^2–10^3 ψ points).
 Numeric: link permutations are not symmetries (§8.1). S(ψ) decreases from 0.6767 to 0.600. θ-transport with S fixed holds at sampled offsets ≤ 0.04 (§8.3).
 
@@ -299,3 +302,15 @@ the SDP verify exactly), 1.762e-6 (0.024), 1.08e-6 (0.04), −9.3e-8 (0.05), −
 **Certified (rigorous*, s≤2 float model; method U(1)-true):** h ≤ 0.68 for every configuration in which SOME link lies within geodesic distance 0.0365
 of the off-diagonal slice (per link: 0.0365 / 0.0471 / 0.0484 / 0.0401). This is a full-dimensional tube in SU(2)^4: the first certified region off the
 slice. Each cover stops where the transported ψ=0 dual degrades, not where h approaches c (S(ψ) ≈ 0.676 there, and the margin c − S is unchanged).
+
+### 8.4b Fixed-ψ full-space duals and the ψ-march (link 0, c = 0.68; `psi_admm.py`, `psi_cover2.py`, `psi_march.sh`)
+By the reduction lemma (§8.2, U(1)-true), sup_{SU(2)^4} h = sup_{ψ∈[0,π/2]} S(ψ) with link 0 at q(ψ). So covering link-0 ψ ∈ [0, π/2] gives the full bound.
+`psi_admm.py` runs a 2744-dim complex64 ADMM for the fixed-ψ family SDP, warm-started from the previous dual: about 29 CPU-s per iteration, RSS ≈ 570–700 MiB, with C built
+in a subprocess and scipy eigh evr. The float64 check afterwards computes λ_min(S + P_V(G(ψ) − S)) with the same Weyl/residual allowance as §8.4.
+- ψ = 0.06: **certified**, λ_min 1.674e-6, resid 1e-10, g_lower 0.00459 (35 iterations, 1020 CPU-s). Already-good warm duals barely move under ADMM (rp ≈ 0.03–0.06 throughout).
+- `psi_cover2.py` does a bidirectional transport cover from a full-space dual. Since the full dual is not U(1)-block-diagonal, it uses the same F(ψ) and Λ_F = 4.16e-4.
+  From ψ=0.06 it covers **[0.0365, 0.0946]** (10 samples, 106 CPU-s, RSS 703 MiB). That joins the slice cover, so link 0 is certified on [0, 0.0946].
+- `psi_march.sh` steps ψ_k = hi − 0.004 → psi_admm (450 CPU-s budget, warm) → psi_cover2 down to hi and then up, and stops on any failure.
+  At ≈0.035–0.05 gained per step and ≈10 CPU-min per step, [0.0946, π/2] needs about 30–45 steps, ≈ 5–8 CPU-h. Disk: one 120 MB dual npz per step is kept.
+  Caveat: S(ψ) drops to 0.600 at ψ = π/2, so the margin grows; but the transport radius depends on the dual's λ_min, not on c − S. Rigorous* = float64 eigensolver
+  plus a Weyl bound, s≤2 truncated model (not the exact kernel), not arb.
