@@ -276,3 +276,14 @@ this is within 0.0033 of the true family sup: the k=3 relaxation is essentially 
 ‖T_θ' − T_θ‖ ≤ (e^{L|Δθ|_1} − 1)λ0. The Perron vector then moves by ‖ΔV0‖ ≲ ‖ΔT‖/(λ0 − λ1) ≈ L|Δθ|_1/0.152 ≈ 21.7|Δθ|_1. Through the
 interpolation inequality of §8.2 (δ_eff = ‖K^{1/2}Φ‖·‖ΔV0‖ = 16.9‖ΔV0‖ ≤ δ_max ≈ 0.017 for c_k = 0.80), that gives |Δθ|_1 ≲ 5e-5, i.e. ~10^8 centres.
 **So one centre certifies a θ-ball only through L2, i.e. only once a full-SU(2)^4 bound exists there.**
+
+### 8.4 First certified piece OFF the slice: ψ-transport of the slice duals (`psi_transport.py`, `psi_lip.py`, `psi_cover.py`)
+**Lemma (S-fixed transport; elementary; U(1)-true).** Fix link S0 at q(ψ) and let the other three links be free. For ANY L ⊥ V_full := span_C{Y_a⊗Y_b⊗Y_c}
+(this contains every Φ_FΦ_F^*), g_c = Φ_F^*(G_c(ψ) + L)Φ_F. Take S, the PSD dual of the ψ=0 (slice) family SDP, and L(ψ) := P_⊥(S − G_c(ψ)). Then
+G_c(ψ) + L(ψ) = S + P_V(G_c(ψ) − S) =: F(ψ). The ψ=0 L is block-diagonal in the U(1) charge, so it is orthogonal to the charged moments, and V_full is the
+right span. P_V = Π1⊗Π1⊗Π1 is applied to dense 2744² matrices (≈8 s per ψ, RSS ≈ 615 MiB).
+**ψ-Lipschitz (rigorous*).** G_c(ψ) is a matrix trig polynomial of degree ≤ 4 in ψ (checked: the Fourier coefficients for |m| = 5..8 are ≤ 2e-16).
+So ‖F(ψ) − F(ψ')‖ ≤ |ψ − ψ'|·Λ_F with Λ_F = 2Σ_{m=1..4} m‖P_V G_m‖_op = 4.16e-4 (all four S0, c = 0.68). Each sample ψ_k therefore certifies
+|ψ − ψ_k| ≤ (λ_min(F(ψ_k)) − eig_err − resid)/Λ_F.
+**Pointwise values (c = 0.68):** with the ψ=0 dual, λ_min(F(ψ)) stays ≈ unchanged up to ψ = 0.03–0.04 for every S0. For S0=0: 1.766e-6 (ψ=0, which reproduces
+the SDP verify exactly), 1.762e-6 (0.024), 1.08e-6 (0.04), −9.3e-8 (0.05), −6.8e-6 (0.1). For S0=1,2 it is ≈5.5e-7 out to 0.04. The adaptive rigorous covers are in §8.4a.

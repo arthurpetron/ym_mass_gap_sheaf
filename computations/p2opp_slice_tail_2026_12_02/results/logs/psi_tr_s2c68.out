@@ -1,0 +1,18 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+per-link Y basis: max |offdiag gram| 4.440892098500626e-16
+S0 2
+  [kern+X] cpu 38s rss 350MiB MemAvail 12.1GiB
+{'psi': 0.0, 'lmin': 5.766283916581589e-07, 'eig_err': 5.4553132070529507e-14, 'resid_F': 5.983739407223995e-19, 'g_lower': 0.0015822681570145517, 'certified': True, 'secs': 6.1945648193359375}
+  [psi0.0] cpu 44s rss 620MiB MemAvail 12.1GiB
+{'psi': 0.008, 'lmin': 5.76356977567028e-07, 'eig_err': 5.455313251069737e-14, 'resid_F': 5.372250522558236e-19, 'g_lower': 0.001581523396748655, 'certified': True, 'secs': 5.708285570144653}
+  [psi0.008] cpu 50s rss 620MiB MemAvail 12.1GiB
+{'psi': 0.016, 'lmin': 5.755373018619627e-07, 'eig_err': 5.455313382807346e-14, 'resid_F': 5.601981918331238e-19, 'g_lower': 0.0015792742066138893, 'certified': True, 'secs': 5.662535905838013}
+  [psi0.016] cpu 56s rss 620MiB MemAvail 12.1GiB
+{'psi': 0.024, 'lmin': 5.741519705404716e-07, 'eig_err': 5.455313601327648e-14, 'resid_F': 5.76229316755151e-19, 'g_lower': 0.0015754728574676677, 'certified': True, 'secs': 6.083247661590576}
+  [psi0.024] cpu 62s rss 620MiB MemAvail 12.0GiB
+{'psi': 0.03, 'lmin': 5.727222143702211e-07, 'eig_err': 5.455313821252297e-14, 'resid_F': 6.398612380525356e-19, 'g_lower': 0.0015715496065363196, 'certified': True, 'secs': 6.200207471847534}
+  [psi0.03] cpu 68s rss 620MiB MemAvail 11.8GiB
+{'psi': 0.035, 'lmin': 5.712559189791739e-07, 'eig_err': 5.455314040514504e-14, 'resid_F': 5.37986158380561e-19, 'g_lower': 0.0015675260919835595, 'certified': True, 'secs': 6.059093236923218}
+  [psi0.035] cpu 74s rss 620MiB MemAvail 11.7GiB
+{'psi': 0.04, 'lmin': 5.695123652876243e-07, 'eig_err': 5.4553142918406855e-14, 'resid_F': 5.57831673070634e-19, 'g_lower': 0.0015627417806538862, 'certified': True, 'secs': 6.232300519943237}
+  [psi0.04] cpu 80s rss 620MiB MemAvail 11.6GiB

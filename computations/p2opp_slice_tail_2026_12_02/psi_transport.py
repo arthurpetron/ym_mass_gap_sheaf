@@ -26,8 +26,9 @@ def PVt(T):
     T = np.ascontiguousarray(T.reshape(196, 196, 196).transpose(1, 0, 2)).reshape(196, -1); T = Pi1 @ T   # axis 1 (now leading)
     T = np.ascontiguousarray(T.reshape(196, 196, 196).transpose(2, 1, 0)).reshape(196, -1); T = Pi1 @ T   # axis 2 (leading; order k,i,j)
     return np.ascontiguousarray(T.reshape(196, 196, 196).transpose(1, 2, 0)).reshape(196, -1)             # back to (i,j,k)
+S0 = int(np.load(os.path.join(d, 'X.npz'))['S0']); print('S0', S0, flush=True)
 K = Kern([(np.pi / 2, np.pi / 2)] * 7, cut=1e-7); W, sig = mode_tensor(K, 1.0); tail = (K.cut + 1e-8) * K.NORM2; del K
-Xs = {ps: np.tensordot(W, phis_q(np.array([np.sin(ps), 0, np.cos(ps), 0]))[0], axes=([0], [0])).reshape(n, -1) for ps in psis}; del W; A.res('kern+X')
+Xs = {ps: np.tensordot(W, phis_q(np.array([np.sin(ps), 0, np.cos(ps), 0]))[0], axes=([S0], [0])).reshape(n, -1) for ps in psis}; del W; A.res('kern+X')
 sigc = np.where(sig > 0, c, sig); out = dict(tag=tag, c=c, pts=[])
 for ps in psis:
     t = time.time(); X = Xs.pop(ps)

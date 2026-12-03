@@ -1,0 +1,22 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+S0 2
+  [X] cpu 38s rss 339MiB MemAvail 11.1GiB
+0 {'fro_Gm': 0.2158964841983937, 'op_PV_Gm': 0.00020551439330507914}
+  [m0] cpu 49s rss 549MiB MemAvail 10.4GiB
+1 {'fro_Gm': 0.05070874029529235, 'op_PV_Gm': 9.443431604958417e-05}
+  [m1] cpu 61s rss 550MiB MemAvail 10.1GiB
+2 {'fro_Gm': 0.012250124660452374, 'op_PV_Gm': 3.371104108212165e-05}
+  [m2] cpu 73s rss 550MiB MemAvail 10.1GiB
+3 {'fro_Gm': 0.0016518602919807263, 'op_PV_Gm': 1.3202413191905073e-05}
+  [m3] cpu 85s rss 550MiB MemAvail 12.2GiB
+4 {'fro_Gm': 0.0006069249167282523, 'op_PV_Gm': 1.6786334552256915e-06}
+  [m4] cpu 97s rss 550MiB MemAvail 12.2GiB
+5 {'fro_Gm': 1.7565814730546206e-16, 'op_PV_Gm': None}
+  [m5] cpu 99s rss 550MiB MemAvail 12.1GiB
+6 {'fro_Gm': 9.847315725516919e-17, 'op_PV_Gm': None}
+  [m6] cpu 101s rss 550MiB MemAvail 12.1GiB
+7 {'fro_Gm': 1.4807616953109963e-16, 'op_PV_Gm': None}
+  [m7] cpu 103s rss 550MiB MemAvail 12.1GiB
+8 {'fro_Gm': 9.563567262480972e-17, 'op_PV_Gm': None}
+  [m8] cpu 105s rss 550MiB MemAvail 12.0GiB
+Lambda_F 0.0004163563432208909
