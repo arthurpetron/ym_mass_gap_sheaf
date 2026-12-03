@@ -213,7 +213,7 @@ U(1) charge splitting for ψ > 0.
 **Numerics (local multistart optimisation; lower bounds on the sups; NUMERIC):**
 | ψ-proxy r = sin ψ | 0 | 0.1 | 0.2 | 0.35 | 0.5 | 0.7 | 0.9 | 1.0 |
 |---|---|---|---|---|---|---|---|---|
-| S | 0.6767 | (0.6764) | 0.6757 | 0.6737 | 0.6703 | 0.6622 | 0.6433 | 0.5995 |
+| S | 0.6767 | 0.6764 | 0.6757 | 0.6737 | 0.6703 | 0.6622 | 0.6433 | 0.5995 |
 (`opt_r.py S`, `results/opt_S_*.json`). At every argmax, link 2 sits on the slice (r_2 ≤ 1e-4).
 T(δ) := sup h with ALL links at r_i ≥ δ: 0.6759 (δ=0.1), 0.6705 (0.3), 0.6569 (0.5), 0.6229 (0.7). The maximisers sit on the constraint
 boundary r_i = δ, which is consistent with SC (`opt_r.py T`).
