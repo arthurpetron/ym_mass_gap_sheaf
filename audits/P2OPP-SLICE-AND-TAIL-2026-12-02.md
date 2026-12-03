@@ -7,7 +7,7 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT; YB-32 continuation 3 Dec, see §8 — interim)
 **3 Dec interim (11:35 PT):** (1) link permutations are NOT symmetries of h at the centre (numeric, §8.1) -> slice-link choices
-S0=1,2,3 need their own k=3 certificates; all four S0 certified at c=0.9178; S0=0 also at c=0.80 (g_lower 0.00480) and c=0.70 (0.00468); neighbour twist (0.02,0) at c=0.80 (0.00538) (g_lower 0.00448/0.00125/0.00139/0.00553) => 'any link on the slice' covered. (2) Reduction lemma (proved, U(1)-true): every configuration is
+S0=1,2,3 need their own k=3 certificates; all four S0 certified at c=0.9178; S0=0 also at c=0.80 (g_lower 0.00480) c=0.70 (0.00468) and c=0.68 (0.00485); neighbour twist (0.02,0) at c=0.80 (0.00538) (g_lower 0.00448/0.00125/0.00139/0.00553) => 'any link on the slice' covered. (2) Reduction lemma (proved, U(1)-true): every configuration is
 collective-U(1)²-equivalent to one with link 0 at q(ψ) = (sin ψ, 0, cos ψ, 0), ψ ∈ [0, π/2]; so h ≤ c on SU(2)^4 is a 1-parameter family of
 3-free-link problems (ψ=0 = slice, done). Numerics: S(ψ) decreases from 0.6767 (ψ=0) to 0.600 (ψ=π/2); Λ_h ≈ 0.47 (§8.2).
 **k=3 run (approved t409u, started 22:15 PT):** streamed family certificate "link 0 on the slice (gauge-fixed at φ=0), links 1,2,3
@@ -272,7 +272,8 @@ c9178). **Neighbouring twist θ = (π/2+0.02, π/2), S0=0, c=0.80: CERTIFIED, g_
 dual: the centre dual was ALREADY a float-positive certificate at the neighbour from the first check (λ_min estimate 1.76e-6 at +20 iterations).
 So empirically the h-level transport is far better than the crude bound above (5e-5). Run cost ≈ 1 capped run (≈18 CPU-min, mostly not needed).
 **c = 0.70, S0=0, centre: CERTIFIED, g_lower = 0.00468** (λ_min 1.70e-6, it 7960). Since sup h on the slice is 0.6767,
-the k=3 relaxation is nearly tight here (c = 0.68 test next). Then S0 = 1,2,3 at the smallest closing c would be needed for 'any link'.
+the k=3 relaxation is nearly tight here. **c = 0.68, S0=0, centre: CERTIFIED, g_lower = 0.00485** (λ_min 1.77e-6, it 9660). Since sup_slice h = 0.6767,
+this is within 0.0033 of the true family sup: the k=3 relaxation is essentially exact. S0 = 1,2,3 at c = 0.68 running; then S0 = 1,2,3 at the smallest closing c would be needed for 'any link'.
 **h-level transport (direct perturbation of the family certificate in θ) is hopeless at this margin.** Positivity of kernels gives
 ‖T_θ' − T_θ‖ ≤ (e^{L|Δθ|_1} − 1)λ0. The Perron vector then moves by ‖ΔV0‖ ≲ ‖ΔT‖/(λ0 − λ1) ≈ L|Δθ|_1/0.152 ≈ 21.7|Δθ|_1. Through the
 interpolation inequality of §8.2 (δ_eff = ‖K^{1/2}Φ‖·‖ΔV0‖ = 16.9‖ΔV0‖ ≤ δ_max ≈ 0.017 for c_k = 0.80), that gives |Δθ|_1 ≲ 5e-5, i.e. ~10^8 centres.
