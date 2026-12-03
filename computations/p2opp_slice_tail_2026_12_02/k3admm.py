@@ -71,7 +71,7 @@ if cmd == 'admm':
             rp = float(np.linalg.norm(X - Y)); rd = float(rho * np.linalg.norm(Y - Yp)); obj = float(np.real(np.vdot(C, X)))
             S = -rho * U; a = coef(Vm, dg, C - S); Fv = S + Vm @ a          # = G_c + P_perp(S - G_c)
             info = dict(rp=rp, rd=rd, obj=obj, mu_obj=obj / n, cpu=time.process_time() - t0)
-            if it % 50 == 0:
+            if it % 50 == 0 or time.process_time() - t0 > budget:
                 lb = lmin_blocks(Fv, st, boff); info['lmin_cert_float'] = min(x[0] for x in lb)
             print(it, json.dumps(info), flush=True)
             rpr = rp / max(np.linalg.norm(X), np.linalg.norm(Y)); rdr = rd / nC; info.update(rpr=rpr, rdr=rdr)
