@@ -5,7 +5,7 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 **U(1) tags:** every statement below is U(1)-true (charge sectors, positivity, moment/SOS arguments contain nothing non-abelian),
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
-## INTERIM SUMMARY (updated 19:00 PT)
+## SUMMARY (final, 19:30 PT)
 **Proved (elementary lemmas):** A1 moment/SOS certificate ⇒ h ≤ c on a whole family of configurations (one SDP, no grid); gauge lemma
 (one slice link can be fixed at φ = 0). B1 perturbation lemma for L1; B2 end-absorption bound for the exact positive-kernel model.
 **Rigorous numbers (arb), `results/tail_nogo.json`:** ‖m‖_∞ = f(e)^4 = 431.46, ‖m‖_∞/λ0 = 164.5 (λ0 numeric). Norm-based
@@ -18,8 +18,7 @@ sup h with any one or any two links free (others on the slice at the argmax) = s
 sup over the whole family {links 2,3 on slice, any phases; links 0,1 free} = 0.67646 (SCS 1e-5), i.e. the slice max.
 min|u0|² over two-free-link families = 0.01126 = the slice minimum (so the small-u0 region sits at the slice too).
 **Rigorous* (s≤2 float model), new:** family certificates at the centre twist, c = 0.80: h ≤ 0.80 for all x with the slice pair
-{2,3}, {0,1}, {0,3}, {1,3} or {1,2} on the slice (any phases) and the other two links arbitrary; also c = 0.9178 for {2,3}. Pair {0,2}: SDP value positive (0.015) but the first dual was not accurate enough to verify; warm-started rerun in §2.4.
-**Failed / not achieved:** global SC (no link on the slice) — the full SOS needs a 38 416-dim Gram matrix (U(1)² blocks up to 7620,
+ANY two links on the slice (all 6 pairs certified) (any phases) and the other two links arbitrary; also c = 0.9178 for {2,3}. **Failed / not achieved:** global SC (no link on the slice) — the full SOS needs a 38 416-dim Gram matrix (U(1)² blocks up to 7620,
 Σn_b² = 2.1e8), and even "one link on slice, three free" (blocks ≤ 630, 2.4M svec, 7.7M nnz) exceeded 1 GiB during assembly.
 No analytic cover of the small-u0 region found. No rigorous tail at S ≤ 4.
 
@@ -30,7 +29,7 @@ No analytic cover of the small-u0 region found. No rigorous tail at S ≤ 4.
 | A2 single-link moment relaxation is exact (9 test points, gap ≤ 8e-10) | numeric |
 | A3 two-link moment relaxation is exact (3 test points, gap ≤ 1e-8) | numeric |
 | A4 sup h over "two links on the slice, two links free" = slice max (all 6 pairs; families with one fixed + one circle link) | numeric (SCS) |
-| A5 family certificate (one SDP, no grid) for {links 2,3 on slice, links 0,1 arbitrary}, centre twist | see §3 |
+| A5 family certificates (one SDP each, no grid): h ≤ 0.80 whenever any 2 links are on the slice, centre twist (all 6 pairs); h ≤ 0.9178 for {2,3} | rigorous* (s≤2 float model) |
 | A6 global SC (no link on slice) | NOT achieved; reduced to a concrete 13 720-dim (or 1-param 2744-dim) SDP, beyond box limits |
 | A7 analytic cover of the small-u0 region | NOT achieved; numerically min|u0|² is itself attained on the slice (§2.3) |
 | B1 perturbation lemma for L1 + end-absorption form | proved |
@@ -85,7 +84,7 @@ g_lower = n(λ_min − err − resid) > 0.
 | centre | {0,3} | {1,2} | 0.80 | 0.012715 | 3.88e-6 | ~5e-14 | 0.00380 | yes |
 | centre | {1,3} | {0,2} | 0.80 | 0.012748 | 4.74e-6 | 6e-14 | 0.00465 | yes |
 | centre | {1,2} | {0,3} | 0.80 | 0.011505 | 8.06e-6 | 5e-14 | 0.00790 | yes (warm-started 3rd run; 2 cold runs had failed verification) |
-| centre | {0,2} | {1,3} | 0.80 | 0.015360 | −1.3e-6 | | −0.0013 | NO (1 cold run, time limit; warm file saved, not rerun) |
+| centre | {0,2} | {1,3} | 0.80 | 0.011460 | 7.49e-6 | 6e-14 | 0.00734 | yes (warm-started 2nd run) |
 
 ### 2.5 What blocks the global SC, quantified
 - All four links free: Gram matrix 38 416, U(1)² blocks up to 7620, Σn_b² = 2.07e8 — far beyond 1 GiB.
