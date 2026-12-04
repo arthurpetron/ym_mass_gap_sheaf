@@ -6,7 +6,7 @@ Model as before: static twist, P2opp ring, PW s≤2, w = 0.779, B = K(MK)^7, h =
 except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* is generic, the *numbers* are SU(2)-specific.
 
 ## SUMMARY (final for 2 Dec 19:30 PT; k=3 result appended 23:55 PT; YB-32 continuation 3 Dec, see §8 — interim)
-**3 Dec status (21:36 PT) — what is CERTIFIED (rigorous*, s≤2 float model, centre twist unless stated; method U(1)-true, numbers SU(2)):**
+**4 Dec status (02:55 PT) — what is CERTIFIED (rigorous*, s≤2 float model, centre twist unless stated; method U(1)-true, numbers SU(2)):**
 - h ≤ 0.9178 for every configuration with AT LEAST ONE link on the slice: S0=0,1,2,3 certified, g_lower = 0.00448 / 0.00125 / 0.00139 / 0.00553.
 - Link 0 on the slice: h ≤ 0.80 (g_lower 0.00480), h ≤ 0.70 (0.00468), **h ≤ 0.68 (0.00485)**. The slice max is 0.6767, so the k=3 relaxation is essentially exact.
   **At c=0.68 all four slice-link choices are certified as well: g_lower = 0.00485 / 0.00154 / 0.00158 / 0.00438 (S0=0..3). So h ≤ 0.68 for every
@@ -15,8 +15,8 @@ except where the SU(2) moment basis (Y_{t,a,b}, t ≤ 4) is used: the *method* i
 **Off the slice (§8.4a–b), updated 3 Dec 15:55 PT:** h ≤ 0.68 whenever some link is within geodesic distance 0.0365 of the slice (ψ-transport of the slice duals).
 Fixed-ψ full-space dual at ψ=0.06 (link 0) certified, g_lower 0.00459, and its ψ-cover gives **[0.0365, 0.0946]**. So for link 0 the reduction parameter
 ψ ∈ [0, 0.0946] is certified at c = 0.68. **ψ-march (20:54 PT): link-0 ψ ∈ [0, 0.1915] certified** (steps ψ=0.0906 g_lower 0.00432, ψ=0.112 g_lower 0.00427, ψ=0.1331 g_lower 0.00175, ψ=0.1617 g_lower 0.00399),
-which is 12.2% of [0, π/2]. **21:15 PT: retry with best-dual tracking at ψ=0.2075 certified (g_lower 0.00520), cover [0.1915, 0.2381] joins ⇒ link-0 ψ ∈ [0, 0.2381] certified. v2 march step ψ=0.2541 (g_lower 0.00390, best it 4) covers [0.2381, 0.2817] ⇒ **link-0 ψ ∈ [0, 0.2817] certified (17.9% of [0, π/2]).** By the reduction lemma, link 0 alone suffices: no other link and no permutation needs covering.
-**NOT certified:** link-0 ψ ∈ (0.2817, π/2], so there is no sup over SU(2)^4 yet and nothing feeds L2/Δ. `psi_march2.sh` (psi_admm2 best-dual tracking, ψ_k = hi + 0.016, fallback hi + 0.004) is RUNNING (now at ψ=0.2977 from hi = 0.2817; ≈18 min wall and ≈0.044 per step, ≈29 steps ≈ 9 h left); see results/k3/c68/psi_march.log (local, gitignored). If it reaches π/2: h ≤ 0.68 on all of SU(2)^4 at the centre, so Δ ≤ 4 artanh 0.68 = 3.317 (rigorous*, s≤2 float model).
+which is 12.2% of [0, π/2]. **21:15 PT: retry with best-dual tracking at ψ=0.2075 certified (g_lower 0.00520), cover [0.1915, 0.2381] joins ⇒ link-0 ψ ∈ [0, 0.2381] certified. v2 march step ψ=0.2541 (g_lower 0.00390, best it 4) covers [0.2381, 0.2817]; step ψ=0.2977 (g_lower 0.00391, best it 12) covers [0.2817, 0.3273] ⇒ **link-0 ψ ∈ [0, 0.3273] certified (20.8% of [0, π/2]).** By the reduction lemma, link 0 alone suffices: no other link and no permutation needs covering.
+**NOT certified:** link-0 ψ ∈ (0.3273, π/2], so there is no sup over SU(2)^4 yet and nothing feeds L2/Δ. `psi_march2.sh` (psi_admm2 best-dual tracking, ψ_k = hi + 0.016, fallback hi + 0.004) is RUNNING (now at ψ=0.3433 from hi = 0.3273; ≈0.046 per step, ≈27 steps left; calendar time depends on box availability); see results/k3/c68/psi_march.log (local, gitignored). If it reaches π/2: h ≤ 0.68 on all of SU(2)^4 at the centre, so Δ ≤ 4 artanh 0.68 = 3.317 (rigorous*, s≤2 float model).
 Proved, U(1)-true: the reduction to a 1-parameter family ψ (§8.2) and the interpolation lemma (its rigorous grid needs about 10^2–10^3 ψ points).
 Numeric: link permutations are not symmetries (§8.1). S(ψ) decreases from 0.6767 to 0.600. θ-transport with S fixed holds at sampled offsets ≤ 0.04 (§8.3).
 
@@ -330,3 +330,4 @@ in a subprocess and scipy eigh evr. The float64 check afterwards computes λ_min
   `psi_cover2` from it covers **[0.1915, 0.2381]** (8 samples, radius ≈ 0.0046, 79 CPU-s): a gain of 0.0466 per step, about 2× v1.
 - ETA for v2 at ≈0.045 per step: about 30 steps to π/2, ≈ 15 min wall each (600 CPU-s ADMM budget + check + ≈80 s cover), ≈ 8 h. Possible further gains: smaller budget (the best iterate came early), or averaging U / adapting ρ to damp the oscillation.
 - v2 step ψ=0.2541 (warm 0.2075, 21 it; est: warm −1.7e-7, best +1.42e-6 at it 4): float64 λ_min 1.4231e-6, g_lower 0.00390; cover [0.2381, 0.2817], gain 0.0436, 18.3 min wall.
+- v2 step ψ=0.2977 (warm 0.2541, 20 it; best +1.43e-6 at it 12): float64 λ_min 1.4259e-6, g_lower 0.00391; cover [0.2817, 0.3273], gain 0.0457 (wall 21:34–23:58 PT, including a ~2 h box pause 21:41–23:50).
