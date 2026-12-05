@@ -1,0 +1,32 @@
+(A) pinned n=1 strips, 2+1D
+ L=1 S=10: full gap m = 2.47150  singlet gap m = 3.06549  (0s)
+   top: 1.00000(J=0), 0.08446(J=1), 0.08446(J=1), 0.08446(J=1), 0.04663(J=0), 0.00181(J=2)
+  [L1S10] cpu 0.3s rss 64MiB load1 0.14 MemAvailable 11.30GiB
+ L=2 S=5: full gap m = 2.29784  singlet gap m = 2.86490  (0s)
+   top: 1.00000(J=0), 0.10048(J=1), 0.10048(J=1), 0.10048(J=1), 0.08100(J=1), 0.08100(J=1)
+  [L2S5] cpu 0.4s rss 69MiB load1 0.14 MemAvailable 11.30GiB
+ L=2 S=7: full gap m = 2.29784  singlet gap m = 2.86490  (0s)
+   top: 1.00000(J=0), 0.10048(J=1), 0.10048(J=1), 0.10048(J=1), 0.08100(J=1), 0.08100(J=1)
+  [L2S7] cpu 0.7s rss 90MiB load1 0.14 MemAvailable 11.29GiB
+ L=2 S=9: full gap m = 2.29784  singlet gap m = 2.86490  (1s)
+   top: 1.00000(J=0), 0.10048(J=1), 0.10048(J=1), 0.10048(J=1), 0.08100(J=1), 0.08100(J=1)
+  [L2S9] cpu 2.0s rss 181MiB load1 0.14 MemAvailable 11.29GiB
+ L=3 S=3: full gap m = 2.20768  singlet gap m = 2.75677  (1s)
+   top: 1.00000(J=0), 0.10996(J=1), 0.10996(J=1), 0.10996(J=1), 0.09035(J=1), 0.09035(J=1)
+  [L3S3] cpu 3.1s rss 181MiB load1 0.21 MemAvailable 11.33GiB
+ L=3 S=4: full gap m = 2.20768  singlet gap m = 2.75677  (9s)
+   top: 1.00000(J=0), 0.10996(J=1), 0.10996(J=1), 0.10996(J=1), 0.09035(J=1), 0.09035(J=1)
+  [L3S4] cpu 12.1s rss 181MiB load1 0.27 MemAvailable 11.29GiB
+ L=3 S=5: full gap m = 2.20768  singlet gap m = 2.75677  (80s)
+   top: 1.00000(J=0), 0.10996(J=1), 0.10996(J=1), 0.10996(J=1), 0.09035(J=1), 0.09035(J=1)
+  [L3S5] cpu 91.9s rss 330MiB load1 1.08 MemAvailable 11.29GiB
+(B) glued 2x1 box, gauge-invariant gap (singlet)
+ S=5: singlet (gauge-invariant) gap m = 3.67355; [non-singlet top 3.10700 unphysical]
+   top: 1.00000(J=0), 0.04474(J=1), 0.04474(J=1), 0.04071(J=1), 0.04071(J=1), 0.02539(J=0)
+  [glued S5] cpu 92.0s rss 330MiB load1 1.08 MemAvailable 11.29GiB
+ S=7: singlet (gauge-invariant) gap m = 3.67355; [non-singlet top 3.10700 unphysical]
+   top: 1.00000(J=0), 0.04474(J=1), 0.04474(J=1), 0.04071(J=1), 0.04071(J=1), 0.02539(J=0)
+  [glued S7] cpu 92.3s rss 330MiB load1 1.08 MemAvailable 11.28GiB
+ S=9: singlet (gauge-invariant) gap m = 3.67355; [non-singlet top 3.10700 unphysical]
+   top: 1.00000(J=0), 0.04474(J=1), 0.04474(J=1), 0.04071(J=1), 0.04071(J=1), 0.02539(J=0)
+  [glued S9] cpu 93.3s rss 330MiB load1 1.32 MemAvailable 11.19GiB

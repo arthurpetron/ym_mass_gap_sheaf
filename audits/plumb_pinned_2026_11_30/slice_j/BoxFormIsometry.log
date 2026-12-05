@@ -1,0 +1,22 @@
+YMGap.RG.BoxForm.FormIsometry : YMGap.RG.BoxForm.FormCore → YMGap.RG.BoxForm.FormCore → Type
+@YMGap.RG.BoxForm.FormIsometry.completedInner_map : ∀ {C₁ C₂ : YMGap.RG.BoxForm.FormCore}
+  (φ : YMGap.RG.BoxForm.FormIsometry C₁ C₂) (x y : C₁.Completion),
+  C₂.completedInner (φ.completionMap x) (φ.completionMap y) = C₁.completedInner x y
+@YMGap.RG.BoxForm.FormIsometry.completedTime_map : ∀ {C₁ C₂ : YMGap.RG.BoxForm.FormCore}
+  (φ : YMGap.RG.BoxForm.FormIsometry C₁ C₂) (T₁ : YMGap.RG.BoxForm.TimeData C₁) (T₂ : YMGap.RG.BoxForm.TimeData C₂),
+  (∀ (n : Nat) (x : C₁.Carrier), φ.map (T₁.advance n x) = T₂.advance n (φ.map x)) →
+    ∀ (n : Nat) (x : C₁.Completion), φ.completionMap (T₁.completedTime n x) = T₂.completedTime n (φ.completionMap x)
+@YMGap.RG.BoxForm.FormIsometry.twoStep_of_isometry : ∀ {C₁ C₂ : YMGap.RG.BoxForm.FormCore}
+  (φ : YMGap.RG.BoxForm.FormIsometry C₁ C₂) (T₁ : YMGap.RG.BoxForm.TimeData C₁) (T₂ : YMGap.RG.BoxForm.TimeData C₂),
+  (∀ (n : Nat) (x : C₁.Carrier), φ.map (T₁.advance n x) = T₂.advance n (φ.map x)) →
+    ∀ (a : YMGap.Constructive.Q'), T₂.TwoStepFactor a → T₁.TwoStepFactor a
+'YMGap.RG.BoxForm.czero_le_ofQ'_pos' depends on axioms: [propext]
+'YMGap.RG.BoxForm.FormIsometry.distSq_eqv' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.mapCauchy' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.completionMap' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.completedInner_map' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.unitState_map' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.vacuum_map' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.completedTime_map' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormIsometry.twoStep_of_isometry' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=0.94s user=0.74s sys=0.20s cpu%=100 peakRSS=1461.7MiB

@@ -1,0 +1,27 @@
+## stats_j_logs/psd
+YMGap.RG.W1Psd.Bridge                wall=   0.66s user=   0.54s cpu%=100 peakRSS=  470.1MiB
+YMGap.RG.W1Psd.Check.Assemble        wall=   4.36s user=   0.31s cpu%=13 peakRSS=  442.1MiB
+YMGap.RG.W1Psd.Check.C0              wall=  37.72s user=  32.29s cpu%=100 peakRSS= 4441.8MiB
+YMGap.RG.W1Psd.Check.C1              wall=  37.74s user=  31.39s cpu%=100 peakRSS= 4485.6MiB
+YMGap.RG.W1Psd.Check.C2              wall=  37.68s user=  32.02s cpu%=100 peakRSS= 4529.6MiB
+YMGap.RG.W1Psd.Check.C3              wall=  36.62s user=  31.55s cpu%=100 peakRSS= 4465.4MiB
+YMGap.RG.W1Psd.Check.C4              wall=  38.78s user=  32.08s cpu%=100 peakRSS= 4430.2MiB
+YMGap.RG.W1Psd.Check.C5              wall=  36.36s user=  31.27s cpu%=100 peakRSS= 4437.5MiB
+YMGap.RG.W1Psd.Check.C6              wall=  34.60s user=  29.92s cpu%=100 peakRSS= 4336.2MiB
+YMGap.RG.W1Psd.Check.C7              wall= 208.61s user=  48.57s cpu%=29 peakRSS= 3883.5MiB
+YMGap.RG.W1Psd.Check.Diag            wall=  15.10s user=  11.71s cpu%=95 peakRSS= 2514.2MiB
+YMGap.RG.W1Psd.Check.Frob            wall=  20.54s user=  18.42s cpu%=100 peakRSS= 2980.1MiB
+YMGap.RG.W1Psd.Check.Rayleigh        wall=  56.82s user=  48.76s cpu%=100 peakRSS= 4927.4MiB
+YMGap.RG.W1Psd.Data.C0               wall=   2.81s user=   2.73s cpu%=100 peakRSS=  446.1MiB
+YMGap.RG.W1Psd.Data.C1               wall=   2.83s user=   2.71s cpu%=100 peakRSS=  446.2MiB
+YMGap.RG.W1Psd.Data.C2               wall=   3.09s user=   3.00s cpu%=100 peakRSS=  446.2MiB
+YMGap.RG.W1Psd.Data.C3               wall=   3.08s user=   2.99s cpu%=100 peakRSS=  446.5MiB
+YMGap.RG.W1Psd.Data.C4               wall=   3.26s user=   3.15s cpu%=100 peakRSS=  446.7MiB
+YMGap.RG.W1Psd.Data.C5               wall=   3.49s user=   3.38s cpu%=100 peakRSS=  447.2MiB
+YMGap.RG.W1Psd.Data.C6               wall=   3.65s user=   3.52s cpu%=100 peakRSS=  447.0MiB
+YMGap.RG.W1Psd.Data.C7               wall=   3.96s user=   3.86s cpu%=100 peakRSS=  447.3MiB
+YMGap.RG.W1Psd.Data.Small            wall=   5.30s user=   5.09s cpu%=100 peakRSS=  552.3MiB
+YMGap.RG.W1Psd.Defs                  wall=   0.45s user=   0.35s cpu%=100 peakRSS=  461.9MiB
+YMGap.RG.W1Psd.Lemmas                wall=   1.29s user=   1.07s cpu%=100 peakRSS=  485.3MiB
+YMGap.RG.W1Psd.Matrix                wall=  10.42s user=   0.80s cpu%=16 peakRSS= 1678.3MiB
+TOTAL wall=609.2s user=381.5s max peakRSS=4927.4MiB

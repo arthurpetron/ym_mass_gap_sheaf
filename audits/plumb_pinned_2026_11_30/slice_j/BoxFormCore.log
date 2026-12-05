@@ -1,0 +1,45 @@
+YMGap.RG.BoxForm.FormCore.seminorm : YMGap.RG.BoxForm.FormCore → YMGap.Continuum.CRealSeminormCompletion.SquaredSeminorm
+YMGap.RG.BoxForm.FormCore.pairingData : (C : YMGap.RG.BoxForm.FormCore) →
+  YMGap.Continuum.CRealSeminormPairingCompletion.PairingData C.seminorm
+YMGap.RG.BoxForm.FormCore.completedInner_symm : ∀ (C : YMGap.RG.BoxForm.FormCore) (x y : C.Completion),
+  C.completedInner x y = C.completedInner y x
+YMGap.RG.BoxForm.FormCore.completedInner_nonnegative : ∀ (C : YMGap.RG.BoxForm.FormCore) (x : C.Completion),
+  YMGap.Constructive.CReal.RCnonneg (C.completedInner x x)
+YMGap.RG.BoxForm.FormCore.completedInner_cauchySchwarz : ∀ (C : YMGap.RG.BoxForm.FormCore) (x y : C.Completion),
+  YMGap.Constructive.CReal.RCle (YMGap.Constructive.CReal.RCmul (C.completedInner x y) (C.completedInner x y))
+    (YMGap.Constructive.CReal.RCmul (C.completedInner x x) (C.completedInner y y))
+YMGap.RG.BoxForm.FormCore.unitState_norm_one : ∀ (C : YMGap.RG.BoxForm.FormCore),
+  C.completedInner C.unitState C.unitState =
+    Quotient.mk YMGap.Constructive.CReal.crealSetoid (YMGap.Constructive.CReal.ofQ' 1)
+@YMGap.RG.BoxForm.TimeData.completedTime_add : ∀ {C : YMGap.RG.BoxForm.FormCore} (T : YMGap.RG.BoxForm.TimeData C)
+  (m n : Nat) (x : C.Completion), T.completedTime (m + n) x = T.completedTime m (T.completedTime n x)
+@YMGap.RG.BoxForm.TimeData.completedUnit_fixed : ∀ {C : YMGap.RG.BoxForm.FormCore} (T : YMGap.RG.BoxForm.TimeData C)
+  (n : Nat), T.completedTime n C.unitState = C.unitState
+@YMGap.RG.BoxForm.TimeData.completedInner_time_balance : ∀ {C : YMGap.RG.BoxForm.FormCore}
+  (T : YMGap.RG.BoxForm.TimeData C) (n : Nat) (x y : C.Completion),
+  C.completedInner (T.completedTime n x) y = C.completedInner x (T.completedTime n y)
+@YMGap.RG.BoxForm.TimeData.completedInner_time_contraction : ∀ {C : YMGap.RG.BoxForm.FormCore}
+  (T : YMGap.RG.BoxForm.TimeData C) (n : Nat) (x : C.Completion),
+  YMGap.Constructive.CReal.RCle (C.completedInner (T.completedTime n x) (T.completedTime n x)) (C.completedInner x x)
+@YMGap.RG.BoxForm.TimeData.completedInner_oneStep_nonnegative : ∀ {C : YMGap.RG.BoxForm.FormCore}
+  (T : YMGap.RG.BoxForm.TimeData C) (x : C.Completion),
+  YMGap.Constructive.CReal.RCnonneg (C.completedInner x (T.completedTime 1 x))
+@YMGap.RG.BoxForm.TimeData.completedTime_preserves_vacuumComplement : ∀ {C : YMGap.RG.BoxForm.FormCore}
+  (T : YMGap.RG.BoxForm.TimeData C) (n : Nat) (x : C.Completion),
+  C.completedInner C.unitState x = YMGap.Constructive.CReal.RCzero →
+    C.completedInner C.unitState (T.completedTime n x) = YMGap.Constructive.CReal.RCzero
+@YMGap.RG.BoxForm.TimeData.TwoStepFactor : {C : YMGap.RG.BoxForm.FormCore} →
+  YMGap.RG.BoxForm.TimeData C → YMGap.Constructive.Q' → Prop
+'YMGap.RG.BoxForm.FormCore.seminorm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormCore.pairingData' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormCore.completedInner_symm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormCore.completedInner_nonnegative' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormCore.completedInner_cauchySchwarz' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.FormCore.unitState_norm_one' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.TimeData.completedTime_add' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.TimeData.completedUnit_fixed' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.TimeData.completedInner_time_balance' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.TimeData.completedInner_time_contraction' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.TimeData.completedInner_oneStep_nonnegative' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxForm.TimeData.completedTime_preserves_vacuumComplement' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.66s user=1.47s sys=0.19s cpu%=100 peakRSS=1475.7MiB

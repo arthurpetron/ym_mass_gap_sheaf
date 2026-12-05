@@ -1,0 +1,59 @@
+YMGap.RG.CentreFlip.cheb : Nat → Int → Int
+'YMGap.RG.CentreFlip.cheb' does not depend on any axioms
+YMGap.RG.CentreFlip.coef : Nat → Nat → Int
+'YMGap.RG.CentreFlip.coef' does not depend on any axioms
+YMGap.RG.CentreFlip.pe : (Nat → Int) → Nat → Int → Int
+'YMGap.RG.CentreFlip.pe' does not depend on any axioms
+YMGap.RG.CentreFlip.negx : (Nat → Int) → Nat → Int
+'YMGap.RG.CentreFlip.negx' does not depend on any axioms
+YMGap.RG.CentreFlip.coef_succ_succ : ∀ (n i : Nat),
+  YMGap.RG.CentreFlip.coef (n + 2) i =
+    2 * YMGap.RG.CentreFlip.shiftc (YMGap.RG.CentreFlip.coef (n + 1)) i - YMGap.RG.CentreFlip.coef n i
+'YMGap.RG.CentreFlip.coef_succ_succ' depends on axioms: [propext]
+YMGap.RG.CentreFlip.pe_lin : ∀ (a : Int) (c d : Nat → Int) (x : Int) (N : Nat),
+  YMGap.RG.CentreFlip.pe (fun i => a * c i - d i) N x = a * YMGap.RG.CentreFlip.pe c N x - YMGap.RG.CentreFlip.pe d N x
+'YMGap.RG.CentreFlip.pe_lin' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.pe_shift : ∀ (c : Nat → Int) (x : Int) (N : Nat),
+  YMGap.RG.CentreFlip.pe (YMGap.RG.CentreFlip.shiftc c) (N + 1) x = x * YMGap.RG.CentreFlip.pe c N x
+'YMGap.RG.CentreFlip.pe_shift' depends on axioms: [propext]
+YMGap.RG.CentreFlip.pe_ext : ∀ (c : Nat → Int) (x : Int) (N : Nat),
+  (∀ (i : Nat), N ≤ i → c i = 0) → ∀ (k : Nat), YMGap.RG.CentreFlip.pe c (N + k) x = YMGap.RG.CentreFlip.pe c N x
+'YMGap.RG.CentreFlip.pe_ext' depends on axioms: [propext]
+YMGap.RG.CentreFlip.coef_deg : ∀ (n i : Nat), n < i → YMGap.RG.CentreFlip.coef n i = 0
+'YMGap.RG.CentreFlip.coef_deg' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.cheb_eval_pair : ∀ (x : Int) (n : Nat),
+  YMGap.RG.CentreFlip.cheb n x = YMGap.RG.CentreFlip.pe (YMGap.RG.CentreFlip.coef n) (n + 1) x ∧
+    YMGap.RG.CentreFlip.cheb (n + 1) x = YMGap.RG.CentreFlip.pe (YMGap.RG.CentreFlip.coef (n + 1)) (n + 2) x
+'YMGap.RG.CentreFlip.cheb_eval_pair' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.cheb_eval : ∀ (s : Nat) (x : Int),
+  YMGap.RG.CentreFlip.cheb s x = YMGap.RG.CentreFlip.pe (YMGap.RG.CentreFlip.coef s) (s + 1) x
+'YMGap.RG.CentreFlip.cheb_eval' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.negOne_pow_succ : ∀ (n : Nat), (-1) ^ (n + 1) = -(-1) ^ n
+'YMGap.RG.CentreFlip.negOne_pow_succ' depends on axioms: [propext]
+YMGap.RG.CentreFlip.cheb_neg_pair : ∀ (x : Int) (n : Nat),
+  YMGap.RG.CentreFlip.cheb n (-x) = (-1) ^ n * YMGap.RG.CentreFlip.cheb n x ∧
+    YMGap.RG.CentreFlip.cheb (n + 1) (-x) = (-1) ^ (n + 1) * YMGap.RG.CentreFlip.cheb (n + 1) x
+'YMGap.RG.CentreFlip.cheb_neg_pair' depends on axioms: [propext]
+YMGap.RG.CentreFlip.cheb_neg : ∀ (s : Nat) (x : Int),
+  YMGap.RG.CentreFlip.cheb s (-x) = (-1) ^ s * YMGap.RG.CentreFlip.cheb s x
+'YMGap.RG.CentreFlip.cheb_neg' depends on axioms: [propext]
+YMGap.RG.CentreFlip.negOne_pow_parity : ∀ (n : Nat), (-1) ^ n = if n % 2 = 0 then 1 else -1
+'YMGap.RG.CentreFlip.negOne_pow_parity' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.coef_parity_pair : ∀ (n : Nat),
+  (∀ (i : Nat), (i + n) % 2 = 1 → YMGap.RG.CentreFlip.coef n i = 0) ∧
+    ∀ (i : Nat), (i + (n + 1)) % 2 = 1 → YMGap.RG.CentreFlip.coef (n + 1) i = 0
+'YMGap.RG.CentreFlip.coef_parity_pair' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.coef_reflect : ∀ (s : Nat),
+  YMGap.RG.CentreFlip.negx (YMGap.RG.CentreFlip.coef s) = fun i => (-1) ^ s * YMGap.RG.CentreFlip.coef s i
+'YMGap.RG.CentreFlip.coef_reflect' depends on axioms: [propext, Quot.sound]
+YMGap.RG.CentreFlip.neg_pow' : ∀ (x : Int) (i : Nat), (-x) ^ i = (-1) ^ i * x ^ i
+'YMGap.RG.CentreFlip.neg_pow'' depends on axioms: [propext]
+YMGap.RG.CentreFlip.pe_negx : ∀ (c : Nat → Int) (x : Int) (N : Nat),
+  YMGap.RG.CentreFlip.pe (YMGap.RG.CentreFlip.negx c) N x = YMGap.RG.CentreFlip.pe c N (-x)
+'YMGap.RG.CentreFlip.pe_negx' depends on axioms: [propext]
+YMGap.RG.CentreFlip.pe_smul : ∀ (a : Int) (c : Nat → Int) (x : Int) (N : Nat),
+  YMGap.RG.CentreFlip.pe (fun i => a * c i) N x = a * YMGap.RG.CentreFlip.pe c N x
+'YMGap.RG.CentreFlip.pe_smul' depends on axioms: [propext]
+YMGap.RG.CentreFlip.cheb_neg_of_coef : ∀ (s : Nat) (x : Int),
+  YMGap.RG.CentreFlip.cheb s (-x) = (-1) ^ s * YMGap.RG.CentreFlip.cheb s x
+'YMGap.RG.CentreFlip.cheb_neg_of_coef' depends on axioms: [propext, Quot.sound]

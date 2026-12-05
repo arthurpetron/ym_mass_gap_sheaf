@@ -1,0 +1,45 @@
+@YMGap.RG.FminTail.cheb_bound : ∀ {x : YMGap.Constructive.Q'},
+  YMGap.Constructive.Q'.ofInt (-1) ≤ x →
+    x ≤ YMGap.Constructive.Q'.ofInt 1 →
+      ∀ (n : Nat),
+        -YMGap.Constructive.Q'.ofNat (n + 1) ≤ YMGap.RG.Fmin.chebQ n x ∧
+          YMGap.RG.Fmin.chebQ n x ≤ YMGap.Constructive.Q'.ofNat (n + 1)
+YMGap.RG.FminTail.term_ratio : ∀ (j : Nat),
+  YMGap.Constructive.Q'.ofNat 2 * YMGap.RG.W1Cert.term (j + 13) ≤ YMGap.RG.W1Cert.term (j + 12)
+YMGap.RG.FminTail.tail_le_epsT0 : ∀ (n : Nat), YMGap.RG.FminTail.tailSum n ≤ YMGap.RG.W1Cert.epsT0
+YMGap.RG.FminTail.fT_eqv : ∀ (x : YMGap.Constructive.Q'), (YMGap.RG.Fmin.fT x).eqv (YMGap.RG.FminTail.fK 6 x)
+YMGap.RG.FminTail.charTailLower_fK : ∀ (K : Nat), 6 ≤ K → YMGap.RG.Fmin.CharTailLower_OPEN (YMGap.RG.FminTail.fK K)
+YMGap.RG.FminTail.charTailLower_packet : ∀ (K : Nat),
+  6 ≤ K → YMGap.RG.Fmin.CharTailLower_OPEN (YMGap.RG.FminTail.fPacket K)
+YMGap.RG.FminTail.fmin_le_fK : ∀ (K : Nat),
+  6 ≤ K →
+    ∀ (x : YMGap.Constructive.Q'),
+      YMGap.Constructive.Q'.ofInt (-1) ≤ x →
+        x ≤ YMGap.Constructive.Q'.ofInt 1 → YMGap.RG.W1Cert.fmin ≤ YMGap.RG.FminTail.fK K x
+YMGap.RG.FminTail.fmin_le_packet : ∀ (K : Nat),
+  6 ≤ K →
+    ∀ (x : YMGap.Constructive.Q'),
+      YMGap.Constructive.Q'.ofInt (-1) ≤ x →
+        x ≤ YMGap.Constructive.Q'.ofInt 1 → YMGap.RG.W1Cert.fmin ≤ YMGap.RG.FminTail.fPacket K x
+'YMGap.RG.FminTail.wpow' depends on axioms: [propext]
+'YMGap.RG.FminTail.pow4' depends on axioms: [propext]
+'YMGap.RG.FminTail.sq_ratio' depends on axioms: [propext]
+'YMGap.RG.FminTail.ratio_nat' depends on axioms: [propext]
+'YMGap.RG.FminTail.term_ratio' depends on axioms: [propext]
+'YMGap.RG.FminTail.le_sub' depends on axioms: [propext]
+'YMGap.RG.FminTail.le_of_two' depends on axioms: [propext]
+'YMGap.RG.FminTail.ofNat_succ' depends on axioms: [propext]
+'YMGap.RG.FminTail.ofNat_mul' does not depend on any axioms
+'YMGap.RG.FminTail.inv_cheb' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.step_bound' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.cheb_bound' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.fPacket_eq' does not depend on any axioms
+'YMGap.RG.FminTail.fT_eqv' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.term_coeff' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.tail_le_epsT0' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.partial_ge' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.charTailLower_fK' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.charTailLower_packet' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.fmin_le_fK' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.FminTail.fmin_le_packet' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.96s user=1.81s sys=0.16s cpu%=100 peakRSS=883.0MiB

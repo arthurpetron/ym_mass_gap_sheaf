@@ -1,0 +1,11 @@
+10 classes of pinned-face sets
+|P|=0 P=(): dyn links 12, interior vertices 8, gauge-fixed SU(2)^4, unpinned plaquettes touching dyn 6, pinned cycle rank 0
+|P|=1 P=((0, 0),): dyn links 8, interior vertices 4, gauge-fixed SU(2)^4, unpinned plaquettes touching dyn 5, pinned cycle rank 1
+|P|=2 P=((0, 0), (0, 1)): dyn links 4, interior vertices 0, gauge-fixed SU(2)^4, unpinned plaquettes touching dyn 4, pinned cycle rank 2
+|P|=2 P=((0, 0), (1, 0)): dyn links 5, interior vertices 2, gauge-fixed SU(2)^3, unpinned plaquettes touching dyn 4, pinned cycle rank 2
+|P|=3 P=((0, 0), (0, 1), (1, 0)): dyn links 2, interior vertices 0, gauge-fixed SU(2)^2, unpinned plaquettes touching dyn 3, pinned cycle rank 3
+|P|=3 P=((0, 0), (1, 0), (2, 0)): dyn links 3, interior vertices 1, gauge-fixed SU(2)^2, unpinned plaquettes touching dyn 3, pinned cycle rank 3
+|P|=4 P=((0, 0), (0, 1), (1, 0), (1, 1)): dyn links 0, interior vertices 0, gauge-fixed SU(2)^0, unpinned plaquettes touching dyn 0, pinned cycle rank 5
+|P|=4 P=((0, 0), (0, 1), (1, 0), (2, 0)): dyn links 1, interior vertices 0, gauge-fixed SU(2)^1, unpinned plaquettes touching dyn 2, pinned cycle rank 4
+|P|=5 P=((0, 0), (0, 1), (1, 0), (1, 1), (2, 0)): dyn links 0, interior vertices 0, gauge-fixed SU(2)^0, unpinned plaquettes touching dyn 0, pinned cycle rank 5
+|P|=6 P=((0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)): dyn links 0, interior vertices 0, gauge-fixed SU(2)^0, unpinned plaquettes touching dyn 0, pinned cycle rank 5

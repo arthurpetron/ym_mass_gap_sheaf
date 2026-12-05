@@ -1,0 +1,57 @@
+@YMGap.RG.ToBox.parity_embed : ∀ {s t : Nat} (E : YMGap.Continuum.SU2QuaternionHaarBlockEmbedding.BlockEmbedding s t)
+  (selT selS : Nat → Bool),
+  (∀ (i : Nat), i < s → ∀ (k : Nat), k < 4 → selT (4 * E.block i + k) = selS (4 * i + k)) →
+    ∀ (M : List Nat),
+      M.length ≤ 4 * s →
+        YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.selectedExponentParity (4 * t) selT (E.exponents M) =
+          YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.selectedExponentParity (4 * s) selS M
+@YMGap.RG.ToBox.exps_theta : ∀ {s t : Nat} (E : YMGap.Continuum.SU2QuaternionHaarBlockEmbedding.BlockEmbedding s t)
+  (τ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution t)
+  (σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution s),
+  (∀ (i : Nat), i < s → τ.map (E.block i) = E.block (σ.map i)) →
+    ∀ (m : List Nat),
+      m.length ≤ 4 * s →
+        ∀ (c : Nat),
+          c < 4 * t →
+            YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.exponentAt
+                (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.reindexQuaternionExponents τ (E.exponents m))
+                c =
+              YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.exponentAt
+                (E.exponents (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.reindexQuaternionExponents σ m))
+                c
+@YMGap.RG.ToBox.theta_embed : ∀ {s t : Nat} (E : YMGap.Continuum.SU2QuaternionHaarBlockEmbedding.BlockEmbedding s t)
+  (τ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution t)
+  (σ : YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionBlockInvolution s) (selT selS : Nat → Bool),
+  (∀ (i : Nat), i < s → τ.map (E.block i) = E.block (σ.map i)) →
+    (∀ (i : Nat), i < s → ∀ (k : Nat), k < 4 → selT (4 * E.block i + k) = selS (4 * i + k)) →
+      ∀ (p : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+        YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks s p →
+          YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv t
+            (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.signSelectedPolynomial (4 * t) selT
+              (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.reindexQuaternionPolynomial τ
+                (E.polynomial p)))
+            (E.polynomial
+              (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.signSelectedPolynomial (4 * s) selS
+                (YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.reindexQuaternionPolynomial σ p)))
+@YMGap.RG.ToBox.coeff_embed : ∀ {s t : Nat} (E : YMGap.Continuum.SU2QuaternionHaarBlockEmbedding.BlockEmbedding s t)
+  {p q : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.Continuum.SU2QuaternionRatPolyDifferential.RatPolyCoeffEqv p q →
+    YMGap.Continuum.SU2QuaternionRatPolyDifferential.RatPolyCoeffEqv (E.polynomial p) (E.polynomial q)
+@YMGap.RG.ToBox.padded_embed : ∀ {s t : Nat} (E : YMGap.Continuum.SU2QuaternionHaarBlockEmbedding.BlockEmbedding s t)
+  {p q : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.Continuum.SU2QuaternionTranslationPolynomialImages.PaddedPolynomialCoeffEqv s p q →
+    YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks s p →
+      YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks s q →
+        YMGap.Continuum.SU2QuaternionRatPolyDifferential.RatPolyCoeffEqv (E.polynomial p) (E.polynomial q)
+'YMGap.RG.ToBox.exponentAt_zero' depends on axioms: [propext]
+'YMGap.RG.ToBox.parity_congr' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.xl_filter' depends on axioms: [propext]
+'YMGap.RG.ToBox.parity_embed' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.exps_theta' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.theta_embed' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.rws_poly' depends on axioms: [propext]
+'YMGap.RG.ToBox.coeff_embed' depends on axioms: [propext]
+'YMGap.RG.ToBox.exponents_padded' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.polynomial_padded' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.padded_embed' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.21s user=1.01s sys=0.20s cpu%=100 peakRSS=1336.6MiB

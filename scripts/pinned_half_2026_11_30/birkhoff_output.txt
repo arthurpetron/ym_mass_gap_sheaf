@@ -1,0 +1,11 @@
+q = w^3 = 472729139/1000000000 = 0.472729139
+f_q(0) in [1.445225535730, 1.445225535730], f_q(pi) in [0.599667501960, 0.599667501960], tail <= 6.118e-31
+R <= 2.4100447848 ; tau <= (R-1)/(R+1) <= 0.4134974388 ; rate >= 0.883104 ; eta_pin = tau^4 <= 0.02923421
+Lean-ready: R <= 12051/5000 ; ((R-1)/(R+1))^4 <= 1463/50000  ( 0.02926 )
+  exact partial sums (s<=8) as fractions have 721 / 911 digit denominators
+grid: f_q decreasing on (0,pi): True  min/max 0.5996675019532302 1.4452255357298165
+single link at w (ungauged): R1 = 520.541, tau = 0.996165, rate 0.00384; |E| links: tau(|E|) = (R1^|E|-1)/(R1^|E|+1)
+   |E| = 2: rate >= 7.381e-06
+   |E| = 4: rate >= 2.724e-11
+   |E| = 8: rate >= -0.000e+00
+compare: true static full-space gap of the half-square m = 2.47150 (ratio 0.084458)

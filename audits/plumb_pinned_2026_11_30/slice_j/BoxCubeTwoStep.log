@@ -1,0 +1,29 @@
+YMGap.RG.BoxCube.bridge_of_box : ∀ (W : Nat) (a : YMGap.Constructive.Q'),
+  (YMGap.RG.BoxCube.boxTimeFamily (YMGap.RG.Box3.cube W)).TwoStepFactor a → YMGap.RG.WidthLadder.TS779 W a
+YMGap.RG.BoxCube.boxTwoStep_def : ∀ (W : Nat) (a : YMGap.Constructive.Q'),
+  (YMGap.RG.BoxCube.boxTimeFamily (YMGap.RG.Box3.cube W)).TwoStepFactor a ↔
+    ∀ (y : YMGap.RG.BoxForm.TimeData.VacuumComplement (YMGap.RG.BoxCube.boxCoreFamily (YMGap.RG.Box3.cube W))),
+      YMGap.Constructive.CReal.RCle
+        ((YMGap.RG.BoxCube.boxCoreFamily (YMGap.RG.Box3.cube W)).completedInner
+          ((YMGap.RG.BoxCube.boxTimeFamily (YMGap.RG.Box3.cube W)).completedTime 2 y.val)
+          ((YMGap.RG.BoxCube.boxTimeFamily (YMGap.RG.Box3.cube W)).completedTime 2 y.val))
+        (YMGap.Constructive.CReal.RCscale a
+          ((YMGap.RG.BoxCube.boxCoreFamily (YMGap.RG.Box3.cube W)).completedInner y.val y.val))
+@YMGap.RG.BoxCube.boxSeq_advance : ∀ {w : YMGap.Constructive.Q'} (hw0 : 0 < w) (hw1 : w < 1) {W : Nat}
+  (x y : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonIntrinsicForm.IntrinsicExpression W) (n s : Nat),
+  YMGap.RG.BoxCube.boxSeq hw0 hw1 x (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonPhysicalTime.advance n y) s =
+    YMGap.RG.BoxChain.boxScalar hw0 hw1 W (max x.radius (y.radius + n)) s
+      (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonIntrinsicForm.chart (max x.radius (y.radius + n)) x)
+      (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonIntrinsicForm.chart (max x.radius (y.radius + n) - n) y)
+YMGap.RG.BoxCube.cubeTwoStep : YMGap.RG.BoxForm.CubeTwoStepComparison_OPEN YMGap.RG.BoxCube.boxCoreFamily
+  YMGap.RG.BoxCube.boxTimeFamily
+'YMGap.RG.BoxCube.iso' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.iso'' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxCubeTime' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxSeq_advance' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxTimeFamily' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.boxTwoStep_def' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.bridge_of_box' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.ts779_to_box' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxCube.cubeTwoStep' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=3.05s user=2.82s sys=0.23s cpu%=100 peakRSS=1709.9MiB

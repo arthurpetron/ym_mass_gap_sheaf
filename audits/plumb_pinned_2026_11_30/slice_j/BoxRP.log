@@ -1,0 +1,90 @@
+YMGap.RG.BoxRP.boxGeo : ∀ (R H : Nat),
+  YMGap.RG.GenRP.Geo (YMGap.RG.SlabForm.timeReflBlocks R H) YMGap.RG.SlabForm.timeSel (YMGap.RG.BoxRP.boxLo H)
+    (YMGap.RG.BoxRP.boxFx H)
+@YMGap.RG.BoxRP.box_window_rp_core : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K : Nat),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          ∀ {N : Nat} {S : YMGap.RG.Slab.Slab},
+            S.B.hi.x < N ∧ S.B.hi.y < N ∧ S.B.hi.z < N →
+              ∀ (cs : List YMGap.Constructive.Q') (Pl Pf : List YMGap.RG.Slab.SPlaq),
+                (∀ (p : YMGap.RG.Slab.SPlaq), p ∈ Pl → YMGap.RG.Slab.SPIn S p ∧ YMGap.RG.Slab.PLower S p) →
+                  (∀ (p : YMGap.RG.Slab.SPlaq), p ∈ Pf → YMGap.RG.Slab.SPIn S p ∧ YMGap.RG.Slab.PFaceS S p) →
+                    ∀ (F : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+                      YMGap.RG.BoxRP.BoxAdm N S.H F →
+                        0 ≤
+                          YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar (YMGap.RG.SlabForm.NB N S.H)
+                            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                                (YMGap.RG.SlabForm.Theta (N * N * N) S.H F) F)
+                              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                                (YMGap.RG.SlabForm.slabWilsonWeight N S.H cs Pl)
+                                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                                  (YMGap.RG.SlabForm.slabWilsonWeight N S.H cs (List.map (YMGap.RG.Slab.reflP S) Pl))
+                                  (YMGap.RG.SlabForm.slabWilsonWeight N S.H (YMGap.RG.ToBox.heatCs w K) Pf))))
+@YMGap.RG.BoxRP.box_window_rp : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K : Nat),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          ∀ {N : Nat} {S : YMGap.RG.Slab.Slab},
+            S.B.hi.x < N ∧ S.B.hi.y < N ∧ S.B.hi.z < N →
+              ∀ (Pl Pf : List YMGap.RG.Slab.SPlaq),
+                (∀ (p : YMGap.RG.Slab.SPlaq), p ∈ Pl → YMGap.RG.Slab.SPIn S p ∧ YMGap.RG.Slab.PLower S p) →
+                  (∀ (p : YMGap.RG.Slab.SPlaq), p ∈ Pf → YMGap.RG.Slab.SPIn S p ∧ YMGap.RG.Slab.PFaceS S p) →
+                    YMGap.RG.SlabForm.WindowReflectionPositivity_OPEN (N * N * N) S.H
+                      (YMGap.RG.SlabForm.slabWilsonWeight N S.H (YMGap.RG.ToBox.heatCs w K)
+                        (Pl ++ List.map (YMGap.RG.Slab.reflP S) Pl ++ Pf))
+                      (YMGap.RG.BoxRP.BoxAdm N S.H)
+@YMGap.RG.BoxRP.box_window_rp_slab : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K : Nat),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          ∀ {N : Nat} {S : YMGap.RG.Slab.Slab},
+            S.B.hi.x < N ∧ S.B.hi.y < N ∧ S.B.hi.z < N →
+              ∀ (U : List YMGap.RG.Slab.SPlaq),
+                U.Nodup →
+                  (∀ (p : YMGap.RG.Slab.SPlaq), p ∈ U → YMGap.RG.Slab.SPIn S p → YMGap.RG.Slab.reflP S p ∈ U) →
+                    YMGap.RG.SlabForm.WindowReflectionPositivity_OPEN (N * N * N) S.H
+                      (YMGap.RG.SlabForm.slabWilsonWeight N S.H (YMGap.RG.ToBox.heatCs w K)
+                        (YMGap.RG.Slab.splaqsOf U S))
+                      (YMGap.RG.BoxRP.BoxAdm N S.H)
+'YMGap.RG.BoxRP.boxGeo' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.reflBlock_dec' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.Th_eq_Theta' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.bi_sp_dec' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.bi_tm_dec' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.link_lower' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.link_face' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.QLoc.coord' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.QLoc.mul' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.QLoc.word' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.charSum_local' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.plaqWord_loc' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.plaqWeight_loc' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.slabWeight_local' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.slabWeight_append' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.map_congr_range'' does not depend on any axioms
+'YMGap.RG.BoxRP.charSum_heat' does not depend on any axioms
+'YMGap.RG.BoxRP.oriented_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.oriented_norm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.word_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.word_norm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.plaqWord_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.plaqWord_norm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.plaqCert' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.weightCert' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.theta_lower' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.lower_weight_local' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.face_weight_local' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.BoxAdm' depends on axioms: [propext]
+'YMGap.RG.BoxRP.box_window_rp_core' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.windowForm_weight_pe' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.box_window_rp' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.reflP_upper' depends on axioms: [propext]
+'YMGap.RG.BoxRP.reflP_nonface' depends on axioms: [propext]
+'YMGap.RG.BoxRP.lowerOff_reflect_perm' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.BoxRP.box_window_rp_slab' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=2.51s user=2.23s sys=0.29s cpu%=100 peakRSS=1372.9MiB

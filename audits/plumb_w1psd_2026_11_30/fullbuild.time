@@ -1,0 +1,54 @@
+== YMGap/RG/W1Psd/Lemmas rc=0
+TIMEV exit=0 wall=0.82s user=1.63s sys=0.21s cpu%=224 peakRSS=520.2MiB
+== YMGap/RG/W1Psd/Data/Small rc=0
+TIMEV exit=0 wall=4.66s user=4.87s sys=0.13s cpu%=107 peakRSS=559.8MiB
+== YMGap/RG/W1Psd/Data/C0 rc=0
+TIMEV exit=0 wall=2.64s user=2.61s sys=0.06s cpu%=101 peakRSS=452.7MiB
+== YMGap/RG/W1Psd/Data/C1 rc=0
+TIMEV exit=0 wall=2.70s user=2.65s sys=0.08s cpu%=101 peakRSS=452.6MiB
+== YMGap/RG/W1Psd/Data/C2 rc=0
+TIMEV exit=0 wall=2.86s user=2.80s sys=0.10s cpu%=101 peakRSS=452.6MiB
+== YMGap/RG/W1Psd/Data/C3 rc=0
+TIMEV exit=0 wall=3.00s user=2.95s sys=0.08s cpu%=101 peakRSS=454.9MiB
+== YMGap/RG/W1Psd/Data/C4 rc=0
+TIMEV exit=0 wall=3.27s user=3.22s sys=0.08s cpu%=101 peakRSS=452.9MiB
+== YMGap/RG/W1Psd/Data/C5 rc=0
+TIMEV exit=0 wall=3.47s user=3.40s sys=0.10s cpu%=101 peakRSS=456.7MiB
+== YMGap/RG/W1Psd/Data/C6 rc=0
+TIMEV exit=0 wall=3.51s user=3.47s sys=0.07s cpu%=101 peakRSS=458.7MiB
+== YMGap/RG/W1Psd/Data/C7 rc=0
+TIMEV exit=0 wall=4.11s user=4.06s sys=0.08s cpu%=101 peakRSS=456.9MiB
+== YMGap/RG/W1Psd/Defs rc=0
+TIMEV exit=0 wall=0.37s user=0.40s sys=0.07s cpu%=128 peakRSS=468.8MiB
+== YMGap/RG/W1Psd/Bridge rc=0
+TIMEV exit=0 wall=0.46s user=0.56s sys=0.12s cpu%=149 peakRSS=505.3MiB
+== YMGap/RG/W1Psd/Check/Diag rc=0
+TIMEV exit=0 wall=16.42s user=14.18s sys=2.19s cpu%=100 peakRSS=2528.4MiB
+== YMGap/RG/W1Psd/Check/Frob rc=0
+TIMEV exit=0 wall=24.45s user=21.15s sys=3.24s cpu%=100 peakRSS=2996.0MiB
+== YMGap/RG/W1Psd/Check/Rayleigh rc=0
+TIMEV exit=0 wall=57.49s user=49.59s sys=7.72s cpu%=100 peakRSS=4864.2MiB
+== YMGap/RG/W1Psd/Check/C0 rc=0
+TIMEV exit=0 wall=36.39s user=30.97s sys=5.21s cpu%=99 peakRSS=4493.2MiB
+== YMGap/RG/W1Psd/Check/C1 rc=0
+TIMEV exit=0 wall=36.20s user=30.60s sys=5.38s cpu%=99 peakRSS=4539.6MiB
+== YMGap/RG/W1Psd/Check/C2 rc=0
+TIMEV exit=0 wall=35.96s user=30.51s sys=5.29s cpu%=100 peakRSS=4623.6MiB
+== YMGap/RG/W1Psd/Check/C3 rc=0
+TIMEV exit=0 wall=36.94s user=31.40s sys=5.39s cpu%=100 peakRSS=4438.8MiB
+== YMGap/RG/W1Psd/Check/C4 rc=0
+TIMEV exit=0 wall=36.54s user=30.91s sys=5.38s cpu%=99 peakRSS=4498.4MiB
+== YMGap/RG/W1Psd/Check/C5 rc=0
+TIMEV exit=0 wall=36.73s user=30.48s sys=6.03s cpu%=99 peakRSS=4448.1MiB
+== YMGap/RG/W1Psd/Check/C6 rc=0
+TIMEV exit=0 wall=35.53s user=30.36s sys=4.96s cpu%=99 peakRSS=4421.6MiB
+== YMGap/RG/W1Psd/Check/C7 rc=0
+TIMEV exit=0 wall=34.18s user=29.43s sys=4.59s cpu%=100 peakRSS=4364.3MiB
+== YMGap/RG/W1Psd/Check/Assemble rc=0
+TIMEV exit=0 wall=7.59s user=7.24s sys=0.46s cpu%=102 peakRSS=1471.4MiB
+== YMGap/RG/W1Psd/Matrix rc=0
+TIMEV exit=0 wall=2.39s user=0.78s sys=0.73s cpu%=63 peakRSS=1683.9MiB
+
+real	7m9.551s
+user	6m10.874s
+sys	0m58.027s

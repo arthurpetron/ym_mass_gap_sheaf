@@ -1,0 +1,12 @@
+9,10c9,10
+< 'YMGap.RG.W1Psd.kd_eq_sum' depends on axioms: [propext, Quot.sound]
+< 'YMGap.RG.W1Psd.psd_congr' depends on axioms: [propext, Quot.sound]
+---
+> 'YMGap.RG.W1Psd.kd_eq_sum' depends on axioms: [propext]
+> 'YMGap.RG.W1Psd.psd_congr' depends on axioms: [propext]
+14,15c14,15
+< 'YMGap.RG.W1Psd.valid_all' depends on axioms: [propext, Quot.sound]
+< 'YMGap.RG.W1Psd.rowK_total' depends on axioms: [propext, Quot.sound]
+---
+> 'YMGap.RG.W1Psd.valid_all' depends on axioms: [propext]
+> 'YMGap.RG.W1Psd.rowK_total' depends on axioms: [propext]

@@ -1,0 +1,8 @@
+cubature check n=12 vs 16: 3.4224070751563858 3.4224070928973234
+P2opp adv=(0.00,0.00): min rho ~ 0.00004  -> tau(KDK) <= 0.99993, per-step rate >= 0.0000, eta = tau^2 = 0.9999
+  [P2opp] cpu 53s rss 184MiB MemAvailable 11.2GiB load1 2.02
+P2opp adv=(3.14,0.00): min rho ~ 0.00012  -> tau(KDK) <= 0.99976, per-step rate >= 0.0001, eta = tau^2 = 0.9995
+  [P2opp] cpu 104s rss 184MiB MemAvailable 11.2GiB load1 2.01
+P2opp adv=(3.14,3.14): min rho ~ 0.00003  -> tau(KDK) <= 0.99995, per-step rate >= 0.0000, eta = tau^2 = 0.9999
+  [P2opp] cpu 156s rss 184MiB MemAvailable 11.2GiB load1 2.03
+P2opp WORST adv=(3.141592653589793, 3.141592653589793): min rho ~ 0.00003  -> tau(KDK) <= 0.99995, per-step rate >= 0.0000, eta = tau^2 = 0.9999

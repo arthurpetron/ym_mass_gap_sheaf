@@ -1,0 +1,79 @@
+@YMGap.RG.ToBox.conv_in : ∀ {X H : Nat},
+  X = 2 * H →
+    ∀ {l : YMGap.Continuum.ClusterCount4DProgress.Z4Link},
+      l ∈ YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X →
+        YMGap.RG.Slab.SLIn (YMGap.RG.ToBox.cubeSlab X H) (YMGap.RG.ToBox.conv l)
+@YMGap.RG.ToBox.pi_inj : ∀ {X H : Nat},
+  X = 2 * H →
+    ∀ {l1 l2 : YMGap.Continuum.ClusterCount4DProgress.Z4Link},
+      l1 ∈ YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X →
+        l2 ∈ YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X →
+          YMGap.RG.ToBox.pi X H l1 = YMGap.RG.ToBox.pi X H l2 → l1 = l2
+@YMGap.RG.ToBox.emb_refl : ∀ {X H : Nat} (hX : X = 2 * H) (i : Nat),
+  i < (YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X).length →
+    (YMGap.RG.SlabForm.timeReflBlocks ((X + 2) * (X + 2) * (X + 2)) H).map ((YMGap.RG.ToBox.emb X H hX).block i) =
+      (YMGap.RG.ToBox.emb X H hX).block
+        ((YMGap.Continuum.BF4ExactSlabVacuumReflection.correctedSlabQuaternionBlockInvolution X).map i)
+@YMGap.RG.ToBox.emb_sel : ∀ {X H : Nat} (hX : X = 2 * H) (i : Nat),
+  i < (YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X).length →
+    ∀ (k : Nat),
+      k < 4 →
+        YMGap.RG.SlabForm.timeSel (4 * (YMGap.RG.ToBox.emb X H hX).block i + k) =
+          YMGap.Continuum.BF4ExactSlabVacuumReflection.correctedSlabTimeVectorCoordinate X (4 * i + k)
+@YMGap.RG.ToBox.theta_emb : ∀ {X H : Nat} (hX : X = 2 * H)
+  (p : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+  YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks
+      (YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X).length p →
+    YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv
+      (YMGap.RG.SlabForm.NB (X + 2) H)
+      (YMGap.RG.SlabForm.Theta ((X + 2) * (X + 2) * (X + 2)) H ((YMGap.RG.ToBox.emb X H hX).polynomial p))
+      ((YMGap.RG.ToBox.emb X H hX).polynomial
+        (YMGap.Continuum.BF4ExactSlabVacuumReflection.reflectCorrectedSlabPolynomial X p))
+@YMGap.RG.ToBox.haar_toBox : ∀ {X H : Nat} (hX : X = 2 * H) (A : Nat) {width : Nat}
+  (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression width),
+  (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar (YMGap.RG.SlabForm.NB (X + 2) H)
+        (YMGap.RG.ToBox.toBox X H hX A e)).eqv
+    (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar
+      (YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabLinks X).length
+      (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.placedPolynomial X A e))
+@YMGap.RG.ToBox.toBox_mirror : ∀ {radius H A h width : Nat}
+  (hX : YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius = 2 * H),
+  width ≤ YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius →
+    A + h = radius + 1 →
+      ∀ (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression width),
+        YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within h e →
+          YMGap.RG.SlabForm.HC
+            (YMGap.RG.SlabForm.NB
+              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) H)
+            (YMGap.RG.SlabForm.Theta
+              ((YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) *
+                  (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) *
+                (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2))
+              H
+              (YMGap.RG.ToBox.toBox
+                (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius) H hX A
+                e))
+            (YMGap.RG.ToBox.toBox
+              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius) H hX A
+              (YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.mirror h e))
+'YMGap.RG.ToBox.unconv_conv' does not depend on any axioms
+'YMGap.RG.ToBox.conv_in' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.slinkDec_idx' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.pi_inj' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.pi_lt' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.emb' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.emb_block' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.getD_idxOf' depends on axioms: [propext]
+'YMGap.RG.ToBox.conv_refl' depends on axioms: [propext]
+'YMGap.RG.ToBox.emb_refl' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.kind3' depends on axioms: [propext]
+'YMGap.RG.ToBox.emb_sel' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.theta_emb' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_add' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_mul' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_smul' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_one' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_supported' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.haar_toBox' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_mirror' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=3.13s user=2.85s sys=0.28s cpu%=100 peakRSS=1381.2MiB

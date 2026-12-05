@@ -94419,3 +94419,73 @@ Approved by darthur (t354u). No Lean theorems, no chart change. Machine-checked:
 1. Prover: additive module with `wilsonVacuumSqContraction_mono`, `robust3ScheduleTmin`, `etaTmin`, `budget_Tmin_ok` (decide) and `robust3Tmin_floor_width_uniform` (inputs: AF hupper, `hfine_Tmin_779_OPEN`, hafδ, spacing). Mac Lean check.
 2. darthur: decide whether steps 2–3 stay in the chart once item 1 checks.
 3. Only if step 2 is kept: a full Chain-I rerun at t = 0.1475 (Z₂ table, two-sheet KP, active sector, off-plane G4, spin ≥ 1, bridge, W ≤ 7).
+
+## YB-16d: `hfine_Tmin_779_OPEN` is a quantitative 4D SU(2) mass gap; finite-box DS/MO criterion (2026-11-28)
+
+Requested by darthur (t358u, t359u). Paper + box computation; **no Lean, no chart change**. Details: `audits/FINITE-BOX-DS-MO-2026-11-28.md`, Lean-ready drafts in `audits/FINITE-BOX-DS-MO-lean-draft.md` (for the Prover), scripts in `computations/finite_box_2026_11_28/`.
+
+### What `hfine_Tmin_779_OPEN` is
+- `fineAtT` at w = 0.779 (β_W ≈ 2.25) says λ₁(W)⁴ ≤ η for every free-bc spatial width W, uniformly. Here λ₁ is the first nontrivial transfer eigenvalue on gauge-invariant data, in the infinite-time limit.
+- Equivalently: a width-uniform 4D SU(2) lattice mass gap, m ≥ −ln(η)/4 per lattice step. **This is Clay-type content.**
+- Working target η = 0.958 is the weakest demand: gap ≥ 0.011 per step. η = 1/5 means gap ≥ 0.40.
+- The inhabited Doeblin `mixRate` cannot meet any η ≤ 0.958 (mixRate ≥ 1 − 2.5e-33 already at W = 1).
+- Status: **OPEN**. Nothing new is machine-checked.
+
+### Results
+- **PROVED (paper, U(1)-TRUE): Theorem A.** A finite-box DS-COB(V, R, α) condition implies `hfine_Tmin` at η = R⁻⁴ for every W.
+  - The condition: block-influence sums with DOB-COB cocycle weights R^{t}, temporal-gauge slab, finitely many block types, Σ_B K_B(y) ≤ α|V|, α < 1.
+  - Proof route: path coupling, boundary comparison, Markov property, then `evenDecay_of_centredPowerDecayVC` and `twoStepFactor_of_even_decay`.
+  - No RP, no small coupling.
+  - Lean gaps G1 (B = slab-state covariance) and G2 (density of centred expressions) are flagged for the Prover.
+- **COMPUTED-CERT (U(1)-TRUE):** the single-link block has DS sum ≥ (14/6)m₁ = 2.0168 > 1, with m₁ = 0.8643623676 and k₁ = m₁/6 exactly. U(1): 2.0592.
+- **COMPUTED-MC:** lower bounds Y_low on the DS sum (identity bc) grow with block size.
+  - SU(2): 2.05 (link), 2.44 (L1τ1), 4.10 (L1τ4), 5.26 (L2τ2), 8.6 (L2τ4), 9.73 (L3τ2).
+  - U(1) stays lower: 4.13 at L3τ2.
+  - Resources: 771 s CPU total, peak 141 MiB.
+- **Failure point:** the finite condition itself, not the implication. The temporal-gauge static-gauge soft mode (Lemma G, PROVED, U(1)-TRUE) and identity-bc ordering push Y above 1. Kill criteria K1 and K3 are met for the link-metric form.
+- **U(1) control:** if matched U(1) (β_V = 0.667) is Coulomb (CONJECTURE-level), DS-COB must fail for U(1) at every finite V. So the only U(1)-false content is the finite check, and feasible blocks do not exhibit it.
+
+### Next math step (OPEN)
+- Gauge-quotient finite-box criterion: metric inf over static gauge, or tree holonomy coordinates.
+  1. Re-prove A1 path coupling in the quotient metric.
+  2. Rerun the lower-bound functional at L, τ ≤ 6.
+  3. Proceed to a certificate design only if SU(2) drops below 1 and U(1) does not.
+
+### Errata noted (other docs not edited)
+- "vortex activity ≈ 0.996" (SCOPE-SLAB-CURVATURE §5, MULTISCALE-RG-SCOPE, YB-16) is f_odd(1)/f_even(1). The flipped-plaquette weight is f(−1)/f(1) = 1.92e-3. The definition should be stated; no conclusion changes.
+
+## YB-16e: gauge-quotient finite-box criterion for `hfine_Tmin_779_OPEN` (2026-11-29)
+
+Requested by darthur (t361u). Paper + box MC; **no Lean, no chart change**. Details: `audits/FINITE-BOX-QUOTIENT-2026-11-29.md`; scripts in `computations/finite_box_quotient_2026_11_29/`.
+
+### Results
+- **PROVED (paper, U(1)-TRUE): Theorem Â.** In the non-gauge-fixed slab with the orbit metric ρ̂ = inf_g ρ_w(σ, gσ′), DS-COB^pen implies `hfine_Tmin` at η = R⁻⁴ for every W.
+  - DS-COB^pen measures block influences in a boundary-penalised quotient metric: gauge free inside the block, cost c_u·d(1,g_u) at boundary vertices.
+  - Path coupling, boundary comparison (now with a slice-0 gauge infimum) and the Markov step go through.
+  - New Lean gap G3: identify the non-gauge-fixed carrier with the repo's.
+  - The temporal-gauge static soft mode becomes a gauge direction.
+- Lemma Q6 (PROVED): identity bc is first-order silent for gauge-invariant influences.
+- The plaquette-angle metric works for U(1) only; it is unusable for SU(2) because Wilson loops are not functions of plaquette angles.
+- **COMPUTED-MC (lower bounds):**
+  - DS-COB^int (interior-only quotient) fails at all L, τ ≤ 6: Y ≥ 1.6.
+  - DS-COB^pen lower bounds scale like k·|∂B|/|B| with k ≈ 0.4–0.8 constant. Taking the max over typ/id/Haar bc (needed for the sup), they stay > 1 up to L5τ5 (SU(2) 1.27, U(1) 1.14) and are < 1 at L6τ6 (SU(2) 0.86 ± 0.10, U(1) 0.88 ± 0.22).
+  - **No SU(2)/U(1) separation.** Y_GI stays within the noise floor ≈ 0.15, calibrated by identity bc, where it is exactly 0.
+- Coupled local dynamics expand at w = 0.779, so no upper estimate is available. Whether the criterion holds is **OPEN**.
+
+### Next
+1. A non-local (multiscale, gauge-covariant) block coupling, to get the first upper estimate.
+2. A boundary-sup reduction lemma.
+3. A U(1)-tail test (radius 6, L = 6–8, about 1 CPU-h).
+
+## YB-16f: finite-box tail test, upper-bound theory, boundary-sup reduction; PARK (2026-11-29)
+
+Requested by darthur (t361u, standing). Details: `audits/FINITE-BOX-TAIL-2026-11-29.md`.
+- **COMPUTED-MC (option 3).** L = 6, 7, 8 at τ = 6, test-function radius up to 6.
+  - Per-link influence lower bound k = K_PEN(r=3): SU(2) 0.63 / 0.56 / 0.56, U(1) 0.73 / 0.60 / 0.62. No growth with L, no group difference.
+  - Only the U(1)-only signed-flux bound grows with radius, and only at L = 8 (0.13 → 0.57): a weak U(1) negative-control hint, not SU(2) evidence.
+  - Cost: 1985 s CPU, peak 552 MiB.
+- **PROVED (option 1, reformulation; U(1)-TRUE).** The DS-COB^pen influence is bounded above by the gauge-quotiented weighted ℓ¹ norm of the Helffer–Sjöstrand field ∇(−𝓛)⁻¹D_z. An upper estimate is therefore block-scale ℓ¹ resolvent decay, i.e. gap content.
+  - Local couplings expand; the T₁ bound gives Y ≲ L (too weak); Polchinski/multiscale Bakry–Émery needs a Gaussian reference and multiscale convexity, both unavailable at β_W ≈ 2.25.
+  - **OPEN, no candidate.**
+- **PROVED (option 2; U(1)-TRUE).** The boundary enters only through external transporters ℓ_{f,ν} per (face link, normal), modulo gauge; this equals the surface plaquette holonomies on S³, with the identity bc as the flat class. Dimension ≈ 6N_∂ (10³–10⁴): no finite reduction. Correlation inequalities that could locate the sup exist for U(1) only.
+- **Recommendation: PARK the finite-box route as a proof strategy at w = 0.779.** Kill criteria K2, K3 and K5 (no upper-estimate method) are met. Keep Theorems A/Â and Lemmas Q1–Q6, T1–T3 as plumbing.

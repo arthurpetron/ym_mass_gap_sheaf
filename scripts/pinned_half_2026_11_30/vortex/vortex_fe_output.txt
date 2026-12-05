@@ -1,0 +1,27 @@
+U(1) half-cube: f_tw(theta) = log(lam0(0)/lam0(theta))
+  theta=0.0000: f_tw = 0.000000
+  theta=0.7854: f_tw = 0.024279
+  theta=1.5708: f_tw = 0.088330
+  theta=2.3562: f_tw = 0.162511
+  theta=3.1416: f_tw = 0.197296
+Z2 pinned halves, twist = one Sigma link zeta = -1 (odd flux through Sigma)
+  beta=0.35 confined half (1, 1, 1): Sigma area 1, f_tw = 0.030035
+  beta=0.35 confined half (2, 1, 1): Sigma area 1, f_tw = 0.032472
+  beta=0.35 confined half (3, 1, 1): Sigma area 1, f_tw = 0.032610
+  beta=0.35 confined half (1, 2, 2): Sigma area 4, f_tw = 0.044693
+  beta=0.35 confined half (1, 2, 2): Sigma area 4, f_tw = 0.044693
+  beta=0.60 deconfined half (1, 1, 1): Sigma area 1, f_tw = 0.111905
+  beta=0.60 deconfined half (2, 1, 1): Sigma area 1, f_tw = 0.120246
+  beta=0.60 deconfined half (3, 1, 1): Sigma area 1, f_tw = 0.120794
+  beta=0.60 deconfined half (1, 2, 2): Sigma area 4, f_tw = 0.155461
+  beta=0.60 deconfined half (1, 2, 2): Sigma area 4, f_tw = 0.155461
+  SU(2)-matched weights half (1, 1, 1): Sigma area 1, f_tw = 0.121294
+  SU(2)-matched weights half (2, 1, 1): Sigma area 1, f_tw = 0.140383
+  SU(2)-matched weights half (3, 1, 1): Sigma area 1, f_tw = 0.142906
+  SU(2)-matched weights half (1, 2, 2): Sigma area 4, f_tw = 0.216610
+  SU(2)-matched weights half (1, 2, 2): Sigma area 4, f_tw = 0.216610
+SU(2) half-cube (S = 2): f_tw(theta)
+  [start su2] cpu 1.2s rss 64MiB load1 0.58 MemAvailable 11.39GiB
+  theta=1.5708: f_tw = 0.151696
+  theta=3.1416: f_tw = 0.344500
+  [end] cpu 2.9s rss 83MiB load1 0.58 MemAvailable 11.37GiB

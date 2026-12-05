@@ -1,0 +1,116 @@
+YMGap/RG/BoxHalvesIndependence.lean:167:4: warning: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/RG/BoxHalvesIndependence.lean:357:47: warning: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/RG/BoxHalvesIndependence.lean:361:47: warning: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap/RG/BoxHalvesIndependence.lean:365:47: warning: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+YMGap.RG.Box3.decode_linkIdx : ∀ (N : Nat) (l : YMGap.RG.Box3.Link),
+  l.v.y < N → l.v.z < N → YMGap.RG.Box3.decode N (YMGap.RG.Box3.linkIdx N l) = l
+YMGap.RG.Box3.linkIdx_inj : ∀ (N : Nat) {l l' : YMGap.RG.Box3.Link},
+  l.v.y < N → l.v.z < N → l'.v.y < N → l'.v.z < N → YMGap.RG.Box3.linkIdx N l = YMGap.RG.Box3.linkIdx N l' → l = l'
+@YMGap.RG.Box3.pin_local : ∀ {ζ : Nat → Option YMGap.Constructive.Q'} {blocks : Nat} {A F : Nat → Prop}
+  [DecidablePred A] {p : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks A p →
+    (∀ (b : Nat), F b → YMGap.RG.Box3.Pinned ζ b) →
+      YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (fun b => A b ∧ ¬F b) (YMGap.RG.Box3.pin ζ p)
+YMGap.RG.Box3.pin_polyMul_TE : ∀ (ζ : Nat → Option YMGap.Constructive.Q')
+  (p q : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+  YMGap.RG.Box3.TE (YMGap.RG.Box3.pin ζ (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul p q))
+    (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul (YMGap.RG.Box3.pin ζ p) (YMGap.RG.Box3.pin ζ q))
+YMGap.RG.Box3.haar_TE : ∀ (blocks : Nat) {p q : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.RG.Box3.TE p q →
+    (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks p).eqv
+      (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks q)
+@YMGap.RG.Box3.halves_independent_pinned : ∀ {blocks N : Nat} {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat}
+  {ζ : Nat → Option YMGap.Constructive.Q'},
+  (∀ (b : Nat), YMGap.RG.Box3.InF N B i n b → YMGap.RG.Box3.Pinned ζ b) →
+    ∀ {X Y : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+      YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks X →
+        YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks Y →
+          YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InL N B i n) X →
+            YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InR N B i n) Y →
+              (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                    (YMGap.RG.Box3.pin ζ (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul X Y))).eqv
+                (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks (YMGap.RG.Box3.pin ζ X) *
+                  YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks (YMGap.RG.Box3.pin ζ Y))
+@YMGap.RG.Box3.conditional_factorization : ∀ {blocks N : Nat} {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat}
+  {ζ : Nat → Option YMGap.Constructive.Q'},
+  (∀ (b : Nat), YMGap.RG.Box3.InF N B i n b → YMGap.RG.Box3.Pinned ζ b) →
+    ∀ {X Y Z : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+      YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks X →
+        YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks Y →
+          YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks Z →
+            YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InL N B i n) X →
+              YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InR N B i n) Y →
+                YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InF N B i n) Z →
+                  (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                        (YMGap.RG.Box3.pin ζ
+                          (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul X Y) Z))).eqv
+                    (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks (YMGap.RG.Box3.pin ζ X) *
+                        YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks (YMGap.RG.Box3.pin ζ Y) *
+                      YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks (YMGap.RG.Box3.pin ζ Z))
+@YMGap.RG.Box3.halves_independent_given_face : ∀ {blocks N : Nat} {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax}
+  {n : Nat} {ζ : Nat → Option YMGap.Constructive.Q'},
+  (∀ (b : Nat), YMGap.RG.Box3.InF N B i n b → YMGap.RG.Box3.Pinned ζ b) →
+    ∀ (U : List YMGap.RG.Box3.Plaq)
+      {w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+      YMGap.RG.Box3.PlaqLocal blocks N w →
+        (∀ (q : YMGap.RG.Box3.Plaq),
+            YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks (w q)) →
+          ∀ {F₁ F₂ : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+            YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks F₁ →
+              YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks F₂ →
+                YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InL N B i n) F₁ →
+                  YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InR N B i n) F₂ →
+                    (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                          (YMGap.RG.Box3.pin ζ
+                            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₁
+                                  (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i n)))
+                                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₂
+                                  (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i n))))
+                              (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i n))))).eqv
+                      (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                            (YMGap.RG.Box3.pin ζ
+                              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₁
+                                (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i n)))) *
+                          YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                            (YMGap.RG.Box3.pin ζ
+                              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₂
+                                (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i n)))) *
+                        YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                          (YMGap.RG.Box3.pin ζ (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i n))))
+@YMGap.RG.Box3.integrand_eqv : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat},
+  YMGap.RG.Box3.Cut B i n →
+    ∀ (U : List YMGap.RG.Box3.Plaq)
+      (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly)
+      (F₁ F₂ : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+      YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPolyEqv
+        (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+          (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₁
+              (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i n)))
+            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₂
+              (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i n))))
+          (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i n)))
+        (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+          (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₁ F₂)
+          (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsOf U B)))
+'YMGap.RG.Box3.decode_linkIdx' depends on axioms: [propext]
+'YMGap.RG.Box3.linkIdx_inj' depends on axioms: [propext]
+'YMGap.RG.Box3.pin_local' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.pin_polyMul_TE' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.haar_TE' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.halves_independent_pinned' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.conditional_factorization' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.halves_independent_given_face' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.integrand_eqv' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=1.50s user=1.32s sys=0.18s cpu%=100 peakRSS=1200.4MiB

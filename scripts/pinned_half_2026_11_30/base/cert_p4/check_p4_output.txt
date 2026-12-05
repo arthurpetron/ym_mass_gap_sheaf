@@ -1,0 +1,9 @@
+(1) tails ok, Fmax ok; independent L_k bound 3.304758 <= certificate 3.306386: True  (29s)
+(2) coverage of 16 theta-cells x 5 faces x 16^2 x-cells (excluded face -x1 is not needed: x1 >= 0 there is impossible): True
+   leaf t=[15, 0] Nx=16 Ny=16: certificate rho_hat 0.109685538, independent 0.109685538
+   leaf t=[15, 0] Nx=16 Ny=16: certificate rho_hat 0.109685538, independent 0.109685538
+   leaf t=[15, 0] Nx=16 Ny=16: certificate rho_hat 0.206011082, independent 0.206011082
+(3) max relative deviation of the float stage at sampled leaves: 1.19e-12  (1001s)
+(4) certified min rho >= 0.015612; tau(K D_theta K) <= 0.969256 for all theta; eta = tau^2 <= 0.939457; eta <= 958/1000: True  (1002s)
+    rational witness: rho_* >= 3903/250000 ; ((1-rho_*)/(1+rho_*))^2 = 60563733409/62500000000/64466733409/62500000000
+ALL CHECKS PASSED

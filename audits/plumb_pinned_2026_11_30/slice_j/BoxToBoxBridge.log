@@ -1,0 +1,152 @@
+@YMGap.RG.ToBox.plaq_bridge : ∀ {X H : Nat} (hX : X = 2 * H) {face : YMGap.Continuum.ClusterCount4DProgress.Z4Plaq},
+  face ∈ YMGap.Continuum.Z4HalfTimeReflectionGeometry.boundaryCompleteSlabPlaquettes X →
+    YMGap.Continuum.BF4ExactSlabSelectedFaceCanonicalWord.QuaternionPrefixPolyQuaternionEqv
+      (YMGap.RG.SlabForm.NB (X + 2) H)
+      ((YMGap.RG.ToBox.emb X H hX).quaternion
+        (YMGap.Continuum.BF4ExactCorrectedSlabHaarNetwork.correctedSlabPlaquettePolynomial X face))
+      (YMGap.RG.SlabForm.plaqWordS (X + 2) H (YMGap.RG.ToBox.convP face))
+@YMGap.RG.ToBox.face_bridge : ∀ {X H : Nat} (hX : X = 2 * H) (w : YMGap.Constructive.Q') (K : Nat) {id : Nat},
+  id ∈ YMGap.Continuum.Z4HalfTimeReflectionFaceReindex.slabPhysicalFaceEdges X →
+    YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv
+      (YMGap.RG.SlabForm.NB (X + 2) H)
+      ((YMGap.RG.ToBox.emb X H hX).polynomial
+        (YMGap.Continuum.BF4ExactSlabAllExtentObservableHaarForm.faceHeatPolynomial w K X id))
+      (YMGap.RG.SlabForm.plaqWeightS (X + 2) H (YMGap.RG.ToBox.heatCs w K) (YMGap.RG.ToBox.cubePlaq X id))
+@YMGap.RG.ToBox.prod_bridge : ∀ {X H : Nat} (hX : X = 2 * H) (w : YMGap.Constructive.Q') (K : Nat) (ids : List Nat),
+  (∀ (id : Nat), id ∈ ids → id ∈ YMGap.Continuum.Z4HalfTimeReflectionFaceReindex.slabPhysicalFaceEdges X) →
+    YMGap.Continuum.SU2QuaternionArbitraryHaarBlockReflection.QuaternionPrefixPolynomialEqv
+      (YMGap.RG.SlabForm.NB (X + 2) H)
+      ((YMGap.RG.ToBox.emb X H hX).polynomial
+        (YMGap.Continuum.BF4ExactSlabAllExtentWeightedFactorization.polynomialProduct
+          (YMGap.Continuum.BF4ExactSlabAllExtentObservableHaarForm.faceHeatPolynomial w K X) ids))
+      (YMGap.RG.SlabForm.slabWilsonWeight (X + 2) H (YMGap.RG.ToBox.heatCs w K)
+        (List.map (YMGap.RG.ToBox.cubePlaq X) ids))
+@YMGap.RG.ToBox.cube_window_rp : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K radius H : Nat)
+        (hX : YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius = 2 * H),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          ∀ (ids : List Nat),
+            (∀ (id : Nat),
+                id ∈ ids →
+                  id ∈
+                    YMGap.Continuum.Z4HalfTimeReflectionFaceReindex.slabPhysicalFaceEdges
+                      (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius)) →
+              (List.map
+                      (YMGap.Continuum.Z4HalfTimeReflectionFaceReindex.slabFaceReflectId
+                        (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius))
+                      (YMGap.Continuum.BF4ExactSlabSiteSelectedHeatAction.lowerFaceIds radius ids)).Perm
+                  (YMGap.Continuum.BF4ExactSlabSiteSelectedHeatAction.upperFaceIds radius ids) →
+                YMGap.RG.SlabForm.WindowReflectionPositivity_OPEN
+                  ((YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) *
+                      (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius +
+                        2) *
+                    (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2))
+                  H
+                  (YMGap.RG.SlabForm.slabWilsonWeight
+                    (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) H
+                    (YMGap.RG.ToBox.heatCs w K)
+                    (List.map
+                      (YMGap.RG.ToBox.cubePlaq
+                        (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius))
+                      ids))
+                  (YMGap.RG.ToBox.CubeAdm radius H hX)
+@YMGap.RG.ToBox.toBox_admissible : ∀ {radius H A h width : Nat}
+  (hX : YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius = 2 * H),
+  width ≤ YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius →
+    A + h = radius + 1 →
+      ∀ (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression width),
+        YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within h e →
+          YMGap.RG.ToBox.CubeAdm radius H hX
+            (YMGap.RG.ToBox.toBox
+              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius) H hX A e)
+@YMGap.RG.ToBox.cube_window_rp_chain : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K radius H width start depth : Nat)
+        (hX : YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius = 2 * H),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          start + depth = radius + 1 →
+            YMGap.RG.SlabForm.WindowReflectionPositivity_OPEN
+              ((YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) *
+                  (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) *
+                (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2))
+              H
+              (YMGap.RG.SlabForm.slabWilsonWeight
+                (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius + 2) H
+                (YMGap.RG.ToBox.heatCs w K)
+                (List.map
+                  (YMGap.RG.ToBox.cubePlaq
+                    (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius))
+                  (YMGap.Continuum.BF4ExactSlabFixedSpatialChainReflection.selectedIds radius width start depth)))
+              (YMGap.RG.ToBox.CubeAdm radius H hX)
+@YMGap.RG.ToBox.cube_window_rp_toBox : ∀ {w : YMGap.Constructive.Q'},
+  0 < w →
+    w < 1 →
+      ∀ (K radius H A h width : Nat)
+        (hX : YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius = 2 * H),
+        YMGap.Continuum.BF4ExactSlabRetainedHeatHeadComparison.headCutoff w ≤ K →
+          ∀ (ids : List Nat),
+            (∀ (id : Nat),
+                id ∈ ids →
+                  id ∈
+                    YMGap.Continuum.Z4HalfTimeReflectionFaceReindex.slabPhysicalFaceEdges
+                      (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius)) →
+              (List.map
+                      (YMGap.Continuum.Z4HalfTimeReflectionFaceReindex.slabFaceReflectId
+                        (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius))
+                      (YMGap.Continuum.BF4ExactSlabSiteSelectedHeatAction.lowerFaceIds radius ids)).Perm
+                  (YMGap.Continuum.BF4ExactSlabSiteSelectedHeatAction.upperFaceIds radius ids) →
+                width ≤ YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent radius →
+                  A + h = radius + 1 →
+                    ∀ (e : YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.WindowExpression width),
+                      YMGap.Continuum.BF4ExactSlabFixedSpatialWilsonWindow.Within h e →
+                        0 ≤
+                          YMGap.RG.SlabForm.windowForm
+                            ((YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                    radius +
+                                  2) *
+                                (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                    radius +
+                                  2) *
+                              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                  radius +
+                                2))
+                            H
+                            (YMGap.RG.SlabForm.slabWilsonWeight
+                              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                  radius +
+                                2)
+                              H (YMGap.RG.ToBox.heatCs w K)
+                              (List.map
+                                (YMGap.RG.ToBox.cubePlaq
+                                  (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                    radius))
+                                ids))
+                            (YMGap.RG.ToBox.toBox
+                              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                radius)
+                              H hX A e)
+                            (YMGap.RG.ToBox.toBox
+                              (YMGap.Continuum.Z4HalfTimeReflectionAdjacentEvenCrossPlaneGeometry.adjacentEvenExtent
+                                radius)
+                              H hX A e)
+'YMGap.RG.ToBox.qppe_symm' depends on axioms: [propext]
+'YMGap.RG.ToBox.one_mul_q' depends on axioms: [propext]
+'YMGap.RG.ToBox.block_idxOf' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.oriented_bridge' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.quat_word' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.plaq_bridge' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.plaqWord_qsup' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.fps_emb' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.fps_prefix' depends on axioms: [propext]
+'YMGap.RG.ToBox.fps_charSum' does not depend on any axioms
+'YMGap.RG.ToBox.face_bridge' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.prod_bridge' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.cubeWeight_sup' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.cube_window_rp' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.toBox_admissible' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.cube_window_rp_chain' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.ToBox.cube_window_rp_toBox' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=2.01s user=1.77s sys=0.25s cpu%=100 peakRSS=1356.3MiB

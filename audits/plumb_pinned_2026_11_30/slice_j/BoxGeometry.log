@@ -1,0 +1,39 @@
+@YMGap.RG.Box3.lin_split : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat},
+  YMGap.RG.Box3.Cut B i n →
+    ∀ (l : YMGap.RG.Box3.Link),
+      YMGap.RG.Box3.LIn B l ↔
+        YMGap.RG.Box3.LIn (YMGap.RG.Box3.left B i n) l ∨ YMGap.RG.Box3.LIn (YMGap.RG.Box3.right B i n) l
+@YMGap.RG.Box3.lin_both : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat} (l : YMGap.RG.Box3.Link),
+  YMGap.RG.Box3.LIn (YMGap.RG.Box3.left B i n) l ∧ YMGap.RG.Box3.LIn (YMGap.RG.Box3.right B i n) l ↔
+    YMGap.RG.Box3.LFace B i n l
+@YMGap.RG.Box3.pin_split : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat},
+  YMGap.RG.Box3.Cut B i n →
+    ∀ (q : YMGap.RG.Box3.Plaq),
+      YMGap.RG.Box3.PIn B q ↔
+        YMGap.RG.Box3.PIn (YMGap.RG.Box3.left B i n) q ∨ YMGap.RG.Box3.PIn (YMGap.RG.Box3.right B i n) q
+@YMGap.RG.Box3.pin_both : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat} (q : YMGap.RG.Box3.Plaq),
+  YMGap.RG.Box3.PIn (YMGap.RG.Box3.left B i n) q ∧ YMGap.RG.Box3.PIn (YMGap.RG.Box3.right B i n) q ↔
+    YMGap.RG.Box3.PFace B i n q
+@YMGap.RG.Box3.plaqLinks_in : ∀ {B : YMGap.RG.Box3.Box} {q : YMGap.RG.Box3.Plaq},
+  YMGap.RG.Box3.PIn B q → ∀ (l : YMGap.RG.Box3.Link), l ∈ YMGap.RG.Box3.plaqLinks q → YMGap.RG.Box3.LIn B l
+@YMGap.RG.Box3.plaqLinks_face : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat} {q : YMGap.RG.Box3.Plaq},
+  YMGap.RG.Box3.PFace B i n q → ∀ (l : YMGap.RG.Box3.Link), l ∈ YMGap.RG.Box3.plaqLinks q → YMGap.RG.Box3.LFace B i n l
+@YMGap.RG.Box3.pin_left_not_right : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat} {q : YMGap.RG.Box3.Plaq},
+  YMGap.RG.Box3.PIn (YMGap.RG.Box3.left B i n) q →
+    ¬YMGap.RG.Box3.PFace B i n q → ¬YMGap.RG.Box3.PIn (YMGap.RG.Box3.right B i n) q
+YMGap.RG.Box3.cubeTree_box : ∀ (W : Nat), (YMGap.RG.Box3.cubeTree W).box = YMGap.RG.Box3.cube W
+YMGap.RG.Box3.cubeTree_valid : ∀ (W : Nat), YMGap.RG.Box3.ValidTree (YMGap.RG.Box3.cubeTree W)
+YMGap.RG.Box3.cubeTree_unitLeaves : ∀ (W : Nat), YMGap.RG.Box3.UnitLeaves (YMGap.RG.Box3.cubeTree W)
+YMGap.RG.Box3.cubeTree_two_leaves : (YMGap.RG.Box3.cubeTree 2).leaves.length = 8
+'YMGap.RG.Box3.lin_split' does not depend on any axioms
+'YMGap.RG.Box3.lin_both' does not depend on any axioms
+'YMGap.RG.Box3.pin_split' does not depend on any axioms
+'YMGap.RG.Box3.pin_both' does not depend on any axioms
+'YMGap.RG.Box3.plaqLinks_in' depends on axioms: [propext]
+'YMGap.RG.Box3.plaqLinks_face' depends on axioms: [propext]
+'YMGap.RG.Box3.pin_left_not_right' does not depend on any axioms
+'YMGap.RG.Box3.cubeTree_box' does not depend on any axioms
+'YMGap.RG.Box3.cubeTree_valid' depends on axioms: [propext]
+'YMGap.RG.Box3.cubeTree_unitLeaves' depends on axioms: [propext]
+'YMGap.RG.Box3.cubeTree_two_leaves' does not depend on any axioms
+TIMEV exit=0 wall=1.11s user=0.98s sys=0.14s cpu%=101 peakRSS=484.5MiB

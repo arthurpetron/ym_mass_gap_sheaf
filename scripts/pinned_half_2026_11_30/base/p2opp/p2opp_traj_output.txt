@@ -1,0 +1,29 @@
+adjoint check 2.3518191399132756e-15
+static (0,0)                           k=2: sigma2/sigma1 = 0.56080, rate/step = 0.2892  (15s)
+static (pi/2,pi/2)                     k=2: sigma2/sigma1 = 0.71906, rate/step = 0.1649  (7s)
+static (pi/2,pi/2) + steer Rx(pi/2)    k=2: sigma2/sigma1 = 0.69099, rate/step = 0.1848  (7s)
+static (pi/2,pi/2) + steer Rx(pi/4)    k=2: sigma2/sigma1 = 0.71331, rate/step = 0.1689  (7s)
+alternate (0,0)/(pi,pi) + steer        k=2: sigma2/sigma1 = 0.56080, rate/step = 0.2892  (7s)
+alternate (pi/2,pi/2) steer Rx/Lx      k=2: sigma2/sigma1 = 0.69099, rate/step = 0.1848  (7s)
+  [k=2] cpu 52s rss 86MiB MemAvailable 11.0GiB load1 2.42
+static (0,0)                           k=4: sigma2/sigma1 = 0.31449, rate/step = 0.2892  (14s)
+static (pi/2,pi/2)                     k=4: sigma2/sigma1 = 0.51704, rate/step = 0.1649  (14s)
+static (pi/2,pi/2) + steer Rx(pi/2)    k=4: sigma2/sigma1 = 0.25646, rate/step = 0.3402  (15s)
+static (pi/2,pi/2) + steer Rx(pi/4)    k=4: sigma2/sigma1 = 0.45437, rate/step = 0.1972  (15s)
+alternate (0,0)/(pi,pi) + steer        k=4: sigma2/sigma1 = 0.31449, rate/step = 0.2892  (15s)
+alternate (pi/2,pi/2) steer Rx/Lx      k=4: sigma2/sigma1 = 0.55840, rate/step = 0.1457  (15s)
+  [k=4] cpu 139s rss 86MiB MemAvailable 11.0GiB load1 1.40
+static (0,0)                           k=8: sigma2/sigma1 = 0.09891, rate/step = 0.2892  (29s)
+static (pi/2,pi/2)                     k=8: sigma2/sigma1 = 0.26733, rate/step = 0.1649  (31s)
+static (pi/2,pi/2) + steer Rx(pi/2)    k=8: sigma2/sigma1 = 0.06756, rate/step = 0.3368  (30s)
+static (pi/2,pi/2) + steer Rx(pi/4)    k=8: sigma2/sigma1 = 0.10033, rate/step = 0.2874  (30s)
+alternate (0,0)/(pi,pi) + steer        k=8: sigma2/sigma1 = 0.09891, rate/step = 0.2892  (30s)
+alternate (pi/2,pi/2) steer Rx/Lx      k=8: sigma2/sigma1 = 0.33708, rate/step = 0.1359  (30s)
+  [k=8] cpu 319s rss 86MiB MemAvailable 10.2GiB load1 1.50
+greedy step 1: ((1.5707963267948966, 1.5707963267948966), 'Rx') -> sigma2/sigma1 = 0.84797, rate/step = 0.1649
+greedy step 2: ((0, 0), '-') -> sigma2/sigma1 = 0.69388, rate/step = 0.1827
+greedy step 3: ((1.5707963267948966, 1.5707963267948966), 'Rx') -> sigma2/sigma1 = 0.54954, rate/step = 0.1996
+greedy step 4: ((0, 0), 'Lx') -> sigma2/sigma1 = 0.43600, rate/step = 0.2075
+  [greedy] cpu 778s rss 86MiB MemAvailable 11.2GiB load1 1.81
+greedy trajectory repeated to k=8      k=8: sigma2/sigma1 = 0.17815, rate/step = 0.2156  (29s)
+  [end] cpu 807s rss 86MiB MemAvailable 11.3GiB load1 1.90

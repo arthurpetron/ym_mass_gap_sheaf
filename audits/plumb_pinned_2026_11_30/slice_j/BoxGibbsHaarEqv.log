@@ -1,0 +1,76 @@
+YMGap.RG.Box3.te_pe : ∀ (n : Nat) {p q : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+  YMGap.RG.Box3.TE p q → YMGap.Continuum.SU2HaarAlgebra.PE n p q
+YMGap.RG.Box3.gibbsWeight_append_pe : ∀ (n : Nat)
+  (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly) (L M : List YMGap.RG.Box3.Plaq),
+  YMGap.Continuum.SU2HaarAlgebra.PE n (YMGap.RG.Box3.gibbsWeight w (L ++ M))
+    (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul (YMGap.RG.Box3.gibbsWeight w L)
+      (YMGap.RG.Box3.gibbsWeight w M))
+YMGap.RG.Box3.gibbsWeight_perm_pe : ∀ (n : Nat)
+  (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly) {L M : List YMGap.RG.Box3.Plaq},
+  L.Perm M → YMGap.Continuum.SU2HaarAlgebra.PE n (YMGap.RG.Box3.gibbsWeight w L) (YMGap.RG.Box3.gibbsWeight w M)
+YMGap.RG.Box3.gibbsWeight_split_pe : ∀ (n : Nat) {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {k : Nat},
+  YMGap.RG.Box3.Cut B i k →
+    ∀ (U : List YMGap.RG.Box3.Plaq)
+      (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+      YMGap.Continuum.SU2HaarAlgebra.PE n (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsOf U B))
+        (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+          (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+            (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i k))
+            (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i k)))
+          (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i k)))
+YMGap.RG.Box3.haar_gibbsWeight_split : ∀ (n : Nat) {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {k : Nat},
+  YMGap.RG.Box3.Cut B i k →
+    ∀ (U : List YMGap.RG.Box3.Plaq)
+      (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly)
+      (F : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+      (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar n
+            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F
+              (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsOf U B)))).eqv
+        (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar n
+          (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F
+            (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i k))
+                (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i k)))
+              (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i k)))))
+YMGap.RG.Box3.pin_gibbsWeight_TE : ∀ (ζ : Nat → Option YMGap.Constructive.Q')
+  (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly) (L : List YMGap.RG.Box3.Plaq),
+  YMGap.RG.Box3.TE (YMGap.RG.Box3.pin ζ (YMGap.RG.Box3.gibbsWeight w L))
+    (YMGap.RG.Box3.gibbsWeight (fun q => YMGap.RG.Box3.pin ζ (w q)) L)
+@YMGap.RG.Box3.conditional_factorization_gibbs : ∀ {blocks N : Nat} {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax}
+  {n : Nat} {ζ : Nat → Option YMGap.Constructive.Q'},
+  YMGap.RG.Box3.Cut B i n →
+    (∀ (b : Nat), YMGap.RG.Box3.InF N B i n b → YMGap.RG.Box3.Pinned ζ b) →
+      ∀ (U : List YMGap.RG.Box3.Plaq)
+        {w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+        YMGap.RG.Box3.PlaqLocal blocks N w →
+          (∀ (q : YMGap.RG.Box3.Plaq),
+              YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks (w q)) →
+            ∀ {F₁ F₂ : YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly},
+              YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks F₁ →
+                YMGap.Continuum.SU2QuaternionArbitraryHaarRadialPositivity.SupportedQuaternionBlocks blocks F₂ →
+                  YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InL N B i n) F₁ →
+                    YMGap.Continuum.SU2QuaternionBlockLocality.BlockLocal blocks (YMGap.RG.Box3.InR N B i n) F₂ →
+                      (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                            (YMGap.RG.Box3.pin ζ
+                              (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+                                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₁ F₂)
+                                (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsOf U B))))).eqv
+                        (YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                              (YMGap.RG.Box3.pin ζ
+                                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₁
+                                  (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i n)))) *
+                            YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                              (YMGap.RG.Box3.pin ζ
+                                (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul F₂
+                                  (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i n)))) *
+                          YMGap.Continuum.BF4GeometricHaarMehlerProjection.quaternionHaar blocks
+                            (YMGap.RG.Box3.pin ζ (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i n))))
+'YMGap.RG.Box3.te_pe' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.gibbsWeight_append_pe' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.gibbsWeight_perm_pe' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.gibbsWeight_split_pe' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.haar_gibbsWeight_split' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.pin_gibbsWeight_TE' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.conditional_factorization_gibbs' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=0.97s user=0.74s sys=0.23s cpu%=100 peakRSS=1322.2MiB

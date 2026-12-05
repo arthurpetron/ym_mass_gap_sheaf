@@ -1,0 +1,32 @@
+'YMGap.RG.W1Psd.matrixBlock_of_tilde' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.psdq_mu1' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.rayleigh_cert' depends on axioms: [propext]
+'YMGap.RG.W1Psd.Hz_psd' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.gz_psd' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.TS779_one_of_W1ModelT' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.W1SpectralModel_of_T' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.psd_of_cert' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.kd_eq_sum' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.psd_congr' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.dotR_eq_dotK' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.off_eqv' depends on axioms: [propext]
+'YMGap.RG.W1Psd.onesP_digits' does not depend on any axioms
+'YMGap.RG.W1Psd.valid_all' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.rowK_total' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.W1Psd.erUp_frob_le' depends on axioms: [propext]
+'YMGap.RG.W1Psd.diag_all' depends on axioms: [propext]
+'YMGap.RG.W1Psd.cc_le_44' depends on axioms: [propext]
+'YMGap.RG.W1Psd.rayDen_pos' depends on axioms: [propext]
+'YMGap.RG.W1Psd.rayleigh_l0' depends on axioms: [propext]
+@matrixBlock_of_tilde : ∀ {lam0A lam1A : YMGap.Constructive.CReal.RC},
+  MatrixFromTilde_OPEN lam0A lam1A → YMGap.RG.W1CertLadder.MatrixBlock_OPEN lam0A lam1A
+psdq_mu1 : PSDQ (Gmat YMGap.RG.W1Cert.mu1 4 uTil)
+rayleigh_cert : 0 < DKnum zStar ∧ YMGap.RG.W1Cert.l0 * rayDen zStar ≤ rayNum zStar
+@TS779_one_of_W1ModelT : ∀ {η : YMGap.Constructive.Q'},
+  YMGap.RG.W1Cert.etaR ≤ η → W1SpectralModelT_OPEN → YMGap.RG.WidthLadder.TS779 1 η
+def YMGap.RG.W1Psd.MatrixFromTilde_OPEN : YMGap.Constructive.CReal.RC → YMGap.Constructive.CReal.RC → Prop :=
+fun lam0A lam1A =>
+  (∀ (z : Nat → Int) (q : YMGap.Constructive.Q'),
+      0 < DKnum z → q * rayDen z ≤ rayNum z → YMGap.Constructive.CReal.RCle (YMGap.RG.W1CertLadder.rq q) lam0A) ∧
+    ∀ (μ τ : YMGap.Constructive.Q') (u : Nat → YMGap.Constructive.Q'),
+      0 ≤ τ → PSDQ (Gmat μ τ u) → YMGap.Constructive.CReal.RCle lam1A (YMGap.RG.W1CertLadder.rq μ)

@@ -1,0 +1,52 @@
+YMGap.RG.Fmin.eval_Uexpr : ∀ (n : Nat) (x : YMGap.Constructive.Q'),
+  YMGap.Continuum.RingNormaliser.eval (fun x_1 => x) (YMGap.RG.Fmin.Uexpr n) = YMGap.RG.Fmin.chebQ n x
+YMGap.RG.Fmin.fT_coeff_ok : ((List.range 7).all fun t =>
+    decide
+      ((YMGap.Constructive.Q'.mkPos 1 YMGap.RG.Fmin.Dsc ⋯ * YMGap.Constructive.Q'.ofInt (YMGap.RG.Fmin.sc t)).eqv
+        (YMGap.Constructive.Q'.ofNat (t + 1) * YMGap.RG.W1Cert.wQ ^ (t * (t + 2))))) =
+  true
+YMGap.RG.Fmin.c_eqv : (YMGap.RG.W1Cert.fmin + YMGap.RG.W1Cert.epsT0).eqv
+  (YMGap.Constructive.Q'.mkPos YMGap.RG.Fmin.cnum YMGap.RG.Fmin.cden ⋯)
+YMGap.RG.Fmin.cert_normal_eq : YMGap.Continuum.RingNormaliser.normalize YMGap.RG.Fmin.certL =
+  YMGap.Continuum.RingNormaliser.normalize YMGap.RG.Fmin.certR
+YMGap.RG.Fmin.cert_identity : ∀ (x : YMGap.Constructive.Q'),
+  (YMGap.Constructive.Q'.ofInt (64 * ↑YMGap.RG.Fmin.cden) * YMGap.RG.Fmin.Fval x).eqv
+    (YMGap.Constructive.Q'.ofInt (64 * YMGap.RG.Fmin.cnum * ↑YMGap.RG.Fmin.Dsc) +
+      YMGap.Continuum.RingNormaliser.eval (fun x_1 => x) (YMGap.RG.Fmin.bernPart 6))
+YMGap.RG.Fmin.scaled_bound : ∀ (x : YMGap.Constructive.Q'),
+  YMGap.Constructive.Q'.ofInt (-1) ≤ x →
+    x ≤ YMGap.Constructive.Q'.ofInt 1 →
+      YMGap.Constructive.Q'.ofInt (64 * YMGap.RG.Fmin.cnum * ↑YMGap.RG.Fmin.Dsc) ≤
+        YMGap.Constructive.Q'.ofInt (64 * ↑YMGap.RG.Fmin.cden) * YMGap.RG.Fmin.Fval x
+YMGap.RG.Fmin.fmin_add_epsT0_le_fT : ∀ (x : YMGap.Constructive.Q'),
+  YMGap.Constructive.Q'.ofInt (-1) ≤ x →
+    x ≤ YMGap.Constructive.Q'.ofInt 1 → YMGap.RG.W1Cert.fmin + YMGap.RG.W1Cert.epsT0 ≤ YMGap.RG.Fmin.fT x
+YMGap.RG.Fmin.fT_neg_one_margin : YMGap.RG.W1Cert.fmin + YMGap.RG.W1Cert.epsT0 +
+    YMGap.Constructive.Q'.mkPos 18 1000000 ⋯ ≤
+  YMGap.RG.Fmin.fT (YMGap.Constructive.Q'.ofInt (-1))
+YMGap.RG.Fmin.F_neg_one_via_CF : YMGap.RG.Fmin.Fint (-1) =
+  YMGap.RG.Fmin.sc 0 * ((-1) ^ 0 * YMGap.RG.CentreFlip.cheb 0 1) +
+              YMGap.RG.Fmin.sc 1 * ((-1) ^ 1 * YMGap.RG.CentreFlip.cheb 1 1) +
+            YMGap.RG.Fmin.sc 2 * ((-1) ^ 2 * YMGap.RG.CentreFlip.cheb 2 1) +
+          YMGap.RG.Fmin.sc 3 * ((-1) ^ 3 * YMGap.RG.CentreFlip.cheb 3 1) +
+        YMGap.RG.Fmin.sc 4 * ((-1) ^ 4 * YMGap.RG.CentreFlip.cheb 4 1) +
+      YMGap.RG.Fmin.sc 5 * ((-1) ^ 5 * YMGap.RG.CentreFlip.cheb 5 1) +
+    YMGap.RG.Fmin.sc 6 * ((-1) ^ 6 * YMGap.RG.CentreFlip.cheb 6 1)
+YMGap.RG.Fmin.Fval_neg_one : (YMGap.RG.Fmin.Fval (YMGap.Constructive.Q'.ofInt (-1))).eqv
+  (YMGap.Constructive.Q'.ofInt (YMGap.RG.Fmin.Fint (-1)))
+YMGap.RG.Fmin.fmin_le_f_of_tail : ∀ (f : YMGap.Constructive.Q' → YMGap.Constructive.Q'),
+  YMGap.RG.Fmin.CharTailLower_OPEN f →
+    ∀ (x : YMGap.Constructive.Q'),
+      YMGap.Constructive.Q'.ofInt (-1) ≤ x → x ≤ YMGap.Constructive.Q'.ofInt 1 → YMGap.RG.W1Cert.fmin ≤ f x
+'YMGap.RG.Fmin.eval_Uexpr' does not depend on any axioms
+'YMGap.RG.Fmin.fT_coeff_ok' does not depend on any axioms
+'YMGap.RG.Fmin.c_eqv' does not depend on any axioms
+'YMGap.RG.Fmin.cert_normal_eq' does not depend on any axioms
+'YMGap.RG.Fmin.cert_identity' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Fmin.scaled_bound' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Fmin.fmin_add_epsT0_le_fT' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Fmin.fT_neg_one_margin' does not depend on any axioms
+'YMGap.RG.Fmin.F_neg_one_via_CF' depends on axioms: [propext]
+'YMGap.RG.Fmin.Fval_neg_one' does not depend on any axioms
+'YMGap.RG.Fmin.fmin_le_f_of_tail' depends on axioms: [propext, Quot.sound]
+TIMEV exit=0 wall=4.90s user=4.80s sys=0.11s cpu%=100 peakRSS=548.7MiB

@@ -1,0 +1,4 @@
+pi A=0.008755468093 B=-0.265602677561 Hess(-log f)=-10.1118780762  (tail<=2.9e-23)
+0 A=4.557579829383 B=22.815904070144 Hess(-log f)=1.6687148973  (tail<=2.9e-23)
+4D link-metric Bakry-Emery value at U_e=-1 (all 6 plaquettes at pi): Ric 2 + 6*-10.1119 = -58.6713
+circulating horizontal direction on p0 (U_e=-1 config): per unit |v|^2: (2*4 + 16*h_pi + 5*h_pi + 15*h_0)/4 = -44.82967903509511

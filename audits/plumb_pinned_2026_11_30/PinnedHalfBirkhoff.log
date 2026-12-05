@@ -1,0 +1,22 @@
+YMGap.RG.PinnedHalfBirkhoff.ph_birkhoff_R : 5000 *
+      (YMGap.RG.PinnedHalfBirkhoff.phP0 + YMGap.RG.PinnedHalfBirkhoff.phTail) +
+    12051 * (YMGap.RG.PinnedHalfBirkhoff.phPpiOdd + YMGap.RG.PinnedHalfBirkhoff.phTail) ≤
+  12051 * YMGap.RG.PinnedHalfBirkhoff.phPpiEven
+'YMGap.RG.PinnedHalfBirkhoff.ph_birkhoff_R' does not depend on any axioms
+YMGap.RG.PinnedHalfBirkhoff.ph_birkhoff_eta : 7051 ^ 4 * 50000 ≤ 1463 * 17051 ^ 4
+'YMGap.RG.PinnedHalfBirkhoff.ph_birkhoff_eta' does not depend on any axioms
+YMGap.RG.PinnedHalfBirkhoff.ph_mono : ∀ (a b c d : Int),
+  0 < b → 0 < d → b ≤ a → a * d ≤ c * b → (a - b) * (c + d) ≤ (c - d) * (a + b)
+'YMGap.RG.PinnedHalfBirkhoff.ph_mono' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfBirkhoff.ph_tau_le : ∀ (a b : Int),
+  0 < b → b ≤ a → a * 5000 ≤ 12051 * b → (a - b) * 17051 ≤ 7051 * (a + b)
+'YMGap.RG.PinnedHalfBirkhoff.ph_tau_le' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfBirkhoff.ph_tau4_nat : ∀ (x y : Nat), x * 17051 ≤ 7051 * y → x ^ 4 * 50000 ≤ 1463 * y ^ 4
+'YMGap.RG.PinnedHalfBirkhoff.ph_tau4_nat' depends on axioms: [propext]
+YMGap.RG.PinnedHalfBirkhoff.ph_tau4_le : ∀ (a b : Nat),
+  0 < b → b ≤ a → a * 5000 ≤ 12051 * b → (a - b) ^ 4 * 50000 ≤ 1463 * (a + b) ^ 4
+'YMGap.RG.PinnedHalfBirkhoff.ph_tau4_le' depends on axioms: [propext, Quot.sound]
+YMGap.RG.PinnedHalfBirkhoff.ladder_budget_base : 337 * 1000 ≤ 958 * 100000
+'YMGap.RG.PinnedHalfBirkhoff.ladder_budget_base' does not depend on any axioms
+YMGap.RG.PinnedHalfBirkhoff.ph_budget : 1463 * 1000 ≤ 958 * 50000 ∧ 1463 * 5 ≤ 1 * 50000
+'YMGap.RG.PinnedHalfBirkhoff.ph_budget' does not depend on any axioms

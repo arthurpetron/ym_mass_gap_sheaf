@@ -1,0 +1,71 @@
+YMGap/RG/W1Psd/Bridge.lean:36:73: warning: This simp argument is unused:
+  qnum_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [qnum_add, qden_add, qnum_mul, qden_mul, qnum_sub, qden_sub, qn̵u̵m̵_̵m̵k̵,̵ ̵q̵den_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:45:13: warning: This simp argument is unused:
+  Int.mul_add
+
+Hint: Omit it from the simp argument list.
+  simp only [̵I̵n̵t̵.̵m̵u̵l̵_̵a̵d̵d̵,̵ ̵I̵n̵t̵.̵a̵d̵d̵_̵m̵u̵l̵,̵[̲I̲n̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.mul_neg, Int.zero_mul,
+  ̲  ̲ ̲ ̲Int.mul_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.one_mul, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:45:39: warning: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.mul_add, Int.add_mul, I̵n̵t̵.̵s̵u̵b̵_̵m̵u̵l̵,̵ ̵Int.mul_sub, Int.neg_mul, Int.mul_neg, Int.zero_mul,
+  ̲  ̲ ̲ ̲Int.mul_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.one_mul, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:45:52: warning: This simp argument is unused:
+  Int.mul_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.mul_add, Int.add_mul, Int.sub_mul, I̵n̵t̵.̵m̵u̵l̵_̵s̵u̵b̵,̵ ̵Int.neg_mul, Int.mul_neg, Int.zero_mul,
+  ̲  ̲ ̲ ̲Int.mul_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.one_mul, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:45:78: warning: This simp argument is unused:
+  Int.mul_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.mul_add, Int.add_mul, Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.m̵u̵l̵_̵n̵z̲eg̵r̲o̲_̲m̲u̲l̲,
+      Int.z̵e̵r̵o̵_̵mul,̵ ̵I̵n̵t̵.̵m̵u̵l̵_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.one_mul, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:46:18: warning: This simp argument is unused:
+  Int.mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.mul_add, Int.add_mul, Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.mul_neg,
+      Int.zero_mul, Int.m̵u̵l̵_̵zero,̵ ̵I̵n̵t̵.̵z̵e̵r̵o̵_add, Int.zero_sub, Int.mul_one, Int.one_mul, Int.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:46:73: warning: This simp argument is unused:
+  Int.one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.mul_add, Int.add_mul, Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.mul_neg,
+      Int.zero_mul, Int.mul_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.o̵n̵e̵_̵m̵u̵l̵,̵ ̵I̵n̵t̵.̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:46:86: warning: This simp argument is unused:
+  Int.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.mul_add, Int.add_mul, Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.mul_neg,
+      Int.zero_mul, Int.mul_zero, Int.zero_add, Int.zero_sub, Int.mul_one, Int.one_mul,̵ ̵I̵n̵t̵.̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+YMGap/RG/W1Psd/Bridge.lean:48:43: warning: This simp argument is unused:
+  Int.reduceNeg
+
+Hint: Omit it from the simp argument list.
+  simp only [Int.reduceMul, Int.reducePow,̵ ̵I̵n̵t̵.̵r̵e̵d̵u̵c̵e̵N̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TIMEV exit=0 wall=0.46s user=0.56s sys=0.12s cpu%=149 peakRSS=505.3MiB

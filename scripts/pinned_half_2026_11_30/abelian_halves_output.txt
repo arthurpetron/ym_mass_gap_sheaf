@@ -1,0 +1,39 @@
+U(1) half-cube, theta scan (N=3 / N=4):
+  theta=0.0000: m = 2.02641 / 2.02641
+  theta=0.7854: m = 2.03677 / 2.03677
+  theta=1.5708: m = 1.91801 / 1.91801
+  theta=2.3562: m = 1.62889 / 1.62889
+  theta=3.1416: m = 1.50754 / 1.50754
+Z2 pinned halves, SU(2)-matched weights q_k = q_p = w^3
+  half (1, 1, 1) (glued extent 1), Sigma flux none: full gap 1.93619, singlet gap 1.93619  (dim 16, 0.0s)
+  half (1, 1, 1) (glued extent 1), Sigma flux -1 (one zeta=-1): full gap 1.98208, singlet gap 1.98208  (dim 16, 0.0s)
+  half (2, 1, 1) (glued extent 2), Sigma flux none: full gap 1.80979, singlet gap 1.80979  (dim 256, 0.0s)
+  half (2, 1, 1) (glued extent 2), Sigma flux -1 (one zeta=-1): full gap 1.85470, singlet gap 1.85470  (dim 256, 0.0s)
+  half (3, 1, 1) (glued extent 3), Sigma flux none: full gap 1.78106, singlet gap 1.78106  (dim 4096, 0.0s)
+  half (3, 1, 1) (glued extent 3), Sigma flux -1 (one zeta=-1): full gap 1.83727, singlet gap 1.83727  (dim 4096, 0.0s)
+  half (4, 1, 1) (glued extent 4), Sigma flux none: full gap 1.77549, singlet gap 1.77549  (dim 65536, 0.9s)
+  half (4, 1, 1) (glued extent 4), Sigma flux -1 (one zeta=-1): full gap 1.83497, singlet gap 1.83497  (dim 65536, 0.8s)
+  half (1, 2, 2) (glued extent 1), Sigma flux none: full gap 1.52412, singlet gap 1.52412  (dim 4096, 0.0s)
+  half (1, 2, 2) (glued extent 1), Sigma flux -1 (one zeta=-1): full gap 1.49334, singlet gap 1.49334  (dim 4096, 0.0s)
+Z2 pinned halves, isotropic beta = 0.35 (confined; q_k = e^-2beta, q_p = tanh beta)
+  half (1, 1, 1) (glued extent 1), Sigma flux none: full gap 1.76215, singlet gap 1.76215  (dim 16, 0.0s)
+  half (1, 1, 1) (glued extent 1), Sigma flux -1 (one zeta=-1): full gap 1.91390, singlet gap 1.91390  (dim 16, 0.0s)
+  half (2, 1, 1) (glued extent 2), Sigma flux none: full gap 1.70177, singlet gap 1.70177  (dim 256, 0.0s)
+  half (2, 1, 1) (glued extent 2), Sigma flux -1 (one zeta=-1): full gap 1.85980, singlet gap 1.85980  (dim 256, 0.0s)
+  half (3, 1, 1) (glued extent 3), Sigma flux none: full gap 1.69729, singlet gap 1.69729  (dim 4096, 0.0s)
+  half (3, 1, 1) (glued extent 3), Sigma flux -1 (one zeta=-1): full gap 1.85658, singlet gap 1.85658  (dim 4096, 0.0s)
+  half (4, 1, 1) (glued extent 4), Sigma flux none: full gap 1.69704, singlet gap 1.69704  (dim 65536, 1.0s)
+  half (4, 1, 1) (glued extent 4), Sigma flux -1 (one zeta=-1): full gap 1.85641, singlet gap 1.85641  (dim 65536, 0.9s)
+  half (1, 2, 2) (glued extent 1), Sigma flux none: full gap 1.35936, singlet gap 1.35936  (dim 4096, 0.1s)
+  half (1, 2, 2) (glued extent 1), Sigma flux -1 (one zeta=-1): full gap 1.44496, singlet gap 1.44496  (dim 4096, 0.1s)
+Z2 pinned halves, isotropic beta = 0.60 (deconfined)
+  half (1, 1, 1) (glued extent 1), Sigma flux none: full gap 3.35393, singlet gap 3.35393  (dim 16, 0.0s)
+  half (1, 1, 1) (glued extent 1), Sigma flux -1 (one zeta=-1): full gap 3.42802, singlet gap 3.42802  (dim 16, 0.0s)
+  half (2, 1, 1) (glued extent 2), Sigma flux none: full gap 3.28724, singlet gap 3.28724  (dim 256, 0.0s)
+  half (2, 1, 1) (glued extent 2), Sigma flux -1 (one zeta=-1): full gap 3.35716, singlet gap 3.35716  (dim 256, 0.0s)
+  half (3, 1, 1) (glued extent 3), Sigma flux none: full gap 3.28211, singlet gap 3.28211  (dim 4096, 0.0s)
+  half (3, 1, 1) (glued extent 3), Sigma flux -1 (one zeta=-1): full gap 3.35249, singlet gap 3.35249  (dim 4096, 0.0s)
+  half (4, 1, 1) (glued extent 4), Sigma flux none: full gap 3.28177, singlet gap 3.28177  (dim 65536, 1.0s)
+  half (4, 1, 1) (glued extent 4), Sigma flux -1 (one zeta=-1): full gap 3.35219, singlet gap 3.35219  (dim 65536, 0.8s)
+  half (1, 2, 2) (glued extent 1), Sigma flux none: full gap 2.81206, singlet gap 2.81206  (dim 4096, 0.0s)
+  half (1, 2, 2) (glued extent 1), Sigma flux -1 (one zeta=-1): full gap 2.88433, singlet gap 2.88433  (dim 4096, 0.0s)

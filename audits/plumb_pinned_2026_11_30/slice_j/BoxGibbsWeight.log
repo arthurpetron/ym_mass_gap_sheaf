@@ -1,0 +1,57 @@
+YMGap/RG/BoxGibbsWeight.lean:153:8: warning: unused variable `M`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@YMGap.RG.Box3.filter_perm3 : ∀ {α : Type} (P Q R S : α → Bool) (U : List α),
+  (∀ (a : α), a ∈ U → P a = true → Q a = true ∨ R a = true ∨ S a = true) →
+    (∀ (a : α), a ∈ U → Q a = true ∨ R a = true ∨ S a = true → P a = true) →
+      (∀ (a : α), a ∈ U → ¬(Q a = true ∧ R a = true)) →
+        (∀ (a : α), a ∈ U → ¬(Q a = true ∧ S a = true)) →
+          (∀ (a : α), a ∈ U → ¬(R a = true ∧ S a = true)) →
+            (List.filter P U).Perm (List.filter Q U ++ List.filter R U ++ List.filter S U)
+@YMGap.RG.Box3.mem_enumPlaqs : ∀ {A : YMGap.RG.Box3.Box} {q : YMGap.RG.Box3.Plaq},
+  YMGap.RG.Box3.VIn A q.v → q ∈ YMGap.RG.Box3.enumPlaqs A
+@YMGap.RG.Box3.plaq_partition_perm : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat},
+  YMGap.RG.Box3.Cut B i n →
+    ∀ (U : List YMGap.RG.Box3.Plaq),
+      (YMGap.RG.Box3.plaqsOf U B).Perm
+        (YMGap.RG.Box3.plaqsLeftOff U B i n ++ YMGap.RG.Box3.plaqsRightOff U B i n ++ YMGap.RG.Box3.plaqsFace U B i n)
+@YMGap.RG.Box3.gibbsWeight_split : ∀ {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat},
+  YMGap.RG.Box3.Cut B i n →
+    ∀ (U : List YMGap.RG.Box3.Plaq)
+      (w : YMGap.RG.Box3.Plaq → YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPoly),
+      YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.RatPolyEqv
+        (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsOf U B))
+        (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+          (YMGap.Continuum.SU2QuaternionPolynomialHaarCarrier.polyMul
+            (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsLeftOff U B i n))
+            (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsRightOff U B i n)))
+          (YMGap.RG.Box3.gibbsWeight w (YMGap.RG.Box3.plaqsFace U B i n)))
+@YMGap.RG.Box3.leftOff_links : ∀ {U : List YMGap.RG.Box3.Plaq} {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat}
+  {q : YMGap.RG.Box3.Plaq},
+  q ∈ YMGap.RG.Box3.plaqsLeftOff U B i n →
+    ∀ (l : YMGap.RG.Box3.Link), l ∈ YMGap.RG.Box3.plaqLinks q → YMGap.RG.Box3.LIn (YMGap.RG.Box3.left B i n) l
+@YMGap.RG.Box3.face_links : ∀ {U : List YMGap.RG.Box3.Plaq} {B : YMGap.RG.Box3.Box} {i : YMGap.RG.Box3.Ax} {n : Nat}
+  {q : YMGap.RG.Box3.Plaq},
+  q ∈ YMGap.RG.Box3.plaqsFace U B i n →
+    ∀ (l : YMGap.RG.Box3.Link), l ∈ YMGap.RG.Box3.plaqLinks q → YMGap.RG.Box3.LFace B i n l
+YMGap.RG.Box3.cube2_counts : (YMGap.RG.Box3.plaqsOf (YMGap.RG.Box3.enumPlaqs (YMGap.RG.Box3.cube 2))
+        (YMGap.RG.Box3.cube 2)).length =
+    36 ∧
+  (YMGap.RG.Box3.plaqsLeftOff (YMGap.RG.Box3.enumPlaqs (YMGap.RG.Box3.cube 2)) (YMGap.RG.Box3.cube 2)
+          YMGap.RG.Box3.Ax.a0 1).length =
+      16 ∧
+    (YMGap.RG.Box3.plaqsRightOff (YMGap.RG.Box3.enumPlaqs (YMGap.RG.Box3.cube 2)) (YMGap.RG.Box3.cube 2)
+            YMGap.RG.Box3.Ax.a0 1).length =
+        16 ∧
+      (YMGap.RG.Box3.plaqsFace (YMGap.RG.Box3.enumPlaqs (YMGap.RG.Box3.cube 2)) (YMGap.RG.Box3.cube 2)
+            YMGap.RG.Box3.Ax.a0 1).length =
+        4
+'YMGap.RG.Box3.filter_perm3' depends on axioms: [propext]
+'YMGap.RG.Box3.mem_enumPlaqs' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.plaq_partition_perm' depends on axioms: [propext]
+'YMGap.RG.Box3.gibbsWeight_split' depends on axioms: [propext, Quot.sound]
+'YMGap.RG.Box3.leftOff_links' depends on axioms: [propext]
+'YMGap.RG.Box3.rightOff_links' depends on axioms: [propext]
+'YMGap.RG.Box3.face_links' depends on axioms: [propext]
+'YMGap.RG.Box3.cube2_counts' does not depend on any axioms
+TIMEV exit=0 wall=1.04s user=0.86s sys=0.18s cpu%=100 peakRSS=871.7MiB

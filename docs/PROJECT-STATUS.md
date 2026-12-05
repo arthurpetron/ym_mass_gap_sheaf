@@ -1,5 +1,27 @@
 # Canonical one-page project status
 
+Finite-box route for `hfine_Tmin_779_OPEN` parked (2026-11-29 PT). Tail test, L = 6–8, test-function radius ≤ 6:
+the per-link influence lower bound is flat in L for SU(2) and U(1) alike; only a U(1)-only signed-flux bound grows (L = 8; weak negative control).
+Upper estimates reduce (PROVED) to block-scale ℓ¹ Helffer–Sjöstrand resolvent decay, which is gap content, with no available method.
+The boundary sup reduces (PROVED) to surface plaquette holonomies, still ~10³–10⁴ dimensions. Kill criteria K2/K3/K5 met; PARK.
+`audits/FINITE-BOX-TAIL-2026-11-29.md`, work_plan YB-16f.
+
+Gauge-quotient finite-box criterion for `hfine_Tmin_779_OPEN` (2026-11-29 PT): paper Theorem Â (U(1)-true).
+In the non-gauge-fixed slab with orbit metric ρ̂ = inf_g ρ_w(σ, gσ′), a boundary-penalised quotient block condition
+DS-COB^pen implies `hfine_Tmin` at η = R⁻⁴ for all W (new Lean gap G3: identify the non-gauge-fixed carrier).
+MC lower bounds: the interior-only quotient fails at L, τ ≤ 6 (Y ≥ 1.6); penalised-quotient lower bounds fall like
+|∂B|/|B|; the max over bc classes drops below 1 only at L = τ = 6, for SU(2) and U(1) alike (no separation). Local couplings expand,
+so there is no upper estimate. OPEN. `audits/FINITE-BOX-QUOTIENT-2026-11-29.md`, work_plan YB-16e.
+
+`hfine_Tmin_779_OPEN` scoped; finite-box DS/MO criterion: implication proved on paper, finite check fails at testable sizes (2026-11-28 PT):
+`hfine_Tmin_779_OPEN` (`fineAtT` at w = 0.779, β_W ≈ 2.25) is a width-uniform quantitative 4D SU(2) mass gap,
+λ₁⁴ ≤ η, i.e. m ≥ −ln(η)/4 per step. The working target η = 0.958 (gap ≥ 0.011) is the weakest demand; η = 1/5 means gap ≥ 0.40.
+The inhabited Doeblin `mixRate` cannot meet any η ≤ 0.958. Paper Theorem A (U(1)-true): a finite-box
+DS-COB(V, R, α) condition with DOB-COB weights R^t implies `hfine_Tmin` at η = R⁻⁴ for all W (Lean gaps G1/G2 for the Prover).
+The finite condition fails: certified single-link sum ≥ 2.0168 > 1, and MC lower bounds grow to 9.7 at L = 3, τ = 2
+(temporal-gauge static-gauge soft mode); U(1) does not do worse than SU(2). OPEN; nothing machine-checked.
+Next: a gauge-quotient criterion. `audits/FINITE-BOX-DS-MO-2026-11-28.md`, work_plan YB-16d.
+
 Two-cut torus reflection and semigroup handle dominance bridge checked (2026-10-27 PT):
 `SU2HeatKernelTorusTransferBridge` factors `HeatKernelTorusSemigroupBridge` (`hcov`) for `2m+1 <= M`
 into (i) proved algebraic semigroup handle dominance `B(y, T^(2M-2m) y) <= B(y, T^(2m) y)` (and

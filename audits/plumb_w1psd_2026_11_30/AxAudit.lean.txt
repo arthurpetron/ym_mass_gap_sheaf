@@ -1,0 +1,27 @@
+import YMGap.RG.W1Psd.Matrix
+open YMGap.RG.W1Psd
+#print axioms YMGap.RG.W1Psd.matrixBlock_of_tilde
+#print axioms YMGap.RG.W1Psd.psdq_mu1
+#print axioms YMGap.RG.W1Psd.rayleigh_cert
+#print axioms YMGap.RG.W1Psd.Hz_psd
+#print axioms YMGap.RG.W1Psd.gz_psd
+#print axioms YMGap.RG.W1Psd.TS779_one_of_W1ModelT
+#print axioms YMGap.RG.W1Psd.W1SpectralModel_of_T
+#print axioms YMGap.RG.W1Psd.psd_of_cert
+#print axioms YMGap.RG.W1Psd.kd_eq_sum
+#print axioms YMGap.RG.W1Psd.psd_congr
+#print axioms YMGap.RG.W1Psd.dotR_eq_dotK
+#print axioms YMGap.RG.W1Psd.off_eqv
+#print axioms YMGap.RG.W1Psd.onesP_digits
+#print axioms YMGap.RG.W1Psd.valid_all
+#print axioms YMGap.RG.W1Psd.rowK_total
+#print axioms YMGap.RG.W1Psd.erUp_frob_le
+#print axioms YMGap.RG.W1Psd.diag_all
+#print axioms YMGap.RG.W1Psd.cc_le_44
+#print axioms YMGap.RG.W1Psd.rayDen_pos
+#print axioms YMGap.RG.W1Psd.rayleigh_l0
+#check @YMGap.RG.W1Psd.matrixBlock_of_tilde
+#check @YMGap.RG.W1Psd.psdq_mu1
+#check @YMGap.RG.W1Psd.rayleigh_cert
+#check @YMGap.RG.W1Psd.TS779_one_of_W1ModelT
+#print YMGap.RG.W1Psd.MatrixFromTilde_OPEN
