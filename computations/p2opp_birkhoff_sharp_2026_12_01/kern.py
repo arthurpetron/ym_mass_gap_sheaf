@@ -6,6 +6,17 @@ import numpy as np, sys, time
 sys.path.insert(0, '/workspace/backchain_wt/computations/p2opp_birkhoff_sharp_2026_12_01')
 from blocks import *
 sys.path.insert(0, '/workspace/backchain_wt/computations/p2opp_birkhoff_cert_2026_12_01'); import fastphi as FP
+# Model flag (env P2OPP_MODEL): 't' (default) = code model, product of per-plaquette compressions (unchanged path);
+# 'ex' = corrected model T_ex = K^1/2 Herm(P f01 Pi f12 Pi f23 Pi f_tw P) K^1/2, intermediate cutoff S'=4, charge blocks precomputed by
+# computations/p2opp_gap_transfer_2026_12_05/texb.py (texb_SP4.bin, row 1; centre twist only).  Static (single-theta) kernels only.
+import os
+MODEL = os.environ.get('P2OPP_MODEL', 't'); assert MODEL in ('t', 'ex'), MODEL
+EXDIR = '/workspace/backchain_wt/computations/p2opp_gap_transfer_2026_12_05'
+def ex_block(key, th):
+    assert abs(th[0] - np.pi / 2) < 1e-15 and abs(th[1] - np.pi / 2) < 1e-15, 'ex model: centre twist only'
+    off = np.load(os.path.join(EXDIR, 'texb_SP4_off.npy')); tot = int(off[-1]); b = keys.index(key); m = len(BLK[key])
+    with open(os.path.join(EXDIR, 'texb_SP4.bin'), 'rb') as f:
+        f.seek((tot + int(off[b])) * 16); return np.frombuffer(f.read(m * m * 16), np.complex128).reshape(m, m).copy()
 class Kern:
     def __init__(self, ths, cut=1e-9, keep_T=False):
         t = time.time(); As = {}
@@ -15,12 +26,13 @@ class Kern:
         for key in order:
             I = BLK[key]; C = None
             if len(set(ths)) == 1:          # static: eigen-decomposition of T_b, B = Kh V L^k V^H Kh
-                lam, V = np.linalg.eigh(Tblock(As[ths[0]], I)); s = lam ** len(ths); o = np.argsort(-np.abs(s)); s = s[o]; V = V[:, o]
+                lam, V = np.linalg.eigh(Tblock(As[ths[0]], I) if MODEL == 't' else ex_block(key, ths[0])); s = lam ** len(ths); o = np.argsort(-np.abs(s)); s = s[o]; V = V[:, o]
                 U = kh[I][:, None] * V; self.allsv.append((key, np.abs(s))); self.Tspec[key] = lam
                 if self.s0 is None: self.s0 = s[0]
                 keep = np.abs(s) >= cut * self.s0
                 if keep.any(): self.modes.append((key, I, U[:, keep].copy(), s[keep], U[:, keep].copy()))
                 continue
+            assert MODEL == 't', 'ex model: static kernels only'
             for th in ths:
                 Tb = Tblock(As[th], I)
                 if keep_T and len(set(ths)) == 1 and C is None: self.Tspec[key] = np.linalg.eigvalsh(Tb)

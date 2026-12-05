@@ -1,0 +1,12 @@
+{
+ "model": "t",
+ "s0_new": 855.7522055529408,
+ "s0_orig": 855.7522055529408,
+ "nmodes": [
+  125,
+  125
+ ],
+ "sha_new": "86e39f91c4335751665729db5dc1dff1960d1263e5450e5a8635935a17ccc51a",
+ "sha_orig": "86e39f91c4335751665729db5dc1dff1960d1263e5450e5a8635935a17ccc51a",
+ "bit_identical": true
+}
