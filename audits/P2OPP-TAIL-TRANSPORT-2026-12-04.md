@@ -201,3 +201,64 @@ The middle form puts one extra K on the high-frequency product m·g_x, which sho
 Y in the certificate must itself be modelled at s ≤ S′ (its compression error is the internal-K problem again). **So the smallest R_S certificate (S = 3) is at least 166k-dim, about 4 orders of magnitude beyond the box (1 GiB per job), and even its ψ = 0 slice block (~11k) exceeds the box by ~10×.**
 It is workstation/cluster scale: roughly 15–30 GB RAM per ψ-sample with the Z2×Z2 blocks, times about 40–80 ψ-samples, times eigen-decompositions of 41.6k blocks (≈ 2–4 h each at 1 thread). **Not run; route (iii) is closed only conditionally.**
 A cheaper intermediate, an S = 2 → S′ = 3 ratio certificate (27k-dim), would only certify R_2, and R_2 cannot close (ε ≈ 1.6 even at the heuristic value).
+
+## ADDENDUM 2 (5 Dec, 13:40 PT): gap-transfer certificate attempted; NOT certified (obstruction quantified)
+Code: `computations/p2opp_gap_transfer_2026_12_05/`. Big files (`*.bin`, `*.npy`, `*.npz`) are gitignored. Jobs ran with 1 GiB address space, nice 19, 1 thread.
+
+**Corrected model in charge blocks (`texb.py`, S' = 4; NUMERIC float).**
+- Construction: every pair operator is restricted to the (Q_L, Q_R) sector in each intermediate space (≤ 11,784 states), so all 145 blocks (≤ 1468) take 38 CPU-s at 571 MiB RSS.
+- Block assembly vs the dense mgap M_ex: 1.8e-14.
+- Before symmetrisation, the ordered product with intermediate cutoff has Hermiticity defect 4.2e-3 (absolute; entries ≤ 16). **The corrected model is defined as its Hermitian part.**
+- λ0(T_ex)/λ0(T_t) − 1 = 0.00920, from exact dense blocks: λ0_t = 2.623656.
+  - Correction: the 4 Dec value λ_t = 2.623524 came from an unconverged 40-step power iteration.
+
+**E and γ (`estore.py`; exact per block up to float eigh, reconstruction error 1.6e-15).**
+- γ = (λ0_ex/λ0_t)^7 = 1.066196.
+- E := |B̂_ex − γB̂_t|, the blockwise matrix absolute value, so E ≽ ±D̂ exactly. max ‖D̂_b‖ = 8.57, and s0 = 855.75.
+- The most negative eigenvalue of T_t is −0.00632, so negative modes contribute ≤ 4.0e-16·|K^{1/2}Φ|². Hence B_t(x,x) ≥ s0|u0|² up to 1e-13.
+
+**Sampled (NUMERIC; `escan.py`, 3000 Haar points / 300 for pairs).**
+- B_ex/B_t over pairs ∈ [1.0104, 1.0916]. Sampled 4-point Δ: 2.638 (code model) → 2.753 (corrected).
+- γ scan: max E/B_t at Haar points is 0.138, 0.123, 0.097, **0.066**, 0.076, 0.096 for γ = 1.00, 1.03, 1.05, 1.067, 1.08, 1.10.
+- Local maximisation (`rsearch.py`) gives **sup_x E(x,x)/B_t(x,x) ≈ 0.1140**:
+  - attained near the slice (ψ ≈ 0.006) in the large-B region (B_t/s0 ≈ 36.7);
+  - away from the slice, ≤ 0.076 (ψ ≈ 1).
+
+**What a certificate would give (lemma of Addendum 1, item 2: ε ≤ r e^{Δ_t/2}/γ, Δ_t = 3.317):**
+
+| certified r | ε bound | Δ_ex bound |
+|---|---|---|
+| 0.114 (sampled sup, cannot be certified exactly) | 0.5615 | 5.857 |
+| 0.120 | 0.591 | 6.034 |
+| 0.125 | 0.616 | 6.189 |
+| 0.128 | 0.630 | 6.286 |
+
+So even an ideal certificate uses most of the 3.317 → 6.30 margin. The loss comes from the worst-case factor e^{Δ_t/2} = 5.25, not from E.
+
+**Certificate attempt (`grt_admm.py`; ψ = 0, the sampled-worst slice; r = 0.12).**
+- Setup: the moment SDP on the three free links (2744 dims; 13 U(1) blocks at ψ = 0, used only for speed; the final check is on the full matrix).
+- Certified statement sought: g(x) = r B_t(x,x)/s0 − E(x,x)/s0 ≥ 0 for every x with link 0 = q(0), via λ_min(S + P_V(C − S)).
+- Construction check: C contracted vs a direct full-space evaluation agrees to 7e-15.
+- Run 1: cold start, ρ = 1.42e-3. 884 iterations in 1087 CPU-s, 595 MiB: best est −2.52e-6; float64 check λ_min = −2.524e-6 (**not certified**).
+- Run 2: warm, ρ halved. 948 more iterations (it 1832), 1086 CPU-s, 595 MiB: best est −1.457e-6; float64 check λ_min = −1.4566e-6, g_lower −0.0040 (**not certified**).
+- **Point evaluation caps the attainable margin:** sampled min g = 0.00117, so λ* ≤ 4.27e-7.
+  - It lies in the small-B region (B_t/s0 ≈ 0.03), where r B_t − E is tiny in absolute terms.
+  - Against ‖C‖_F = 0.074, ADMM needs accuracy ~1e-7. It improves est by about 1–1.7e-9 per iteration and the rate is decaying, so on this trend it would take ≫ 2000 more iterations.
+
+**Obstruction (status: NOT certified; the transfer remains open).**
+1. **Correction to Addendum 1, item 2.** "One family SDP of the existing size" was wrong. sup over SU(2)^4 needs, as for h, the ψ-cover over link-0 ψ ∈ [0, π/2] (reduction lemma §8.2, U(1)-true); one fixed-ψ SDP covers one ψ plus a transport radius.
+2. **The cover is march-scale.** The margin is λ ≤ 4.3e-7, the same size as the march's (3.9e-7 at ψ = 1.5507, where Λ_F = 4.2e-4 gave radius 9.4e-4). If Λ_F here is comparable (not computed), the cover needs ~30 duals and ~10^3 λ-evaluations: about 15–30 CPU-h, plus cold duals that take > 40 CPU-min each. That is outside this pass.
+3. **The dual is ill-conditioned for the same reason as the march.** The uniform |Φ|² slack is set by the small-B region, while the ratio sup sits in the large-B region.
+   Possible remedies (not attempted):
+   - (a) a weighted slack S + P_V(C − S) ≽ λ W with a per-link W = w1^{⊗3}, which needs the projector onto w1^{1/2} span{Y} w1^{1/2};
+   - (b) warm starts from the march duals;
+   - (c) the sharper two-point lemma below.
+
+**Lemma T0b (proved; U(1)-true).** Suppose h ≤ c (certified, with |s_k| weights) and E ≽ ±D̂. Then
+  |B_t(x,y)| ≥ s0|u0(x)u0(y)|(1 − √(h(x)h(y))) ≥ s0|u0(x)u0(y)|(1 − c)
+by Cauchy–Schwarz on the non-Perron modes, and
+  |D(x,y)| ≤ √(E(x,x)E(y,y)).
+Hence ε ≤ ρ'/(γ(1 − c)) with ρ' := sup_x E(x,x)/(s0|u0(x)|²). With c = 0.68 the factor is 1/(1 − c) = 3.125 instead of e^{Δ_t/2} = 5.25.
+The certificate for ρ' has exactly the march's form (N = E in place of N_abs), so it shares obstruction 2. ρ' has not been sampled; since ρ' ≥ r(1 + h) pointwise, the gain is likely smaller than 5.25/3.125.
+
+**Verdict.** The gap-transfer bound is **not certified**. The s≤2 certificates remain rigorous* for the code model only. Sampling suggests Δ_ex ≈ 2.75 (pairs); an ideal certified bound would be ≤ 5.86–6.03. Closing it needs either a march-scale cover (≈ 15–30 CPU-h) or the direct exact-compression re-run of Addendum 1, item 4 (5–30 CPU-h). That decision is the parent's.
