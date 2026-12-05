@@ -11,7 +11,7 @@ quadrature, not interval-verified (re-checkable in arb). *numeric* = Monte Carlo
 **U(1)-true/false** says whether the statement (method) also holds for the U(1) analogue. Every lemma below uses only positivity,
 Hölder/Young and class-function calculus, so all are **U(1)-true**. The numbers are SU(2)-specific.
 
-## SUMMARY
+## SUMMARY  (see ADDENDUM at the end for the T0 quantification and the R_S sizing)
 - **(A) No rigorous S ≤ 4 tail was obtained. All three suggested routes fail at S = 4, and each failure is quantified.**
   - **New fully rigorous tail at S = 6 (T1, arb).** It has none of B2's numeric inputs (λ0, D_min, B̃_min): Δ shifts by ≤ 0.186 at S = 6 and ≤ 0.0034 at S = 7.
   - **Hölder-localised B2 (T2).** The end term improves 5.25× under the square root and the internal term about 2.8×. S = 5 now closes with room (ε_T ≈ 0.143 against tolerance 0.62); B2 was marginal at 0.33. S = 4 does not (end 7.29 → 3.18).
@@ -141,3 +141,63 @@ So 36 centres ≈ 36–100 CPU-h. **Not started** (light-work constraint).
 
 ## Files
 `eps_pointwise.py/.json` (T1, arb) · `holder.py/.json` (T2, HP) · `meff_mc.py/.json` (T2/T3 numerics) · `harnack_split.py/.json` (T3 split, numeric; C1 at w_d→1 is inflated by series truncation, irrelevant since the optimum has β→0 and C1 ≥ 1 always) · `cover_count.py/.json` (Θ4).
+
+
+## ADDENDUM (4 Dec, 21:30 PT): the compression gap quantified; the R_S certificate sized
+Light checks again. mgap S'=4: 139 MiB RSS, 12 CPU-s. **mgap S'=5: 276 MiB RSS (over the 250 MiB guideline), 31 CPU-s.** Address space was capped at 450 MiB, because OpenBLAS reserves virtual memory.
+
+### T0 quantified (`mgap.py`, `mgap_kernel.py`; NUMERIC float; centre twist)
+**Construction.** The exact compression P m P = P f1 f2 f3 f4 P is applied in the order tw(3,0) → f(2,3) → f(1,2) → f(0,1) with dense pair matrices.
+A link is projected back to s ≤ 2 as soon as no later plaquette touches it, so at most two links are extended (intermediate spins ≤ S') at any time.
+Check: with S' = S = 2 this reproduces the code's ordered product to 6e-16, and λ0(T_t) = 2.623524, which matches.
+
+| S' (intermediate cutoff) | λ0(T_ex)/λ0(T_t) − 1 | ‖K^{1/2}(M_ex − M_t)K^{1/2}‖/λ0 | ‖ΔT u_t‖/λ0 | Perron overlap ⟨u_t, u_ex⟩ |
+|---|---|---|---|---|
+| 2 (one ordering of the code's own product) | −1.5e-4 | 0.0226 | 0.0137 | 0.99979 |
+| 3 | +0.00913 | 0.0404 | 0.0231 | 0.99961 |
+| 4 | +0.00925 | 0.04173 | 0.02354 | 0.999594 |
+| 5 | +0.00925 | 0.04173 | 0.02354 | 0.999594 |
+
+Converged at S' = 4 (to 1e-6). **The gap is perturbative but not small:** a 4.2% operator-norm change of T, against the spectral gap (λ0 − λ1)/λ0 = 0.152.
+Kernel level, on the 10 points of the 1 Dec truncation check plus 5 random points:
+- B_ex/B_t ∈ [1.021, 1.139]. After removing the scale (λ0 ratio^7 = 1.067) that is ±5.6% about the geometric centre.
+- **Sampled 4-point Δ: 2.945 (code model) → 3.104 (exact compression).** The S = 3 code model gives 3.230.
+- So **about 56% of the observed S2→S3 shift (+0.285) is the compression gap**; the rest is genuine s = 3 content.
+
+**Verdict on the s≤2 certificates.**
+1. **Not fatal.** The certificates are rigorous* statements about the code model B_t. A ±6% kernel-level effect moves Δ by about 0.16–0.22, against a margin of 2.98 (3.317 → 6.30).
+2. **But they do not transfer to the corrected model by any norm margin argument.**
+   - B1 with E = ‖ΔB̂‖·I needs ‖ΔT‖/λ0 ≲ 1.4e-6, using the weight |K^{1/2}Φ|²/D_min = 285.7/0.0113 and the factor 7 from T^7. We have 0.042, a shortfall of about 3e4.
+   - The CS-split majorant ±(X^7 − Y^7) ≼ Σ_j t_j X^j|D|X^j + t_j⁻¹ Y^{6−j}|D|Y^{6−j} with |D| ≼ ‖D‖ is still off by about 10² (the j = 0 terms carry |K^{1/2}Φ|²/(λ0 D) ≈ 5.7e3).
+   - A sharp transfer needs a **ratio certificate**: ε := sup |B_ex/(γB_t) − 1| ≤ e^{Δ_t/2}·sup_x E(x,x)/B_t(x,x) with E ≽ ±(B̂_ex − γB̂_t) (T3's argument). That is one more family SDP of the existing 2744-dim size, plus E from the charge-block eigendecomposition of B̂_ex − γB̂_t.
+     It gives Δ_ex ≤ Δ_t + 2 log((1+ε)/(1−ε)). The sampled ε ≈ 0.056 would give +0.22.
+3. **Corrected model, precisely:** B_S^{ex} := K_S(m K_S)^7 = K^{1/2}(P T P)^7 K^{1/2}, with m the exact multiplication and P = ⊗_a P_{s≤S}.
+   In the PW basis this is the matrix of m between s ≤ S states, computed with intermediate cutoff S' ≥ S + 2 (converged at S' = 4 for S = 2).
+   Its only remaining difference from the exact B is K-truncation, which is exactly what T1/T2/T3 control. **For the code model M_t that chain is not available.**
+4. **What must be re-run for a tail-consistent chain.**
+   - (a) Replace `twisted_loop`/`loop_pot` products by the exact-compression pair matrices (this file's `pair()`), inside `blocks.py` charge-block assembly.
+   - (b) The 153 slice-grid certificates (1 Dec), the k = 3 family certificates (S0 = 0..3, c = 0.68), and the ψ-march at the centre (~45 duals).
+   - Cheapest path: S-fixed warm transport of the existing duals (λ_min(S + P_V(G_ex − S)), about 1–2 CPU-min per dual at ~600 MiB, so a heavy job), with ADMM only where transport fails.
+     Estimate 5–15 CPU-h if most duals transfer (a 4% change is comparable to θ-offsets that transported fine), up to the original ~30 CPU-h if not. **Not started:** heavy, and must wait for the ψ-march.
+5. **Status:** quantification numeric; the corrected-model definition and the transfer lemma proved; transfer of the certificates **not done**.
+
+### T3 continued: can R_S be certified? (sizing; one new lemma; and a correction)
+**Correction to the main text.** The Monte Carlo quantity R̃ = ∫|g_x|²m/∫|K_x|²m replaces Y by m in **both** numerator and denominator. Y ≼ λ0^6 m bounds the numerator but **not** the denominator, so R̃ is neither an upper bound nor a controlled estimate of R_S.
+Heuristically R_S ≲ R̃: g_x pairs with high-frequency eigenvectors of X = m^{1/2}Km^{1/2}, whose eigenvalues are damped by K, while K_x pairs with the Perron vector. That is **heuristic only**.
+"If R_3 ≤ 1e-3 then the end term closes at S = 3" remains a correct conditional, but the numerical support for R_3 ≤ 1e-3 is weak. Also, S = 3 needs the internal-K terms too (the local internal ratios are unknown; the norm and Hölder versions fail at S = 3: 2.46 and 0.73).
+**Lemma T3a (proved; U(1)-true).** ⟨g, Y g⟩ = ⟨a, T^5 a⟩ with a = K^{1/2} m g, so ⟨g, Y g⟩ ≤ λ0^5 ⟨m g, K m g⟩ ≤ λ0^6 ∫|g|²m.
+The middle form puts one extra K on the high-frequency product m·g_x, which should gain about w^{c(S+1)} (S = 3: 2.5e-3) wherever m does not shift frequencies down. It is not computed: estimating it is a 24-dim, strongly cancelling integral, out of reach for Monte Carlo. Exactly, it is the s > S block of K(mKm)K, i.e. the same size problem as below.
+**Sizing a moment/SOS certificate for sup_x R_S(x) ≤ r** (r·B(x,x) − ⟨g_x, Y g_x⟩ ≥ 0, A1 machinery, link 0 at q(ψ) by the reduction lemma, three free links):
+- The numerator lives on spins in (S, S′] on at least one link, plus a tail beyond S′ (T1 is rigorous only for S′ ≥ 6). The minimal model is S′ = S + 1 on the three free links.
+- Per-link features: d_S = 1, 5, 14, 30, 55, 91 for S = 0..5.
+
+| target | free-link features (fixed ψ) | Gram dim | complex64 Gram | with Z2×Z2 stabiliser (ψ > 0) | at ψ = 0 (U(1) charge blocks) |
+|---|---|---|---|---|---|
+| main certificate, s ≤ 2 (current) | 14³ | 2,744 | 60 MB | – | blocks ≤ 630 |
+| main certificate, s ≤ 3 | 30³ | 27,000 | 5.8 GB | ≈ 4 blocks of 6.75k: 0.36 GB each, ×(ADMM ≈ 6 copies) ≈ 2.2 GB | largest block ≈ 3.3k (est.) |
+| R_3 (S = 3, S′ = 4) | 55³ | 166,375 | 221 GB | ≈ 41.6k blocks: 14 GB each | largest block ≈ 11k (est.): 1.9 GB |
+| R_4 (S = 4, S′ = 5) | 91³ | 753,571 | 4.5 TB | – | – |
+
+Y in the certificate must itself be modelled at s ≤ S′ (its compression error is the internal-K problem again). **So the smallest R_S certificate (S = 3) is at least 166k-dim, about 4 orders of magnitude beyond the box (1 GiB per job), and even its ψ = 0 slice block (~11k) exceeds the box by ~10×.**
+It is workstation/cluster scale: roughly 15–30 GB RAM per ψ-sample with the Z2×Z2 blocks, times about 40–80 ψ-samples, times eigen-decompositions of 41.6k blocks (≈ 2–4 h each at 1 thread). **Not run; route (iii) is closed only conditionally.**
+A cheaper intermediate, an S = 2 → S′ = 3 ratio certificate (27k-dim), would only certify R_2, and R_2 cannot close (ε ≈ 1.6 even at the heuristic value).

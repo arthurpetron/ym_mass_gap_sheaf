@@ -1,0 +1,11 @@
+{
+ "check_vs_trunc_check_B2": 2.87936751055312e-06,
+ "ratio_ex_over_t_min": 1.021313983408301,
+ "ratio_max": 1.1391882825471915,
+ "ratio_spread_max_over_min": 1.1154143593976102,
+ "lam_ratio_7": 1.0665671558331418,
+ "delta4pt_t": 2.9453180543897792,
+ "delta4pt_ex": 3.103847324655771,
+ "delta4pt_S3_trunc_check": 3.2301570524208967,
+ "delta4pt_S2_trunc_check": 2.9453178956233073
+}
