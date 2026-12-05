@@ -26,7 +26,7 @@ out['m_inf'] = float(minf)
 MQ = {}
 for q in (1, mp.mpf(4) / 3, mp.mpf(3) / 2, 2, 3, 4): out[f'm_q={float(q):.4g}'] = float(mq(q)); print('||m||_q', float(q), out[f'm_q={float(q):.4g}'], flush=True)
 # single-link integrals I(j,l) = int k^j k_S^l
-for S in (2, 3, 4, 5, 6):
+for S in (2, 3, 4, 5):          # S=6 loses all digits to cancellation at dps 40
     I = {}; KV = [k(t) for t in TH]; KS = [k(t, 0, S) for t in TH]
     for j in range(0, 9):
         for l in range(0, 9 - j): I[j, l] = mp.fsum(a ** j * b ** l * s2 for a, b, s2 in zip(KV, KS, SIN2)) / NQ * 2

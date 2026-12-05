@@ -140,4 +140,4 @@ Cost per centre: transport the centre's ψ-march duals S-fixed (empirically vali
 So 36 centres ≈ 36–100 CPU-h. **Not started** (light-work constraint).
 
 ## Files
-`eps_pointwise.py/.json` (T1, arb) · `holder.py/.json` (T2, HP) · `meff_mc.py/.json` (T2/T3 numerics) · `harnack_split.py/.json` (T3 split, numeric) · `cover_count.py/.json` (Θ4).
+`eps_pointwise.py/.json` (T1, arb) · `holder.py/.json` (T2, HP) · `meff_mc.py/.json` (T2/T3 numerics) · `harnack_split.py/.json` (T3 split, numeric; C1 at w_d→1 is inflated by series truncation, irrelevant since the optimum has β→0 and C1 ≥ 1 always) · `cover_count.py/.json` (Θ4).
