@@ -61,7 +61,7 @@ T1 covers the K-truncation only (T0 is separate).
 (c) Ring reduction (proved by class-function convolution, χ_s∗χ_t = δ_st χ_s/(s+1) and ∫χ_t(z b z⁻¹ b') dz = χ_t(b)χ_t(b')/(t+1)):
 ‖m‖_q^q = Σ_t a_t(q)^4 χ_t(b0)χ_t(b1)/(t+1)^4 with a_t(q) = ∫ f^q χ_t. At the centre twist only even t contribute.
 `holder.py` gives ‖m‖_q = 1.0003 (q=1), 1.803 (4/3), 2.316 (3/2), 4.305 (2), 10.12 (3), 17.79 (4), against ‖m‖_∞ = 431.46.
-τ_S = ‖g‖_2² agrees with arb and with Monte Carlo. Gains:
+τ_S = ‖g‖_2² agrees with arb and with Monte Carlo. Only p = 2 is used below; the p = 3,4 values at S ≥ 4 in holder.json may be digit-limited by cancellation. Gains:
 
 | S | end: B2 τ‖m‖_∞ → best Hölder (p=2) | end gain (under √) | internal per K: B2 ‖m‖_∞w^{c(S+1)} → ‖a‖_2‖m‖_2 |
 |---|---|---|---|
