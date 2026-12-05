@@ -1,0 +1,143 @@
+# P2opp: truncation tail at S ≤ 4 by non-norm routes, and analytic θ-transport (2026-12-04)
+
+Follows `P2OPP-SLICE-AND-TAIL-2026-12-02.md` (B1, B2, L1, L2 there) and `P2OPP-BIRKHOFF-SHARP-2026-12-01.md`.
+Code and data: `computations/p2opp_tail_transport_2026_12_04/`. Every job was tiny: ≤ 250 MiB AS, ≤ 3 CPU-min, nice 19, 1 thread, `python3 -P`.
+The ψ-march (the box's heavy job) was not touched.
+Model: P2opp ring, w = 779/1000, B = K m K m … K (8 K, 7 m), m = f(z1z2⁻¹)f(z2z3⁻¹)f(z3z4⁻¹)f(z4 b1 z1⁻¹ b0), f = k = Σ_s (s+1) w^{s(s+2)} χ_s.
+Here s = 2j, so the s ≤ 2 model has 14 features per link.
+
+**Status labels.** *proved* = complete elementary proof given here. *rigorous* = arb interval arithmetic. *HP-numeric* = 40–50-digit
+quadrature, not interval-verified (re-checkable in arb). *numeric* = Monte Carlo or float. *conjectural* = no proof.
+**U(1)-true/false** says whether the statement (method) also holds for the U(1) analogue. Every lemma below uses only positivity,
+Hölder/Young and class-function calculus, so all are **U(1)-true**. The numbers are SU(2)-specific.
+
+## SUMMARY
+- **(A) No rigorous S ≤ 4 tail was obtained. All three suggested routes fail at S = 4, and each failure is quantified.**
+  - **New fully rigorous tail at S = 6 (T1, arb).** It has none of B2's numeric inputs (λ0, D_min, B̃_min): Δ shifts by ≤ 0.186 at S = 6 and ≤ 0.0034 at S = 7.
+  - **Hölder-localised B2 (T2).** The end term improves 5.25× under the square root and the internal term about 2.8×. S = 5 now closes with room (ε_T ≈ 0.143 against tolerance 0.62); B2 was marginal at 0.33. S = 4 does not (end 7.29 → 3.18).
+  - **Local CS lemma (T3, proved).** It removes λ0, D_min and B̃_min altogether: ε_T ≤ (2√R_S + R_S)e^{Δ(B)/2}. Monte Carlo puts the local ratio R_S at about 1e-6 (S = 4) and ≤ 4e-4 (S = 3); if that were proved, S = 3 would close.
+    The only rigorous bounds on R_S available here (pointwise domination, or domination plus Harnack) give R_4 ≤ 35, a loss of about 10⁷ against the numerics. The loss sits entirely at **relative antipodes**, where k(π) = 0.00825 while |k_>(π)| is 0.0058 at S = 4.
+  - **New gap found (T0).** The computed s≤S model compresses each plaquette separately: M_t = sym ∏(P f_e P) ≠ P(∏ f_e)P. No tail bound so far (B2 or T1–T3) covers that difference. It is not suppressed by K-weights.
+- **(B) Certificate-level θ-transport cannot beat Δ-level transport (Θ3 and the Bernstein obstruction).** With an h-margin of 0.68 → 0.9178 the best provable h-level radius is 3.95e-4 (L1); L2 gives 0.0323.
+  - **New count.** Diamond (L1-ball) lattice plus the L3 symmetry group of order 4: **36 centres** at c = 0.68 cover [π/2 ± 0.255]² (was 289 at c = 0.70 on a square grid without symmetry).
+    With the S = 6 tail allowance it is 45; with the S = 5 Hölder allowance (numeric inputs) it is 55.
+  - Each centre needs a full-SU(2)^4 certificate (a ψ-march), so **the bottleneck is the per-centre march, not the transport.**
+
+## (A) Truncation tail
+
+### T0. The computed model is not P T P (structural; proved; U(1)-true)
+`p2opp_net.P2.M` applies ½(P4P3P2P1 + P1P2P3P4) with P_e = P f_e P (exact compression of ONE plaquette: characters t ≤ 2S).
+The exact compression is P f1 f2 f3 f4 P = P f1 (1) f2 (1) f3 (1) f4 P. The difference consists of terms P f_e P^⊥ f_{e'} ⋯, with P^⊥ acting on the shared link.
+No K sits between plaquette factors, so these terms are not damped by w^{c(S+1)}. They are damped only by the f-coefficient of the jump (for example 2w³ = 0.95 at t = 1) and by the K^{1/2}-weights of the boundary spin s = S on both sides of M.
+B2 and the internal-K bound of 2 Dec compare the exact B with K_S(PmP·K_S)^7, which contains the exact compression PmP, **not** the computed M_t. **So there is a third, uncovered truncation error.**
+Remedy: build the model with the exact compression P m P. That needs the PW coefficients of the product m up to 2S per link, as convergent sums with rigorous tails. Not done.
+The S2→S3 numerics (Δ_CS 3.29 → 3.79) bound all three effects together, numerically only.
+
+### T1. Pointwise positivity comparison (route i) — proved; constants rigorous (arb); U(1)-true
+**Lemma.** Let ε ≥ sup_{SU(2)} |k_S − k|/k. Let B^{[S]} be B with any subset of its 8 K's replaced by K_S (per-link truncation s ≤ S), with m exact.
+Then |B^{[S]}(x,y) − B(x,y)| ≤ ((1+ε)^{32} − 1)·B(x,y) pointwise.
+*Proof.* Per K, |∏_a k_S − ∏_a k| ≤ ((1+ε)^4 − 1)∏_a k and |∏_a k_S| ≤ (1+ε)^4 ∏_a k. Telescope over the 8 K's. In each term the
+absolute value can be moved inside the integrals, because m ≥ 0 and the remaining K's are positive kernels. The term with j−1 replaced factors is ≤ (1+ε)^{4(j−1)}((1+ε)^4 − 1)B. Summing gives (1+ε)^{32} − 1. ∎
+With B1's kernel form, Δ(B^{[S]}) ≤ Δ(B) + 2 log((1+E)/(1−E)) for E < 1. Unlike B2 this needs **no numeric input** (no λ0, D_min, B̃_min).
+`eps_pointwise.py` (arb, Chebyshev form in x = cos θ, 4000 interval cells, series to s = 60 plus a tail bound) gives:
+
+| S | ε_S (upper) | E = (1+ε)^{32} − 1 | Δ shift |
+|---|---|---|---|
+| 2 | 48.1 | ∞ | – |
+| 3 | 8.53 | ∞ | – |
+| 4 | 0.821 | 2.2e8 | – |
+| 5 | 0.0448 | 3.06 | – |
+| **6** | **1.42e-3** | **0.0464** | **0.186** |
+| 7 | 2.68e-5 | 8.6e-4 | 0.0034 |
+
+The sup always sits at the relative antipode (cos θ → −1), where k_min = 0.00825.
+**Obstruction:** at S = 4, |k_>(π)| = 36w³⁵ ≈ 0.0058 is comparable to k(π) = 0.0083. No positivity comparison that dominates k_> by translates of k can beat this; T3 below shows the Harnack variant does not either.
+T1 covers the K-truncation only (T0 is separate).
+
+### T2. Hölder-localised B2 (route iii, first form) — proved; constants HP-numeric; U(1)-true
+**Lemma.** Let g_x = (K − K_S)δ_x, i.e. g_x(y) = ∏k(x_a⁻¹y_a) − ∏k_S(x_a⁻¹y_a), and Y = m(Km)^6.
+(a) Since Y = m^{1/2}X^6 m^{1/2} ≼ λ0^6 m with X = m^{1/2}Km^{1/2}: ⟨g_x, Y g_x⟩ ≤ λ0^6 ∫|g_x|² m ≤ λ0^6 ‖g‖_{2p}² ‖m‖_q for 1/p + 1/q = 1. The right-hand side is x-independent.
+(b) Young plus Hölder give ‖m^{1/2}(P^⊥K)m^{1/2}‖ ≤ ‖a_S‖_s ‖m‖_q with 1/s = 1 − 1/q, where a_S is the convolution kernel of P^⊥K.
+(c) Ring reduction (proved by class-function convolution, χ_s∗χ_t = δ_st χ_s/(s+1) and ∫χ_t(z b z⁻¹ b') dz = χ_t(b)χ_t(b')/(t+1)):
+‖m‖_q^q = Σ_t a_t(q)^4 χ_t(b0)χ_t(b1)/(t+1)^4 with a_t(q) = ∫ f^q χ_t. At the centre twist only even t contribute.
+`holder.py` gives ‖m‖_q = 1.0003 (q=1), 1.803 (4/3), 2.316 (3/2), 4.305 (2), 10.12 (3), 17.79 (4), against ‖m‖_∞ = 431.46.
+τ_S = ‖g‖_2² agrees with arb and with Monte Carlo. Gains:
+
+| S | end: B2 τ‖m‖_∞ → best Hölder (p=2) | end gain (under √) | internal per K: B2 ‖m‖_∞w^{c(S+1)} → ‖a‖_2‖m‖_2 |
+|---|---|---|---|
+| 2 | 137.7 → 36.7 | 3.75 | 10.19 → 2.43 |
+| 3 | 2.389 → 0.530 | 4.50 | 1.076 → 0.320 |
+| 4 | 0.01409 → 0.00268 | 5.25 | 0.0690 → 0.0246 |
+| 5 | 2.90e-5 → 5.24e-6 | 5.53 | 2.68e-3 → 1.12e-3 |
+
+Using B2's formula, with the same **numeric** inputs λ0 = 2.6236, D_min = 0.01126, B̃_min = 0.25, H = 0.74:
+- **S = 4:** relative end error 7.29 → **3.18**; 6 internal K's 0.158 → 0.056. **Fails** (tolerance 0.62).
+- **S = 5:** end 0.33 → **0.140**; internal 6.1e-3 → 2.6e-3. So ε_T ≈ 0.143 and Δ grows by ≤ 2 log(1.143/0.857) = 0.576.
+  This closes with room at S = 5, conditional on the numeric inputs and on T0.
+- **S = 3:** end 95 → 44.8. Fails.
+
+**Quantified obstruction for every x-uniform route** (numeric, `meff_mc.py`, 240k importance samples per point, chunk spread ≤ 1%).
+Write m_eff(x) = ∫|g_x|² m / τ_S. At the configuration x* where all four plaquettes are trivial (m(x*) = ‖m‖_∞), m_eff = 18.4 / 13.1 / **11.2** (S = 2/3/4).
+At the slice h-argmax it is 12.0 / 8.9 / 8.1; at a random point ≈ 1.0. So **sup_x m_eff ≥ 11.2** at S = 4.
+Any bound that controls sup_x ⟨g_x, Y g_x⟩ separately from D_min therefore improves B2's end term by at most √(431.46/11.2) = 6.2, which leaves S = 4 at ≥ 1.17 > 0.62.
+Hölder already gets 2.3 of that 6.2. The rest of the loss is the separate use of D_min and B̃_min.
+
+### T3. Local Cauchy–Schwarz tail lemma (route iii, sharp form) — proved; U(1)-true
+**Lemma.** Let B^P = K_S Y K_S (both end K's truncated), a(x)² = ⟨g_x, Y g_x⟩, b(x)² = ⟨K_x, Y K_x⟩ = B(x,x), and R_S := sup_x a(x)²/b(x)². Then
+  |B^P(x,y)/B(x,y) − 1| ≤ (2√R_S + R_S)·e^{Δ(B)/2}.
+*Proof.* B − B^P = gYK + KYg − gYg. Y ≽ 0, so CS in the Y-semi-inner product gives |B − B^P|(x,y) ≤ a(x)b(y) + b(x)a(y) + a(x)a(y)
+≤ b(x)b(y)(2√R + R). The cross-ratio with (x,y),(y,x) against (x,x),(y,y) gives B(x,x)B(y,y) ≤ e^{Δ(B)}B(x,y)², so b(x)b(y) ≤ e^{Δ/2}B(x,y). ∎
+(Δ(B) is for the exact kernel; bootstrap through Δ(B) ≤ Δ(B^P) + 2 log((1+ε)/(1−ε)).) **No λ0, no D_min, no B̃_min, no ‖m‖_∞.**
+The internal K's have the same structure: P^⊥K ≽ 0, so CS in its semi-inner product applies, with ratios ⟨X_x, P^⊥K X_x⟩/⟨X_x, K X_x⟩ for X_x = m(Km)^{j−1}K_x.
+- **Numerics** (`meff_mc.py`). The proxy R̃_S(x) = ∫|g_x|²m / ∫|K_x|²m replaces Y by m (Y ≼ λ0^6 m), so it is not an upper bound on R_S. It is about 1.0e-6–2.1e-6 (S = 4), 1.9e-4–3.7e-4 (S = 3) and 0.014–0.020 (S = 2) at all 5 sample points, x* included.
+  With e^{Δ/2} ≈ 5.25 (Δ = 3.317): **if R_4 ≤ 1e-5, then ε_T ≤ 0.034; if R_3 ≤ 1e-3, then ε_T ≤ 0.34. Both close. S = 2 does not (ε ≈ 1.6).** Status: **conjectural/numeric.**
+- **Best rigorous R_S bounds available.**
+  - Pointwise domination |g_x| ≤ ((1+ε_S)^4 − 1)K_x gives R_S ≤ ((1+ε_S)^4 − 1)². With the float sup ε_4 = 0.624 (arb upper 0.821) that is R_4 ≤ 35 at best: no closure.
+  - Split domination |k_>| ≤ αk + βk' with a smoother heat kernel k', plus the Harnack bound B(u,u) ≤ e^{2L d_1(u,x)}B(x,x) (L = 3.3028, from positivity): `harnack_split.py` finds the optimum at β → 0, i.e. no gain at any S.
+    The log-gradient of k is largest exactly at the relative antipode, so moving weight there costs more than it saves.
+- **What would close S = 3 or 4:** an upper bound on the Y-form ⟨g_x, Y g_x⟩ that sees the L²-smallness of g_x near relative antipodes (for example a moment/SOS certificate of r·B(x,x) − ⟨g_x, Y g_x⟩ ≥ 0, which is the Goal-A machinery applied to the ratio R_S). Not attempted. Plus T0.
+
+### T4. Temple / Kato / Lehmann–Goerisch (route ii) — quantified obstruction (proved estimates; U(1)-true)
+For the s≤S Perron vector u of T_S, the full-space residual is r = (T − ρ)u = P^⊥TPu + (PTP − T_S)u. The second term is T0, which is not small.
+For the first, ‖P^⊥K^{1/2}m K^{1/2}u‖ ≤ w^{c(S+1)/2}‖m‖_∞^{1/2}⟨v, m v⟩^{1/2} (v = K^{1/2}u), relative to λ0: 12.8·w^{c(S+1)/2} = 1.97 / 0.64 / **0.16** (S = 2/3/4).
+The Hölder form does not help, because ‖m‖_2‖v‖_∞ ≈ 4.3·16.9 is comparable.
+- Temple (gap (λ0 − λ1)/λ0 = 0.152) gives a λ0 enclosure of relative width ≈ r²/gap ≈ 0.17 at S = 4.
+- Davis–Kahan gives sin∠(u, u_exact) ≤ r/gap ≈ 1.05, i.e. no eigenvector control.
+- L1 needs **pointwise** control of B/(s0 u0 u0) with weight 1/D_min ≈ 89. An L²-eigenvector error δ becomes a pointwise error ≤ 16.9δ/√D_min ≈ 159δ, so δ ≲ 4e-3 would be needed, against ≈ 1 available.
+- Lehmann–Goerisch needs an ordered comparison operator with known spectrum. Neither K_S nor T_S is ordered against T, because m does not commute with P.
+**Conclusion:** two-sided eigenvalue enclosures can make λ0 rigorous (useful for B2/T2 inputs) but cannot give the kernel ratio. Route (ii) fails at S ≤ 4 by about 2 orders of magnitude.
+
+## (B) θ-transport
+
+### Θ1. Twist-polynomial degree (proved; U(1)-true)
+In the s≤S model each compressed twisted plaquette has entries Σ_{t≤2S} c_t e^{i t1(2c−t)} e^{i t0(2a−t)}, so T(θ) is a trig polynomial of degree ≤ 2S in each of t0, t1.
+The static block B̂(θ) has degree ≤ 14S (= 28 at S = 2). Bernstein gives ‖∂_{t_i}B̂(θ)‖ ≤ 14S·sup_{T²}‖B̂‖.
+### Θ2. Ratio form of h (proved; U(1)-true)
+In the exact model (B ≽ 0), take Q := R = B − s0u0u0* ≽ 0 in L1. Then **1 + h(x) = B(x,x)/(s0 u0(x)²)**. This is the h used in all certificates, since Σ|s_k| = Σ s_k when B ≽ 0.
+### Θ3. h-level twist transport (proved, exact model; U(1)-true) — and why it loses to L2
+Assume Δ(B_θc) ≤ 4 artanh c (a full-SU(2)^4 bound at the centre) and |Δθ|_1 ≤ r, with κ = 7L r.
+- L2's pointwise ratio gives B'(x,x) ≤ e^κ B(x,x) and s0' ≥ e^{−κ}s0.
+- Birkhoff contraction gives d_H(u0', u0) ≤ 2κ + τ(B)d_H(u0', u0), with τ(B) = tanh(Δ/4) ≤ c. Unit normalisation then gives |log(u0'/u0)| ≤ d_H ≤ 2κ/(1−c).
+- Hence 1 + h'(x) ≤ (1 + h(x))·exp((2 + 4/(1−c))κ).
+To stay below c_t = 0.9178 from c = 0.68: κ ≤ log(1.9178/1.68)/14.5 = 0.00913, so **r_h = 3.95e-4 (L1)**. L2 gives Δ ≤ 6.30 up to **r = 0.0323**, 82× more.
+**Certificate-level (S-fixed) transport obstruction.** The certificate margin is μ = λ_min − allowances ≈ 1.6e-6, on Gram matrices of unit scale.
+- G(θ) enters through Perron data, so it is not polynomial. Its polynomial part B̂/s0 has degree 28 and sup ≥ 1 on the torus.
+- A Lipschitz bound gives r ≤ μ/28 ≈ 6e-8. Even if the first-order term vanished exactly, the Bernstein second-order remainder gives r ≤ √(2μ/28²) ≈ 6.4e-5, i.e. ≳ 10⁷ centres.
+- The empirical S-fixed success up to 0.04 (§8.3 of 2 Dec) means the bottom eigenvector of F(θ) is insensitive to θ. Proving that needs a computed first-order term and a second-order bound localised to that eigenvector, not norms. **Not available; conjectural.**
+### Θ4. New centre count (geometry exact, `cover_count.py`; uses L2 + L3, both proved; needs a full-SU(2)^4 bound at each centre)
+ρ(c, δΔ) = (6.30 − 4 artanh c − δΔ)/(28L). L1-balls are diamonds, which tile the plane, so a diamond lattice halves the square-grid count.
+The L3 symmetries (θ0,θ1) ↦ (θ1,θ0) and (π−θ0, π−θ1) form a group of order 4 acting on the box, and the symmetric lattice splits into orbits of size 4.
+
+| centre level c | tail allowance δΔ | ρ (L1) | square grid | diamond lattice | **orbits (centres to certify)** |
+|---|---|---|---|---|---|
+| 0.68 | 0 (s≤2 model) | 0.03226 | 256 | 144 | **36** |
+| 0.70 | 0 | 0.03061 | 289 | 162 | 45 |
+| 0.68 | 0.186 (T1, S = 6, rigorous) | 0.03025 | 289 | 162 | 45 |
+| 0.68 | 0.576 (T2, S = 5, numeric inputs) | 0.02617 | 400 | 220 | 55 |
+
+Sup h at the box corners is ≈ 0.672 (2 Dec), so c = 0.68 is plausible at every centre.
+Cost per centre: transport the centre's ψ-march duals S-fixed (empirically valid to 0.04 ≥ ρ). If they certify, that is ≈ 40 duals × ≈ 90 CPU-s ≈ 1 CPU-h per centre; otherwise ADMM steps at ≈ 15 min each.
+So 36 centres ≈ 36–100 CPU-h. **Not started** (light-work constraint).
+
+## Files
+`eps_pointwise.py/.json` (T1, arb) · `holder.py/.json` (T2, HP) · `meff_mc.py/.json` (T2/T3 numerics) · `harnack_split.py/.json` (T3 split, numeric) · `cover_count.py/.json` (Θ4).

@@ -1,0 +1,30 @@
+{
+ "c=0.68": {
+  "rho_L1": 0.03226206170081808,
+  "square_grid": 256,
+  "diamond_min": 144,
+  "diamond_sym": 144,
+  "diamond_sym_orbits": 36
+ },
+ "c=0.70": {
+  "rho_L1": 0.03061036835870633,
+  "square_grid": 289,
+  "diamond_min": 162,
+  "diamond_sym": 162,
+  "diamond_sym_orbits": 45
+ },
+ "c=0.68, S=6 pointwise tail dDelta=0.186": {
+  "rho_L1": 0.030250781228837596,
+  "square_grid": 289,
+  "diamond_min": 162,
+  "diamond_sym": 162,
+  "diamond_sym_orbits": 45
+ },
+ "c=0.68, S=5 H\u00f6lder tail (numeric inputs)": {
+  "rho_L1": 0.026166559353437764,
+  "square_grid": 400,
+  "diamond_min": 220,
+  "diamond_sym": 220,
+  "diamond_sym_orbits": 55
+ }
+}
