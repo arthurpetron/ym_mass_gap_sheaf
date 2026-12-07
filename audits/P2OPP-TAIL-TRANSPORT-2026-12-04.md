@@ -22,7 +22,7 @@ Hölder/Young and class-function calculus, so all are **U(1)-true**. The numbers
   - **New count.** Diamond (L1-ball) lattice plus the L3 symmetry group of order 4: **36 centres** at c = 0.68 cover [π/2 ± 0.255]² (was 289 at c = 0.70 on a square grid without symmetry).
     With the S = 6 tail allowance it is 45; with the S = 5 Hölder allowance (numeric inputs) it is 55.
   - Each centre needs a full-SU(2)^4 certificate (a ψ-march), so **the bottleneck is the per-centre march, not the transport.**
-- **(C) Direct corrected-model ψ-march (interim, 6 Dec 9:13 PM PT).** Gap transfer dropped; direct re-run at c = 0.715 (`ex_march.sh`, `results/k3/ex_c715/`). Link-0 ψ ∈ [0, 1.4705] is certified so far (93.6% of [0, π/2]). All 21 logged steps (ψ = 0 through 1.3638) are mode=transport, reached_low, join end to end, and have min lmin > 0 (smallest 3.92e-8 at ψ = 0.7744). No FAIL. The step at ψ = 1.4232 is running. If it reaches π/2: h ≤ 0.715 on all of SU(2)^4 at the centre twist, hence Δ ≤ 4 artanh(0.715) = 3.589 (rigorous*, s≤2 float exact-compression model, centre twist only, no arb). The tail is still not controlled at S ≤ 4. See Addendum 3.
+- **(C) Direct corrected-model ψ-march (interim, 6 Dec 10:24 PM PT).** Gap transfer dropped; direct re-run at c = 0.715 (`ex_march.sh`, `results/k3/ex_c715/`). Link-0 ψ ∈ [0, 1.4705] is certified so far (93.6% of [0, π/2]). All 21 logged steps (ψ = 0 through 1.3638) are mode=transport, reached_low, join end to end, and have min lmin > 0 (smallest 3.92e-8 at ψ = 0.7744). No FAIL. Transport of the code-model dual at ψ = 1.4232 was killed at the 1 GiB cap; the march fell back as designed to ADMM at ψ = 1.4865 (warm from c68/psi_admm_1.497.npz), which certified (lmin = 3.62e-7). Transport of that new exact-model dual is running, extending from hi = 1.4705. If it reaches π/2: h ≤ 0.715 on all of SU(2)^4 at the centre twist, hence Δ ≤ 4 artanh(0.715) = 3.589 (rigorous*, s≤2 float exact-compression model, centre twist only, no arb). The tail is still not controlled at S ≤ 4. See Addendum 3.
 
 ## (A) Truncation tail
 
@@ -265,11 +265,13 @@ The certificate for ρ' has exactly the march's form (N = E in place of N_abs), 
 **Verdict.** The gap-transfer bound is **not certified**. The s≤2 certificates remain rigorous* for the code model only. Sampling suggests Δ_ex ≈ 2.75 (pairs); an ideal certified bound would be ≤ 5.86–6.03. Closing it needs either a march-scale cover (≈ 15–30 CPU-h) or the direct exact-compression re-run of Addendum 1, item 4 (5–30 CPU-h). That decision is the parent's.
 
 
-## ADDENDUM 3 (6 Dec, 9:13 PM PT): direct corrected-model ψ-march underway (interim)
+## ADDENDUM 3 (6 Dec, 10:24 PM PT): direct corrected-model ψ-march underway (interim)
 
 The gap-transfer route of Addendum 2 was dropped. A direct re-run of the link-0 ψ-march on the corrected (exact-compression) model is in progress: `computations/p2opp_slice_tail_2026_12_02/ex_march.sh ex_c715 600 0.016`, with `P2OPP_MODEL=ex`, c = 0.715, centre twist, 1 GiB cap. Results (small json) live in `results/k3/ex_c715/`. The march warm-starts by transporting the existing code-model c = 0.68 duals (`psi_cover2` of `results/k3/c68/psi_admm_*.npz`); it falls back to ADMM only if a transport step does not join.
 
-**Covered so far (9:13 PM PT):** link-0 ψ ∈ [0, 1.4705304316701524] (93.6% of [0, π/2]). The logged covers join with no gaps from the ψ = 0 slice transport through hi = 1.4705. Every certified transport step has reached_low and min lmin > 0. There have been no FAILs. The step at ψ = 1.4232 (transport of the code dual) started at 9:13 PM PT, extending from hi = 1.4705.
+**Covered so far (10:24 PM PT):** link-0 ψ ∈ [0, 1.4705304316701524] (93.6% of [0, π/2]). The logged covers join with no gaps from the ψ = 0 slice transport through hi = 1.4705. Every certified transport step has reached_low and min lmin > 0. There have been no FAILs.
+
+The transport of the code-model dual at ψ = 1.4232 was killed by the 1 GiB address-space cap (exit 137, about 9:56 PM PT) before writing a cover json. As designed, `ex_march.sh` fell back to ADMM at P = round(1.4705+0.016, 4) = 1.4865, warm from `results/k3/c68/psi_admm_1.497.npz`. That ADMM step finished at 10:14 PM PT and is certified: lmin = 3.618e-7, eig_err = 5.42e-14, resid = 1.01e-10, 19 iterations (`psi_admm_1.4865.json`). Transport of this new exact-model dual (`psi_cover2` of `psi_admm_1.4865.npz`, starting from hi = 1.4705) is running.
 
 | step | mode | covered interval | min lmin |
 |---|---|---|---|
