@@ -29,7 +29,9 @@ def best(gam, x0):
 lo=float(sys.argv[4]); hi=float(sys.argv[5])
 x=np.full(NK+1, hi/10); t=time.time()
 for it in range(int(sys.argv[7]) if len(sys.argv)>7 else 9):
-    g=(lo+hi)/2; v,xx=best(g,x)
+    g=(lo+hi)/2
+    cands=[best(g,x0) for x0 in (x, np.zeros(NK+1)+1e-12, np.full(NK+1, hi/100), np.full(NK+1, hi/1000))]
+    v,xx=max(cands, key=lambda t: t[0])
     if v>0: hi=g; x=xx
     else: lo=g
     print(S,km,sgn,'gam %.5e a0/gam %.3e'%(g,v),flush=True)
