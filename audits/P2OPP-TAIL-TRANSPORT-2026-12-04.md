@@ -725,3 +725,156 @@ CPU/RAM this addendum:
 - block_comb_S3 (|A| ≤ 3): 2 s, 11 MiB.
 - Quadrature checks: < 10 s each.
 - All runs single-threaded, nice 19, ulimit -v 1 GiB.
+
+
+## Addendum 8 (2026-12-10, 07:32 PT onwards): absorbed-L1 blocks (Lemma V3) — E_4 ≤ 0.0181 rigorous, S = 4 model target relaxed to Δ(B_4^ex) ≤ 6.227; S = 3 still fails; Gram-free routes quantified; S = 4 certificate sized for a 64 GiB / 16-core Mac
+
+Branch tail-s4-2026-12-10 (on 96d5dbff). Files: computations/p2opp_tail_s4_2026_12_10/{rig_epsl1.py, rig_epsl1_S3.json, rig_epsl1_S4.json, rig_block_edge_S4.json, rig_block_end2_S4.json, block_comb_hybrid.py, block_comb_v3.py, block_comb_v3_S4*.json, block_comb_v3_S3*.json, design_b_cd.py, check_b_design.py}.
+
+### Summary
+- **Lemma V3 (two-stage integration: cancellation blocks, then absorbed L1 vertices): proved.** U(1)-true framework. The constants are SU(2) (radial machinery, U(1)-false use).
+  - New constant ε_L1(κ) = sup over C'(κ) of ∫|k_>|Φ / ∫kΦ. It replaces the pointwise ε_S for every A-step whose free endpoint can be integrated after the cancellation blocks.
+  - Rigorous (arb), at κ = 3κ1: **ε_L1,4 ≤ 0.0198** (Gaussian-at-π lower bound 0.019667, so tight to 0.7%). **ε_L1,3 ≤ 0.254** (lower bound 0.2534). The pointwise values are 0.6391 and 6.657.
+- **S = 4 depth-2 block constants: rigorous (arb).** Edge J/I ∈ [−3.2e-4, 2.4e-4]; end-2 J/I ∈ [−9.7e-4, 6.0e-4].
+- **E_4 ≤ 0.018142 (rigorous, exact rational arithmetic plus one float order with a 1e-9 margin).** Hence **Δ(B) ≤ Δ(B_4^ex) + 0.07258**, and closure against 6.30 needs only **Δ(B_4^ex) ≤ 6.2274**, i.e. h ≤ tanh(6.2274/4) = 0.91491. This replaces E_4 ≤ 0.19824, the shift 0.8036 and the target 5.4964 (h ≤ 0.87962).
+  - The bound is two-sided: |B_4^ex/B − 1| ≤ E_4 pointwise, so also Δ(B_4^ex) ≤ Δ(B) + 0.0726. The S = 4 model is within 0.073 of the exact kernel in Δ.
+- **S = 3: fails even with L1 blocks.** With rigorous constants the optimal-cover order sums are 0.4504, 0.8733, 1.4426 (so E_3 ≥ 2.77 for this method). With numeric best-case constants they are 0.2622, 0.5644, 0.2348 (≥ 1.06). See below.
+- **A true cluster lemma (joint cancellation of several k_> in one block) is not available non-abelianly.** The obstruction is quantified below; it is U(1)-false (the abelian analogue holds).
+- **Gram-free rigorous bounds on Δ(B_S^ex): none found.** Three routes are quantified (Hilbert-metric monotonicity, Lipschitz test sets, semi-convexity).
+- **S = 4 exact-compression certificate on a 64 GiB / 16-core Mac: sized.** A direct port of the S = 2 march is infeasible (≈ 50–110 days). A restructured version (iterative T-modes, U(1)/Z2×Z2 blocks, exploiting the new large margin c = 0.9149) is plausibly 2–5 days, contingent on a box-sized margin pilot. Details at the end.
+
+### Lemma V3 (absorbed L1 vertices) — proved; U(1)-true framework
+Setting as in Lemmas V and V2. Fix A. An admissible two-stage assignment consists of:
+- (a) Cancellation blocks β (vertex, vertex2, edge, end-2 of Lemma V2) with vertex sets V_β, pairwise disjoint and non-adjacent, satisfying V2(ii): every A-step incident to a vertex of β is covered by β.
+- (b) A set X of absorbed vertices with X ∩ (∪V_β) = ∅ and X pairwise non-adjacent. Each x ∈ X carries one designated A-step s_x incident to x, whose other endpoint c_x lies outside ∪V_β ∪ X (slice 0 or 8, or an unused vertex). The other incident step o_x of x is either not in A, or is covered by a single-step vertex block at the far endpoint of o_x.
+- (c) Each block β is adjacent to at most one x ∈ X, and each x is adjacent to at most one vertex of each β.
+- (d) The remaining A-steps (orphans) are incident to no vertex of ∪V_β ∪ X.
+
+Statement: |T_A(x,y)| ≤ ∏_β γ_β · ε_L1(3κ1)^{|X|} · ε_S^{n0} · B(x,y).
+
+*Proof.*
+1. Fix all variables outside W = ∪V_β ∪ X. Every factor has ≤ 2 variables. By (a)–(d) the factors touching W are of five kinds:
+   - internal to one block;
+   - block–fixed;
+   - block–x (at most one per pair, by (c); it is a full kernel, or k_>(o_x) with centre x when o_x is covered by the vertex block at its far end);
+   - x–fixed (s_x and full kernels);
+   - none between two blocks or two X-vertices.
+2. **Stage 1.** With u_X fixed, each block integrand is exactly a Lemma-V2 block whose fixed neighbours include u_x. So |∫F_β| ≤ γ_β Ĝ_β, where Ĝ_β = ∫F_β^ex > 0 depends on at most one x (by (c)).
+3. Hence |T_A| ≤ ∏γ_β ∫ ∏_{x∈X} [ |k_>(c_x⁻¹u_x)| Ψ_x(u_x) ] du_X × |R|. Here Ψ_x = H_x ∏_{β~x} Ĝ_β, and H_x is the product of x's full kernels to fixed vertices. The X-integrals decouple, because X is independent and each Ĝ_β sees one x.
+4. **Class of Ψ_x.** Each Ĝ_β is of Lemma-K form ∫F'(u_y) k(rel(u_y, u_x)) du_y, with y the unique vertex of β adjacent to x:
+   - vertex or vertex2 block: F' is 3 kernels, so κ_β = 3·1/(3+1)κ1 = 0.75κ1;
+   - edge block: F' is 2 kernels times (k ⋆ 3 kernels), so 2.75κ1, giving κ_β = 2.75/3.75 κ1 = 0.733κ1;
+   - end-2 block (x adjacent to one y_j): F' is 2 kernels times k ⋆ (1 + 2·0.75)κ1, so 2.714κ1, giving κ_β = 0.731κ1.
+   - x has 4 factors, one of which is s_x, so Ψ_x ∈ C(n_x κ1 + Σ_β κ_β) ⊆ C(3κ1). The classes are nested in κ.
+5. **Stage 2.** The radial reduction about c_x (Addendum 5, Steps 1–2) and the one-sided dual certificate with M = (ε k − |k_>|) sin²θ give ∫|k_>(c_x⁻¹u)|Ψ_x ≤ ε_L1 ∫k(c_x⁻¹u)Ψ_x.
+6. The orphans lie in R with |k_>| ≤ ε_S k. Everything left is the exact positive integrand; integrating gives B. ∎
+
+Remarks:
+- The absorbed vertex needs no cancellation, only positivity of the remaining weight. That is why it can sit next to cancellation blocks, which an ordinary vertex block cannot.
+- In U(1) the same proof works with Prékopa (U(1)-true framework); only the numerical constants are SU(2).
+
+### Constants (rigorous, arb, prec 110; κ1 ≤ 1.66872; 131072 radial cells)
+| constant | κ | certified | class lower bound (Gaussian, numeric) | coincident | CPU / RSS |
+|---|---|---|---|---|---|
+| ε_L1,4 | 3κ1 | ≤ 0.0198 | 0.019667 | – | 4 s / 75 MiB |
+| ε_L1,3 | 3κ1 | ≤ 0.254 | 0.2534 | – | 4 s / 75 MiB |
+| edge, S = 4 | 1.5κ1 | J/I ∈ [−3.2e-4, 2.4e-4] | 1.35e-4 (pos.), 7.6e-5 (neg.) | 4.58e-5 | 5 s / 75 MiB |
+| end-2, S = 4 | 2.25κ1 | J/I ∈ [−9.7e-4, 6.0e-4] | 8.73e-4 (neg., at π), 4.54e-4 (pos.) | 4.55e-4 | 5 s / 75 MiB |
+
+- The b-knots were designed by coordinate descent (design_b_cd.py) and Powell (design_b_block.py), re-checked in float at 16384 cells, and then certified in arb. Knots are stored in the json files.
+- A certificate at κ' ≥ κ is valid at κ (nested classes). So the vertex bound γ_4 ≤ 3.45e-3 also caps both block constants.
+
+### E_4 (block_comb_v3.py; exhaustive optimal two-stage assignment per A)
+E_4 ≤ Σ_{n≤3} O_n (exact rationals) + O_4 (float, ×(1+1e-9)) + Σ_{n≥5} R_n. Here R_n are the degree-n coefficients of the Addendum-4 rule polynomial F(t)²(1+2γt+γ2t²)^6 − 1, which is admissible for every A.
+
+Constants: γ_4 ≤ 0.00345, γ2_4 ≤ 0.0004, edge ≤ 0.00032, end-2 ≤ 0.00097, ε_4 ≤ 0.6391, ε_L1,4 ≤ 0.0198 (all rigorous).
+
+| order n | 1 | 2 | 3 | 4 | ≥ 5 (rule tail) | E_4 |
+|---|---|---|---|---|---|---|
+| sum | 0.01544 | 0.0018527 | 6.078e-5 | 4.13e-6 | 7.840e-4 | **0.0181417** |
+
+- Shift: 2 log((1+E)/(1−E)) = **0.072575**. Needed: **Δ(B_4^ex) ≤ 6.22743** (h ≤ 0.91491).
+- For comparison:
+  - Addendum-4/6 rule alone: E_4 = 0.19824 (target 5.4964);
+  - depth-2 blocks without L1 (orders ≤ 3 exact plus rule tail; block_comb_hybrid_S4_noL1.json): E_4 ≤ 0.04183, where order 2 is 0.02187, dominated by adjacent end pairs at γ_4·ε_4.
+- What dominates now: first-order end-2 (8 × 9.7e-4 = 0.0078) and edge (24 × 3.2e-4 = 0.0077), then the rule tail (orders ≥ 5).
+- CPU: 45 s, 12 MiB (orders ≤ 4).
+- Status: rigorous (arb constants; exact arithmetic; float order 4 with margin). The method is U(1)-true; the constants are SU(2).
+
+### S = 3 with L1 blocks — fails (quantified)
+| constants | order 1 | order 2 | order 3 | E_3 ≥ |
+|---|---|---|---|---|
+| rigorous (v 0.103, γ2 ≤ 1 (CS), edge 0.0066, end-2 0.0365, ε 6.657, ε_L1 0.254) | 0.4504 | 0.8733 | 1.4426 | 2.77 |
+| numeric best case (v 0.099, γ2 7.99e-3, edge 3.857e-3, end-2 0.0212, ε 6.498, ε_L1 0.2534) | 0.2622 | 0.5644 | 0.2348 | 1.06 |
+| hypothetical ε_L1 = 0.05, numeric rest | 0.2622 | 0.1857 | 0.0660 | 0.51 |
+
+- Order sums are lower bounds for the method (every c(A) ≥ 0).
+- The Addendum-4 rule cannot supply a tail at S = 3 (its polynomial sums to 1.7e8, because ε_3 > 1), so even a successful low-order sum would not give a rigorous E_3.
+- Close pairs dominate: the end step with steps 2–3 on the same link, and adjacent end steps. They need either a rigorous γ2_v,3 ≲ 0.01 (Cauchy–Schwarz gives only 1) or ε_L1,3 ≲ 0.05 (certified 0.254, tight). **S = 3 is not closable with the available constants.** The S = 4 route is strictly better.
+
+### Why no true cluster lemma (joint cancellation of several k_>) — U(1)-false obstruction
+- Lemma K works because, along a geodesic z0 e^{tX}, one can move the integration variable along a geodesic so that both factors stay on geodesics.
+- For a block with several integrated vertices joined by temporal factors k(u_i⁻¹u_j) and plaquette factors k(u_a u_b⁻¹), a simultaneous choice needs Ad(u_i⁻¹u_j)X_j ∥ X_i on temporal edges and X_a ∥ X_b on plaquette edges. Around a lattice square this is generically inconsistent: non-abelian holonomy.
+- Tree-shaped blocks are fine, and that is exactly what Lemma V3 uses (blocks attached to absorbed vertices by single factors).
+- A joint cancellation of two signed k_> factors also needs a 2-D profile class and a 2-D dual certificate (a PDE inequality on [0,π]²). The class exists only with a commutator correction |∇log k|·|[X1,X2]| (|∇log k| ≤ 3.30, numeric) in the 2×2 Hessian bound.
+- In U(1) everything commutes, Prékopa–Leindler gives Schur-complement class bounds for any marginal, and the cluster lemma reduces to n-D dual certificates. So the obstruction is U(1)-false.
+- Quantified need at S = 3: the numeric end-pair value is 4.77e-3 ≈ γ_v²/2, not multiplicative (end-2² = 4.5e-4). Multiplicative per-step factors would have to be ≥ 0.069 at the end slice, giving E_3 ≥ (1.069)^8 − 1 ≈ 0.70 from the ends alone. That would need Δ(B_3^ex) ≤ 2.83, below the sampled 3.23. **So even an ideal multiplicative cluster lemma would not close S = 3** (numeric, conjectural-level reasoning).
+
+### Gram-free bounds on Δ(B_S^ex) — none found (quantified)
+1. **Hilbert-metric monotonicity (proved, U(1)-true).**
+   - For positive kernels, Δ(PQ) ≤ min(Δ(P), Δ(Q)): columns of PQ are mixtures of columns of P.
+   - k_4 ≥ (1 − ε_4)k > 0 (rigorous), so B_4^ex is positive and Δ(B_4^ex) ≤ Δ(K_4) ≤ 4 · 2 log(max k_4 / min k_4) = 4 · 11.54 = 46.2 (numeric max 4.5515, min 0.01422). That is 7× above 6.23.
+   - Birkhoff contraction tanh(Δ(K)/4) ≈ 1 − 1e-10 per factor; m is diagonal and does not contract. Not viable.
+2. **Finite test set + Lipschitz (structure used).**
+   - |∇_x log B| ≤ sup|∇log k| per boundary link (proved: log of a positive mixture of translates). Numeric constant 3.30.
+   - With the new target the Δ-margin is about 6.23 − 3.2 ≈ 3.0. A 4-point Δ error ≤ 3.0 needs per-link radius δ ≤ 3.0/(4 points · 4 links · 2 terms · 3.30) = 0.028.
+   - Even after the reduction lemma (link 0 at q(ψ), 3 free links), that is about (2π²/(4.19 · 0.028³))³ ≈ 1e16 configurations × 50 ψ-samples, each needing the S = 4 T-modes. Infeasible by more than 10^10.
+3. **Semi-convexity.** Hess_x log B ≥ −κ1 per link (proved). The cross-ratio involves differences of semi-convex functions, so there is no one-sided control of the maximum. Not viable.
+4. **Spectral / Cauchy–Schwarz** (Addendum 7): η ≈ 35 against 0.918 needed. Not viable.
+
+**Useful structural consequence.** The certificate target is now h ≤ 0.9149, against an expected sup h ≈ tanh(3.2/4) ≈ 0.66 (sampled Δ ≈ 2.75–3.23). The certificate margin is therefore far larger than in the S = 2 march (c = 0.715). The sizing below exploits this.
+
+### Sizing an S = 4 exact-compression certificate for a 64 GiB / 16-core Mac (not run)
+Counts (exact enumeration, /tmp/blk.py logic; numbers here):
+- Per-link features d = 55 (s ≤ 4). T_ex acts on 55⁴ = 9,150,625 states in 545 charge blocks (Q_L, Q_R). The largest is 124,325 (dense complex128: 230 GiB; all blocks: 8.65 TB). **Dense eigh of T, as in kern.py, is impossible.**
+- Intermediate cutoff for the exact compression: S' = S + 2 = 6 (same tail as S = 2, S' = 4) or S' = 8. Per link 140 / 285 features. The largest charge sector of a 4-link intermediate vector is 2.7e6 / 2.9e7 entries (0.04 / 0.43 GiB complex128). **Matrix-free T-matvecs fit easily.**
+- Number of T-modes kept (λ^8 ≥ cut·λ0^8): heuristic count by K-weights. Σ_a s_a(s_a+2) ≤ 10.4 for cut 1e-9 gives ≈ 405 modes; cut 1e-12 gives ≈ 1.1e3. Each is computed per charge block by Lanczos/LOBPCG.
+- Free-link Gram: 55³ = 166,375.
+  - ψ = 0 slice (single U(1) charge blocks): largest 15,735, i.e. 1.84 GiB complex64 / 3.69 GiB complex128.
+  - ψ > 0: Z2×Z2 stabiliser, about 4 blocks of ≈ 41.6k (estimate). That is 12.9 GiB complex64 / 25.8 GiB complex128 per block, and 51.6 GiB complex64 for a full dual (it must be streamed block by block from SSD; about 52 GB per dual on disk).
+
+Memory per job on the Mac:
+- ADMM on one 41.6k block in complex64: C block 12.9, S/U 12.9, plus eigh workspace (eigenvectors 12.9 plus about 12.9). That is ≈ 52 GiB peak: borderline. With partial-spectrum zheevr (only the negative part) ≈ 39 GiB.
+- Verification λ_min: float64 is required, since n·u at complex64 ≈ 1e-2 is far above the margins. Shifted Cholesky/LDLᵀ in place on 25.8 GiB complex128 gives ≈ 30 GiB peak. The Cholesky backward-error allowance n·u‖A‖ ≈ 2e-11 is far below the margins.
+
+Time (16-core Apple-silicon class; assumed effective 0.3–0.6 TFLOP/s complex64 eigh, 0.2–0.4 TFLOP/s float64 Cholesky):
+- eigh of a 41.6k complex block ≈ 1.2e15 flop ≈ 35–65 min. Shifted complex Cholesky ≈ 2e14 flop ≈ 8–16 min.
+- **Direct port of the S = 2 march** (about 31 ADMM steps as in the c = 0.68 march, about 20 iterations × 4 blocks each): ≈ 40–85 h per step, i.e. **≈ 50–110 days. Infeasible.**
+- **Restructured route:**
+  - (i) T-modes by matrix-free Lanczos per charge block, 1–2 days (dominant new cost; about 10³ modes, each matvec 4 plaquette contractions at about 1e11–1e12 flop).
+  - (ii) ψ = 0 slice ADMM in U(1) blocks (≤ 15.7k): a few hours.
+  - (iii) transport-only march: the λ_min of S + P_V(G(ψ) − S) per ψ-sample is ≈ 4 × 12 min ≈ 0.8 h with Cholesky. If the c = 0.9149 margin gives transport radii ≳ 0.1 (versus 0.03–0.09 at c = 0.715), that is about 20–60 samples ≈ 16–48 h, with ADMM fallback only where transport fails.
+  - **Total ≈ 2–5 days** (conjectural, contingent on the margin).
+- Disk: a few duals of 52 GB (keep only the current one), T-modes about 1e3 × 124k × 16 B ≈ 2 GB per block, and the C(ψ) blocks streamed.
+
+Code changes needed (starting from p2opp_slice_tail_2026_12_02 and kern.py / p2opp_gap_transfer texb.py):
+1. **Feature basis.** Replace d = 14 hard-coding (to_T / from_T reshapes 14^6, Pi1 on 196 = 14², mode_tensor shape (14,)*4, FP.phis) by d = 55, with Pi1 on 55² = 3025 and moment span rank 285 per link (s ≤ 8 products).
+2. **T-modes.** Replace the dense eigh in Kern.__init__ (and ex_block, which reads precomputed texb_SP4.bin) by a matrix-free exact-compression matvec, P f01 Π f12 Π f23 Π f_tw P at S' = 6 or 8 per charge sector, plus block Lanczos for the top modes. Keep the dropped-mode tail allowance (tail/n · I in gc_blocks) from the Lanczos residuals.
+3. **Symmetry blocks at ψ > 0.** Implement the Z2×Z2 projectors (the current ψ > 0 code is full-space 2744). Build C(ψ) and S block by block, with memory-mapped storage.
+4. **Solvers.** ADMM with partial eigensolves (zheevr range) or a low-rank-plus-diagonal dual ansatz. Use G's low rank (about 10³ modes plus the tail multiple of I).
+5. **Verification.** A float64 shifted-Cholesky λ_min test per block with an explicit backward-error allowance, replacing full eigvalsh. Keep the Weyl/residual terms of psi_check.
+6. **Twists.** As in Addendum 3, this is centre twist only. If all 36 twist centres are needed, multiply (iii) by up to 36. The new margin also enlarges the twist-transport radius.
+7. **Pilot first (box-sized, recommended).** Rerun the S = 2 ex ψ = 0 slice certificate and two ψ > 0 steps at c = 0.9149 instead of 0.715 (2744-dim, ≈ 700 MiB, about 1 CPU-h). Measure how λ_min and the transport radius scale with c. This decides between the 2–5 day and the infeasible scenario. Not run here: the old dual npz checkpoints are no longer in the worktree, so it needs a fresh ψ = 0 ADMM.
+
+### Status table (Addendum 8)
+| item | status | U(1) |
+|---|---|---|
+| Lemma V3 (two-stage: cancellation blocks + absorbed L1 vertices) | proved | U(1)-true framework |
+| ε_L1,4 ≤ 0.0198, ε_L1,3 ≤ 0.254 (κ = 3κ1) | rigorous (arb) | SU(2) |
+| edge_4 J/I ∈ [−3.2e-4, 2.4e-4]; end-2_4 J/I ∈ [−9.7e-4, 6.0e-4] | rigorous (arb) | SU(2) |
+| E_4 ≤ 0.0181417; Δ(B) ≤ Δ(B_4^ex) + 0.072575 (and the reverse) | rigorous | method U(1)-true |
+| Δ(B_4^ex) ≤ 6.22743 (h ≤ 0.91491) needed | **open** | – |
+| S = 3 with L1: E_3 ≥ 2.77 (rigorous constants), ≥ 1.06 (numeric best case) | numeric arithmetic on stated constants | U(1)-true method |
+| joint multi-k_> cluster lemma | not available (holonomy obstruction) | U(1)-false obstruction |
+| Gram-free Δ bounds (monotonicity 46.2; Lipschitz ~1e16 configs; semi-convexity) | obstructions quantified | U(1)-true |
+| Mac sizing: direct port 50–110 days; restructured 2–5 days | estimate (conjectural; needs the margin pilot) | – |
