@@ -1,0 +1,23 @@
+{
+ "c=0.68, S=4 tail (Add. 8)": {
+  "rho_L1": 0.03147728384999021,
+  "square_grid": 289,
+  "diamond_min": 161,
+  "diamond_sym": 162,
+  "diamond_sym_orbits": 45
+ },
+ "c=0.715, S=4 tail (Add. 8)": {
+  "rho_L1": 0.028526300642498365,
+  "square_grid": 324,
+  "diamond_min": 180,
+  "diamond_sym": 180,
+  "diamond_sym_orbits": 45
+ },
+ "c=0.715, no tail": {
+  "rho_L1": 0.02931107849332623,
+  "square_grid": 324,
+  "diamond_min": 180,
+  "diamond_sym": 180,
+  "diamond_sym_orbits": 45
+ }
+}
