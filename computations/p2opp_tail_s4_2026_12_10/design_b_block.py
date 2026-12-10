@@ -4,7 +4,7 @@ from scipy.optimize import minimize
 w=0.779; SM=30; k1=1.66872
 def kfun(th, lo=0):
     s=np.arange(lo,SM+1)[:,None]; c=(s+1)*w**(s*(s+2)); return np.sum(c*np.sin((s+1)*th)/np.sin(th),0)
-N=2048; h=np.pi/N
+N=int(sys.argv[6]) if len(sys.argv)>6 else 2048; h=np.pi/N
 e=np.linspace(0,np.pi,N+1); th=(e[1:]+e[:-1])/2; s2=np.sin(th)**2
 S=int(sys.argv[1]); km=float(sys.argv[2]); sgn=int(sys.argv[3]); kap=km*k1
 k=kfun(th); kg=kfun(th,S+1)
@@ -27,8 +27,8 @@ def best(gam, x0):
     r=minimize(lambda x: -a0(gam,x)/gam, x0, method='Powell', options={'maxfev':3000,'xtol':1e-7,'ftol':1e-9})
     return -r.fun, np.abs(r.x)
 lo=float(sys.argv[4]); hi=float(sys.argv[5])
-x=np.full(NK+1, 1e-4); t=time.time()
-for it in range(9):
+x=np.full(NK+1, hi/10); t=time.time()
+for it in range(int(sys.argv[7]) if len(sys.argv)>7 else 9):
     g=(lo+hi)/2; v,xx=best(g,x)
     if v>0: hi=g; x=xx
     else: lo=g
