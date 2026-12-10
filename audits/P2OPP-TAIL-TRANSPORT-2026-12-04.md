@@ -946,3 +946,122 @@ Setting: Delta(B_theta) <= Delta(B_theta_c) + 28 L r (L2, proved, L = 3.3028 arb
 | twist centres: 45 orbits at c in [0.68, 0.715], 36 at 0.66; rho = 0 at c = 0.9149 | rigorous arithmetic given L2, L3, E_4; certificates at centres open | U(1)-true |
 | rig_epsl1_S4.json now stores gamma = 0.0198 (rerun, a0 lower 0.0055292) | rigorous (arb) | SU(2) |
 | Mac S = 4 certificate in 2 to 5 days | **withdrawn; infeasible estimate (conjectural)**; at least 2 months per centre | – |
+
+
+## ADDENDUM 10 (10 Dec, 12:40–12:56 PT): twist transport with an averaged Lipschitz constant (Lemma T); free-vector h-lemma; mixed truncation fails; Gram-free Δ(B_4^ex) routes re-quantified
+
+Branch tail-s4-2026-12-10, on 13808c67. Files: computations/p2opp_tail_s4_2026_12_10/a10/{rig_leff.py, rig_leff_KM*.json, cover_count_A10.py, cover_count_A10_*.json, block_comb_mixed.py, consts_*.json, bcm_*.json, rig_gamma3_g2_*.json, leff_explore.py, pilot_ex9149_psi006_admm.json}.
+Every job: ulimit -v 1 GiB, nice 19, one thread, python3 -P (venv2 python for python-flint). Peak RSS ≤ 228 MiB; every arb run ≤ 13 CPU-s; the combinatorics ≤ 42 CPU-s.
+
+### Summary
+- **Lemma T (proved; U(1)-true framework, SU(2) constant).** In L2 the pointwise constant L = sup|d log k/dθ| ≤ 3.3028 can be replaced by an averaged constant L_eff(κ) = sup over C'(κ) of ∫|k'|Φ sin² / ∫kΦ sin². Rigorous (arb): **L_eff(2.5κ1) ≤ 3.015** and L_eff(3κ1) ≤ 3.09. So Δ(B_θ) ≤ Δ(B_θc) + 28·3.015·r.
+  - The gain is only 8.7%, because the class C'(κ) contains Gaussians centred at the antipode. Lower bounds: Gaussian-at-π class value 2.997 at 2.5κ1 (numeric), and the real three-antipodes configuration gives 3.0496 at 3κ1 (numeric).
+  - Twist-centre count with the S = 4 tail (rigorous arithmetic on proved constants): **36 orbits for every c ≤ 0.70** (was 45 for c from 0.68 to 0.715). At c = 0.715: 45 (unchanged). At c = 0.80: 78 (was 91).
+- **No Δ-additive transport can avoid vanishing at c = 0.9149 (proved, elementary; U(1)-true).** See section B.
+- **Free-vector h-lemma (proved; U(1)-true).** For B = FFᵀ, R_e = B − (Fe)(Fe)ᵀ is PSD for every unit e, with no spectral input. The S = 4 certificate therefore needs no rigorous T-modes. It does not make the Gram matrix any smaller.
+- **Mixed truncation (S = 3 ends, S = 4 interior; Gram size 30³ = 27,000 instead of 55³) fails (rigorous arithmetic).** With rigorous constants, E_{3,4} ≥ 0.6502 for the V3 method (orders 1 to 3). That would need Δ(B_{3,4}^ex) ≤ 3.20. With numeric best-case constants, E ≥ 0.4666, which needs ≤ 4.28. In both cases the rule tail is unusable, because ε_3 > 1.
+- **New constant: γ2*_3 ≤ 0.45 (rigorous, arb)**, replacing ≤ 1. Hence the mixed vertex2 constant is ≤ √(0.45 · 0.0029) ≤ 0.0362.
+- **Gram-free Δ(B_4^ex): still none.** See section E.
+- **ψ = 0.06 warm run (psi_admm2.py ex9149 0.06; finished 12:50 PT, not rerun): NOT certified.** λ_min = −8.84e-6 after 36 iterations warm from the ψ = 0 checkpoint (1031 CPU-s, 569 MiB RSS), g_lower = −0.0242. This is consistent with the 1.1e-4 transport radius of Addendum 9. Numeric.
+
+### A. Lemma T (averaged twist Lipschitz constant) — proved; U(1)-true framework (constant U(1)-false in use, S³ radial class)
+Setting as in L2 (Birkhoff-sharp, 1 Dec) and Lemma V: B_θ(x,y) = ∫ ∏(temporal k) ∏_{i=1}^{7} m_θ(u^i) du. Only the twisted plaquette factor of each slice depends on θ:
+k(u_3 b_1 u_0⁻¹ b_0) = k(c⁻¹u_0) with c = b_0 u_3 b_1. Here u_0 = u_(0,i) and u_3 = u_(3,i); this is a translate in u_0, as in Lemma V step 2. As in L2, the centre c moves at geodesic speed ≤ |θ̇_0| + |θ̇_1|.
+
+**Statement.** For any path θ(t) in the twist box, |d/dt log B_θ(t)(x,y)| ≤ L_eff Σ_i |θ̇_i|_1, where L_eff = L_eff(2.5κ1). Hence:
+- static twists: Δ(B_θ') ≤ Δ(B_θ) + 28 L_eff |θ' − θ|_1;
+- non-static (unsteered) twists: the same bound with 4 L_eff Σ_j |θ_j − θ'_j|_1.
+
+*Proof.*
+1. k > 0, so d/dt log B = Σ_i E_μ[g_i]. Here μ is the positive path measure, and g_i = ∂_t log k(c_i(t)⁻¹ u_(0,i)).
+2. Fix i and let W = {(0,i), (1,i), (0,i−1), (0,i+1)} ∩ {interior vertices}. The three vertices of W other than (0,i) are pairwise non-adjacent and are not adjacent to (3,i).
+3. Condition on all variables outside W (tower property). The conditional expectation of g_i is ∫∂_t k(c⁻¹u)Ψ(u)du / ∫k(c⁻¹u)Ψ(u)du, where Ψ = ∏_j G_j. Each G_j(u) = ∫k(rel(u, v_j))F_j(v_j)dv_j, and F_j is the product of the three other factors at v_j. Those factors are full translates of k, including the twisted factor of slice i±1, which is not differentiated in this term.
+4. By Lemma K (Addendum 7), each G_j has Hess log ≥ −0.75κ1. If a temporal neighbour is the boundary x_0 or y_0 (i = 1 or 7), that factor is a plain kernel with bound −κ1.
+   So Ψ has Hess log ≥ −2.25κ1 for 2 ≤ i ≤ 6 and ≥ −2.5κ1 for i ∈ {1, 7}. Both lie in the class 2.5κ1 (classes are nested).
+5. |∂_t k(c⁻¹u)| ≤ |k'(d(c,u))|·|ċ|. The radial reduction about c (Addendum 5, steps 1–2) and the one-sided dual certificate with M = (λk − |k'|)sin²θ give ∫|k'(d(c,u))|Ψ ≤ λ ∫k(d(c,u))Ψ, with λ = L_eff.
+6. Integrate along the straight segment. The cross-ratio has 4 terms, which gives the factor 4·7. ∎
+
+**Constants** (rig_leff.py, a copy of the rig_epsl1.py machinery; arb prec 110; 131072 radial cells; κ1 ≤ 1.66872 recomputed in-run; |k'| = sinθ|K_x| with a tail ball):
+
+| κ | certified L_eff ≤ | a(0) lower | not certified at | class lower bound (Gaussian at π, numeric) | configuration lower bound (numeric) |
+|---|---|---|---|---|---|
+| 3κ1 | **3.09** | 0.6022 | 3.08 | 3.0581 | 3.0496 (three centres at the antipode) |
+| 2.5κ1 | **3.015** | 0.6446 | 3.01 | 2.9970 | – |
+
+Each run took 7.4 CPU-s and 74 MiB.
+For comparison, pointwise L = 3.2983 (float sup at θ = 2.40) ≤ 3.3028 (arb).
+
+**Centre counts** (cover_count_A10.py, a copy of cover_count_A9_c.py with L as a parameter; tail allowance 0.072575; diamond lattice with the L3 orbits):
+
+| c | ρ (L) | orbits (L = 3.3028) | ρ (L_eff = 3.015) | **orbits (L_eff)** |
+|---|---|---|---|---|
+| 0.66 | 0.03305 | 36 | 0.03620 | 36 |
+| 0.68 | 0.03148 | 45 | 0.03448 | **36** |
+| 0.70 | 0.02983 | 45 | 0.03267 | **36** |
+| 0.715 | 0.02853 | 45 | 0.03125 | 45 |
+| 0.75 | 0.02526 | 66 | 0.02767 | 55 |
+| 0.80 | 0.01982 | 91 | 0.02171 | 78 |
+| 0.84 | 0.01452 | 171 | 0.01591 | 153 |
+| 0.90 | 0.00366 | 2485 | 0.00401 | 2080 |
+
+Status: rigorous arithmetic on proved constants. The counts are a covering only once each centre carries an S = 4 certificate at level c, which is **open**.
+A deeper tree smoothing (Lemma K iterated) cannot go below class 2κ1, the fixed point a = 3κ1a/(κ1 + a) on this lattice. That class still contains the Gaussian at π, so L_eff ≳ 2.9 (numeric at 3.34: 2.895). **No large gain is available from this route.**
+
+### B. Why no replacement of 28·L·r can avoid vanishing at c = 0.9149 — proved (elementary); U(1)-true
+- Any Δ-additive transport has the form Δ(B_θ) ≤ Δ(B_θc) + Λ r with Λ > 0. A centre certified at h ≤ c has Δ(B_θc) ≤ 4 artanh c + 0.072575 (S = 4 tail). So the radius is (6.30 − 4 artanh c − 0.072575)/Λ.
+- That radius is 0 at c = tanh((6.30 − 0.072575)/4) = 0.91491 for every Λ. Lemma T, or any sharper Λ, only rescales the radius.
+- A non-vanishing radius at c = 0.9149 needs slack that the centre does not certify, i.e. certificate-level (S-fixed) transport. Its radius is λ_min/Λ_F:
+  - 1.07e-4 at the it-12540 dual (Addendum 9);
+  - ≤ 2.8e-3 extrapolated to the converged λ (Addendum 9);
+  - and the ψ = 0.06 warm step above fails (λ_min = −8.8e-6).
+  These are numeric (rigorous* per sample).
+- Conclusion: twist centres must be certified at c ≲ 0.70–0.715, where 36–45 orbits are needed. The large margin at c = 0.9149 helps only the centre twist itself.
+
+### C. Free-vector h-lemma — proved; U(1)-true
+Let B = FFᵀ (real F, any kernel signs) and let e be any unit vector with (Fe)(x) > 0 for all x. Put h_e(x) = B(x,x)/(Fe)(x)² − 1. If sup h_e < 1, then Δ(B) ≤ 4 artanh(sup h_e).
+
+*Proof.* R_e = F(I − eeᵀ)Fᵀ ≽ 0, because I − eeᵀ is a projection. Cauchy–Schwarz gives |R_e(x,y)| ≤ (Fe)(x)(Fe)(y)√(h_e(x)h_e(y)). This is L1 with Q = R_e. ∎
+
+- It applies to B_S^ex = FFᵀ with F = K_S(mK_S)³m^{1/2}. K_S is real symmetric (k_S(g⁻¹) = k_S(g)) and m ≥ 0. Positivity of K_S is **not** needed.
+- So an S = 4 certificate can use any float e, for example power-iterated from S = 2 data. The certified statement is B(x,x) ≤ (1 + c)(Fe)(x)² for all x. No spectral enclosure (C), no dropped-mode tail allowance and no Lanczos accuracy enter. The Gram size is unchanged (55³ free-link features).
+- h-level twist transport with e fixed: 1 + h' ≤ (1 + h)e^{14 L_eff r}. That is 3.5 twisted slices in F (half the factor for m^{1/2}), counted twice, plus 7 in B(x,x). It still loses to Δ-level transport near c, because dΔ/dh = 4/(1 − h²).
+
+### D. Mixed truncation (S_e at the ends, S_i in the interior) — quantified failure (rigorous arithmetic on stated constants; U(1)-true method)
+- The x-feature dimension (Gram size) is set by the end steps only. So S_e = 3 with S_i = 4 would cut the free-link Gram from 166,375 to 27,000.
+- block_comb_mixed.py generalises block_comb_v3.py: each block constant is attached to the S of the step it covers. Validation: S_e = S_i = 4 reproduces Addendum 8 exactly (orders 0.01544, 0.0018527, 6.078e-5, 4.13e-6; rule tail 7.840e-4; E_4 = 0.0181417; target 6.22743).
+- New rigorous input: **γ2*_3 ≤ 0.45** (rig_gamma3.py, b = 0; a(0) ≥ 0.1288; 0.40 fails). Hence the mixed vertex2 constant is ≤ √(0.45 · 0.0029) ≤ 0.0362 (Cauchy–Schwarz step of Addendum 5).
+
+| constants | order 1 | order 2 | order 3 | E_{3,4} ≥ | Δ(B_{3,4}^ex) needed ≤ |
+|---|---|---|---|---|---|
+| rigorous (v3 0.103, end-2_3 0.0365, ε_3 6.657, ε_L1,3 0.254, v2_34 0.0362, v2_33 0.45; S = 4 as Add. 8) | 0.29968 | 0.28503 | 0.06550 | 0.6502 | 3.20 |
+| numeric best case (coincident/class values) | 0.17070 | 0.25274 | 0.04317 | 0.4666 | 4.28 |
+
+- These order sums are lower bounds for the method (every c(A) ≥ 0). The rule tail is unusable (rule sum 397), because ε_3 > 1.
+- Order 2 is dominated by adjacent end pairs at γ_3·ε_L1,3 ≈ 0.026 each. The second k_> sees only the positive bound of the first: the sign is lost, which is the cluster obstruction of Addendum 8 (U(1)-false).
+- The sampled S = 3 Δ is 3.23, so **the mixed model does not close** with rigorous constants and is marginal even in the best case.
+
+### E. Gram-free bounds on Δ(B_4^ex) — routes re-quantified (none closes)
+1. **Comparison with S = 2.** Every V/V2/V3 block treats the end step's band k_(2,4] by its own cancellation constant: end-2_2 = 0.4207 (coincident) × 8 steps ≥ 3.4. The same holds for the mixed (2,4) model. Lemma T-type averaging does not help, because cancellation constants are already averaged. Δ is insensitive to factors a(x)b(y), so first-order end errors would largely cancel in the cross-ratio. But a rigorous version needs the y-dependence of the slice-1 marginal, i.e. a Hilbert-metric bound on the subchain from slice 2 to y, which is the open quantity again. Conjectural; U(1)-true structure.
+2. **Hilbert/Birkhoff on a split chain (proved; U(1)-true).**
+   - m is a Hilbert-metric isometry and B = Q4 m Q4 with Q4 = K(mK)³, so Δ(B) ≤ tanh(Δ(Q4)/4)·Δ(Q4). This needs Δ(Q4) ≤ 6.7471.
+   - The heuristic Δ(B_n) ∝ (λ1/λ0)^n with λ1/λ0 = 0.848 gives Δ(Q4) ≈ 6.19 from Δ ≈ 3.2, or 6.94 from 3.589 (conjectural).
+   - Q4 has the same end structure as B, so its certificate has the same Gram size. No cost reduction. The splits B = QmQmQmQ (Q = KmK) and K ⊗ m ⊗ K … give tanh ≈ 1 (Addendum 8, 46.2).
+3. **Test configurations + oscillation bound.** Lemma T lowers the per-link log-gradient bound from 3.30 to 3.015 when that link's end vertex is integrated. The Addendum-8 count (~1e16 configurations × 50 ψ-samples, each needing S = 4 T-modes) improves by (3.015/3.3028)⁹ = 0.44 (with δ ∝ 1/L in 9 free dimensions). Still infeasible by > 10^10.
+4. **Free-vector lemma (C)** removes the spectral part of the certificate, but the sup over x ∈ SU(2)³ × ψ remains. That sup is what the Gram/SOS certificate is for. No Gram-free alternative to it was found.
+
+### Status table (Addendum 10)
+| item | status | U(1) |
+|---|---|---|
+| Lemma T (averaged twist Lipschitz; conditional expectation + Lemma K class 2.5κ1) | proved | U(1)-true framework; constant U(1)-false |
+| L_eff(2.5κ1) ≤ 3.015, L_eff(3κ1) ≤ 3.09 | rigorous (arb) | SU(2) |
+| L_eff lower: 2.997 (class), 3.0496 (configuration, 3κ1) | numeric | SU(2) |
+| twist orbits 36 for c ≤ 0.70 (S = 4 tail, L_eff) | rigorous arithmetic; centre certificates open | U(1)-true |
+| any Δ-additive transport vanishes at c = 0.91491 | proved | U(1)-true |
+| free-vector h-lemma (no spectral input) | proved | U(1)-true |
+| γ2*_3 ≤ 0.45; mixed vertex2 ≤ 0.0362 | rigorous (arb); CS step proved | CS U(1)-true |
+| block_comb_mixed reproduces E_4 = 0.0181417 | rigorous (exact rationals + float order 4) | method U(1)-true |
+| mixed (3,4): E ≥ 0.6502 (rigorous constants), ≥ 0.4666 (numeric) | rigorous / numeric arithmetic (method lower bounds) | U(1)-true method |
+| Birkhoff split: Δ(B) ≤ tanh(Δ(Q4)/4)Δ(Q4), needs Δ(Q4) ≤ 6.7471 | proved; no cost reduction | U(1)-true |
+| Δ(Q4) ≈ 6.2–6.9 | conjectural (spectral-ratio heuristic) | – |
+| ψ = 0.06 warm step at c = 0.9149: λ_min −8.84e-6 | numeric (not certified) | U(1)-true |
+| Δ(B_4^ex) ≤ 6.2274 | **open** | – |
