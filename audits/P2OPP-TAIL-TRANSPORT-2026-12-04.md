@@ -417,3 +417,85 @@ E as a function of the γ_4 input (ε_4 = 0.6391, γ2 scaled ∝ γ²; `comb_bou
 | S = 3 closure via depth-2 blocks (first order 0.262) | conjectural | U(1)-true method |
 | S = 2 tail | not controllable by blocks of depth ≤ 2 (end-2 = 0.421, × 8 ≥ 3.4) | – |
 | End-to-end Δ bound for the exact kernel | **none yet** | – |
+
+
+## ADDENDUM 5 (10 Dec, 02:40 PT): γ_4 and γ2_4 made rigorous — the S = 4 tail is now conditional only on Δ(B_4^ex)
+Files: computations/p2opp_tail_s4_2026_12_10/`rig_gamma4.py` → `rig_gamma4.json` (arb), `rig_E.py` → `rig_E.json`; float explorations `hess_dp_explore.py`, `convex_dp_explore.py`, `affine_cert_explore.py`, `gamma2_cs_explore.py`.
+
+### Result
+- **γ_4 ≤ 3.45e-3** — rigorous (arb). Precisely: −3.45e-3 · I ≤ J ≤ 3.40e-3 · I for every configuration (c_1, c_2, c_3). Against the arb lower bound 3.32519961e-3 (Addendum 4) the bound is within 3.8%.
+- **γ2_4 ≤ 2.9e-3** — rigorous (arb), via Cauchy–Schwarz. Lossy: the numeric value is 1.171e-5.
+- **E_4 ≤ 0.26749**, so Δ(B) ≤ Δ(B_4^ex) + 1.0967 — rigorous, using ε_4 ≤ 0.6391 (arb, Addendum 4) and exact rational evaluation of the monotone polynomial E_bound.
+- **Closure against 6.30 needs Δ(B_4^ex) ≤ 5.2033.** With the numeric γ2_4 instead, E = 0.1878 and the requirement would be Δ(B_4^ex) ≤ 5.5398.
+- So the S = 4 K-truncation tail is now rigorous, conditional only on the S = 4 model bound Δ(B_4^ex).
+
+### Step 1: radial reduction — proved; U(1)-false (uses S³ geometry)
+Use left-invariance to set c_0 = e, and write φ = ∏_{i=1}^3 k(c_i⁻¹·). In polar coordinates u = exp(θω) the Haar measure is ∝ sin²θ dθ dω, so
+- J = C ∫_0^π k_>(θ) Φ(θ) sin²θ dθ and I = C ∫_0^π k(θ) Φ(θ) sin²θ dθ,
+- where Φ(θ) = ∫_{S²} φ(exp θω) dω.
+
+### Step 2: semi-log-concavity — proved, with κ_1 rigorous (arb); U(1)-false
+- On unit S³ the Hessian of a radial function f(d(·,c)) has eigenvalues f''(r) (radial) and f'(r) cot r (tangential, twice).
+- Write x = cos r and k = K(x). Then (log k)'' = (−xK′ + (1−x²)K″)/K − (1−x²)(K′/K)², and (log k)' cot r = −xK′/K. Both are polynomial in x, so they are smooth on [0, π] and the endpoints need no special care.
+- arb over 40000 θ-cells, with K > 0 checked on every cell, gives κ_1 := max(−eigenvalues) ≤ **1.6687153** (used: 1.66872). For comparison, Hamilton's matrix Harnack gives 1/(2τ) = 2.0020; the bound here is sharper.
+- Consequences:
+  - Along any geodesic, (log φ)'' ≥ −κ with κ = 3κ_1 ≤ 5.00616.
+  - Φ e^{κθ²/2} is an average of log-convex functions, so it is log-convex.
+  - Φ is even about θ = 0 and about θ = π, because exp((π+s)ω) = exp((π−s)(−ω)). Hence g = log Φ satisfies g'' ≥ −κ and g'(0) = g'(π) = 0, which gives g' ∈ [−κθ, κ(π−θ)].
+- Call this class of profiles C'(κ).
+
+### Step 3: verification functions (dual certificates) — proved lemma; rigorous (arb) evaluation; U(1)-false
+Lemma. Let M be continuous, and let w(θ, p) = a(θ) + b(θ)p with a, b continuous and piecewise C¹, b ≥ 0, a(π) = 0 and a(0) ≥ 0. Suppose that for every θ,
+a'(θ) ≥ −min_{p ∈ [−κθ, κ(π−θ)]} [ b p² + (a + b')p + M − κb ].
+Then ∫_0^π M Φ ≥ 0 for every Φ ∈ C'(κ).
+
+Proof. Put p = g'. Since b g'' ≥ −κb,
+d/dθ[Φ w(θ, g')] = Φ[a' + b'p + p(a + bp) + b g''] ≥ −MΦ.
+Integrate over [0, π] and use a(π) = 0, a(0) ≥ 0. ∎
+
+The lemma is applied with M = (γk ± k_>) sin²θ. Both signs holding gives |J| ≤ γI.
+
+Certificate construction:
+- a is piecewise linear on N = 524288 θ-cells, built backward from a(π) = 0.
+- On each cell the slope is the arb upper bound of the right-hand side, using:
+  - a θ-ball for the cell;
+  - the p-range superset [−κθ_i, κ(π−θ_{i−1})];
+  - an enclosure of a that is checked self-consistently;
+  - for the quadratic in p, the endpoint values and the vertex value, with b p² dropped wherever b can vanish.
+- The certificate holds iff the final a(0) has a lower bound ≥ 0.
+
+| check | b | γ | a(0) enclosure |
+|---|---|---|---|
+| γI + J ≥ 0 (negative J; binding) | 0 | 3.45e-3 | 9.9841e-4 ± 4e-9 ✓ |
+| γI − J ≥ 0 (positive J) | 17-knot piecewise linear (in json), ≥ 0 | 3.40e-3 | 9.5405e-4 ± 3e-9 ✓ |
+| γ2 · I − ∫(k_>²/k)Φ sin² ≥ 0 | 0 | 2.9e-3 | 8.2969e-4 ± 2e-9 ✓ |
+
+Series: s ≤ 30 plus a tail ball (≤ Σ(s+1)⁶ w^{s(s+2)} for s > 30); precision 110 bits. The run took **14.1 s CPU and 228 MiB max RSS**, single-threaded under nice 19 and ulimit -v 1 GiB.
+
+Why b is needed on the positive side (numeric, float):
+- The slope envelope alone (b = 0, i.e. no interior convexity) allows cusp profiles and gives only 7.596e-3 for positive J.
+- The full class C' has supremum ≈ 9.5e-4 for positive J, from a 2-D DP in the state (θ, g'). For negative J it gives ≈ 3.436e-3, attained by a Gaussian centred at π.
+- So for negative J the γ_4 bound is essentially the exact supremum over C'. The remaining gap to 3.3252e-3 comes from relaxing the true Φ to C'.
+
+### Step 4: γ2 via Cauchy–Schwarz — proved; U(1)-true step (the bound on each factor is U(1)-false)
+Write k_0 = k(c_0⁻¹u) and k_1 = k(c_1⁻¹u). Then
+|∫k_>(c_0⁻¹u) k_>(c_1⁻¹u) ψ| ≤ (∫ρ²(c_0⁻¹u) k_0 k_1 ψ)^{1/2} (∫ρ²(c_1⁻¹u) k_0 k_1 ψ)^{1/2}, with ρ = k_>/k.
+- Each factor is a radial integral about one centre, whose profile is a product of 3 kernels and so lies in C'(κ).
+- Hence each factor is ≤ γ2* · I, with γ2* ≤ 2.9e-3 from row 3 of the table.
+- The float supremum is 2.864e-3 = E_{G_π}[ρ²]. The bound is lossy (true value 1.17e-5) because Cauchy–Schwarz discards the cancellation. Possible improvements: a signed-profile version of Step 3, or assigning doubly-hit owners to neighbouring vertices.
+
+### Notes
+- The obstruction from Addendum 4 (6-D supremum) is removed. The supremum over (c_1, c_2, c_3) is never taken; only the profile class is used.
+- S = 3: the same machinery gives a rigorous γ_3 bound if wanted (same κ, Kg from s ≥ 4). The S = 3 block combinatorics are unchanged and still conjectural; no better route was found this session.
+
+### Status table (Addendum 5)
+| item | status | U(1) |
+|---|---|---|
+| radial reduction + C'(κ) membership | proved | U(1)-false |
+| κ_1 ≤ 1.6687153 (Hess log k ≥ −κ_1 on S³) | rigorous (arb) | U(1)-false |
+| verification lemma (Step 3) | proved | U(1)-false |
+| γ_4 ≤ 3.45e-3 (J/I ∈ [−3.45e-3, 3.40e-3]) | rigorous (arb) | SU(2) |
+| γ2_4 ≤ 2.9e-3 | rigorous (arb); CS step proved | CS U(1)-true |
+| E_4 ≤ 0.26749; Δ(B) ≤ Δ(B_4^ex) + 1.0967 | rigorous (arb + exact rational) | method U(1)-true |
+| Δ(B_4^ex) ≤ 5.2033 (needed for 6.30) | **open** | – |
+| C' suprema 3.436e-3 / 9.5e-4; slope-only 7.596e-3 | numeric | – |

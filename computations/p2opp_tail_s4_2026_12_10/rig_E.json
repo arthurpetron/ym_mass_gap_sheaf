@@ -1,0 +1,23 @@
+{
+ "rigorous": {
+  "gamma": "69/20000",
+  "gamma2": "29/10000",
+  "E_upper": 0.26748578198252976,
+  "dDelta_upper": 1.096615534132064,
+  "Delta_S4_allowed_lower": 5.203384465867936
+ },
+ "rigorous_g_numeric_g2": {
+  "gamma": "69/20000",
+  "gamma2": "1171/100000000",
+  "E_upper": 0.18777236314065748,
+  "dDelta_upper": 0.7601084524222649,
+  "Delta_S4_allowed_lower": 5.539891547577735
+ },
+ "numeric": {
+  "gamma": "8313/2500000",
+  "gamma2": "1171/100000000",
+  "E_upper": 0.18052423908127896,
+  "dDelta_upper": 0.7300981387055226,
+  "Delta_S4_allowed_lower": 5.569901861294477
+ }
+}
