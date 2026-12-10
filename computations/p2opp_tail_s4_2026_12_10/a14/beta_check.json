@@ -1,0 +1,248 @@
+{
+ "n_configs": 46,
+ "max_violation": -0.007799951386034842,
+ "max_sqrtEg2": 2.1466681389793236,
+ "A13_check": {
+  "cfg": "A13 maximiser",
+  "max_beta_minus_bstar": -0.011348844249277568,
+  "sqrtEg2": 2.1466681389793236
+ },
+ "class_floor_gaussian": {
+  "sqrt": 2.655614278239415,
+  "centre_alpha": 3.141592653589793
+ },
+ "cpu_s": 5.386035,
+ "maxrss_MiB": 58.78515625,
+ "runs": [
+  {
+   "cfg": "A13 maximiser",
+   "max_beta_minus_bstar": -0.011348844249277568,
+   "sqrtEg2": 2.1466681389793236
+  },
+  {
+   "cfg": "random/aligned 1",
+   "max_beta_minus_bstar": -0.011599183466668328,
+   "sqrtEg2": 2.0295813956373103
+  },
+  {
+   "cfg": "random/aligned 2",
+   "max_beta_minus_bstar": -0.012004013231171229,
+   "sqrtEg2": 1.7650739125808137
+  },
+  {
+   "cfg": "random/aligned 3",
+   "max_beta_minus_bstar": -0.012023910184549791,
+   "sqrtEg2": 1.7638992017038198
+  },
+  {
+   "cfg": "random/aligned 4",
+   "max_beta_minus_bstar": -0.011930136603436448,
+   "sqrtEg2": 1.9373093901807323
+  },
+  {
+   "cfg": "random/aligned 5",
+   "max_beta_minus_bstar": -0.01202693346551903,
+   "sqrtEg2": 1.7380829103046056
+  },
+  {
+   "cfg": "random/aligned 6",
+   "max_beta_minus_bstar": -0.011956981006932266,
+   "sqrtEg2": 1.8802027280077227
+  },
+  {
+   "cfg": "random/aligned 7",
+   "max_beta_minus_bstar": -0.0120009217070427,
+   "sqrtEg2": 1.7562766650532375
+  },
+  {
+   "cfg": "random/aligned 8",
+   "max_beta_minus_bstar": -0.012057989046118545,
+   "sqrtEg2": 1.3675744208843907
+  },
+  {
+   "cfg": "random/aligned 9",
+   "max_beta_minus_bstar": -0.011942726813967519,
+   "sqrtEg2": 1.5285621597750736
+  },
+  {
+   "cfg": "random/aligned 10",
+   "max_beta_minus_bstar": -0.012037834819285775,
+   "sqrtEg2": 1.3846514039148052
+  },
+  {
+   "cfg": "random/aligned 11",
+   "max_beta_minus_bstar": -0.012036374512441883,
+   "sqrtEg2": 1.6131720607336255
+  },
+  {
+   "cfg": "random/aligned 12",
+   "max_beta_minus_bstar": -0.011936499374033793,
+   "sqrtEg2": 1.8550255269585905
+  },
+  {
+   "cfg": "random/aligned 13",
+   "max_beta_minus_bstar": -0.012035895578824729,
+   "sqrtEg2": 1.6050819290778806
+  },
+  {
+   "cfg": "random/aligned 14",
+   "max_beta_minus_bstar": -0.012034750166062924,
+   "sqrtEg2": 1.5903411343271356
+  },
+  {
+   "cfg": "random/aligned 15",
+   "max_beta_minus_bstar": -0.011838095695807016,
+   "sqrtEg2": 1.8384576566856718
+  },
+  {
+   "cfg": "random/aligned 16",
+   "max_beta_minus_bstar": -0.011955972451442254,
+   "sqrtEg2": 1.731775481691493
+  },
+  {
+   "cfg": "random/aligned 17",
+   "max_beta_minus_bstar": -0.01205266569024771,
+   "sqrtEg2": 1.410204836579733
+  },
+  {
+   "cfg": "random/aligned 18",
+   "max_beta_minus_bstar": -0.012022635230177547,
+   "sqrtEg2": 1.7067271515312508
+  },
+  {
+   "cfg": "random/aligned 19",
+   "max_beta_minus_bstar": -0.012017193952827188,
+   "sqrtEg2": 1.6779004755871614
+  },
+  {
+   "cfg": "random/aligned 20",
+   "max_beta_minus_bstar": -0.012024200003166174,
+   "sqrtEg2": 1.7288878837640893
+  },
+  {
+   "cfg": "random/aligned 21",
+   "max_beta_minus_bstar": -0.012030834322764139,
+   "sqrtEg2": 1.6539751566112857
+  },
+  {
+   "cfg": "random/aligned 22",
+   "max_beta_minus_bstar": -0.012026882033850828,
+   "sqrtEg2": 1.736440755441401
+  },
+  {
+   "cfg": "random/aligned 23",
+   "max_beta_minus_bstar": -0.012036553093121294,
+   "sqrtEg2": 1.6101031139238586
+  },
+  {
+   "cfg": "random/aligned 24",
+   "max_beta_minus_bstar": -0.011767769963562491,
+   "sqrtEg2": 1.995063197629342
+  },
+  {
+   "cfg": "random/aligned 25",
+   "max_beta_minus_bstar": -0.012032745250798116,
+   "sqrtEg2": 1.5842529455554681
+  },
+  {
+   "cfg": "random/aligned 26",
+   "max_beta_minus_bstar": -0.011813217230059236,
+   "sqrtEg2": 1.9350277474646493
+  },
+  {
+   "cfg": "random/aligned 27",
+   "max_beta_minus_bstar": -0.012022499720136748,
+   "sqrtEg2": 1.745579474030071
+  },
+  {
+   "cfg": "random/aligned 28",
+   "max_beta_minus_bstar": -0.012018062133607399,
+   "sqrtEg2": 1.5285628778640667
+  },
+  {
+   "cfg": "random/aligned 29",
+   "max_beta_minus_bstar": -0.011932429013273849,
+   "sqrtEg2": 1.7538135291736114
+  },
+  {
+   "cfg": "random/aligned 30",
+   "max_beta_minus_bstar": -0.012033415408851889,
+   "sqrtEg2": 1.0603551338551762
+  },
+  {
+   "cfg": "random/aligned 31",
+   "max_beta_minus_bstar": -0.012032209305125996,
+   "sqrtEg2": 1.6083480866388984
+  },
+  {
+   "cfg": "random/aligned 32",
+   "max_beta_minus_bstar": -0.011980322268263677,
+   "sqrtEg2": 1.7356919147440244
+  },
+  {
+   "cfg": "random/aligned 33",
+   "max_beta_minus_bstar": -0.01191387383663517,
+   "sqrtEg2": 1.8470602798374558
+  },
+  {
+   "cfg": "random/aligned 34",
+   "max_beta_minus_bstar": -0.012012156369362481,
+   "sqrtEg2": 1.7735941471307364
+  },
+  {
+   "cfg": "random/aligned 35",
+   "max_beta_minus_bstar": -0.012015306625868416,
+   "sqrtEg2": 1.4578708080400384
+  },
+  {
+   "cfg": "random/aligned 36",
+   "max_beta_minus_bstar": -0.012016596175482952,
+   "sqrtEg2": 1.6331779694115922
+  },
+  {
+   "cfg": "random/aligned 37",
+   "max_beta_minus_bstar": -0.01197864044974678,
+   "sqrtEg2": 1.784915345474384
+  },
+  {
+   "cfg": "random/aligned 38",
+   "max_beta_minus_bstar": -0.011890667439362845,
+   "sqrtEg2": 1.8375271930600028
+  },
+  {
+   "cfg": "random/aligned 39",
+   "max_beta_minus_bstar": -0.012020920598503737,
+   "sqrtEg2": 1.5977461506761137
+  },
+  {
+   "cfg": "random/aligned 40",
+   "max_beta_minus_bstar": -0.011979146588266598,
+   "sqrtEg2": 1.8479102545331476
+  },
+  {
+   "cfg": "random/aligned 41",
+   "max_beta_minus_bstar": -0.011395110142006226,
+   "sqrtEg2": 1.2478334437163436
+  },
+  {
+   "cfg": "random/aligned 42",
+   "max_beta_minus_bstar": -0.007799951386034842,
+   "sqrtEg2": 1.767828719901045
+  },
+  {
+   "cfg": "random/aligned 43",
+   "max_beta_minus_bstar": -0.011447710595414273,
+   "sqrtEg2": 2.0388224250911677
+  },
+  {
+   "cfg": "random/aligned 44",
+   "max_beta_minus_bstar": -0.011445809437698795,
+   "sqrtEg2": 2.088210103873623
+  },
+  {
+   "cfg": "random/aligned 45",
+   "max_beta_minus_bstar": -0.011963864094030052,
+   "sqrtEg2": 1.7846020972898025
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+15:04:33 avail_MiB=12521 load=1.22
+15:05:03 avail_MiB=12511 load=1.19
+15:05:33 avail_MiB=12609 load=1.12
+done
+--- rerun with final script 15:11:18
+15:11:18 avail_MiB=11387 load=1.57
+15:11:48 avail_MiB=10379 load=1.58
+15:12:18 avail_MiB=12453 load=1.42
+done

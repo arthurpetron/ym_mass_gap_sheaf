@@ -1,0 +1,1 @@
+{'n_configs': 46, 'max_violation': -0.007799951386034842, 'max_sqrtEg2': 2.1466681389793236, 'A13_check': {'cfg': 'A13 maximiser', 'max_beta_minus_bstar': -0.011348844249277568, 'sqrtEg2': 2.1466681389793236}, 'class_floor_gaussian': {'sqrt': 2.655614278239415, 'centre_alpha': 3.141592653589793}, 'cpu_s': 5.386035, 'maxrss_MiB': 58.78515625}

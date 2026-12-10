@@ -1319,3 +1319,146 @@ Target c_t = 0.91491. The radius is r = (arctan√c_t − arctan√c_k)/L_4 with
 | h-level twist beats Δ-level only for c_k < 0.382; ratio 5.9 at 0.715; counts unchanged | proved / rigorous arithmetic | U(1)-true |
 | S = 4 cost via P′: 1.5–3 months serial on the Mac | estimate (conjectural) | – |
 | Δ(B_4^ex) ≤ 6.2274; twist centres | **open** | – |
+
+
+## ADDENDUM 14 (10 Dec, 15:00–15:20 PT): directional transport constant made rigorous — Lemma D gives sd_μ(a) ≤ 2.675 at S = 4 (arb), so ψ-slices 44 → 35 at c_k = 0.715; the same device on Lemma T gives L_eff ≤ 2.61 (arb), so twist-centre orbits 36 → 28 for c ≤ 0.70; Δ(B_4^ex) ≤ 6.2274 open
+
+Branch tail-s4-2026-12-10, on 33efe4eb. Files: computations/p2opp_tail_s4_2026_12_10/a14/{rig_L2dir.py, rig_L2dir.json, rig_L2dir.log, rig_Leffdir.json, rig_Leffdir.log, bknots25.json, bknots0.json, beta_check.py, beta_check.json, beta_check.log, psi_grid_P14.py, psi_grid_P14.json, cover_count_A14.py, cover_count_A14_Ldir261.json, explore_a14_float.py, run14.sh, run14b.sh, res14.log, res14b.log} (the .log files are force-added text).
+Every job: ulimit -v 1 GiB, nice 19, OMP_NUM_THREADS=1, python3 -P (venv2 for python-flint/numpy). Each arb run: 60–67 CPU-s, peak RSS 105 MiB. Box available memory ≥ 10.4 GiB and load ≤ 1.8 throughout (res14.log, res14b.log).
+
+### Summary
+- **Lemma S (sphere concentration; proved; U(1)-false: it is about the S² of directions in S³).** Take a positive Ψ on S³ with |∇ log Ψ| ≤ G₀ and Hess log Ψ ≥ −κ. Then on the geodesic sphere of radius θ about a point p, for every unit direction X at p,
+  E[⟨n,X⟩^m | θ] ≤ β*_m(κ′(θ), G(θ)) for m = 1, 2.
+  Here κ′ = sin²θ κ + sinθ|cosθ| G₀, G = sinθ G₀, and β*_m is an explicit one-dimensional ratio.
+- **Lemma D (directional averaged transport constant; proved; constant rigorous, arb; U(1)-false).** The setting is Lemma P′ at S = 4, for any x, any link, any unit geodesic motion and any admissible e. Then
+  **sd_μ(a) ≤ (sup_c E[g² | c])^{1/2} ≤ L_D := 2.675 (arb)**, against L_4 = 3.3909. Hence **|arctan√h_e(x′) − arctan√h_e(x)| ≤ 2.675 r**.
+  - The proof combines Lemma S (m = 2, Ψ = k_4·k·k translates, κ = κ_4 + 2κ_1 ≤ 4.99448, G₀ = L_4 + 2L ≤ 9.9929) with the radial class C′(κ) of A5 Step 2 and an A5 Step 3 dual certificate with w = a + b p (25-knot b).
+  - Without b (b = 0, cusp profiles allowed): L_D ≤ 2.77 (arb).
+- **ψ-slice count at S = 4 (rigorous arithmetic on proved constants; U(1)-false through L_D): 35 slices at c_k = 0.715 (was 44), 33 at 0.70 (was 41), 21 at 0.60 (was 27).** The slice certificates themselves are open.
+- **Floor of this route (numeric).** Gaussian profiles in C′(κ) with the same pointwise β* give 2.6556. So the certificate sits within 0.7% of what the "pointwise β*, then radial class" decoupling can ever give.
+  - Getting to the configuration value 2.147 needs a coupled bound: the worst radial profile (a Gaussian at the antipode) is radial and so has β = 1/3, not β*.
+  - Status of 2.147: still **conjectural** (numeric sup only).
+- **Lemma T-dir (twist transport; proved; constant rigorous, arb; U(1)-false).** The same Lemma S (m = 1, three factors, κ = 2.5κ_1, G₀ = 3L) applied inside Lemma T (A10 A) gives **L_eff ≤ 2.61 (arb)**, against 3.015.
+  - Twist-centre counts (A10 covering code, unchanged): **28 orbits for every c ≤ 0.70** (was 36), 36 at c = 0.715 (was 45), 66 at 0.80 (was 78).
+  - Each centre still needs an S = 4 certificate: **open**.
+- **Δ(B_4^ex) ≤ 6.2274 (h ≤ 0.91491): open.** No S = 2 number is used for S = 4.
+
+### A. Lemma S — direction concentration on a geodesic sphere (proved; U(1)-false)
+**Setting.** Ψ > 0 is smooth on S³, with |∇ log Ψ| ≤ G₀ and Hess log Ψ ≥ −κ as a quadratic form. Fix p ∈ S³ (by translation, p = 1), θ ∈ (0, π), and write u = cosθ + sinθ ω with ω in the unit S² of imaginary quaternions. Put ψ(ω) = Ψ(u) and V = log ψ. Fix a unit X and let s(ω) = arccos|⟨ω,X⟩| ∈ [0, π/2].
+
+**Statement.** For m ∈ {1, 2},
+∫ |⟨ω,X⟩|^m ψ dω / ∫ ψ dω ≤ β*_m(κ′, G) := ∫_0^{π/2} cos^m s · sin s · e^{−λ(s)} ds / ∫_0^{π/2} sin s · e^{−λ(s)} ds,
+where λ(s) = ∫_0^s min(κ′σ, G) dσ, κ′ = sin²θ κ + sinθ|cosθ| G₀ and G = sinθ G₀.
+
+*Proof.*
+1. **Speed and acceleration.** Let ω(s) be a unit-speed great circle in S² and u(s) = (cosθ, sinθ ω(s)). Then |u̇| = sinθ. The tangential part of ü is −sinθ cosθ ∂_θ, where ∂_θ = (−sinθ, cosθ ω) is the unit radial field about p. (Indeed ü = (0, −sinθ ω), ⟨ü,u⟩ = −sin²θ, and ü − ⟨ü,u⟩u = −sinθcosθ(−sinθ, cosθω).)
+   Hence V′ = sinθ⟨∇log Ψ, e⟩ and V″ = sin²θ Hess log Ψ(e,e) − sinθ cosθ ∂_θ log Ψ.
+   So |V′| ≤ G and V″ ≥ −κ′ along every great circle.
+2. **Profile.** Let ρ(s) be the average of ψ over the two circles {s(ω) = s} (around +X and −X). Then ∫F(s(ω))ψ dω = 4π∫_0^{π/2} F(s)ρ(s) sin s ds, and ρ is an average of the functions s ↦ ψ(ω_±(s,φ)) along meridians.
+   - Each meridian function is κ′-semi-log-convex. A mixture of κ′-semi-log-convex functions is κ′-semi-log-convex (e^{κ′s²/2}ψ is log-convex, and sums of log-convex functions are log-convex). So (log ρ)″ ≥ −κ′.
+   - (log ρ)′ is a weighted average of the meridian slopes, so (log ρ)′ ≥ −G.
+   - ρ extends evenly through s = 0 (ω_±(−s,φ) = ω_±(s,φ+π)), so (log ρ)′(0) = 0.
+   - Hence (log ρ)′(s) ≥ −min(κ′s, G) on [0, π/2].
+3. **Chebyshev.** Write ρ = e^{−λ}q. Then (log q)′ ≥ 0, so q is nondecreasing, while cos^m s is decreasing on [0, π/2]. Chebyshev's integral inequality for the measure e^{−λ} sin s ds gives E_ρ[cos^m s] ≤ E_{e^{−λ}}[cos^m s] = β*_m. ∎
+
+**Monotonicity (proved).** β*_m is nondecreasing in κ′ and in G. Raising either one makes the ratio of the new weight to the old one, e^{−λ₂}/e^{−λ₁}, nonincreasing; apply Chebyshev again. So upper bounds of κ′ and G on a θ-cell give an upper bound of β*_m on that cell.
+
+**Remarks.**
+- The coupled variant, which uses (∂_θ log Ψ)² + (V′/sinθ)² ≤ G₀² in step 1 (the constraint class stays closed under mixtures by Jensen), gains only 0.6% in β at θ = 2.32 (float). Not used.
+- U(1): S¹ has no sphere of directions, so the gain does not exist there. **U(1)-false.**
+
+### B. Lemma D — rigorous directional L² constant for Lemma P′ at S = 4 (proved; constant rigorous, arb; U(1)-false)
+**Statement.** Let B_4^ex = FFᵀ with F = K_4(mK_4)³m^{1/2}. Take any x ∈ SU(2)^4 (any twist), any link a of x, any unit-speed geodesic x_a(t), and any unit e with Fe ≠ 0. Then sd_μ(a) ≤ L_D = 2.675, and so
+**|arctan√h_e(x′) − arctan√h_e(x)| ≤ 2.675 · r** when x and x′ differ only in link a, by geodesic distance r.
+
+*Proof.*
+1. **Reduction to E_P[g²].** Lemma P′ (A13 A, step 1) writes a(z) as a ν_z-average of g = ∂_t log k_4(x_a(t)⁻¹u) at u = u_a¹. So Var_μ(a) ≤ E_μ[a²] ≤ E_μ E_{ν_z}[g²] = E_P[g²], with P ∝ F(x,z)·k_4(x_a⁻¹u)·R(u,z) ≥ 0.
+2. **Conditioning on everything except u = u_a¹.** The ring of 4 has every link in exactly two plaquettes, each a translate in u_a (A4 hypotheses; the twisted plaquette is a translate in each variable). F has K_4 before slice 1 and K_4 after it, and m (not m^{1/2}) on slice 1, since F = K m K m K m K m^{1/2} and slice 1 is interior.
+   So the conditional density of u is k_4(d(x_a,u)) · Ψ(u), with Ψ = k_4(d(u,c₁)) k(d(u,c₂)) k(d(u,c₃)) and the c_j fixed by the rest. Translate x_a to 1 and rotate (conjugation fixing 1) so that the motion is along X = i. Then g = ℓ_4(θ)·(−n_x), with ℓ_4 = (log k_4)′, θ = d(1,u) and n the direction of u.
+   Nothing here depends on x, a, the twist, e or the slice index: **the bound is uniform over x and over all links**, as the slice transport needs.
+3. **Polar decomposition.** E[g² | c] = ∫ ℓ_4² β_Ψ(θ) k_4(θ) Φ(θ) sin²θ dθ / ∫ k_4 Φ sin²θ dθ. Here Φ is the S²-average of Ψ (A5 Step 1) and β_Ψ(θ) = E[n_x² | θ].
+4. **Constants of Ψ.** |∇log Ψ| ≤ G₀ = L_4 + 2L, since each factor has log-gradient ≤ its L_S. Hess log Ψ ≥ −κ with κ = κ_4 + 2κ_1 (A5 Step 2 formula; k_4 > 0).
+   - Lemma S (m = 2) gives β_Ψ ≤ β*_2(κ′(θ), G(θ)).
+   - Φ ∈ C′(κ) (A5 Step 2: three positive factors, each κ_j-semi-log-convex).
+5. **Certificate.** E[g² | c] ≤ ∫ f k_4 Φ sin² / ∫ k_4 Φ sin², with f = ℓ_4² β*_2. The A5 Step 3 lemma with M = (λ − f) k_4 sin²θ and w = a + b p, b ≥ 0, a(π) = 0 and a(0) ≥ 0 gives ∫MΦ ≥ 0 for every Φ ∈ C′(κ). That is, sup_c E[g² | c] ≤ λ. Take λ = 2.675². ∎
+
+**Constants and certificate (rig_L2dir.py; arb prec 110; rigorous).**
+- (A) 200,000 θ-cells, K > 0 on every cell:
+  - κ_4 ≤ 1.65704 (new; k_4 exact finite sum); κ_1 ≤ 1.66872 (A5, recomputed); L_4 ≤ 3.3909 and L ≤ 3.3010 (A12, recomputed).
+  - So κ ≤ 4.99448 and G₀ ≤ 9.9929.
+- (B) β*_2 upper bounds on 8192 coarse θ-cells, using cell upper bounds of κ′ and G (monotonicity). Each is an arb Riemann bound on 4096 s-cells: upper of cos²s·sin s times e^{−λ(left)} for the numerator, lower of sin s times e^{−λ(right)} for the denominator, with λ increasing. The max over θ is 0.7986.
+- (C) On 262,144 fine θ-cells, f = (upper of ℓ_4²) × β*_2(coarse cell). The pointwise sup_θ ℓ_4√β*_2 ≤ 3.0078, so Lemma S alone, without the radial class, already gives 3.008.
+- (D) Backward certificate, as in A5/A10 (self-consistent slope enclosure):
+
+| λ^{1/2} | b | a(0) | certified |
+|---|---|---|---|
+| 2.665 | 25 knots | diverged | no |
+| 2.67 | 25 knots | diverged | no |
+| **2.675** | 25 knots (bknots25.json) | [1.80878 ± 1.1e-6] | **yes** |
+| 2.68–2.77 | 25 knots | ≥ 1.817 | yes |
+| 2.76 | 0 | diverged (−4.3e6) | no |
+| 2.77 | 0 | [1.95746 ± 1.5e-6] | yes |
+
+- The b-knots come from a float Nelder–Mead/Powell search (explore_a14_float.py; numeric), but only their certified values matter.
+- The run was reproduced with the final script (res14.log, second block).
+
+### C. ψ-slice counts at S = 4 (psi_grid_P14.py; arb arithmetic: r = lower((atan√c_t − atan√c_k)/L) floored at 6 decimals, N = 1 + ⌈upper((π/2 − r)/(2r))⌉; c_t = 0.91491)
+| c_k | 0.60 | 0.65 | 0.70 | **0.715** | 0.75 | 0.80 | 0.85 | 0.88 | 0.90 |
+|---|---|---|---|---|---|---|---|---|---|
+| L_4 = 3.3909 (A13) | 27 | 32 | 41 | 44 | 55 | 81 | 146 | 275 | 651 |
+| L_D = 2.77 (b = 0) | 22 | 27 | 34 | 37 | 45 | 66 | 119 | 225 | 531 |
+| **L_D = 2.675 (proved)** | **21** | 26 | **33** | **35** | 43 | 64 | 115 | 217 | 513 |
+| r (L_D = 2.675) | 0.038921 | 0.031643 | 0.02485 | 0.022898 | 0.018485 | 0.012502 | 0.006863 | 0.00363 | 0.001533 |
+| route floor 2.6556 (numeric) | 21 | 26 | 32 | 35 | 43 | 63 | 115 | 216 | 510 |
+| L2* = 2.1467 (A13, numeric) | 17 | 21 | 26 | 29 | 35 | 51 | 93 | 175 | 412 |
+
+- Status: rigorous arithmetic on proved constants for the first three rows; numeric for the last two.
+- Cost estimate (conjectural; A9 E per-slice estimate): 35 slices × 1–2 days, about **1.2–2.4 months serial on the Mac** (was 1.5–3). The slices are still independent and parallel.
+
+### D. Lemma T-dir — the direction factor inside Lemma T (proved; constant rigorous, arb; U(1)-false)
+**Setting.** A10 A, the twisted factor k(c⁻¹u_0) of slice i. Conditional on everything outside W, the density of u_0 is k(d(c,u))Ψ(u). Ψ is a product of three factors (G_j, or a plain k at the boundary), each with |∇log| ≤ L (an average of translates of k) and Hess log ≥ −κ_1. So Ψ ∈ C′(2.5κ_1) and G₀ = 3L.
+**Change.** ∂_t log k(d(c(t),u)) = ℓ(d)·(−⟨n,ċ⟩), where n is the direction from c to u and ċ is fixed by the conditioning (through u_3, b_0, b_1), with |ċ| ≤ |θ̇_0| + |θ̇_1|. So E|g| ≤ |ċ| · E[|ℓ(d)| |⟨n, ċ/|ċ|⟩|]. Lemma S (m = 1) about c, then the radial certificate with f = |ℓ| β*_1, M = (λ − f) k sin²θ and b = 0, gives **L_eff,dir ≤ 2.61** (rig_Leffdir.json, mode twist; the "L2" field there is λ itself, not squared).
+- 2.60 is not certified (diverged); 2.61 is certified with a(0) = [0.591700 ± 3.8e-7]. Float b = 0 value: 2.5915 (numeric).
+- **Hence Δ(B_θ′) ≤ Δ(B_θ) + 28 · 2.61 · |θ′ − θ|_1** (static twists; non-static: 4 · 2.61 · Σ|Δθ_j|_1). Proved.
+- **Centre counts** (cover_count_A14.py, a copy of A10's code with L as the argument; float covering geometry as in A10; S = 4 tail allowance 0.072575):
+
+| c | 0.66 | 0.68 | 0.70 | 0.715 | 0.75 | 0.80 | 0.84 | 0.90 |
+|---|---|---|---|---|---|---|---|---|
+| ρ (L_eff = 3.015, A10) | 0.03620 | 0.03448 | 0.03267 | 0.03125 | 0.02767 | 0.02171 | 0.01591 | 0.00401 |
+| orbits (A10) | 36 | 36 | 36 | 45 | 55 | 78 | 153 | 2080 |
+| ρ (L_eff,dir = 2.61) | 0.04182 | 0.03983 | 0.03774 | 0.03610 | 0.03196 | 0.02508 | 0.01837 | 0.00463 |
+| **orbits (A14)** | **28** | **28** | **28** | **36** | 36 | 66 | 105 | 1596 |
+
+- Each centre still needs an S = 4 certificate at level c: **open**.
+
+### E. What does not work, or is capped (quantified)
+1. **Decoupling floor (numeric).** Any bound of the form "β_Ψ(θ) ≤ β*(θ) pointwise, then sup over Φ ∈ C′(κ)" is ≥ 2.6556, attained by the Gaussian at the antipode (beta_check.json). The certificate 2.675 is within 0.7% of that.
+   The gap to 2.147 exists because that radial extremal is exactly radial, so its true β is 1/3. Closing it needs a **coupled (θ, anisotropy) class**, for example a 2-D dual certificate in (θ, tangential slope). Not attempted; **conjectural** that it reaches ≈ 2.2.
+2. **Lemma S alone (no radial class): 3.008 (arb).** The radial class alone (b = 0, no direction factor): 3.12 (float). Neither suffices on its own; the combination gives 2.675.
+3. **Lemma S is nearly tight pointwise (numeric).** At the A13 maximiser, β_Ψ(θ) comes within 0.011 of β*_2(θ) at its worst θ. Over 46 configurations (A13 maximiser, 40 random, 5 axis-aligned), β_Ψ − β* ≤ −0.0078 everywhere, so there is no violation, and the largest √E[g²] is 2.1467 (beta_check.json; numeric).
+4. **Sign of a, Var vs second moment.** The bound uses E_μ[a²] ≥ Var_μ(a). In the worst configuration E[g] is not forced to vanish, so no rigorous gain was identified. Not pursued.
+5. **Twist h-level transport still loses to Δ-level transport** (A13 C6). The 2.61 constant applies to the Δ-level Lemma T, which is what the counts above use.
+
+### F. Toward Δ(B_4^ex) ≤ 6.2274
+- **Combined S = 4 plan (conjectural cost).** 28 twist-centre orbits (c ≤ 0.70), each covered in ψ by 33 slices at c_k = 0.70. Alternatively, 36 orbits at c = 0.715 with 35 slices.
+  - That is about 924–1260 slice certificates if every centre needs its own ψ-cover, against 36 × 41 = 1476 before (A13 numbers).
+  - It is still far beyond the box (1 GiB) and beyond a reasonable Mac budget (A9 E), so it is **not a closure route as it stands**.
+- **Δ(B_4^ex) ≤ 6.2274: open. Twist centres: open (28 orbits for c ≤ 0.70).**
+
+### Status table (Addendum 14)
+| item | status | U(1) |
+|---|---|---|
+| Lemma S: E[⟨n,X⟩^m \| θ] ≤ β*_m(κ′,G) on geodesic spheres (m = 1, 2); monotone in (κ′, G) | proved | U(1)-false |
+| κ_4 ≤ 1.65704 (S³ semi-log-concavity of k_4) | rigorous (arb) | SU(2) |
+| Lemma D: sd_μ(a) ≤ sup_c E[g²\|c]^{1/2} ≤ 2.675 at S = 4, uniform over x, links, twists, e, directions | proved; constant rigorous (arb) | U(1)-false |
+| same with b = 0: ≤ 2.77; Lemma S alone (no radial class): ≤ 3.008 | rigorous (arb) | U(1)-false |
+| \|Δ arctan√h_e\| ≤ 2.675 r per link at S = 4 | proved | U(1)-false (constant) |
+| S = 4 ψ-slices: 35 at c_k = 0.715, 33 at 0.70, 21 at 0.60 | rigorous arithmetic on proved constants; slice certificates open | U(1)-false |
+| decoupled-route floor 2.6556 (Gaussian at π) | numeric | U(1)-false |
+| L2* ≈ 2.147, 29 slices | conjectural (numeric sup) | U(1)-false |
+| β_Ψ ≤ β* on 46 configurations; max √E[g²] = 2.1467 | numeric | – |
+| Lemma T-dir: L_eff,dir ≤ 2.61 (was 3.015), Δ-transport 28·2.61·\|Δθ\|_1 | proved; constant rigorous (arb) | U(1)-false |
+| twist-centre orbits: 28 for c ≤ 0.70, 36 at 0.715, 66 at 0.80 | arithmetic on proved constants (A10 float covering code) | – |
+| coupled (θ, anisotropy) class toward ≈ 2.2 | conjectural, not attempted | U(1)-false |
+| S = 4 cost via P′ + L_D: 1.2–2.4 months serial per centre | estimate (conjectural) | – |
+| Δ(B_4^ex) ≤ 6.2274; twist-centre certificates | **open** | – |

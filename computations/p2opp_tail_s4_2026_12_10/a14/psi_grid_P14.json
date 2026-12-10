@@ -1,0 +1,366 @@
+{
+ "c_t": "0.91491",
+ "L_A14": 2.675,
+ "rows": [
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.6,
+   "r": 0.030704,
+   "slices": 27
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.65,
+   "r": 0.024963,
+   "slices": 32
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.7,
+   "r": 0.019603,
+   "slices": 41
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.715,
+   "r": 0.018063,
+   "slices": 44
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.75,
+   "r": 0.014582,
+   "slices": 55
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.8,
+   "r": 0.009863,
+   "slices": 81
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.85,
+   "r": 0.005414,
+   "slices": 146
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.88,
+   "r": 0.002863,
+   "slices": 275
+  },
+  {
+   "L": "L_4 (A13, arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.9,
+   "r": 0.001209,
+   "slices": 651
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.6,
+   "r": 0.037586,
+   "slices": 22
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.65,
+   "r": 0.030558,
+   "slices": 27
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.7,
+   "r": 0.023998,
+   "slices": 34
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.715,
+   "r": 0.022112,
+   "slices": 37
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.75,
+   "r": 0.017851,
+   "slices": 45
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.8,
+   "r": 0.012074,
+   "slices": 66
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.85,
+   "r": 0.006628,
+   "slices": 119
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.88,
+   "r": 0.003505,
+   "slices": 225
+  },
+  {
+   "L": "Lemma D, b = 0 (arb)",
+   "Lval": 2.77,
+   "status": "rigorous arithmetic",
+   "c_k": 0.9,
+   "r": 0.001481,
+   "slices": 531
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.6,
+   "r": 0.038921,
+   "slices": 21
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.65,
+   "r": 0.031643,
+   "slices": 26
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.7,
+   "r": 0.02485,
+   "slices": 33
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.715,
+   "r": 0.022898,
+   "slices": 35
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.75,
+   "r": 0.018485,
+   "slices": 43
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.8,
+   "r": 0.012502,
+   "slices": 64
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.85,
+   "r": 0.006863,
+   "slices": 115
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.88,
+   "r": 0.00363,
+   "slices": 217
+  },
+  {
+   "L": "Lemma D, b-knots (arb)",
+   "Lval": 2.675,
+   "status": "rigorous arithmetic",
+   "c_k": 0.9,
+   "r": 0.001533,
+   "slices": 513
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.6,
+   "r": 0.039205,
+   "slices": 21
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.65,
+   "r": 0.031875,
+   "slices": 26
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.7,
+   "r": 0.025031,
+   "slices": 32
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.715,
+   "r": 0.023065,
+   "slices": 35
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.75,
+   "r": 0.01862,
+   "slices": 43
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.8,
+   "r": 0.012594,
+   "slices": 63
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.85,
+   "r": 0.006913,
+   "slices": 115
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.88,
+   "r": 0.003657,
+   "slices": 216
+  },
+  {
+   "L": "decoupled-route floor (Gaussian at pi, numeric)",
+   "Lval": 2.6556,
+   "status": "numeric",
+   "c_k": 0.9,
+   "r": 0.001544,
+   "slices": 510
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.6,
+   "r": 0.0485,
+   "slices": 17
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.65,
+   "r": 0.039431,
+   "slices": 21
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.7,
+   "r": 0.030966,
+   "slices": 26
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.715,
+   "r": 0.028533,
+   "slices": 29
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.75,
+   "r": 0.023034,
+   "slices": 35
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.8,
+   "r": 0.015579,
+   "slices": 51
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.85,
+   "r": 0.008552,
+   "slices": 93
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.88,
+   "r": 0.004523,
+   "slices": 175
+  },
+  {
+   "L": "L2* config sup (A13, numeric)",
+   "Lval": 2.1467,
+   "status": "numeric",
+   "c_k": 0.9,
+   "r": 0.001911,
+   "slices": 412
+  }
+ ]
+}

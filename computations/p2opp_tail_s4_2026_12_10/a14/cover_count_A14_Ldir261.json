@@ -1,0 +1,72 @@
+{
+ "c=0.66 S=4 tail": {
+  "rho_L1": 0.041819519328396774,
+  "square_grid": 169,
+  "diamond_min": 97,
+  "diamond_sym": 98,
+  "diamond_sym_orbits": 28
+ },
+ "c=0.68 S=4 tail": {
+  "rho_L1": 0.03983263337155083,
+  "square_grid": 169,
+  "diamond_min": 98,
+  "diamond_sym": 98,
+  "diamond_sym_orbits": 28
+ },
+ "c=0.7 S=4 tail": {
+  "rho_L1": 0.03774251353617662,
+  "square_grid": 196,
+  "diamond_min": 112,
+  "diamond_sym": 112,
+  "diamond_sym_orbits": 28
+ },
+ "c=0.715 S=4 tail": {
+  "rho_L1": 0.036098339372430496,
+  "square_grid": 225,
+  "diamond_min": 127,
+  "diamond_sym": 128,
+  "diamond_sym_orbits": 36
+ },
+ "c=0.75 S=4 tail": {
+  "rho_L1": 0.03195956078119011,
+  "square_grid": 256,
+  "diamond_min": 144,
+  "diamond_sym": 144,
+  "diamond_sym_orbits": 36
+ },
+ "c=0.8 S=4 tail": {
+  "rho_L1": 0.025081771282533673,
+  "square_grid": 441,
+  "diamond_min": 241,
+  "diamond_sym": 242,
+  "diamond_sym_orbits": 66
+ },
+ "c=0.84 S=4 tail": {
+  "rho_L1": 0.018373439097722922,
+  "square_grid": 784,
+  "diamond_min": 420,
+  "diamond_sym": 420,
+  "diamond_sym_orbits": 105
+ },
+ "c=0.87 S=4 tail": {
+  "rho_L1": 0.012248309814092782,
+  "square_grid": 1764,
+  "diamond_min": 924,
+  "diamond_sym": 924,
+  "diamond_sym_orbits": 231
+ },
+ "c=0.89 S=4 tail": {
+  "rho_L1": 0.007385351881191242,
+  "square_grid": 4900,
+  "diamond_min": 2519,
+  "diamond_sym": 2520,
+  "diamond_sym_orbits": 630
+ },
+ "c=0.9 S=4 tail": {
+  "rho_L1": 0.0046325539363316695,
+  "square_grid": 12321,
+  "diamond_min": 6271,
+  "diamond_sym": 6272,
+  "diamond_sym_orbits": 1596
+ }
+}
