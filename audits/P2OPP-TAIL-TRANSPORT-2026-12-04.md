@@ -1115,3 +1115,99 @@ Every job: ulimit -v 1 GiB, nice 19, one thread, python3 -P. Peak RSS ≤ 273 Mi
 | B&B at S = 4 with v3: ≈ 3e23 flop, infeasible | estimate | – |
 | Δ(B_4^ex) ≤ 6.2274 | **open** | – |
 
+
+
+## ADDENDUM 12 (10 Dec, 13:25–14:25 PT): free-vector e — slice certificates at c = 0.62 / 0.65 are valid but not usable; G-invariance kills the gain; Lemma P (h-level single-link transport) and L_4
+
+Branch tail-s4-2026-12-10, on 4fc7db0c (Addendum 11). Files: computations/p2opp_tail_s4_2026_12_10/a12/{modeinfo.py, opt_e2.py, opt_e2.json, cert_chain.sh, after_chain*.sh, a12_exe6{2,5}.log, verify_exe6{2,5}.json, psi_lip_e.py, psi_lip_e_exe6{2,5}.json, delta_sample.*, lipu0.*, bb3*.py, probe*.py/json, inv_check.*, inv_modes.*, opt_e3.*, circ_check.*, rig_Lk.*, psi_grid_P.*, logs/}. npy/npz not committed.
+Every job: run12.sh / run_capped.sh (prlimit AS 1 GiB, one thread, nice 19, python3 -P), one heavy job at a time. Peak RSS: ADMM 468 MiB, psi_lip_e 507 MiB (sampled; getrusage 553 MiB), inv_* ≤ 305 MiB, opt_e3 336 MiB, arb 23 MiB. Box memory available stayed ≥ 12.4 GiB of 15.6 GiB (77% at 14:10 PT); load ≤ 2.1.
+
+### Summary
+- **exe65 and exe62 slice certificates: certified (rigorous*, float s ≤ 2 ex model; U(1)-true method).** Statement: B(x,x) ≤ (1+c)(Fe)(x)² for e = e_opt_inv (fixed, 36 Perron-block modes) and every x with **link 0 = j exactly** (q(0) = (0,0,1,0)) and links 1–3 in SU(2).
+  | tag | c | it | lmin | eig_err | resid_F | g_lower | Λ_F (psi_lip_e, e fixed) | S-fixed ψ radius lmin/Λ_F |
+  |---|---|---|---|---|---|---|---|---|
+  | exe65 | 0.65 | 23,400 | 1.2200e-6 | 1.4e-14 | 4.5e-16 | 0.0033476 | 3.6144e-3 | 3.38e-4 |
+  | exe62 | 0.62 | 25,200 | 1.1869e-6 | 1.4e-14 | 5.6e-16 | 0.0032569 | 3.8726e-3 | 3.06e-4 |
+  exe62 was warm-started from the exe65 checkpoint; one 1100-CPU-s chunk was enough (lmin_cert_float was positive from the start of the chunk). Λ_F is numeric/rigorous* per coefficient as in Addendum 9 (trig degree ≤ 4 in ψ; coefficients 5–8 vanish to 1.5e-16).
+- **But e_opt_inv is not invariant under the full collective symmetry, so these certificates do not feed any Δ bound — not even at S = 2 (numeric finding; the logic is proved).** See A. The ψ=0 "slice" of the reduction lemma is the circle link 0 = j e^{iφ}; for this e the sup of h_e over that circle is ≈ 1.047 > 1 (numeric), so the free-vector h-lemma (which needs sup h_e < 1 over all x) cannot even start.
+- **Lemma G (proved; U(1)-true): the best free vector for any G-invariant set of x is G-invariant.** With the fully invariant modes (8 of the 36), the optimum is **sup h_e = 0.71010** (numeric), against **0.71026** for Perron. **The free-vector optimisation gains ≤ 1.6e-4 in h at S = 2.** The Addendum 11 "0.6001 / c ≈ 0.62" consequence is withdrawn.
+- **Lemma P (proved; U(1)-true): h-level transport in one link with a nonnegative e**, |Δ log(1+h_e)| ≤ 4 L_S r, with **L_4 ≤ 3.3909** (arb), L ≤ 3.3010 (full kernel, arb, consistent with 3.3028), L_2 ≤ 5.5577 (arb). It covers ψ ∈ [0, π/2] at S = 4 with **98 independent slice certificates at c_k = 0.715 (90 at 0.70)** and no S-fixed λ-sampling. It is a cost-structure change, not a closure.
+- **What this means for S = 4: nothing rigorous transfers from S = 2.** Δ(B_4^ex) ≤ 6.2274 stays **open**. See C.
+
+### A. Why the free-vector certificates at c = 0.62 / 0.65 are slice-only (numeric facts, proved logic; U(1)-true)
+1. **Mode charges (inv_modes.py; numeric, fit residual 2.9e-15, off-diagonal 4.2e-12).** Every kept mode is a charge eigenvector of the collective U(1)² action q ↦ e^{ia} q e^{ib} (all links). The Perron block of modeinfo.npz (36 modes) has diagonal charge (a = b) 0 but **anti-diagonal charges (a = −b) −4…4**. Only **8 of the 36 modes are fully invariant**; the Perron column is among them.
+2. **Invariance test (inv_check.py; numeric).** B(x,x) is invariant to 1.6e-15 (relative). Fe for e = e_opt_inv is invariant under a = b (2.7e-16), **not** under a = −b: relative change 4.7e-2 (a = 0.7) and 3.4e-2 (general (a,b)).
+3. **Consequence for the reduction lemma (SLICE-AND-TAIL §8.2).** That lemma kills both phases of link 0 using the full U(1)². For h_e it needs Fe to be invariant. With e_opt_inv only the z1 phase can be removed. Link 0 then keeps a free z2 phase φ, and the ψ = 0 set is the circle j e^{iφ}, not the point j. The certificates cover only φ = 0.
+4. **Sup over the circle (circ_check.py; numeric; lower bounds).** u_k(g x) = e^{i n_k 2a} u_k(x), so the circle is scanned by rotating ζ. Sampled sup h_e over the link 0 = j slice (3000 Haar points plus 6 BFGS ascents per angle), at a = 0, π/12, …, 11π/12: **0.6001, 0.722, 0.856, 0.966, 1.027, 1.045, 1.047** (maximum at a = π/2), symmetric in a ↦ π − a. Fe does not change sign on the samples, but h_e > 1 means R_e-Cauchy–Schwarz gives no Hilbert bound.
+5. So exe62/exe65 are correct rigorous* statements about a 9-dimensional set that is not G-invariant. They combine with **no** reduction or transport into a Δ bound. Their S-fixed ψ radius (≈ 3e-4) is moot: the missing direction is φ, along which h_e rises from 0.60 to 1.05.
+
+### B. Lemma G — the optimal free vector is G-invariant (proved; U(1)-true)
+Setting: B = FFᵀ, a compact group G acting on x with F(gx, g·z) = F(x, z) (the collective symmetry; gauge lemma). Then f_{gx} = U_g f_x with U_g unitary, where f_x = F(x,·)/‖F(x,·)‖. X is any G-invariant set of x.
+**Statement.** If a unit e has ⟨e, f_x⟩ ≥ t > 0 on X, then so does the unit G-invariant vector ē/‖ē‖ with ē = ∫_G U_g* e dg. Hence min_e sup_X h_e is attained by an invariant e.
+*Proof.* ⟨U_g* e, f_x⟩ = ⟨e, f_{gx}⟩ ≥ t, because gx ∈ X. Averaging gives ⟨ē, f_x⟩ ≥ t, and ‖ē‖ ≤ 1. ∎ (h_e = 1/⟨e, f_x⟩² − 1.)
+- **opt_e3.py (numeric; U(1)-true method)** is opt_e2 restricted to the 8 invariant modes. Converged at round 1 to **sup h_e = 0.710096** (fresh 20,000-point check 0.6981, the same as Perron's 0.6982). Δ ≤ 4 artanh(0.7101) = 3.5458 against 3.546 (Perron). 26.5 CPU-s, 336 MiB.
+- For the invariant e the sup over the ψ = 0 circle equals the sup on the point slice, so 0.7101 is (numerically) the free-vector optimum for the whole ψ = 0 set. Any e has sup_{SU(2)^4} h_e ≥ 0.7101 (numeric lower bound, by Lemma G applied to the ψ = 0 set).
+- The Perron march at c = 0.715 (Addendum 3; Δ(B_2^ex) ≤ 3.589, rigorous*) is therefore within 0.005 in h of what the free-vector lemma can ever give at S = 2. **No S = 2 gain is available from choosing e.** The exg73 tag (invariant e at c = 0.73) was prepared by opt_e3 but **not run**: it would only reproduce the Perron level.
+
+### C. What a certified c < 0.91491 buys, and what transfers (precise)
+1. **Free-vector h-lemma, slice → all ψ.** The lemma needs one fixed e with h_e(x) ≤ c for **all** x ∈ SU(2)^4, and Fe > 0 everywhere. It does not transfer from a slice automatically. It reduces to link 0 = q(ψ), ψ ∈ [0, π/2], **only if Fe is invariant under the full collective U(1)²** (then the §8.2 reduction applies verbatim to h_e, because B(x,x) is invariant). Otherwise the cover is 2-parameter (ψ, φ). With an invariant e, the ψ-cover still needs either S-fixed transport (radius λ_min/Λ_F ≈ 3e-4 here) or Lemma P (D). **Proved (logic); U(1)-true.**
+2. **S = 2 → S = 4.** No rigorous implication. B_S^ex = K_S(mK_S)^7 is not monotone in S (Addendum 6). The only rigorous link between a truncated model and B is the tail E_S, and that is unusable below S = 4 (ε_3 ≤ 6.657 > 1, rule tail diverges; Addendum 10D). k_3 is not even positive (float min ≈ −0.048, rig_Lk.json; numeric). **The c = 0.62/0.65 results are S = 2, link-0 = j slice results only.**
+3. **If an S = 4 certificate gave h_e ≤ c on all ψ with an admissible e** (rigorous arithmetic on proved lemmas):
+   - Δ(B_4^ex) ≤ 4 artanh c: 2.900 at c = 0.62, 3.100 at 0.65, 3.589 at 0.715, 6.2274 at 0.91491.
+   - Twist centres (Addendum 10, L_eff): 36 orbits for every c ≤ 0.70, 45 at 0.715. Lemma G says a free vector will not push the S = 4 level below Perron's. So there is **no change in centre counts** from this round (conjectural that S = 4 behaves like S = 2 here).
+4. **Twist-centre transport.** Unchanged. Any Δ-additive transport vanishes at 0.91491 (Addendum 10B, proved). The free vector does not lower c, so it does not enlarge ρ(c).
+
+### D. Lemma P — h-level single-link transport with a nonnegative free vector (proved; U(1)-true)
+Setting: B_S^ex = FFᵀ, F = K_S(mK_S)³m^{1/2}, where K_S has kernel ∏_a k_S(x_a⁻¹u_a) (Addendum 4, line "K_S(mK_S)^7"). So link 0 of x enters F only through the single factor k_S(x_0⁻¹u_0).
+Assume k_S > 0 and L_S := sup_θ |d log k_S/dθ| < ∞. Let e ≥ 0 be a function on the z side (not a mode vector) with Fe > 0.
+**Statement.** If x and x' differ only in link 0, by S³-geodesic distance r, then |log(1+h_e(x')) − log(1+h_e(x))| ≤ 4 L_S r.
+*Proof.*
+- F(x,z) = ∫ k_S(x_0⁻¹u_0) R(u_0, z; x̂) du_0, with R ≥ 0 independent of x_0.
+- Along a unit-speed geodesic x_0(t), θ(x_0(t)⁻¹u_0) is 1-Lipschitz (bi-invariance), so |∂_t k_S| ≤ L_S k_S. Hence |∂_t F(x,z)| ≤ L_S F(x,z) for every z.
+- ∂_t log B(x,x) = 2∫F∂F/∫F² ∈ [−2L_S, 2L_S], and ∂_t log Fe = ∫∂F e/∫Fe ∈ [−L_S, L_S] (this is where e ≥ 0 is used).
+- log(1+h_e) = log B(x,x) − 2 log Fe. Integrate. ∎
+- **Admissible e at S = 4 (proved).** k_4 ≥ (1 − ε_4)k > 0 and m ≥ 0, so F ≥ 0. Then e = ∫_G Σ_i λ_i F(g x_i, ·) dg with λ_i ≥ 0 is nonnegative and G-invariant. That is the NNLS min-norm construction of opt_e, followed by projection onto invariant modes. The certified vector must be built this way, or shown ≥ 0, and not just taken from a truncated mode expansion. The S = 2 computed (compressed) model does not satisfy this, so Lemma P is **not** applied at S = 2.
+- **Constants (rig_Lk.py; arb prec 110, 200,000 θ-cells, 7 CPU-s, 23 MiB; rigorous):**
+  | kernel | L_S ≤ | argmax θ | min k_S ≥ |
+  |---|---|---|---|
+  | k_2 | 5.5577 | 1.985 | 0.04384 (positive) |
+  | k_3 | – (not positive) | – | float min −0.0481 (numeric) |
+  | k_4 | **3.3909** | 2.341 | 0.014215 |
+  | k (full) | 3.3010 | 2.402 | 0.008755 |
+- **ψ-slice counts (psi_grid_P.py; rigorous arithmetic on proved constants; U(1)-true).** Target c_t = 0.91491 at S = 4. Radius r = log((1+c_t)/(1+c_k))/(4L_4). h is even about ψ = 0 and π/2, so N = 1 + ⌈(π/2 − r)/(2r)⌉.
+  | c_k | 0.60 | 0.62 | 0.65 | 0.70 | 0.715 | 0.75 | 0.80 | 0.85 |
+  |---|---|---|---|---|---|---|---|---|
+  | r_ψ | 0.01325 | 0.01233 | 0.01098 | 0.00878 | 0.00813 | 0.00664 | 0.00456 | 0.00254 |
+  | slices | 60 | 65 | 73 | 90 | **98** | 119 | 173 | 310 |
+- **Comparison.**
+  - S-fixed transport: r = λ_min/Λ_F ≈ 3e-4 (this round); 1.1e-4 to 2.8e-3 (Addendum 9). Covering [0, π/2] took 22 duals plus 843 λ-evaluations at S = 2, c = 0.715.
+  - §8.2 Cauchy–Schwarz interpolation: 406 to 1193 points, worst at small D.
+  - Lemma P is relative, so it has no small-D problem, and its slices are independent (parallel). Each slice is still a fresh ψ > 0 Gram/ADMM certificate with no U(1) splitting (Z2×Z2 only).
+  - At S = 4, 98 slices × (1 to 2 days per slice, Addendum 9E estimate) is 3 to 6 months serial on the Mac. That is **comparable to, not better than**, the ≥ 2 months of Addendum 9E for the S-fixed march, but it needs no rigorous λ-sampling. Estimate; conjectural.
+- **Conservatism.** The rigorous 4L_4 = 13.56 compares with the sampled |∂_ψ log(1+h)| ≲ 0.43 (§8.2, S = 2; numeric), a factor of about 30. A Birkhoff-oscillation sharpening (osc_z ∂ log F(x,z) ≤ 2L · tanh(Δ(R)/4)) needs Δ of the remaining chain, which is the open quantity. **Conjectural, not pursued.**
+
+### E. Other A12 items (from the WIP commits, now squashed)
+- modeinfo.py: the ex model has **no negative modes**; the Perron (diagonal-charge-0) block has 36 modes. Numeric.
+- bb3l.py / lipu0.py: a log-Lipschitz u0 lower bound in the Addendum 11 B&B gives no gain. The sampled max |∇_link log u0| is 1.23 (q99 1.15), and the probes give r* ≤ 0.2 at L = 1.35 and 3.30 (probe_llip*.json). Numeric (bounds rigorous* per box).
+- delta_sample.py: sampled Δ of the S = 2 slice kernel is 2.7219 (local ascent from 1,530 points; a lower bound on the slice Δ). Compare the e_opt bound 2.7734 (slice-only, see A) and the Perron bound 3.5508. Numeric.
+
+### Status table (Addendum 12)
+| item | status | U(1) |
+|---|---|---|
+| exe65: h_e ≤ 0.65 on link0 = j (e = e_opt_inv), lmin 1.22e-6, g_lower 3.35e-3 | rigorous* (float s ≤ 2) | U(1)-true |
+| exe62: h_e ≤ 0.62 on link0 = j, lmin 1.187e-6, g_lower 3.26e-3, it 25,200 | rigorous* (float s ≤ 2) | U(1)-true |
+| Λ_F (e fixed) 3.614e-3 (0.65), 3.873e-3 (0.62); S-fixed ψ radius 3.4e-4 / 3.1e-4 | numeric (rigorous* per coefficient) | U(1)-true |
+| e_opt_inv not invariant under anti-diagonal U(1) (charges −4…4; Fe changes 4.7%) | numeric (structural, fit 1e-12) | U(1)-true |
+| sup h_e over the ψ = 0 circle for e_opt_inv ≈ 1.047 > 1 | numeric (lower bound) | U(1)-true |
+| exe62/exe65 give a Δ bound | **no** (slice-only; withdrawn A11 consequence) | – |
+| Lemma G: optimal free vector may be taken G-invariant | proved | U(1)-true |
+| invariant-optimal sup h_e = 0.71010 vs Perron 0.71026 (S = 2, ψ = 0) | numeric | U(1)-true |
+| free-vector lemma transfers slice → all x only with a G-invariant e plus a ψ-cover | proved (logic) | U(1)-true |
+| S = 2 results imply anything about B_4^ex | **no** (no monotonicity; ε_3 > 1) | – |
+| Lemma P: |Δ log(1+h_e)| ≤ 4 L_S r (one link, e ≥ 0, k_S > 0) | proved | U(1)-true |
+| L_4 ≤ 3.3909, L ≤ 3.3010, L_2 ≤ 5.5577, min k_4 ≥ 0.014215, min k_2 ≥ 0.04384 | rigorous (arb) | SU(2) |
+| k_3 not positive (min ≈ −0.048) | numeric | SU(2) |
+| S = 4 ψ-cover by Lemma P: 98 slices at c_k = 0.715, 90 at 0.70, 65 at 0.62 | rigorous arithmetic; slice certificates open | U(1)-true |
+| S = 4 cost via Lemma P: 3–6 months serial (Mac) | estimate (conjectural) | – |
+| Δ(B_4^ex) ≤ 6.2274 | **open** | – |
+

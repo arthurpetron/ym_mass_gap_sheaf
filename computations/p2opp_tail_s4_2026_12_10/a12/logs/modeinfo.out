@@ -1,0 +1,2 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+{"n_modes": 134, "n_neg": 0, "neg_max_abs": 0.0, "perron_block": [6], "n_in_perron_block": 36, "multi_block_cols": 0, "block_sizes": [1, 9, 45, 144, 327, 531, 630, 531, 327, 144, 45, 9, 1]}

@@ -1,0 +1,26 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+{'a': 0.0, 'sgn': 1, 'sup_h_local': 0.6001270688737266, 'Fe_sign_change': False}
+{'a': 0.0, 'sgn': -1, 'sup_h_local': 0.6001270688737266, 'Fe_sign_change': False}
+{'a': 0.2617993877991494, 'sgn': 1, 'sup_h_local': 0.7220933688366507, 'Fe_sign_change': False}
+{'a': 0.2617993877991494, 'sgn': -1, 'sup_h_local': 0.7218892473396187, 'Fe_sign_change': False}
+{'a': 0.5235987755982988, 'sgn': 1, 'sup_h_local': 0.8558324068176075, 'Fe_sign_change': False}
+{'a': 0.5235987755982988, 'sgn': -1, 'sup_h_local': 0.8555712676736258, 'Fe_sign_change': False}
+{'a': 0.7853981633974483, 'sgn': 1, 'sup_h_local': 0.9659790929039282, 'Fe_sign_change': False}
+{'a': 0.7853981633974483, 'sgn': -1, 'sup_h_local': 0.9657800475311641, 'Fe_sign_change': False}
+{'a': 1.0471975511965976, 'sgn': 1, 'sup_h_local': 1.0265098745187955, 'Fe_sign_change': False}
+{'a': 1.0471975511965976, 'sgn': -1, 'sup_h_local': 1.0264260295488272, 'Fe_sign_change': False}
+{'a': 1.308996938995747, 'sgn': 1, 'sup_h_local': 1.0449485991170033, 'Fe_sign_change': False}
+{'a': 1.308996938995747, 'sgn': -1, 'sup_h_local': 1.0449340868035932, 'Fe_sign_change': False}
+{'a': 1.5707963267948966, 'sgn': 1, 'sup_h_local': 1.046607258154867, 'Fe_sign_change': False}
+{'a': 1.5707963267948966, 'sgn': -1, 'sup_h_local': 1.046607258154867, 'Fe_sign_change': False}
+{'a': 1.832595714594046, 'sgn': 1, 'sup_h_local': 1.044934086796463, 'Fe_sign_change': False}
+{'a': 1.832595714594046, 'sgn': -1, 'sup_h_local': 1.0449485990675926, 'Fe_sign_change': False}
+{'a': 2.0943951023931953, 'sgn': 1, 'sup_h_local': 1.0264260295139072, 'Fe_sign_change': False}
+{'a': 2.0943951023931953, 'sgn': -1, 'sup_h_local': 1.0265098744981653, 'Fe_sign_change': False}
+{'a': 2.356194490192345, 'sgn': 1, 'sup_h_local': 0.965780047524682, 'Fe_sign_change': False}
+{'a': 2.356194490192345, 'sgn': -1, 'sup_h_local': 0.9659790929192938, 'Fe_sign_change': False}
+{'a': 2.617993877991494, 'sgn': 1, 'sup_h_local': 0.8555712676925374, 'Fe_sign_change': False}
+{'a': 2.617993877991494, 'sgn': -1, 'sup_h_local': 0.8558324068105764, 'Fe_sign_change': False}
+{'a': 2.8797932657906435, 'sgn': 1, 'sup_h_local': 0.7218892473234232, 'Fe_sign_change': False}
+{'a': 2.8797932657906435, 'sgn': -1, 'sup_h_local': 0.7220933688235109, 'Fe_sign_change': False}
+{"sup_over_circle": 1.046607258154867, "res": {"tag": "circ", "cpu_s": 38.1, "maxrss_MiB": 173.6}}

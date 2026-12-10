@@ -1,0 +1,14 @@
+fastphi calibration: ('P', 1.3034521608034802e-15)
+{
+ "n": 1530,
+ "Delta_sample_grid": 2.392172839777178,
+ "Delta_quad_start": 2.392172839777178,
+ "Delta_local": 2.7218721891691913,
+ "perron_bound": 3.550822130225931,
+ "eopt_bound": 2.7733831919162544,
+ "res": {
+  "tag": "delta",
+  "cpu_s": 7.5,
+  "maxrss_MiB": 179.6
+ }
+}

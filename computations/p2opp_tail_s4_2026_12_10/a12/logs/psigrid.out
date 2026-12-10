@@ -1,0 +1,16 @@
+{'kernel': 'S=4', 'c_k': 0.6, 'r_psi': 0.013246, 'slices': 60}
+{'kernel': 'S=4', 'c_k': 0.62, 'r_psi': 0.01233, 'slices': 65}
+{'kernel': 'S=4', 'c_k': 0.65, 'r_psi': 0.010977, 'slices': 73}
+{'kernel': 'S=4', 'c_k': 0.7, 'r_psi': 0.008776, 'slices': 90}
+{'kernel': 'S=4', 'c_k': 0.715, 'r_psi': 0.008128, 'slices': 98}
+{'kernel': 'S=4', 'c_k': 0.75, 'r_psi': 0.006639, 'slices': 119}
+{'kernel': 'S=4', 'c_k': 0.8, 'r_psi': 0.004562, 'slices': 173}
+{'kernel': 'S=4', 'c_k': 0.85, 'r_psi': 0.002542, 'slices': 310}
+{'kernel': 'full', 'c_k': 0.6, 'r_psi': 0.013607, 'slices': 59}
+{'kernel': 'full', 'c_k': 0.62, 'r_psi': 0.012666, 'slices': 63}
+{'kernel': 'full', 'c_k': 0.65, 'r_psi': 0.011276, 'slices': 71}
+{'kernel': 'full', 'c_k': 0.7, 'r_psi': 0.009015, 'slices': 88}
+{'kernel': 'full', 'c_k': 0.715, 'r_psi': 0.00835, 'slices': 95}
+{'kernel': 'full', 'c_k': 0.75, 'r_psi': 0.00682, 'slices': 116}
+{'kernel': 'full', 'c_k': 0.8, 'r_psi': 0.004686, 'slices': 169}
+{'kernel': 'full', 'c_k': 0.85, 'r_psi': 0.002611, 'slices': 302}
