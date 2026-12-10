@@ -878,3 +878,71 @@ Code changes needed (starting from p2opp_slice_tail_2026_12_02 and kern.py / p2o
 | joint multi-k_> cluster lemma | not available (holonomy obstruction) | U(1)-false obstruction |
 | Gram-free Δ bounds (monotonicity 46.2; Lipschitz ~1e16 configs; semi-convexity) | obstructions quantified | U(1)-true |
 | Mac sizing: direct port 50–110 days; restructured 2–5 days | estimate (conjectural; needs the margin pilot) | – |
+
+
+## ADDENDUM 9 (10 Dec, PT): box margin pilot at c = 0.9149 (S = 2 exact compression), twist-centre count, Mac verdict
+
+All numbers are from the s<=2 float exact-compression model (P2OPP_MODEL=ex), centre twist, link 0 on the off-diagonal slice. Pilot driver: computations/p2opp_tail_s4_2026_12_10/pilot_margin.sh, pilot_cont.sh, pilot_cont2.sh; data in computations/p2opp_slice_tail_2026_12_02/results/k3/ex9149 (npz not committed). All of this is U(1)-true (the slice certificate uses the gauge lemma; no U(1) fixing of the charge is assumed beyond what Addenda 3 and 8 already use).
+
+### A. Pilot: psi = 0 slice certificate at c = 0.9149 (rigorous* float; U(1)-true)
+- Fresh solve (G 23 CPU-s / 329 MiB; vbuild 7 s; ADMM chunks of 1100 CPU-s at 456 MiB RSS, one thread, nice 19). No warm start (old duals are gone).
+- **Certified at iteration 12540** (about 6.9e3 CPU-s, 1.9 CPU-h): verify_admm.json certified = true, lmin = 2.1926e-7, eig_err 1.6e-14, resid_F 8.9e-16, g_lower 6.0e-4. Statement: h <= 0.9149 for every x with link 0 on the slice, any other three links in SU(2). **rigorous*** (float s<=2 model, no arb). Kept as verify_admm_it12540.json (the continuation overwrites verify_admm.json).
+- The float estimate lmin_cert_float was negative for about 12000 iterations: -3.2e-5 (it 50), -1.5e-5 (it 1000), -6.1e-6 (it 3300), -2.5e-6 (it 7170), -1.2e-6 (it 8970), -4.4e-7 (it 10760), +1.05e-7 (it 12050).
+- ADMM objective per dimension mu_obj (the attainable lambda_min): 2.5e-5 (it 50), 1.0e-5 (it 1250), 7.6e-6 (it 3610), 6.7e-6 (it 7170), 6.0e-6 (it 10950), 5.83e-6 (it 12540), 5.55e-6 (it 16450). So the attainable lambda is about 5.5e-6 and still falling slowly; the certified lambda trails it by a factor 25 at it 12540.
+- Continuation (pilot_cont2.sh, same checkpoint, no restart): lmin_cert_float 4.9e-7 (it 13650), 7.4e-7 (it 14650), 8.8e-7 (it 15350), 1.05e-6 (it 16450), about 1.1e-6 (it 17000). Gain slows to about 1.4e-7 per 1000 iterations (numeric).
+
+### B. Comparison with other margins (numeric, from logs in results/k3)
+| run | c | first certified it | lmin at that point | mu_obj | final lmin / it |
+|---|---|---|---|---|---|
+| code model c68 | 0.68 | 8000 | 7.4e-7 | 3.76e-6 | 1.77e-6 / 9660 |
+| code model c80 | 0.80 | 4700 | 1.0e-8 | 4.71e-6 | 1.75e-6 / 6330 |
+| code model c9178 | 0.9178 | 2350 | >0 | 5.97e-6 | 1.63e-6 / 4650 |
+| **ex model ex9149** | 0.9149 | 12540 | 2.19e-7 | 5.83e-6 | 1.1e-6 / 17000 (still running) |
+| ex model ex_c715 (Add. 3) | 0.715 | not logged here (duals deleted) | 1.43e-6 | – | – |
+Findings:
+- mu_obj grows only 1.5x from c = 0.68 to 0.9178 (3.7e-6 to 5.4e-6 in the code model; 5.5e-6 in the ex model at 0.9149). The attainable lambda_min does not scale with the margin: the binding configurations have small Perron overlap, as expected. **numeric**.
+- The ex model needs about 5x more iterations than the code model at the same c to reach a certified positive value. The ADMM cost of a fresh psi = 0 certificate at c = 0.9149 is 2.5 to 3 times the cost at c = 0.68.
+
+### C. Transport radius (measured Lambda_F; numeric / rigorous* per sample)
+- psi_lip.py ex9149: **Lambda_F = 1.9829e-3**, against 4.663e-4 (ex_c715) and 4.16e-4 (c68). It is **4.25x larger** at c = 0.9149, because the mode weights sigma -> c enter the Lipschitz coefficients (fro_Gm of coefficient 0 is 0.2917).
+- Radius = lmin / Lambda_F. psi_cover.py at the it-12540 dual: radius 1.065e-4 at psi = 0.0199 (lmin 2.112e-7); it falls slowly with psi (1.0617e-4 at psi = 0.0207). In the S = 2 march at c = 0.715 the radius was 3.07e-3 (psi = 0) to 1.7e-3 (psi = 0.92).
+- Even at the converged lambda (about mu_obj = 5.5e-6) the radius is 5.5e-6 / 1.98e-3 = 2.8e-3 (extrapolation, numeric), the same as c = 0.715. **The larger margin buys nothing in S-fixed transport radius: lambda gains 1.5x, Lambda_F loses 4.25x.**
+- The measured covering effort for c = 0.715: 843 lambda-evaluations over 21 duals (psi up to 1.4865), plus about 22 ADMM duals. At c = 0.9149 it would be at least that many, with a fresh dual (about 2 CPU-h) at each of the 22 steps instead of about 15 CPU-min.
+- psi > 0 steps at c = 0.9149 were not run: at 1.1e-4 radius a transport to psi = pi/2 needs about 15000 samples at the it-12540 dual, and about 560 at the converged dual (against 843 at c = 0.715). Both are worse than c = 0.715; the pilot's purpose (does the margin help) is answered.
+
+### D. Twist-centre count (cover_count_A9.py, cover_count_A9_c.py; geometry exact; uses L2, L3 and E_4)
+Setting: Delta(B_theta) <= Delta(B_theta_c) + 28 L r (L2, proved, L = 3.3028 arb; r is the L1 distance), and Delta(B_theta_c) <= Delta(B_4^ex,theta_c) + 0.072575 (Addendum 8, rigorous). A centre certified h <= c gives Delta(B_4^ex) <= 4 artanh c. Radius rho(c) = (6.30 - 4 artanh c - 0.072575) / (28 L). The box is [pi/2 +- 0.255]^2 with the L3 symmetry group of order 4.
+| centre level c | rho (L1) | square grid | diamond lattice | orbits (centres to certify) |
+|---|---|---|---|---|
+| 0.66 | 0.03305 | 256 | 144 | 36 |
+| 0.68 | 0.03148 | 289 | 162 | 45 |
+| 0.70 | 0.02983 | 324 | 180 | 45 |
+| 0.715 | 0.02853 | 324 | 180 | 45 |
+| 0.75 | 0.02526 | 441 | 242 | 66 |
+| 0.80 | 0.01982 | 676 | 364 | 91 |
+| 0.84 | 0.01452 | 1296 | 684 | 171 |
+| 0.87 | 0.00968 | 2809 | 1458 | 378 |
+| 0.89 | 0.00584 | 7744 | 3960 | 990 |
+| 0.90 | 0.00366 | 19600 | 9940 | 2485 |
+- The S = 4 tail allowance 0.072575 costs 3% of rho (0.03226 to 0.03148 at c = 0.68) and leaves the count at 45 orbits (36 at c <= 0.66). **rigorous arithmetic** on proved constants; it only yields a covering if each centre has an S = 4 certificate at level c, which is **open** (the S = 4 certificate itself is not computed).
+- At c = 0.9149 the radius is **zero**: 4 artanh(0.9149) + 0.072575 = 6.30. The new margin cannot pay for twist transport. The centres must sit at c <= about 0.72 to keep the count at 45 orbits, where the margin is smallest. Hence **c = 0.9149 does not make twist-centre transport cheaper for S = 2 or S = 4; it makes it impossible** by the L2 route (rigorous arithmetic). The pilot twist data (code model, c70, offset 0.02, lmin -8.5e-5) already showed the S-fixed twist transport fails at one offset; that is unchanged.
+- Count of sampling work: 45 centres x (about 840 lambda-evaluations plus about 22 duals) at S = 2 is already about 45 x 6 CPU-h or more.
+
+### E. Verdict on the restructured S = 4 certificate on the 64 GiB / 16-core Mac
+**Infeasible as sized in Addendum 8 (2 to 5 days). Estimate, conjectural, from the pilot.**
+- Addendum 8 assumed transport radii of 0.1 or more, giving 20 to 60 lambda-samples. The pilot gives 2.8e-3 at best (30x smaller than 0.1), the same as c = 0.715.
+- The march needs at least 843 lambda-evaluations (c = 0.715 data), each about 0.8 h at S = 4 (4 shifted Cholesky of about 41.6k blocks): about 670 h = 28 days for one twist centre, before the 22 fresh duals at about 1 to 2 days each (about 1 month) and before the 45 twist centres. The T-modes alone take 1 to 2 days. Total at least 2 months for the centre twist, about 10 years for 45 centres. (Memory per block is the same as in Addendum 8; no change to the 52 GiB peak.)
+- A rank-aware route (low-rank G plus transport of only the negative eigenspace) could lower the per-sample cost by an order of magnitude, but that is untested and would not close the factor 30 in radius.
+- The S = 4 certificate also needs the S = 4 attainable lambda, which is unknown; the pilot's mu_obj stays near 5e-6 at S = 2, so the S = 4 value is probably not larger.
+- What would change the verdict: (i) an h-level transport with radius at least 0.05, (ii) a reduced model bound (Delta(B_4^ex) target above 6.2274), or (iii) a direct Delta bound for B_4^ex not via the Gram certificate. None is available; no new math was found this round.
+
+### Status table (Addendum 9)
+| item | status | U(1) |
+|---|---|---|
+| psi = 0 slice certificate, ex model, c = 0.9149, lmin 2.19e-7 at it 12540 | rigorous* (float s<=2) | U(1)-true |
+| Lambda_F(0.9149) = 1.983e-3 (4.25x c = 0.715); radius 1.07e-4 at lmin 2.2e-7 | numeric (rigorous* per sample) | U(1)-true |
+| radius at converged lambda about 2.8e-3 (equal to c = 0.715) | numeric extrapolation | U(1)-true |
+| mu_obj scales only 1.5x with c | numeric | U(1)-true |
+| twist centres: 45 orbits at c in [0.68, 0.715], 36 at 0.66; rho = 0 at c = 0.9149 | rigorous arithmetic given L2, L3, E_4; certificates at centres open | U(1)-true |
+| rig_epsl1_S4.json now stores gamma = 0.0198 (rerun, a0 lower 0.0055292) | rigorous (arb) | SU(2) |
+| Mac S = 4 certificate in 2 to 5 days | **withdrawn; infeasible estimate (conjectural)**; at least 2 months per centre | – |
