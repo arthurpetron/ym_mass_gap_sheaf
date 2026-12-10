@@ -1065,3 +1065,53 @@ Let B = FFᵀ (real F, any kernel signs) and let e be any unit vector with (Fe)(
 | Δ(Q4) ≈ 6.2–6.9 | conjectural (spectral-ratio heuristic) | – |
 | ψ = 0.06 warm step at c = 0.9149: λ_min −8.84e-6 | numeric (not certified) | U(1)-true |
 | Δ(B_4^ex) ≤ 6.2274 | **open** | – |
+
+
+## ADDENDUM 11 (10 Dec, 13:00–13:25 PT): Gram-free branch-and-bound for sup h_e (S = 2 pilot) and the optimal free vector e
+
+Branch tail-s4-2026-12-10, on 97de5acc. Files: computations/p2opp_tail_s4_2026_12_10/a11/{common11.py, landscape.py, landscape_ex9149.json, bb.py, bb_ex9149_c0.9149_6000.json, bb2.py, bb3.py, probe.py, probe_c0.9149.json, opt_e.py, opt_e.json, mtest*.py, run11.sh}.
+Model: s ≤ 2 float exact-compression model (P2OPP_MODEL=ex, results/k3/ex9149/X.npz: 134 kept modes, tail 3.14e-5), ψ = 0 slice, centre twist, link 0 contracted; free links x1, x2, x3 ∈ SU(2).
+Every job: ulimit -v 1 GiB, nice 19, one thread, python3 -P. Peak RSS ≤ 273 MiB; total CPU ≈ 6 min.
+
+### Summary
+- **Landscape (numeric; U(1)-true method).** With the Perron e, sup h = **0.71026** (40,000 Haar points plus BFGS; best Haar point 0.70269). So the 0.715 march certificate was tight to 0.005. f = log(1+h) is very flat: |∇f| median 0.298, max 0.552; ‖Hess f‖ median 0.455, max 2.68 (1,500 points). The maximum is broad (Hessian eigenvalues in [−0.046, 0]). u0 > 0, max/min 32.4. Margin in f to c = 0.9149: ≥ 0.124.
+- **Box count from the true variation alone (model, numeric):** about 12–19 boxes at c = 0.9149 and 71–1,000 at c = 0.715, against about 2.7e9 / 5e16 for a global-Lipschitz cover. So sup h_e is cheap to cover in principle. The whole cost of a rigorous branch-and-bound lies in the enclosure.
+- **Rigorous* enclosures (3 versions).**
+  - **v1 (bb.py)** used an absolute-coefficient remainder in δ = q − e0. Certified boxes only at link radius ≈ 0.13, depth 27–31; 4.3e-9 of the Haar volume after 6,000 boxes (163 CPU-s). Extrapolated ≈ 7e11 boxes.
+  - **v2 (bb2.py)** used exponential coordinates, an exact 2-jet (the δ0 = −|t|²/2 terms enter the Hessian exactly, so they cancel) and a global spin-graded third-derivative bound. It is worse: the global M_3 ≈ 37 (sup over SU(2)³, unitary invariance) against local values ≈ 0.12, i.e. the dynamic range of u0. Not used.
+  - **v3 (bb3.py, final).**
+    - Ratio Taylor model of v = u_{≥1}/u0 with the exact 2-jet at the box centre.
+    - The δ0 cancellation is exact.
+    - The remainder is local, from the box-centre feature expansion: per-link degree-graded bounds |sin r − r| ≤ r³/6 and |cos r − 1 + r²/2| ≤ r⁴/24.
+    - The quotient remainder is N/u0_min, with ℓ²-over-modes vector norms.
+    - Each positive bound is rigorous* (float64, no directed rounding). U(1)-true method.
+- **v3 pilot at c = 0.9149 (probe.py; numeric extrapolation, each bound rigorous*).**
+  - Largest certifiable product-ball radius r* at 150 Haar centres: min 0.123, median 0.153, max 0.199.
+  - Extrapolation: ≈ 3.0e9 balls, i.e. **≈ 6.0e10 gnomonic boxes** for the ψ = 0 slice, at 0.031 CPU-s per box. That is **≈ 1.8e9 CPU-s, against 6.9e3 CPU-s (1.9 CPU-h) for the ADMM certificate of the same slice (Addendum 9). Not competitive, by ≈ 2.6e5.**
+  - 46 CPU-s, 104 MiB.
+- **What limits r*.** The linear lower bound on the denominator, u0_min = u0 − Σ‖∇_a u0‖r_a − ‖Q0‖r² − ρ0, collapses at r ≈ 0.2 (|∇ log u0| · Σ r_a ≈ 1), while the true ratio margin there is still ≈ 0.37 (sampled). The local remainder ρ_k (degree ≥ 3 monomials of the centre expansion) is the second contributor.
+  - Parity with ADMM at S = 2 would need r* ≳ 0.5 (≈ 1e6 boxes × 0.03 s). The true function allows r ≈ 1.
+  - A log-Lipschitz lower bound on u0 would fix the first contributor, but needs a positive kernel. That holds at S = 4 (k_4 ≥ (1 − ε_4)k > 0) but not at S = 2. Open.
+- **Optimal free vector e (opt_e.py; numeric; U(1)-true).**
+  - max_e min_x ⟨e, f_x⟩ over the unit vectors f_x = F(x,·)/‖F(x,·)‖ ∈ R^268 is the distance from 0 to conv{f_x}. Computed by NNLS min-norm point plus 6 rounds of cutting planes (local maximisation of h_e).
+  - **sup h_e(opt) = 0.6001** (converged: 0.60015 → 0.60013; fresh 20,000-point check 0.5885), against **0.71026** for Perron (fresh check 0.6982). Overlap ⟨e_opt, e_Perron⟩ = 0.9926.
+  - Hence Δ ≤ 4 artanh(0.6001) = **2.773**, against 3.546 with Perron (S = 2, ψ = 0 slice, numeric). The margin to 0.9149 grows from 0.205 to 0.315 in h, and from 0.113 to 0.180 in f.
+  - 27.5 CPU-s, 236 MiB.
+  - Consequence: any certificate (Gram/ADMM or branch-and-bound) should use e_opt, not the Perron vector. By the free-vector lemma (Addendum 10C) this is legitimate whenever Fe > 0. At S = 2 this means the ψ = 0 slice could plausibly be certified at c ≈ 0.62 instead of 0.715 (conjectural until run).
+- **S = 4 sizing of the branch-and-bound (estimate; conjectural).**
+  - With v3 as is: spin ≤ 4 doubles the derivative scales, so r* ≈ 0.075, giving ×2⁹ ≈ 512 more boxes (≈ 3e13).
+  - Per box, the local expansion is X(55³ × m₄ ≈ 1e3 modes) contracted with 55 × 70 monomial matrices, ≈ 1e10 flop. Total ≈ 3e23 flop: **infeasible**.
+  - Only if the enclosure reaches the intrinsic count (≲ 1e6 boxes per slice) would S = 4 cost ≈ 1e16 flop per slice (hours on the 64 GiB Mac). That needs the rigorous T-mode values per box (or the full B(x,x) contraction), plus a rigorous dropped-mode bound (e.g. trace of the PSD remainder). Not shown.
+- **Pointwise feature inequality for h_e (item 2b).** Not run. A bound of the form B(x,x) ≤ sup_z(F(x,z)/e(z)) · (Fe)(x) loses the L² structure: it is ≥ exp(Hilbert distance) ≈ e^{Δ(Q4)/2} ≈ 22 ≫ 1.91 (conjectural, from the Addendum 10 Δ(Q4) heuristic). Not viable.
+
+### Status table (Addendum 11)
+| item | status | U(1) |
+|---|---|---|
+| sup h (Perron e) = 0.71026, S = 2 ex, ψ = 0 slice | numeric | U(1)-true method |
+| landscape: |∇ log(1+h)| ≤ 0.55, ‖Hess‖ ≤ 2.7 (samples) | numeric | – |
+| v3 ratio Taylor-2 enclosure (exact δ0 cancellation, local remainder) | method proved; bounds rigorous* | U(1)-true |
+| v3 r* median 0.153 → ≈ 6.0e10 boxes, ≈ 1.8e9 CPU-s vs 6.9e3 CPU-s ADMM | numeric extrapolation | – |
+| optimal e: sup h_e = 0.6001 (Δ ≤ 2.773) vs Perron 0.71026 (3.546) | numeric | U(1)-true |
+| B&B at S = 4 with v3: ≈ 3e23 flop, infeasible | estimate | – |
+| Δ(B_4^ex) ≤ 6.2274 | **open** | – |
+
