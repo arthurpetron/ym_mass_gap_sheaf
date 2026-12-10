@@ -11,7 +11,7 @@ quadrature, not interval-verified (re-checkable in arb). *numeric* = Monte Carlo
 **U(1)-true/false** says whether the statement (method) also holds for the U(1) analogue. Every lemma below uses only positivity,
 Hölder/Young and class-function calculus, so all are **U(1)-true**. The numbers are SU(2)-specific.
 
-## SUMMARY  (see ADDENDUM at the end for the T0 quantification and the R_S sizing)
+## SUMMARY  (see ADDENDUM at the end for the T0 quantification and the R_S sizing; **ADDENDUM 4 (10 Dec): vertex-cancellation lemma, S = 4 K-truncation tail E ≤ 0.1805 with one numeric single-link input γ_4; S = 4 model certificate still needed**)
 - **(A) No rigorous S ≤ 4 tail was obtained. All three suggested routes fail at S = 4, and each failure is quantified.**
   - **New fully rigorous tail at S = 6 (T1, arb).** It has none of B2's numeric inputs (λ0, D_min, B̃_min): Δ shifts by ≤ 0.186 at S = 6 and ≤ 0.0034 at S = 7.
   - **Hölder-localised B2 (T2).** The end term improves 5.25× under the square root and the internal term about 2.8×. S = 5 now closes with room (ε_T ≈ 0.143 against tolerance 0.62); B2 was marginal at 0.33. S = 4 does not (end 7.29 → 3.18).
@@ -299,3 +299,121 @@ The transport of the code-model dual at ψ = 1.4232 was killed by the 1 GiB addr
 | 1.4865 | admm | [1.4705, 1.5709] | 1.95e-7 |
 
 The march has reached π/2. **h ≤ 0.715 on all of SU(2)^4 at the centre twist**, hence **Δ ≤ 4 artanh(0.715) = 3.589**. This is rigorous* only for the s≤2 float exact-compression model, at the centre twist, with no arb re-evaluation. The truncation tail is still not controlled at S ≤ 4, and other twist centres are still open.
+
+
+## ADDENDUM 4 (10 Dec, 01:50 PT): vertex-cancellation tail lemma; the S = 4 K-truncation tail closes (one numeric single-link input)
+Code and data: `computations/p2opp_tail_s4_2026_12_10/`. Every job: 1 GiB address space, nice 19, 1 thread, `python3 -P`; peak RSS ≤ 345 MiB; box MemAvailable 6.9–11.9 GiB of 16 GiB throughout (other tenants' use varied); load ≈ 1–2.
+
+**Summary.**
+- **Lemma V (vertex cancellation) and Lemma C (combinatorial sum): proved, U(1)-true.** Together they give |B_S^ex(x,y)/B(x,y) − 1| ≤ E(γ_S, γ2_S, ε_S) pointwise, where the constants are **single-link** quantities on SU(2). No λ0, D_min, B̃_min, ‖m‖_∞ or h-certificate enters. This replaces T1's (1+ε_S)^32 − 1 with an expression whose first-order term is 32·γ_S. Here γ_S uses the cancellation of k_> against a product of three heat kernels, rather than the pointwise ratio ε_S.
+- **S = 4:**
+  - ε_4 ≤ 0.6391 (**rigorous, arb**; this sharpens T1's 0.821).
+  - γ_4 = 3.32520e-3 and γ2_4 = 1.171e-5 (**numeric**: global multistart optimisation over the 6-parameter configuration space).
+  - The γ_4 value at the optimiser (three coincident centres at the antipode) is enclosed in arb as 0.00332519961373177148 ± 1e-37. That enclosure is a **rigorous lower bound** on γ_4 and the conjectured exact value.
+  - Hence **E_4 = 0.1805 and Δ(B) ≤ Δ(B_4^ex) + 0.730** (rigorous given γ_4, γ2_4; **numeric** overall, because of the γ suprema).
+  - T1 gave E = 2.2e8 at S = 4.
+- **What this does not give.** It does not give a Δ bound for the exact kernel by itself. The only certified model is s ≤ 2 (Addendum 3, Δ(B_2^ex) ≤ 3.589), and the S = 2 tail is **not** controlled: γ_2 = 1.343 > 1.
+  - To use the S = 4 tail we need Δ(B_4^ex) ≤ 5.570, which needs a certificate for the S = 4 exact-compression model.
+  - That certificate is **not feasible on the box.** Per-link features are 55, so the march Gram matrix with three free links is 55³ = 166,375-dimensional (221 GB dense complex64), and T itself has 55⁴ = 9.15M states.
+- **S = 3: not closed.** γ_3 = 0.0990 (arb at the coincident configuration; numeric sup), so the first-order term is 32γ_3 = 3.17.
+  - Depth-2 blocks (both ends of an interior step integrated; end steps integrated together with their three neighbours) have coincident-configuration constants 3.857e-3 (edge) and 0.0212 (end-2). That gives a first-order estimate of 24·0.00386 + 8·0.0212 = 0.262. **Conjectural**: the block combinatorics are not written, and the block suprema are only spot-checked.
+  - If that held, an **S = 3** certificate (27,000-dim Gram matrix; ≈ 2.2 GB with the Z2×Z2 blocks, i.e. workstation scale) plus Δ(B_3^ex) ≲ 4.4 would close the chain.
+- **S = 2 cannot be closed by any local block of depth ≤ 2.** The end-2 constant is 0.421, so the 8 end steps alone contribute ≥ 3.4.
+
+### Setting (exact path-integral form)
+B(x,y) = ∫ ∏_{a=0}^{3} ∏_{i=1}^{8} k((u_a^{i−1})⁻¹u_a^i) ∏_{i=1}^{7} m(u^i) du, with u^0 = x, u^8 = y, m(u) = k(u0u1⁻¹)k(u1u2⁻¹)k(u2u3⁻¹)k(u3 b1 u0⁻¹ b0).
+- Vertices: (a,i), a ∈ Z/4, i = 1..7.
+- Steps: (a,i), i = 1..8, joining (a,i−1) and (a,i).
+- Edges of the interaction graph: temporal (a,i)–(a,i+1), and spatial (a,i)–(a±1,i). The spatial edges are the plaquettes; the ring is bipartite, and links a and a+2 share no plaquette.
+
+B_S^ex is the same integral with k → k_S on all 32 steps. Since K_S has kernel ∏_a k_S, this is exactly K_S(mK_S)^7, the corrected model of Addendum 1 (item 3). The computed s ≤ 2 version uses intermediate cutoff S′ = 4 and its Hermitian part; that existing caveat is unchanged.
+
+Constants (c0 = e by left invariance; k(c⁻¹u) depends only on ⟨c,u⟩_{R⁴}):
+- ε_S = sup|k_>|/k;
+- γ_S = sup_{c1,c2,c3} |∫k_>(u)∏_{i=1}^{3}k(c_i⁻¹u)du| / ∫k(u)∏k(c_i⁻¹u)du;
+- γ2_S = sup |∫k_>(u)k_>(c1⁻¹u)k(c2⁻¹u)k(c3⁻¹u)du| / ∫k(u)∏k(c_i⁻¹u)du.
+
+### Lemma V (vertex cancellation) — proved; U(1)-true
+Write k = k_S + k_> on every step and expand: B_S^ex − B = Σ_{A≠∅} (−1)^{|A|} T_A, where T_A has k_> on the steps in A and k elsewhere.
+Let V be a set of vertices that are pairwise non-adjacent in the interaction graph. Require each v ∈ V to be incident to 1 or 2 steps of A, and every A-step incident to some v ∈ V to be counted at that v. Let n1 (n2) be the number of v ∈ V with exactly one (two) incident A-steps, and n0 the number of A-steps incident to no vertex of V. Then
+  |T_A(x,y)| ≤ γ_S^{n1} γ2_S^{n2} ε_S^{n0} B(x,y).
+*Proof.*
+1. Fix every variable outside V (Fubini; all integrands are bounded and continuous).
+2. A vertex v = (a,i) occurs in exactly four factors: its two temporal steps and the two plaquette kernels of slice i that contain link a.
+   - Each is a translate k(c⁻¹u_v) (or k_>(c⁻¹u_v)): k is a class function with k(g) = k(g⁻¹), and the twist is absorbed, since k(u3 b1 u0⁻¹ b0) = k(u0(b0u3b1)⁻¹) and k(u3 · b1u0⁻¹b0) are translates in u0 and u3.
+   - V is independent, so no factor contains two V-variables, and the integrand is ∏_{v∈V} F_v(u_v) × R.
+3. After the substitution u ↦ c0 u, each ∫F_v is one of the ratios defining γ_S (one k_> among the four factors) or γ2_S (both temporal factors k_>). Hence |∫F_v| ≤ γ ∫F_v^{exact}, or the same with γ2. The plaquette factors are always exact, since m is never truncated.
+4. R contains the n0 uncovered k_> factors, with |k_>| ≤ ε_S k pointwise; every other factor is > 0 (k ≥ k_min > 0.0066 by arb, T1). So |R| ≤ ε^{n0} R^{exact}.
+5. Integrating the remaining variables gives the bound. ∎
+
+Hypotheses checked: positivity of k and m (k_min > 0, arb); each vertex lies in exactly two plaquettes (ring of 4); f = k with the same w on plaquettes and temporal steps; the twisted plaquette is a translate in each variable. Nothing non-abelian is used.
+
+### Lemma C (summing over A) — proved; U(1)-true
+B_S^ex/B − 1 = Σ_{A≠∅} (−1)^{|A|} T_A/B, so the error is ≤ Σ_{A≠∅} c(A), with c(A) from any admissible choice of V for each A.
+
+**Rule** (`comb_bound.py`):
+- V_odd = {(a,i): a+i odd}. This is a checkerboard of the bipartite graph C4 × P7, hence independent.
+- On even links, the vertices i = 1, 3, 5, 7 each own their two temporal steps, which covers all 8 steps. On odd links, i = 2, 4, 6 own steps 2–7, and steps 1 and 8 are orphans.
+- An owner is used iff it owns an A-step. It gets γ (one A-step, the other temporal step exact) or γ2.
+- An orphan (a,1), a odd, is added to V iff (a,2), (a−1,1) and (a+1,1) are all unused; it then gets γ, because its other temporal step, step 2, is owned by the unused (a,2) and so is exact. Otherwise it gets ε. The same holds at slice 7.
+- The two orphans of one slice are not adjacent (links 1 and 3 share no plaquette).
+
+Summing in closed form: E = F² (1+2γ+γ2)^6 − 1, where F is the 2^10-term sum over the start region (owners (0,1), (2,1), (1,2), (3,2) and the two orphans). Its first-order term is 32γ.
+
+**Then Δ(B) ≤ Δ(B_S^ex) + 2 log((1+E)/(1−E))** (B1, kernel form).
+
+**Toy check** (`toy_u1_check.py`). An exactly computable U(1) analogue: 2-link ring, 6 steps, 64-point exact quadrature, constants computed for the same measure. The lemma's bound holds in all 5 cases. For example, w = 0.6, S = 2: the true max|B_S/B − 1| is 1.19e-3 against E = 0.772. The bound is valid and, as expected, worst-case loose.
+
+### Constants
+| S | ε_S (arb upper) | γ_S (vertex) | γ2_S | edge (depth 1, coincident) | end-2 (depth 2, coincident) |
+|---|---|---|---|---|---|
+| 2 | 48.1 (T1) | 1.3431 | – | 0.1241 | 0.4207 |
+| 3 | 6.657 | 0.09902 | – | 3.857e-3 | 0.0212 |
+| 4 | **0.6391** | **3.3252e-3** | **1.171e-5** | 4.58e-5 | 4.55e-4 |
+
+Status of each column:
+- ε_S: arb, rigorous (`arb_consts.py`). The cells near x = −1 are 5e-5 wide; the float sup is 0.6237.
+- γ_S:
+  - The value at the coincident antipodal configuration (c1 = c2 = c3 = −c0) is enclosed in arb (acb.integral; the series beyond s = 60, < 1e-390, is not in the ball).
+  - Its status as the supremum is **numeric**. 12 + 40 Nelder–Mead starts (S = 4) from five start families, both signs, on 27,648-point quadrature (converged to 1e-15 against 65k and 170k points), all reach |ratio| ≤ 3.32520e-3, attained at the coincident antipode. The positive-side maximum is 3.1e-4.
+  - At S = 3 the 12-start search gives the same picture (0.0990).
+- γ2_4: numeric, from 12 starts; attained with the second k_> centre also at the antipode.
+- Edge and end-2: HP (mpmath, 40 digits) class-function values in the coincident configuration. The general-configuration spot check (`block_check.py`, 24 edge / 18 end-2 configurations per S, 18,522-point quadrature) reproduces the coincident value as the maximum: edge S = 3 gives 3.8569e-3 at spread 0, and 3.836e-3 at spread 0.05. BLOCKCHECK_PLACEHOLDER
+
+E as a function of the γ_4 input (ε_4 = 0.6391, γ2 scaled ∝ γ²; `comb_bound_S4.json`):
+
+| γ_4 | 3.3252e-3 (numeric sup) | 4e-3 | 5e-3 | 6e-3 | 7e-3 | 8e-3 |
+|---|---|---|---|---|---|---|
+| E | **0.1805** | 0.2203 | 0.2813 | 0.3448 | 0.4110 | 0.4799 |
+| Δ shift | **0.730** | 0.896 | 1.156 | 1.438 | 1.747 | 2.091 |
+| Δ(B_4^ex) needed for 6.30 | **5.570** | 5.404 | 5.144 | 4.862 | 4.553 | 4.209 |
+
+### Why the γ suprema are not yet rigorous (quantified)
+γ_S is a supremum over 4-point configurations on S³ modulo SO(4), which is 6-dimensional.
+- A Lipschitz bound that does not use cancellation (|∂J| ≤ ε·L·I with L ≈ 3.3) gives a relative Lipschitz constant ≈ 6 per radian. Certifying γ_4 ≤ 4e-3 against the true 3.33e-3 then needs cells of ≈ 1e-4 rad, i.e. ~1e22 cells.
+- A cancellation-aware derivative bound is again a supremum of the same type, so the argument is circular.
+- Candidate analytic routes, not completed:
+  - (a) Heat-semigroup divisibility: if ∏_{i}k_τ(c_i⁻¹·) = H_{τ′}ψ with ψ ≥ 0, then γ_S ≤ ε_S(τ+τ′), a 1-D arb quantity. Closing at S = 4 needs τ′ ≳ 0.3τ, against the flat-space limit τ/3, so curvature corrections decide it.
+  - (b) Hamilton's matrix Harnack on S³ gives ∇² log ∏k ≥ −(3/2τ)g, i.e. the product is (τ/3)-semi-log-concave. Whether that class is extremised by a single heat kernel is open.
+  - (c) A moment/SOS certificate of γ·I ± J ≥ 0 in the three centres: trilinear in per-centre features, so of march size or larger.
+- **So the S = 4 tail is controlled at the numeric level only, with a single-link 6-parameter input and a 2.5× margin.** The bound still closes for any Δ(B_4^ex) ≤ 4.0 even if γ_4 were 8.5e-3.
+
+### Side result: correction to T3's sampling
+`anti_mc.py` (Monte Carlo with an antipode-aware sampler, 320k samples per point, ≤ 4% relative error) finds the T3 proxy R̃_S largest at the all-plaquettes-antitrivial configuration x = (z, −z, z, −z), which T3 did not sample.
+- Values there: R̃ = 0.149 / 2.58e-3 / 1.66e-5 / 3.5e-8 at S = 2 / 3 / 4 / 5 (x* gives 0.0169 / 2.07e-4 / 1.06e-6).
+- So T3's "R_4 ~ 1e-6" understates the sup of R̃ by 16×. T3's conditional thresholds (R_4 ≤ 1e-5, R_3 ≤ 1e-3) are violated by the proxy at this x: 1.66e-5 and 2.58e-3. **Numeric.**
+- The small value at the antipodal configuration comes from the Haar factor sin²θ → 0 at the relative antipode. That same mechanism is what makes γ_S ≪ ε_S in Lemma V.
+
+### Status table (Addendum 4)
+| item | status | U(1) |
+|---|---|---|
+| Lemma V (vertex cancellation) | proved | U(1)-true |
+| Lemma C + closed-form E(γ, γ2, ε) | proved | U(1)-true |
+| ε_4 ≤ 0.6391, ε_3 ≤ 6.657 | rigorous (arb) | numbers SU(2) |
+| γ_4 ≥ 3.32519961e-3, γ_3 ≥ 0.099019, γ_2 ≥ 1.34313 (coincident value) | rigorous (arb), lower bounds | SU(2) |
+| γ_4 = 3.3252e-3, γ2_4 = 1.171e-5 as suprema | numeric | SU(2) |
+| |B_4^ex/B − 1| ≤ 0.1805, Δ(B) ≤ Δ(B_4^ex) + 0.730 | rigorous given the numeric γ inputs, i.e. numeric | method U(1)-true |
+| Δ(B_4^ex) ≤ 5.570 (needed) | **open**; not certifiable on the box (166k-dim Gram) | – |
+| S = 3 closure via depth-2 blocks (first order 0.262) | conjectural | U(1)-true method |
+| S = 2 tail | not controllable by blocks of depth ≤ 2 (end-2 = 0.421, × 8 ≥ 3.4) | – |
+| End-to-end Δ bound for the exact kernel | **none yet** | – |
