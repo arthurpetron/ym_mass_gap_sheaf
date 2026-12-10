@@ -1,0 +1,23 @@
+{
+ "S=2": {
+  "gamma_vertex_coinc_antipodal": 1.3431319565890676,
+  "gamma_edge_coinc": 0.12405709599305725,
+  "gamma_edge_argmax_angle": 3.141592653589793,
+  "gamma_end2_coinc_antipodal": 0.42072627452224515,
+  "eps_float": 36.644563325030056
+ },
+ "S=3": {
+  "gamma_vertex_coinc_antipodal": 0.09901896606496027,
+  "gamma_edge_coinc": 0.00385686185053664,
+  "gamma_edge_argmax_angle": 3.141592653589793,
+  "gamma_end2_coinc_antipodal": 0.02120341537097327,
+  "eps_float": 6.4976555740163295
+ },
+ "S=4": {
+  "gamma_vertex_coinc_antipodal": 0.0033251996137317716,
+  "gamma_edge_coinc": 4.584155467307265e-05,
+  "gamma_edge_argmax_angle": 3.141592653589793,
+  "gamma_end2_coinc_antipodal": 0.00045451487283852974,
+  "eps_float": 0.6236500238850354
+ }
+}
