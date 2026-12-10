@@ -1,0 +1,204 @@
+{
+ "c_t": 0.91491,
+ "L4": 3.3909,
+ "rows": [
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.6,
+   "r_P": 0.013246,
+   "slices_P": 60,
+   "r_Pprime": 0.030704,
+   "slices_Pprime": 27,
+   "gain": 2.31798278725653
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.65,
+   "r_P": 0.010977,
+   "slices_P": 73,
+   "r_Pprime": 0.024963,
+   "slices_Pprime": 32,
+   "gain": 2.274118611642525
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.7,
+   "r_P": 0.008776,
+   "slices_P": 90,
+   "r_Pprime": 0.019603,
+   "slices_Pprime": 41,
+   "gain": 2.233705560619872
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.715,
+   "r_P": 0.008128,
+   "slices_P": 98,
+   "r_Pprime": 0.018063,
+   "slices_Pprime": 44,
+   "gain": 2.222317913385827
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.75,
+   "r_P": 0.006639,
+   "slices_P": 119,
+   "r_Pprime": 0.014582,
+   "slices_Pprime": 55,
+   "gain": 2.1964151227594515
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.8,
+   "r_P": 0.004562,
+   "slices_P": 173,
+   "r_Pprime": 0.009863,
+   "slices_Pprime": 81,
+   "gain": 2.161990355107409
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.85,
+   "r_P": 0.002542,
+   "slices_P": 310,
+   "r_Pprime": 0.005414,
+   "slices_Pprime": 146,
+   "gain": 2.129819040125885
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.88,
+   "r_P": 0.001356,
+   "slices_P": 580,
+   "r_Pprime": 0.002863,
+   "slices_Pprime": 275,
+   "gain": 2.1113569321533925
+  },
+  {
+   "L": "L_4 (arb)",
+   "Lval": 3.3909,
+   "status": "rigorous arithmetic",
+   "c_k": 0.9,
+   "r_P": 0.000576,
+   "slices_P": 1365,
+   "r_Pprime": 0.001209,
+   "slices_Pprime": 651,
+   "gain": 2.0989583333333335
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.6,
+   "r_P": 0.020924,
+   "slices_P": 39,
+   "r_Pprime": 0.0485,
+   "slices_Pprime": 17,
+   "gain": 2.3179124450391893
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.65,
+   "r_P": 0.01734,
+   "slices_P": 46,
+   "r_Pprime": 0.039432,
+   "slices_Pprime": 21,
+   "gain": 2.274048442906574
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.7,
+   "r_P": 0.013863,
+   "slices_P": 58,
+   "r_Pprime": 0.030966,
+   "slices_Pprime": 26,
+   "gain": 2.233715645964077
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.715,
+   "r_P": 0.01284,
+   "slices_P": 62,
+   "r_Pprime": 0.028533,
+   "slices_Pprime": 29,
+   "gain": 2.222196261682243
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.75,
+   "r_P": 0.010487,
+   "slices_P": 76,
+   "r_Pprime": 0.023035,
+   "slices_Pprime": 35,
+   "gain": 2.1965290359492706
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.8,
+   "r_P": 0.007207,
+   "slices_P": 110,
+   "r_Pprime": 0.01558,
+   "slices_Pprime": 51,
+   "gain": 2.161787151380602
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.85,
+   "r_P": 0.004016,
+   "slices_P": 197,
+   "r_Pprime": 0.008552,
+   "slices_Pprime": 93,
+   "gain": 2.1294820717131477
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.88,
+   "r_P": 0.002142,
+   "slices_P": 368,
+   "r_Pprime": 0.004524,
+   "slices_Pprime": 175,
+   "gain": 2.1120448179271714
+  },
+  {
+   "L": "L2* config sup (numeric, A13 l2_config)",
+   "Lval": 2.1466593017942377,
+   "status": "numeric",
+   "c_k": 0.9,
+   "r_P": 0.00091,
+   "slices_P": 864,
+   "r_Pprime": 0.001911,
+   "slices_Pprime": 412,
+   "gain": 2.1
+  }
+ ]
+}

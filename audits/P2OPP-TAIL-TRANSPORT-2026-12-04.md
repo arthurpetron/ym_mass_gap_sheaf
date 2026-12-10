@@ -1211,3 +1211,111 @@ Assume k_S > 0 and L_S := sup_θ |d log k_S/dθ| < ∞. Let e ≥ 0 be a functio
 | S = 4 cost via Lemma P: 3–6 months serial (Mac) | estimate (conjectural) | – |
 | Δ(B_4^ex) ≤ 6.2274 | **open** | – |
 
+
+## ADDENDUM 13 (10 Dec, 14:25–15:00 PT): χ²-transport (Lemma P′) — single-link h-transport sharpened by 2.2×, S = 4 ψ-slice count 98 → 44 (rigorous arithmetic); e ≥ 0 no longer needed; averaged L² constant ≈ 2.15 (numeric, would give 29); twist h-transport still loses to Δ-transport
+
+Branch tail-s4-2026-12-10, on e41db5eb. Files: computations/p2opp_tail_s4_2026_12_10/a13/{psi_grid_P13.py, psi_grid_P13.json, chi2_check.py, chi2_check.json, l2_config.py, l2_config.json, l2_config_rad.json, l2_config*.log, twist_h_vs_delta.py, twist_h_vs_delta.json, run13.sh, res13.log}.
+Every job: ulimit -v 1 GiB, nice 19, OMP_NUM_THREADS=1, python3 -P (venv2 for numpy/scipy). Peak RSS ≤ 105 MiB; longest job 387 CPU-s (l2_config dir). Box free memory ≥ 11.5 GiB during the runs (res13.log), load ≤ 2.2.
+
+### Summary
+- **Lemma P′ (χ² transport; proved; U(1)-true).** Same setting as Lemma P (A12 D), but e may be any unit vector with Fe ≠ 0 (no sign condition). If x and x′ differ only in link 0, by S³-geodesic distance r, then
+  **|arctan√h_e(x′) − arctan√h_e(x)| ≤ L_S r.**
+  Locally, |∂_t log(1+h_e)| ≤ 2√h_e · sd_μ(a) ≤ 2√h_e L_S, against 4L_S in Lemma P. At h ≈ 0.8 this is a factor 2.2.
+- **The constant is sharp given only the inputs sup|a| ≤ L_S and h_e (proved).** Any further gain must come from the spread of a = ∂F/F under μ ∝ F².
+- **S = 4 ψ-slice count (rigorous arithmetic on proved constants; U(1)-true):** **44 slices at c_k = 0.715** (was 98), 41 at 0.70 (was 90), 27 at 0.60 (was 60). L_4 ≤ 3.3909 (arb) is unchanged. The slice certificates themselves are **open**.
+- **Averaged L² constant (numeric; not proved; the direction factor is U(1)-false).** The conditional density of u_0 is a product of four radial kernels. Over the three free centres, sup E[g²]^{1/2} = **L2\* ≈ 2.147**, against L_4 = 3.391. That would give **29 slices at 0.715** (17 at 0.60). Status: conjectural, because a proof needs a rigorous 9-dimensional sup or a non-radial class argument. Without the direction factor, the radial value is 3.010, which is the Lemma T regime. So a radial (Lemma T style) proof gains at most 11%.
+- **Twist direction (proved; U(1)-true framework).** χ² transport also gives |∂ arctan√h_e| ≤ 3.5 L |θ̇|_1 for the twist (was 14 L in log(1+h), A10 C). It still loses to Δ-level transport for every centre level c_k > (3 − √5)/2 = 0.382 (proved, elementary). At c_k = 0.715 the ratio of radii is 5.9. **Twist-centre counts are unchanged:** 36 orbits for c ≤ 0.70, 45 at 0.715 (A10).
+- **Δ(B_4^ex) ≤ 6.2274 (h ≤ 0.91491): open.** No S = 2 number is used for S = 4 here.
+
+### A. Lemma P′ — χ² transport of h_e in one link (proved; U(1)-true)
+Setting (A12 D): B_S^ex = FFᵀ, F = K_S(mK_S)³m^{1/2}. Link 0 of x enters F only through k_S(x_0⁻¹u_0), so F(x,z) = ∫ k_S(x_0⁻¹u_0) R(u_0,z; x̂) du_0, with R ≥ 0. Assume k_S > 0 and L_S = sup_θ |∂_θ log k_S| < ∞. Let e be a unit vector in L²(z) (any sign), and put h_e = ‖F_x‖²/⟨F_x,e⟩² − 1 ≥ 0.
+
+**Statement.** Let x(t) move link 0 along a unit-speed S³ geodesic. While ⟨F_{x(t)}, e⟩ ≠ 0:
+(i) ∂_t log(1+h_e) = 2 E_μ[(1 − w)(a − E_μ a)], where μ(z) ∝ F(x,z)², a = ∂_tF/F, and w = e‖F‖²/(F⟨F,e⟩);
+(ii) |∂_t log(1+h_e)| ≤ 2√h_e · sd_μ(a) ≤ 2√h_e · L_S;
+(iii) |∂_t arctan√h_e| ≤ sd_μ(a) ≤ L_S, so |arctan√h_e(x′) − arctan√h_e(x)| ≤ L_S r.
+
+*Proof.*
+1. F > 0, because k_S > 0 and R ≥ 0 with R ≢ 0. As in Lemma P, |∂_t k_S(x_0(t)⁻¹u_0)| ≤ L_S k_S, so a(z) is a ν_z-average of g = ∂_t log k_S(x_0⁻¹u_0) ∈ [−L_S, L_S], where ν_z ∝ k_S R(·,z).
+2. ∂_t log‖F‖² = 2∫F∂F/∫F² = 2E_μ[a].
+   ∂_t log⟨F,e⟩ = ∫a F e/∫Fe = E_μ[wa].
+3. E_μ[w] = ∫Fe/⟨F,e⟩ = 1 and E_μ[w²] = ‖e‖²‖F‖²/⟨F,e⟩² = 1 + h_e. So E_μ[(1−w)²] = h_e: **the χ²-divergence of the signed measure Fe/⟨F,e⟩ from μ is exactly h_e.** This gives (i).
+4. Cauchy–Schwarz gives (ii). Var_μ(a) ≤ L_S², because |a| ≤ L_S.
+5. Where h_e > 0, ∂_t arctan√h_e = ∂_t log(1+h_e)/(2√h_e). Points with h_e = 0 are handled with arctan√(h_e+ε), whose derivative is bounded by the same quantity, and then ε → 0.
+6. Integrate along the geodesic. The bound keeps h_e finite while arctan√h_e < π/2, so ⟨F,e⟩ cannot vanish along the way. ∎
+
+Remarks:
+- **Sign of e (proved).** No e ≥ 0 is needed (A12 D required it). On a connected set where h_e < ∞, Fe ≠ 0 and so has constant sign. Replacing e by −e makes it positive, which is all the free-vector lemma (A10 C) needs. So **a G-invariant e from a truncated mode expansion is admissible**; the NNLS construction is not required.
+- **Sharpness (proved).** Given only |a| ≤ L and E_μ(1−w)² = h, the sup of 2|E_μ[(1−w)a]| is 2√h L. It is attained by the two-point law w = 1 ± √h (each with mass 1/2) and a = ±L. Lemma P′ is therefore optimal among bounds that use the pointwise L_S. Lemma P (4L) is the special case "Var ≤ L², w ≥ 0, TV ≤ 1", without the correlation.
+- This is candidate 1 of the brief (bound ∂ log(B/(Fe)²) directly), done exactly. The two terms are correlated through the common μ, and the correlation is measured by χ² = h_e.
+
+**Numeric check (chi2_check.py; numeric; U(1)-true).** Discrete positive kernels on S³: 30,000 Haar u-points, 48 z-points, k_4, signed e, geodesic exp(t i). The lemma is measure-agnostic, so each run is an exact instance.
+| family | h range | max \|a\|/L_4 | max \|∂ arctan√h\|/L_4 | max \|∂ log(1+h)\|/(4L_4) | max \|∂ log(1+h)\| / (2√h sd_μ a) | max sd_μ(a)/L_4 |
+|---|---|---|---|---|---|---|
+| smooth | 0.10–0.44 | 0.31 | 0.060 | 0.019 | 0.50 | 0.13 |
+| spiky (mass near θ ≈ 2.34 on the axis) | 0.10–0.44 | 0.92 | 0.056 | 0.015 | 0.72 | 0.090 |
+| mixed | 0.10–6.7 | 0.88 | 0.28 | 0.14 | 0.79 | 0.36 |
+- All ratios are ≤ 1, and finite differences match the analytic derivative to ≤ 8e-6 (relative).
+- The Cauchy–Schwarz step is tight (it reaches 0.5–0.8). The slack is in sd_μ(a) ≤ L: even with |a| near L, the spread is 0.09–0.36 L.
+
+### B. ψ-slice counts at S = 4 (psi_grid_P13.py; rigorous arithmetic on proved constants; U(1)-true)
+Target c_t = 0.91491. The radius is r = (arctan√c_t − arctan√c_k)/L_4 with L_4 = 3.3909 (arb, rounded up), and r is rounded down at 6 decimals. q(ψ) = (sin ψ, 0, cos ψ, 0) is unit speed, and h is even about 0 and π/2, so N = 1 + ⌈(π/2 − r)/(2r)⌉.
+| c_k | 0.60 | 0.65 | 0.70 | **0.715** | 0.75 | 0.80 | 0.85 | 0.88 | 0.90 |
+|---|---|---|---|---|---|---|---|---|---|
+| r (Lemma P, A12) | 0.01325 | 0.01098 | 0.00878 | 0.00813 | 0.00664 | 0.00456 | 0.00254 | 0.00136 | 0.00058 |
+| slices (Lemma P) | 60 | 73 | 90 | 98 | 119 | 173 | 310 | 580 | 1365 |
+| r (Lemma P′) | 0.03070 | 0.02496 | 0.01960 | 0.01806 | 0.01458 | 0.00986 | 0.00541 | 0.00286 | 0.00121 |
+| **slices (Lemma P′)** | **27** | 32 | 41 | **44** | 55 | 81 | 146 | 275 | 651 |
+| slices with L2\* = 2.147 (numeric, not proved) | 17 | 21 | 26 | 29 | 35 | 51 | 93 | 175 | 412 |
+- Gain in radius: 2.10–2.32×.
+- Cost (estimate; conjectural): 44 independent ψ > 0 slice certificates × 1–2 days (A9 E) is **1.5–3 months serial on the Mac** (was 3–6 months). It needs no S-fixed λ-sampling, and the slices are parallel. It is still far beyond the box limits, and still not a closure.
+
+### C. The other candidates, tested
+1. **Oscillation of ∂ log F weighted by F² and Fe (candidate 2) — this is sd_μ(a) in (ii); proved form.**
+   - Law of total variance: Var_μ(a) ≤ Var_P(g) ≤ E_P[g²]. Here P is the path measure of B(x,x), and g = (log k_4)′(θ)·∂_tθ, with ∂_tθ = −⟨n, ė⟩ (n is the unit direction from x_0 to u_0).
+   - Given everything else, the conditional density of u_0 = u_0^1 is ∝ k_4(d(x_0,u)) k_4(d(u,c_1)) k(d(u,c_2)) k(d(u,c_3)): temporal in and out, plus the two spatial plaquettes of m, which are k-translates. So E_P[g²] ≤ sup_{c_1,c_2,c_3} E[g² | c].
+2. **Heat-kernel weight / averaged L² constant (candidates 3–4; l2_config.py; numeric, NOT rigorous).**
+   - Quadrature: 140 θ-midpoints × 1200 Fibonacci directions. Nelder–Mead from 5 structured and 6 random starts.
+   - | functional | sup over centres, √E[g²] | maximiser | Haar weight (no centres) |
+     |---|---|---|---|
+     | directional, g² = (log k_4)′² n_x² | **2.1467** | all three centres at θ ≈ 2.366 along the motion axis | 1.035 |
+     | radial, g² = (log k_4)′² (bound \|n_x\| ≤ 1) | 3.0095 | centres at the antipode (Gaussian-at-π, as in Lemma T) | 1.793 |
+     | pointwise | 3.3885 (grid), ≤ 3.3909 (arb) | θ = 2.341 | – |
+   - So the S³ weight alone (radial) gains only 11%. The rest of the gain (to 2.15) comes from the **direction factor n_x²**, because the four-kernel weight cannot concentrate on a single direction. That factor is trivial for U(1) (one dimension), so **this gain is U(1)-false**.
+   - What a proof needs:
+     - a rigorous sup over the 9-dimensional centre space (Lipschitz-in-centre grid; the gradients are bounded by the L's, but 9 dimensions at the needed resolution is large); or
+     - a Lemma T-type class argument extended to a non-radial (ℓ = 0 plus ℓ = 2 harmonic) functional, together with a semi-log-concavity constant for k_4, which is not yet computed.
+   - Status: **conjectural**, at 29 slices (c_k = 0.715) if proved.
+3. **Log-concavity of k_4 (candidate 3).** Not available: |∂_θ log k_4| peaks at θ = 2.341 < π (A12 rig_Lk argmax; arb sup), so log k_4 is not concave on [0, π]. Positivity (min k_4 ≥ 0.014215, arb) is what Lemma P′ uses.
+4. **Two-sided or interval-averaged bounds between slices (candidate 4).** These give nothing beyond the radius: arctan√h ≤ min_k (φ_k + L|ψ − ψ_k|) is exactly the covering rule. The Lemma T L¹ average does not enter Cauchy–Schwarz; an L² average is needed (item 2).
+5. **A different certificate quantity (candidate 5).** arctan√h_e is exactly such a quantity: it is L_S-Lipschitz in each link, with no h-dependence in the constant. Δ itself has no comparable single-link estimate: the cross-ratio derivative involves the measures π_xy ∝ F_xF_y, and their density ratios are not Gram quantities (no χ² identity). **Conjectural, not pursued.**
+6. **Twist direction (twist_h_vs_delta.py; proved; rigorous arithmetic).**
+   - Proof: same as A, with a = ∂_θF/F and |a| ≤ 3.5 L |θ̇|_1 (3.5 twisted m-factors in F, full k, L = 3.3028 arb; Lemma T's 3.015 is proved only for the full-kernel chain). This gives arctan√h_e(θ′) ≤ arctan√h_e(θ) + 3.5 L |θ′ − θ|_1.
+   - Compared with Δ-level transport, d(4 artanh h)/dr = 28 L √h/(1 − h) against 28 L. So h-level is better only for h < 0.382.
+   - | c_k | 0.40 | 0.60 | 0.70 | 0.715 | 0.80 |
+     |---|---|---|---|---|---|
+     | ρ_h (h-level) | 0.01723 | 0.00901 | 0.00575 | 0.00530 | 0.00289 |
+     | ρ_Δ (A10) | 0.05369 | 0.04092 | 0.03267 | 0.03125 | 0.02171 |
+   - Centre counts are unchanged (A10: 36 orbits for c ≤ 0.70).
+
+### D. What changes for S = 4
+- The ψ-cover of an S = 4 free-vector certificate now needs 44 slice certificates at c_k = 0.715 (rigorous arithmetic), with any G-invariant e such that Fe ≠ 0. Each slice certificate (S = 4 Gram/ADMM at ψ_k > 0, Z2×Z2 symmetry only) is **open** and was not run (box limit 1 GiB; A8/A9 sizing).
+- Nothing here uses S = 2 numerics for S = 4. The constant L_4 is a property of k_4 alone.
+- **Δ(B_4^ex) ≤ 6.2274: open. Twist centres (36 orbits for c ≤ 0.70): open.**
+
+### Status table (Addendum 13)
+| item | status | U(1) |
+|---|---|---|
+| Lemma P′: \|Δ arctan√h_e\| ≤ L_S r (one link, k_S > 0, any unit e with Fe ≠ 0) | proved | U(1)-true |
+| χ² identity E_μ(1−w)² = h_e; local bound 2√h·sd_μ(a) | proved | U(1)-true |
+| P′ is sharp given (sup\|a\|, h) only | proved | U(1)-true |
+| e ≥ 0 hypothesis of Lemma P dropped (constant sign of Fe by connectivity) | proved | U(1)-true |
+| S = 4 ψ-slices: 44 at c_k = 0.715, 41 at 0.70, 27 at 0.60 (L_4 ≤ 3.3909) | rigorous arithmetic; slice certificates open | U(1)-true |
+| chi2_check: all ratios ≤ 1; CS tight (0.5–0.8), sd_μ(a)/L = 0.09–0.36 | numeric | U(1)-true |
+| averaged L² constant L2\* ≈ 2.147 (directional); radial 3.010; Haar 1.035 | numeric (config sup, not rigorous) | U(1)-false (direction factor) |
+| 29 slices at 0.715 with L2\* | conjectural | U(1)-false |
+| log k_4 not concave on [0, π] (peak of \|∂ log k_4\| at 2.341) | rigorous (arb, A12) | SU(2) |
+| twist h-transport \|Δ arctan√h_e\| ≤ 3.5 L \|Δθ\|_1 | proved | U(1)-true |
+| h-level twist beats Δ-level only for c_k < 0.382; ratio 5.9 at 0.715; counts unchanged | proved / rigorous arithmetic | U(1)-true |
+| S = 4 cost via P′: 1.5–3 months serial on the Mac | estimate (conjectural) | – |
+| Δ(B_4^ex) ≤ 6.2274; twist centres | **open** | – |

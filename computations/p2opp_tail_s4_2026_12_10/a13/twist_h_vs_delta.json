@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "c_k": 0.4,
+   "rho_h": 0.017234766140184595,
+   "rho_Delta": 0.05369378440210368,
+   "ratio": 3.1154344634193327,
+   "diamonds_h_est": 438,
+   "diamonds_Delta_est": 46
+  },
+  {
+   "c_k": 0.5,
+   "rho_h": 0.01277646519122713,
+   "rho_Delta": 0.047739877074908565,
+   "ratio": 3.736548126604596,
+   "diamonds_h_est": 797,
+   "diamonds_Delta_est": 58
+  },
+  {
+   "c_k": 0.6,
+   "rho_h": 0.0090066484853999,
+   "rho_Delta": 0.04092438139967092,
+   "ratio": 4.5437968924856795,
+   "diamonds_h_est": 1604,
+   "diamonds_Delta_est": 78
+  },
+  {
+   "c_k": 0.66,
+   "rho_h": 0.006999641933141299,
+   "rho_Delta": 0.03620197195592556,
+   "ratio": 5.171974838387032,
+   "diamonds_h_est": 2655,
+   "diamonds_Delta_est": 100
+  },
+  {
+   "c_k": 0.7,
+   "rho_h": 0.005750508642941193,
+   "rho_Delta": 0.03267262365818274,
+   "ratio": 5.681692818302032,
+   "diamonds_h_est": 3933,
+   "diamonds_Delta_est": 122
+  },
+  {
+   "c_k": 0.715,
+   "rho_h": 0.0052987574866838315,
+   "rho_Delta": 0.031249308710462217,
+   "ratio": 5.8974785671912775,
+   "diamonds_h_est": 4632,
+   "diamonds_Delta_est": 134
+  },
+  {
+   "c_k": 0.8,
+   "rho_h": 0.002893253755339054,
+   "rho_Delta": 0.021712578125178402,
+   "ratio": 7.504553682894625,
+   "diamonds_h_est": 15536,
+   "diamonds_Delta_est": 276
+  }
+ ],
+ "crossover_h": 0.3819660112501051
+}
