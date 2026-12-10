@@ -378,7 +378,7 @@ Status of each column:
   - Its status as the supremum is **numeric**. 12 + 40 Nelder–Mead starts (S = 4) from five start families, both signs, on 27,648-point quadrature (converged to 1e-15 against 65k and 170k points), all reach |ratio| ≤ 3.32520e-3, attained at the coincident antipode. The positive-side maximum is 3.1e-4.
   - At S = 3 the 12-start search gives the same picture (0.0990).
 - γ2_4: numeric, from 12 starts; attained with the second k_> centre also at the antipode.
-- Edge and end-2: HP (mpmath, 40 digits) class-function values in the coincident configuration. The general-configuration spot check (`block_check.py`, 24 edge / 18 end-2 configurations per S, 18,522-point quadrature) reproduces the coincident value as the maximum: edge S = 3 gives 3.8569e-3 at spread 0, and 3.836e-3 at spread 0.05. BLOCKCHECK_PLACEHOLDER
+- Edge and end-2: HP (mpmath, 40 digits) class-function values in the coincident configuration. The general-configuration spot check (`block_check.py`, 24 edge / 18 end-2 configurations per S, 18,522-point quadrature) reproduces the coincident value as the maximum: edge S = 3 gives 3.8569e-3 at spread 0, and 3.836e-3 at spread 0.05. End-2 at S = 3: 0.021203 at spread 0 (equal to the HP value), then 0.021044 at spread 0.05 and 0.020876 at spread 0.15. No sampled configuration exceeds the coincident value. The S = 4 part of the spot check was stopped after 30 CPU-min to stay within the light-job budget; the S = 3 results are in `block_check_S3.json`. **Numeric** (a spot check, not an optimisation).
 
 E as a function of the γ_4 input (ε_4 = 0.6391, γ2 scaled ∝ γ²; `comb_bound_S4.json`):
 
