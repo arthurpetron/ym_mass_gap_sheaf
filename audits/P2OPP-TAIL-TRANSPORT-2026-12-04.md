@@ -499,3 +499,73 @@ Write k_0 = k(c_0⁻¹u) and k_1 = k(c_1⁻¹u). Then
 | E_4 ≤ 0.26749; Δ(B) ≤ Δ(B_4^ex) + 1.0967 | rigorous (arb + exact rational) | method U(1)-true |
 | Δ(B_4^ex) ≤ 5.2033 (needed for 6.30) | **open** | – |
 | C' suprema 3.436e-3 / 9.5e-4; slope-only 7.596e-3 | numeric | – |
+
+
+## ADDENDUM 6 (10 Dec, 03:55 PT): γ2_4 ≤ 4e-4 rigorous (per-great-circle periodic certificate); Δ(B_4^ex) requirement 5.4964; box routes to Δ(B_4^ex) obstructed
+Files in computations/p2opp_tail_s4_2026_12_10/: rig_gamma2_circle.py → rig_gamma2_circle_{1e-3,5e-4,4e-4}.json; arb_g2_lower.py → arb_g2_lower.json; rig_gamma3.py → rig_gamma3.json; exploration gamma2_circle_explore.py (committed in a33b68ee).
+
+### Correction to Addendum 4/5 (numeric value of γ2_4)
+The numeric "γ2_4 = 1.171e-5" (vtx_opt) was an optimiser miss. At c0 = c1 = e, c2 = c3 = −e (the integrand k_>(u)² k(−u)² sin² is positive, so this is a genuine configuration value):
+**γ2_4 ≥ 4.98825011e-5** — rigorous (arb lower bound; arb_g2_lower.py, series to s = 60 plus tail ball). A coplanar scan (25 × 49 configurations, float) finds nothing larger. Numeric γ2_4 ≈ 5.0e-5.
+
+### Result
+- **γ2_4 ≤ 4.0e-4** — rigorous (arb + arb-built lookup tables); U(1)-false (S³ great circles, Hessian bound). Also certified: ≤ 5e-4 and ≤ 1e-3.
+- With γ_4 ≤ 3.45e-3 and ε_4 ≤ 0.6391: **E_4 ≤ 0.19824, Δ(B) ≤ Δ(B_4^ex) + 0.8036, so closure at 6.30 needs Δ(B_4^ex) ≤ 5.4964** (was 5.2033 in Addendum 5; the ideal with γ2 → 0 is ≈ 5.54). Rigorous (exact rational E_bound, monotone).
+
+### Lemma P (periodic verification) — proved; U(1)-false in its use (geodesic circles of S³)
+Let ψ > 0 be smooth and 2π-periodic with (log ψ)'' ≥ −κ. Let M be continuous, β > 0, and a continuous, piecewise C¹ on [−π, π] with a(π) ≤ a(−π) and a' ≥ κβ + a²/(4β) − M. Then ∫_{−π}^{π} Mψ dt ≥ 0.
+*Proof.* With g = log ψ and w = a + βg': (ψw)' = ψ[a' + g'a + βg'² + βg''] ≥ ψ[a' − a²/(4β) − κβ] ≥ −Mψ (minimise over g'; use β > 0, g'' ≥ −κ). Integrating, by periodicity of ψ and g', ψ(π)(a(π) − a(−π)) ≥ −∫Mψ, so ∫Mψ ≥ ψ(π)(a(−π) − a(π)) ≥ 0. ∎
+
+### Reduction (checked) — proved; U(1)-false
+1. |J2| ≤ ∫|k_>(c0⁻¹u)||k_>(c1⁻¹u)| ψ(u) du with ψ = k(c2⁻¹u)k(c3⁻¹u) ≥ 0, and I = ∫k(c0⁻¹u)k(c1⁻¹u)ψ.
+2. Great circles through c0: u = cos t·c0 + sin t·ω (ω ⊥ c0 unit, t ∈ [−π, π)); Haar = const·sin²t dt dω (each point counted twice over ω ∈ S², the same constant in J2 and I).
+3. cos d(u, c1) = ⟨u, c1⟩ = cos δ cos t + ⟨ω, c1⟩ sin t = r cos(t − φ) with r² = cos²δ + ⟨ω,c1⟩² ≤ 1. So each circle is labelled by (r, φ) ∈ [0,1] × (−π, π]; t → −t reverses the circle and maps φ → −φ (k0 is even in t), so φ ∈ [0, π] suffices.
+4. On each circle ψ is smooth, periodic and, being a product of two kernels restricted to a geodesic, satisfies (log ψ)'' ≥ −2κ1 ≥ −2·1.66872 (κ1 from Addendum 5, arb).
+5. Apply Lemma P per circle with M = (γ k(t) k(d1) − |k_>(t)||k_>(d1)|) sin²t: ∫(γB − A)ψ dt ≥ 0 on every circle, and integrating over ω gives |J2| ≤ γ I.
+
+### Certificate and check (rig_gamma2_circle.py)
+- The (r, φ) square is covered by adaptive rectangles. Initial 4 × 8; splits at float midpoints, so neighbours share edges exactly. The top edge uses arb π, not float π; this was fixed and all three runs were redone after the fix. Area check = π.
+- Per cell, a float design at the centre: a constant-β Riccati lap a' = KF·κβ + a²/(4β) − M_GF, with GF < γ and KF ∈ {1.5, 1.2, 1.08, 1.04}, started just above the forward-attracting periodic orbit, so a_N < a_0. Its node values (exact floats) define a piecewise-linear a.
+- The check is purely local, per t-cell, in arb. It requires slope ≥ κβ + hull(a)²/(4β) − M_low, where M_low uses:
+  - the t-ball for the cell;
+  - the (r, φ)-ball for x1 = r cos(t − φ);
+  - lower bounds on k and upper bounds on |k_>| from an arb table over 2^15 x-bins, with range min/max by sparse tables, outward-widened on float conversion;
+  - plus the exact end check a_N < a_0.
+
+  Because nothing is propagated, the design's floating-point error affects only the slack, never validity.
+- t-grid: 2400 base cells on [−π, π], refined ×8 for |t| < 0.45, giving 4808 cells. Arb endpoints; the first and last nodes are ±π exactly.
+
+| γ2 target | cells | max depth | CPU | max RSS |
+|---|---|---|---|---|
+| 1e-3 | 106 | 6 | 67 s | 59 MiB |
+| 5e-4 | 233 | 10 | 189 s | 60 MiB |
+| **4e-4** | 550 | 14 | 580 s | 60 MiB |
+
+All complete; no failed cells.
+
+Limits of the method (numeric, float): the constant-β Riccati per circle reaches 3.31e-4 at the worst circles (r = 1, φ ≈ 1.3). Gaussian-on-circle test profiles give 2.4e-4 there, and the actual 3-D supremum is about 5.0e-5. Going from 4e-4 down to 3.5e-4 would change the allowed Δ by 0.006 only, so it was not pursued.
+
+### Route search for an upper bound on Δ(B_4^ex) (priority 2) — obstruction quantified
+- **S = 2 → S = 4 comparison.** Any vertex-cancellation or positivity comparison between B_2^ex and B_4^ex expands in the band kernel k_(2,4] = Σ_{s=3,4}. Its coincident-antipodal vertex value is 1.3398 (numeric), essentially γ_2 ≥ 1.34313 (arb lower bound, Addendum 4), and the first-order sum is 32 × 1.34 ≈ 43 ≫ 1. A pointwise comparison needs ε_2 = 48.1. **No S = 2 → S = 4 transfer of Δ(B_2^ex) ≤ 3.589 is possible by these tools.** U(1)-true obstruction (structure); numbers SU(2).
+- **Monotonicity in S.** No structural monotonicity: B_S^ex = K_S m K_S ⋯ is not a compression of B, and K_S is not positive. Data: Δ_CS 3.29 → 3.79 (S = 2 → 3; the computed, older model; numeric) and Δ(B_2^ex) ≤ 3.589 (rigorous*). An extrapolation to Δ(B_4^ex) ≈ 4.3–4.6 sits below 5.4964 with about 1 unit of room, but that is **conjectural**.
+- **S = 3 route.**
+  - **γ_3 ≤ 0.103** — rigorous (arb), with J/I ∈ [−0.0995, 0.103], against the arb lower bound 0.099019. Same radial machinery (b = 0); rig_gamma3.py, 12.7 s CPU, 228 MiB. U(1)-false.
+  - The depth-1 rule fails anyway: with ε_3 ≤ 6.657, E_3 ≈ 6.8e3 even with γ2_3 = 0.0029, because the orphan term F_start ≈ 47 dominates. Cauchy–Schwarz γ2_3 is only ≤ 1.
+  - The depth-2 block route (first order 0.262, Addendum 4) remains **conjectural**.
+  - The S = 3 model certificate is a 27,000-dim Gram (30 features per link). Even one Z2×Z2 block, about 6,750² complex64 = 0.36 GB, plus eigh workspace sits at the 1 GiB cap. A march needs tens of steps × 4 blocks, at about 3e11 flops per eigh single-threaded. **Not feasible on the box as a march; the S = 3 tail is not closed either.**
+- **Reduced representation (S = 4).** 55 features per link, so the Gram with 3 free links is 166,375-dim. Z2×Z2 brings it to about 41.6k per block, which is 13.8 GB complex64 dense. That is out of reach by more than an order of magnitude.
+- **Conclusion.** The chain is now rigorous conditional on Δ(B_4^ex) ≤ 5.4964. No box-sized route to that bound was found. The cheapest complete route is an S = 4 march at workstation or cluster scale, or the S = 3 route if the depth-2 block lemma is proved and a ~27k-dim march is run off-box.
+
+### Status table (Addendum 6)
+| item | status | U(1) |
+|---|---|---|
+| Lemma P (periodic verification) | proved | U(1)-false (use) |
+| great-circle reduction for γ2 | proved | U(1)-false |
+| γ2_4 ≤ 4.0e-4 (also 5e-4, 1e-3) | rigorous (arb + arb tables) | SU(2) |
+| γ2_4 ≥ 4.98825011e-5 (corrects 1.171e-5) | rigorous (arb), lower bound | SU(2) |
+| E_4 ≤ 0.19824; Δ(B) ≤ Δ(B_4^ex) + 0.8036 | rigorous | method U(1)-true |
+| Δ(B_4^ex) ≤ 5.4964 (needed for 6.30) | **open** | – |
+| γ_3 ≤ 0.103 | rigorous (arb) | SU(2) |
+| S = 3 depth-1 E_3 ≈ 6.8e3 (fails) | rigorous arithmetic on rigorous inputs | U(1)-true method |
+| S = 2 → 4 comparison obstruction (band 1.34) | numeric value; obstruction structural | U(1)-true |
+| Δ(B_4^ex) ≈ 4.3–4.6 by extrapolation | conjectural | – |

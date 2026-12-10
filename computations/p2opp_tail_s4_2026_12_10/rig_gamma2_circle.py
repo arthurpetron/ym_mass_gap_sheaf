@@ -112,7 +112,9 @@ def float_params(rc, pc, GF, KF):
         if a[-1] < a[0]: out.append((float(BETAS[j]), a))
     return out
 def arb_check(r0, r1, p0, p1, beta, an):
-    rb = ball(arb(r0), arb(r1)); pb = ball(arb(p0), arb(p1)); be = arb(beta)
+    P1 = PI if abs(p1 - math.pi) < 1e-12 else arb(p1)      # exact pi at the top edge (float pi < pi)
+    rb = ball(arb(r0), arb(r1)); pb = ball(arb(p0), P1); be = arb(beta)
+    assert len(an) == NC + 1
     if not float(an[-1]) < float(an[0]): return False
     for i in range(NC):
         aL, aR = arb(float(an[i])), arb(float(an[i+1]))
