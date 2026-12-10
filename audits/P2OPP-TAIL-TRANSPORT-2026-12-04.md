@@ -569,3 +569,159 @@ Limits of the method (numeric, float): the constant-β Riccati per circle reache
 | S = 3 depth-1 E_3 ≈ 6.8e3 (fails) | rigorous arithmetic on rigorous inputs | U(1)-true method |
 | S = 2 → 4 comparison obstruction (band 1.34) | numeric value; obstruction structural | U(1)-true |
 | Δ(B_4^ex) ≈ 4.3–4.6 by extrapolation | conjectural | – |
+
+
+## Addendum 7 (2026-12-10): S = 3 depth-2 block route — block lemma proved, block constants rigorous, route fails combinatorially (quantified)
+
+Branch tail-s4-2026-12-10, on top of b77f0f22. Files: computations/p2opp_tail_s4_2026_12_10/{rig_block.py, rig_block_edge_S3.json, rig_block_end2_S3.json, design_b_block.py, pair_block_check.py, pair_block_check2.py, block_comb_S3.py, block_comb_S3.json}.
+
+### Summary
+- **Lemma K (convolution class): proved.** U(1)-false in its use (the curvature bookkeeping uses the SU(2)/S³ geometry); the statement holds on any compact group with a bi-invariant metric.
+- **Lemma V2 (depth-2 block cancellation): proved.** U(1)-true framework (Fubini plus positivity, as in Lemma V).
+- **Block constants at S = 3: rigorous (arb).** Edge: J/I ∈ [−0.0038, 0.0066], so γ_e,3 ≤ 0.0066. End-2: J/I ∈ [−0.0327, 0.0365], so γ_end2,3 ≤ 0.0365. SU(2).
+  - Coincident values for comparison: 3.857e-3 and 0.0212. The class suprema are not tight, because C'(κ) contains Gaussians centred at π, which give 5.86e-3 (edge) and 0.0360 (end-2), numeric. So these certificates are within about 1.1× and 1.01× of what the radial class can give.
+- **The S = 3 route fails at the combinatorial level, not at the block constants.**
+  - With the Addendum-4 block types (vertex, edge, end-2, orphan), any admissible assignment has E_3 ≥ 8·γ_3·ε_3. That is ≥ 5.27 with the technique's constants (γ_3 ≥ 0.099019 arb, ε_3 = 6.657), or ≥ 5.15 with the float sup ε_3 = 6.498. The cause is the adjacent end-step pairs. This is a rigorous lower bound on what the technique can give; it says nothing about the model.
+  - Optimal-cover enumeration over all |A| ≤ 3 (partial sums are lower bounds, since every c(A) ≥ 0):
+    - rigorous constants: E_3 ≥ 22.75;
+    - numeric constants: E_3 ≥ 8.97;
+    - even with hypothetical end-pair and end-chain blocks at their numeric coincident values: E_3 ≥ 2.34 > 1.
+  - The route needs cluster blocks of every shape, with multiplicative decay. Then the ideal numeric estimate is E_3 ≈ 0.340, which needs Δ(B_3^ex) ≤ 4.88. Conjectural.
+- **Other structural ideas (spectral / transfer-operator, Lipschitz coarse certificate): quantified, and both fail on the box.** See the last section.
+
+### Lemma K (convolution class) — proved
+Let G be a compact Lie group with a bi-invariant metric, and let A, B > 0 be smooth with (log A)'' ≥ −a and (log B)'' ≥ −b along every unit-speed geodesic (a, b > 0). Put Φ(z) = ∫_G A(v)B(vz) dv. Then (log Φ)'' ≥ −ab/(a+b) along every unit-speed geodesic.
+
+*Proof.*
+1. The geodesics are t ↦ z0 e^{tX} with |X| = 1. Fix z0 and X, put Y = Ad(z0)X (also of unit length, since the metric is Ad-invariant), and fix c ∈ [0,1].
+2. Substitute v = w e^{−ctY} (right Haar invariance). Then e^{−ctY} z0 = z0 e^{−ctX}, so
+   Φ(z0 e^{tX}) = ∫ A(w e^{−ctY}) B(w z0 e^{(1−c)tX}) dw.
+3. For fixed w, the two arguments run along geodesics at speeds c and 1−c. So the log of the integrand has t-second derivative ≥ −(a c² + b (1−c)²).
+4. With c = b/(a+b) this equals −ab/(a+b) =: −κ. So each integrand times e^{κt²/2} is log-convex in t.
+5. An integral of log-convex functions is log-convex. Hence Φ(z0e^{tX}) e^{κt²/2} is log-convex. ∎
+
+Translates, inverses and twisted translates of k are isometric images, so they keep the same bound. G(u) = ∫H(y)k(y⁻¹u)dy is of the form Φ with A = H∘inv.
+
+### Lemma V2 (depth-2 block cancellation) — proved; U(1)-true framework
+Setting and notation as in Lemma V (Addendum 4): T_A has k_> on the steps of A and k elsewhere, and m is never truncated. A *block* β is a vertex set V_β with a set cov(β) ⊆ A of covered steps.
+
+Admissibility:
+- (i) Different blocks have disjoint vertex sets, and no vertex of one block is adjacent to a vertex of another.
+- (ii) Every A-step incident to a vertex of β is in cov(β).
+- (iii) The A-steps covered by no block (orphans) are incident to no block vertex.
+
+Block types used:
+- **Vertex v** (Lemma V): covers one incident step; the other incident step is not in A. Constant γ_S, from the class C'(3κ1).
+- **Edge** for an interior step s = (a,i), 2 ≤ i ≤ 7: V = {(a,i−1),(a,i)}, cov = {s}; requires (a,i−1), (a,i+1) ∉ A.
+  - The block integral is ∫∫F(u1)k_>(u1⁻¹u2)G(u2) = ∫k_>(z)Φ(z)dz, with Φ(z) = ∫F(v)G(vz)dv.
+  - F and G are products of three full translates of k, so each has Hessian ≥ −3κ1.
+  - By Lemma K, Φ ∈ class(1.5κ1).
+- **End-2** for an end step s = (a,1) (and the mirror at slice 8): V = {(a,1),(a,2),(a−1,1),(a+1,1)}, cov = {s}; requires A ∩ {(a,2),(a,3),(a±1,1),(a±1,2)} = ∅.
+  - u = u_(a,1) appears in exactly four factors: k_>(x⁻¹u) and one full kernel to each of y1 = (a,2), y2 = (a+1,1), y3 = (a−1,1).
+  - Each y_j has three further full kernels, to fixed non-block vertices. On Z/4, (a±1,1) are not adjacent to each other, and both meet the fixed vertex (a+2,1).
+  - So the block integral is ∫k_>(x⁻¹u)∏_j G_j(u)du, with G_j = H_j ⋆ k, where H_j has Hessian ≥ −3κ1 and k has Hessian ≥ −κ1.
+  - By Lemma K each G_j is in class(0.75κ1), so the product is in class(2.25κ1).
+
+Statement: |T_A(x,y)| ≤ ∏_β γ_β · ε_S^{n0} · B(x,y), where n0 is the number of orphans.
+
+*Proof.*
+1. Fix all variables outside the blocks. By (i)–(iii), the integrand factors as ∏_β F_β(u_{V_β}) × R. Factors from a block vertex to a fixed vertex belong to F_β; R contains no block variable.
+2. For each block, |∫F_β| ≤ γ_β ∫F_β^{exact}. For the edge and end-2 blocks this holds by the reduction above together with the radial reduction and the dual certificate (Addendum 5, Steps 1–3). Those steps use only Φ > 0 smooth with Hessian ≥ −κ along geodesics, centred at the k_> centre.
+3. |R| ≤ ε^{n0} R^{exact}, since all other factors are positive (k ≥ k_min > 0).
+4. Integrate the remaining variables. ∎
+
+### Rigorous block constants (rig_block.py; arb, prec 110; N = 131072 cells; κ1 ≤ 1.66872 rigorous)
+Verification functions are w = a + b p, with b piecewise linear on 17 exact-decimal knots (float-designed by design_b_block.py, then checked in arb).
+
+| block, S = 3 | κ | certified J/I range | coincident value | Gaussian-at-π class lower bound (numeric) | CPU / RSS |
+|---|---|---|---|---|---|
+| edge | 1.5κ1 = 2.50308 | [−0.0038, **0.0066**] | 3.857e-3 | 5.86e-3 | 5.2 s / 75 MiB |
+| end-2 | 2.25κ1 = 3.75462 | [−0.0327, **0.0365**] | 0.0212 | 0.0360 | 5.1 s / 75 MiB |
+
+Status: rigorous (arb), SU(2); method U(1)-false.
+
+- The float design was first done at 2048 cells and was over-optimistic (edge 6.39e-3, end-2 0.0360 failed in arb); a re-check at 16384 cells fixed the targets.
+- Second moments (Cauchy–Schwarz γ2 of the blocks) were not certified: the CS bound fails at 0.02 / 0.1, and the route fails before second moments matter.
+- S = 4 block constants were not run; they are not needed (see below).
+
+### Combinatorics: E_3 for the block route (block_comb_S3.py)
+For each A, take the minimal c(A) over all admissible block assignments (exhaustive search). E_3 = Σ_{A≠∅} c(A) ≥ any partial sum.
+
+**Proposition (technique obstruction; rigorous arithmetic, U(1)-true structure).**
+- Take A = {(a,1),(a+1,1)}, two adjacent end steps.
+- Each step has a single free endpoint, the slice-1 vertex, and these two vertices are adjacent. So at most one of them lies in a vertex block.
+- End-2 at either step is excluded by its hypothesis (the other step is in A).
+- So c(A) ≥ γ_3·ε_3. Eight such A (4 per end) give E_3 ≥ 8γ_3ε_3 ≥ 5.27, or ≥ 5.15 with the float sup ε_3 = 6.498.
+
+Order-by-order sums of the optimal c(A) (numeric arithmetic; exhaustive over |A| ≤ 3):
+
+| constants | order 1 | order 2 | order 3 | E_3 ≥ |
+|---|---|---|---|---|
+| rigorous (v 0.103, γ2_v ≤ 1 (CS), edge 0.0066, end-2 0.0365, ε 6.657) | 0.4504 | 11.85 | 10.45 | 22.75 |
+| numeric coincident (v 0.0990, γ2_v 7.99e-3, edge 3.857e-3, end-2 0.0212) | 0.2622 | 6.060 | 2.644 | 8.97 |
+| numeric + hypothetical end-pair (4.77e-3) and end-chain-3 (1.69e-4) blocks | 0.2622 | 0.8254 | 1.250 | 2.34 |
+
+Even with the hypothetical blocks, order 2 is still dominated by close pairs, where the cheap blocks are excluded and the cover falls back to two vertex blocks (γ_v² ≈ 0.0098):
+- end step with step 3 on the same link: 52 pairs × 0.0098 = 0.51;
+- end step with step 2 (γ2_v): 28 × 0.0080 = 0.22;
+- end with far end (end-2 × vertex): 90 × 0.0021 = 0.19;
+- distance-3 pairs: 318 × 3.8e-4 = 0.12;
+- adjacent end pairs: 8 × 0.0048 = 0.04.
+
+Order 3 exceeds order 2. With fixed local block types the expansion behaves like (1 + γ_v)^{#crowded steps}, so it does not converge to anything small.
+
+**Numeric pair / cluster values** (pair_block_check*.py, coincident configuration, x = −e (worst), S = 3; class-function convolution, 20000-point quadrature):
+- vertex 0.09902;
+- end pair (both k_>) 4.770e-3;
+- end chain-3 1.69e-4;
+- vertex γ2 at x = y = −e: 7.99e-3.
+
+The end pair is **not multiplicative**: 4.77e-3 ≈ γ_v²/2, against end-2² = 4.5e-4. Numeric, SU(2).
+
+**What would be needed (conjectural).** A polymer / cluster bound c(A) ≤ ∏_{s∈A} δ_s for all A. It would need merged blocks for every cluster shape, each with a rigorous constant from a class argument on SU(2)^n (not available: Lemma K is one-dimensional in the convolution variable, and two signed k_> factors in one block do not reduce to a radial profile).
+- With ideal numeric cluster values: Z_end = 1 + 4(0.0212) + 2(0.0212)² + 4(4.77e-3) + 4(1.69e-4) = 1.10545 per end, and the interior factor (1.003857)^24. So E_3 ≈ 0.3403, the shift is 1.418, and **Δ(B_3^ex) ≤ 4.882** would be needed.
+- With the rigorous edge and end-2 constants and the numeric pair: E_3 ≈ 0.5987, shift 2.764, and **Δ(B_3^ex) ≤ 3.536** would be needed.
+- Status: conjectural (the cluster lemma is not proved).
+
+### Δ(B_3^ex) requirement and S = 3 certificate plausibility
+- Comparison data (numeric, earlier addenda): S = 3 code-model sampled 4-point Δ = 3.230; Δ_CS = 3.79 (older S = 3 model); Δ(B_2^ex) ≤ 3.589 (rigorous*).
+- Under the ideal cluster scenario (≤ 4.88) there is about 1.1–1.6 of room. Under rigorous-constant blocks (≤ 3.54) there is no reliable room.
+- The S = 3 model certificate is a 27,000-dim Gram (≈ 2.2 GB with the Z2×Z2 blocks): workstation scale, off-box.
+- **Verdict: an S = 3 certificate is plausible off-box only if a cluster-expansion lemma for multi-k_> blocks is proved first.** Without one, the S = 3 tail is not closed, even in principle, by depth-2 blocks.
+- The S = 4 route (Δ(B_4^ex) ≤ 5.4964 needed, E_4 ≤ 0.19824 rigorous) stays the better target.
+
+### Other structural ideas for Δ(B_S^ex), quantified
+1. **Spectral / transfer operator.**
+   - Write B = K^{1/2} T'^7 K^{1/2}, with T' = K^{1/2} m K^{1/2} ≥ 0. Then B(x,y) = Σ_j λ_j^7 g_j(x)g_j(y). The rank-one part has Δ = 0, so Δ(B) ≤ 2 log((1+η)/(1−η)) with η = sup|B/(λ0^7 g0⊗g0) − 1|. Closing 6.30 needs only η ≤ 0.918.
+   - Bounding η without individual modes uses Cauchy–Schwarz with Σ_j λ_j² g_j(x)² = (KmKmK)(x,x), a low-dimensional diagonal integral, and the trace bound λ1^p ≤ Tr(T'^p) − λ0^p (periodic p-slice integrals). Together: η ≤ (λ1/λ0)^5 · sup_x (KmKmK)(x,x)/(λ0² g0(x)²).
+   - In the m ≡ 1 analogue (heuristic, numeric): (λ1/λ0)^5 = 0.473^5 = 0.024, and the diagonal factor is ≈ (Σ_s (s+1)^4 w^{2s(s+2)})^4 ≈ 1.5e3, so η ≈ 35. That fails by about 40×.
+   - The exact mode sum gives η ≈ 0.17 there, but it needs the eigenfunctions, which is the full Gram again.
+   - U(1)-true structure; numbers heuristic.
+2. **Lipschitz coarse certificate.**
+   - |∇_x log B| ≤ sup|∇ log k| per boundary link, since log B is a log of a positive average (proved, U(1)-true). Here sup|d log k/dθ| ≈ 3.30 (numeric) and k_max/k_min ≈ 520.
+   - The 4-point Δ lives on a ≈ 42-dimensional configuration space (48 minus the global left/right SU(2)).
+   - A mesh error of 0.1 on Δ needs h ≈ 1.9e-3, which is about 10^135 cells. Even a 1-D reduction to the worst direction lacks a proof of where the sup sits.
+   - Not viable. U(1)-true obstruction.
+3. **Birkhoff contraction.** Δ(K) per link is 2 log(k_max/k_min) ≈ 12.5, so 50 for 4 links. tanh(Δ/4) ≈ 1, so there is no contraction from crude factors. Not viable (numeric).
+
+### Status table (Addendum 7)
+| item | status | U(1) |
+|---|---|---|
+| Lemma K (convolution class ab/(a+b)) | proved | statement general; use U(1)-false |
+| Lemma V2 (depth-2 blocks: edge, end-2) | proved | U(1)-true framework |
+| γ_e,3 ≤ 0.0066 (J/I ∈ [−0.0038, 0.0066]) | rigorous (arb) | SU(2) |
+| γ_end2,3 ≤ 0.0365 (J/I ∈ [−0.0327, 0.0365]) | rigorous (arb) | SU(2) |
+| E_3 ≥ 5.27 for any Addendum-4-type assignment | rigorous arithmetic (technique obstruction) | U(1)-true |
+| E_3 ≥ 22.75 / 8.97 / 2.34 (orders ≤ 3; three constant sets) | numeric arithmetic on stated constants | U(1)-true method |
+| end-pair 4.77e-3, chain-3 1.69e-4, γ2_v 7.99e-3 (coincident) | numeric | SU(2) |
+| ideal cluster E_3 ≈ 0.340, needs Δ(B_3^ex) ≤ 4.882 | conjectural | – |
+| S = 3 tail closed | **no** | – |
+| spectral (CS) route: η ≈ 35 vs 0.918 needed (m ≡ 1 heuristic) | numeric/heuristic obstruction | U(1)-true |
+| Lipschitz coarse certificate: ~10^135 cells | obstruction (numeric) | U(1)-true |
+
+CPU/RAM this addendum:
+- rig_block runs: 5.2 s and 5.1 s CPU, 75 MiB each.
+- design_b_block: 4 × ~55 s, 72 MiB.
+- block_comb_S3 (|A| ≤ 3): 2 s, 11 MiB.
+- Quadrature checks: < 10 s each.
+- All runs single-threaded, nice 19, ulimit -v 1 GiB.
