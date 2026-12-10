@@ -1,0 +1,29 @@
+{
+ "tag": "ex9149",
+ "c": 0.9149,
+ "sym": false,
+ "boxes": 6000,
+ "cert": 2988,
+ "cert_vol": 3.340873543727914e-05,
+ "fail": null,
+ "maxdepth": 31,
+ "rmin_cert": 0.12652744612592565,
+ "open": 536,
+ "cert_frac_haar_approx": 4.343809934173953e-09,
+ "secs": 163.09804916381836,
+ "certified": false,
+ "depth_hist": {
+  "26": 9,
+  "27": 1373,
+  "28": 1086,
+  "29": 457,
+  "30": 61,
+  "31": 2
+ },
+ "res": {
+  "tag": "bb",
+  "cpu_s": 163.3,
+  "maxrss_MiB": 101.7
+ },
+ "status": "rigorous* (float64) if certified; else partial"
+}
