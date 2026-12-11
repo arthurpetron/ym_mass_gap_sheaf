@@ -1,0 +1,3 @@
+{'L': '2.675', 'worst': [1.1231965975622316e-06, 11, 1, 0.9990234375, 0.009765625, 8], 'n_bad_subcells': 0, 'n_subcells': 40984, 'max_depth_used': 10, 'certified': True} t=2s
+{'L': '2.6', 'worst': [1.1280293413329886e-06, 11, 1, 0.9990234375, 0.009765625, 8], 'n_bad_subcells': 0, 'n_subcells': 72524, 'max_depth_used': 10, 'certified': True} t=5s
+{'L': '2.54', 'worst': [1.7794873826523686e-07, 6, 17, 0.25, 0.75, 2], 'n_bad_subcells': 0, 'n_subcells': 414060, 'max_depth_used': 10, 'certified': True} t=21s

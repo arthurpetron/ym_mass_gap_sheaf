@@ -1,0 +1,75 @@
+{
+ "cert": "/tmp/a15_v3_12.npz",
+ "NA": 12,
+ "NE": 24,
+ "NPOLE": 2,
+ "NSUB": 4,
+ "MAXDEPTH": 12,
+ "prec": 80,
+ "kappa": "[4.9944800000000000000000 +/- 3.47e-24]",
+ "G0": "[9.9929000000000000000000 +/- 3.58e-24]",
+ "runs": [
+  {
+   "L": "2.675",
+   "worst": [
+    1.1231965975622316e-06,
+    11,
+    1,
+    0.9990234375,
+    0.009765625,
+    8
+   ],
+   "n_bad_subcells": 0,
+   "n_subcells": 40984,
+   "max_depth_used": 10,
+   "certified": true
+  },
+  {
+   "L": "2.54",
+   "worst": [
+    1.7794873826523686e-07,
+    6,
+    17,
+    0.25,
+    0.75,
+    2
+   ],
+   "n_bad_subcells": 0,
+   "n_subcells": 414060,
+   "max_depth_used": 10,
+   "certified": true
+  },
+  {
+   "L": "2.538",
+   "worst": [
+    7.14369044004388e-08,
+    7,
+    11,
+    0.9453125,
+    0.265625,
+    5
+   ],
+   "n_bad_subcells": 0,
+   "n_subcells": 472808,
+   "max_depth_used": 10,
+   "certified": true
+  },
+  {
+   "L": "2.536",
+   "worst": [
+    1.822723859968074e-08,
+    7,
+    12,
+    0.984375,
+    0.125,
+    5
+   ],
+   "n_bad_subcells": 0,
+   "n_subcells": 588628,
+   "max_depth_used": 10,
+   "certified": true
+  }
+ ],
+ "cpu_s": 59.652494,
+ "maxrss_MiB": 39.3359375
+}

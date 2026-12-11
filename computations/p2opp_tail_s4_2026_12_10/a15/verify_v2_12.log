@@ -1,0 +1,2 @@
+{'L': '2.6', 'worst': [-0.016494627629299728, 11, 1, 0.99609375, 0.99609375, 6], 'n_bad_subcells': 5945, 'n_subcells': 92312, 'max_depth_used': 6, 'certified': False} t=4s
+{'L': '2.67', 'worst': [-0.016494719020803628, 11, 1, 0.99609375, 0.99609375, 6], 'n_bad_subcells': 5824, 'n_subcells': 63248, 'max_depth_used': 6, 'certified': False} t=6s

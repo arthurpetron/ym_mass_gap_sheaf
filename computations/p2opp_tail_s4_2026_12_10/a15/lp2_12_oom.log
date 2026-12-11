@@ -1,0 +1,13 @@
+it 0 lam 5.820897396951822 sqrt 2.412653600696093 rows 95904 nviol 927 minE -0.4515723187688281 t=58
+Traceback (most recent call last):
+  File "/workspace/push_wt/computations/p2opp_tail_s4_2026_12_10/a15/q2_dual_lp2.py", line 103, in <module>
+    res = linprog(cobj, A_ub=Aub, b_ub=np.concatenate(rhs), A_eq=Aeq, b_eq=np.zeros(ne), bounds=bounds, method='highs-ds')
+  File "/workspace/ym_tmgap_2026-11-15/venv2/lib/python3.13/site-packages/scipy/optimize/_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "/workspace/ym_tmgap_2026-11-15/venv2/lib/python3.13/site-packages/scipy/optimize/_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "/workspace/ym_tmgap_2026-11-15/venv2/lib/python3.13/site-packages/scipy/optimize/_highspy/_highs_wrapper.py", line 206, in _highs_wrapper
+    run_status = highs.run()
+MemoryError: std::bad_alloc

@@ -1462,3 +1462,109 @@ where λ(s) = ∫_0^s min(κ′σ, G) dσ, κ′ = sin²θ κ + sinθ|cosθ| G�
 | coupled (θ, anisotropy) class toward ≈ 2.2 | conjectural, not attempted | U(1)-false |
 | S = 4 cost via P′ + L_D: 1.2–2.4 months serial per centre | estimate (conjectural) | – |
 | Δ(B_4^ex) ≤ 6.2274; twist-centre certificates | **open** | – |
+
+
+## ADDENDUM 15 (10 Dec, 15:20–18:20 PT): quotient-sphere coupling (Lemma Q + Lemma Q-dual) — the coupled (θ, direction) bound is certified: sd_μ(a) ≤ 2.536 at S = 4 (arb; was 2.675), ψ-slices 35 → 34 at c_k = 0.715 (33 → 31 at 0.70); route floor ≥ 2.4335 (numeric); twist constant unchanged (2.61); Δ(B_4^ex) ≤ 6.2274 open
+
+Branch tail-s4-2026-12-10, on 172c1a5c. Files: computations/p2opp_tail_s4_2026_12_10/a15/{q2_primal_float.py, q2_primal_float.json, q2_float_eval.py, q2_dual_lp.py, q2_dual_lp2.py, q2_dual_lp3.py, rig_q2_verify.py, cert_q2_v3_12.json, verify4_cert_json.json, verify4_v3_12.json, verify4_v2_12.json, verify4_t12.json, verify3_v3_12_depth6.json, verify2_t12.json, verify2_t12e2.json, lp12_summary.json, lp12e2_summary.json, lp2_12_summary.json, lp3_12_summary.json, psi_grid_P15.py, psi_grid_P15.json, diag_viol.py, run15.sh, *.log} (the .log files are force-added text; no npz).
+Every job: ulimit -v 1 GiB, nice 19, taskset one CPU, OMP/OPENBLAS threads 1, python3 -P (venv2). One heavy job at a time. Free memory logged every 30 s in res15.log: ≥ 10.3 GiB available during the final LP and all verifications (a dip to 3.2 GiB at 17:01 PT was another agent's job; the LP itself is capped at 1 GiB). The arb verifications take 2–160 CPU-s and ≤ 60 MiB RSS.
+
+### Summary
+- **Lemma Q (quotient sphere; proved; U(1)-false).** The S¹ of rotations about the motion axis X acts on S³ fixing θ and n_x. Averaging over it turns E[g² | c] into a problem on a great 2-sphere that carries θ and the direction factor jointly, with the same constants (κ = 4.99448, G₀ = 9.9929).
+- **Lemma Q-dual (proved)** + a piecewise-bilinear certificate on a 12 × 24 (α, η) grid, checked in arb with adaptive splitting (rig_q2_verify.py v4, depth ≤ 12): **sup_c E[g² | c] ≤ 2.536², so sd_μ(a) ≤ L_Q := 2.536 at S = 4 (rigorous, arb)**, against 2.675 (A14).
+  - So **|arctan√h_e(x′) − arctan√h_e(x)| ≤ 2.536 r** per link, uniform over x, links, twists, e and directions (proved; constant rigorous, arb).
+  - **ψ-slices at S = 4 (rigorous arithmetic): 34 at c_k = 0.715 (was 35), 31 at 0.70 (was 33), 20 at 0.60 (was 21).**
+- **Floor of the quotient route (numeric).** The ridge profile in the relaxed class C₂(κ, G₀) has value 2.4335, so no certificate of this relaxation can go below 2.4335 (32 slices at 0.715). The configuration value 2.1467 (29 slices) stays conjectural. The LP optimum on this grid is 2.5347 (float), and the certificate is within 0.05% of it.
+- **No-go (numeric, quantified).** Even the route floor changes the S = 4 slice count by only 35 → 32 at c_k = 0.715. **The transport constants are now within a few slices of anything a single-link transport bound can deliver; further work on them has low value.**
+- **Twist constant L_eff,dir ≤ 2.61: unchanged.** The quotient device applies there too (first moment), but it was not run (see D).
+- **Δ(B_4^ex) ≤ 6.2274 (h ≤ 0.91491): open.** No S = 4 slice or twist-centre certificate has been computed.
+
+### A. Lemma Q — quotient by the rotations about the motion axis (proved; U(1)-false)
+**Setting.** As in Lemma D (A14 B): the conditional density of u = u_a¹ on S³ is k_4(θ)Ψ(u), with θ = d(1,u), Ψ = k_4(d(u,c₁))k(d(u,c₂))k(d(u,c₃)), |∇log Ψ| ≤ G₀ = 9.9929 and Hess log Ψ ≥ −κ, κ = 4.99448. The motion is along X = i, and g = ℓ_4(θ)(−n_x).
+
+**Statement.** Write u = (u₀, u_x, u_y, u_z) and let Σ = {u_z = 0} ≅ S², a totally geodesic great 2-sphere with coordinates b = (b₀, b₁, b₂) = (u₀, u_x, u_y). Define ρ(b) = (1/2π)∫₀^{2π} Ψ(b₀, b₁, b₂cosφ, b₂sinφ) dφ. Then:
+1. ∫_{S³} F(u₀,u_x) k_4 Ψ du = π ∫_Σ F(b₀,b₁) K_4(b₀) |b₂| ρ(b) dA(b) for every F. Hence E[g² | c] = ∫ f w ρ / ∫ w ρ, with **f = (K_4′(b₀)/K_4(b₀))² b₁²** (= ℓ_4² n_x²) and **w = K_4(b₀)|b₂|**.
+2. ρ ∈ C₂(κ, G₀): ρ > 0 is smooth on Σ, |∇log ρ| ≤ G₀, and log ρ is κ-semi-convex along every great circle of Σ. So Hess log ρ ≥ −κ and Δ_Σ log ρ ≥ −2κ.
+3. Without loss of generality ρ is even in b₁ and in b₂.
+
+*Proof.*
+1. In the coordinates u = (b₀, b₁, b₂cosφ, b₂sinφ) with b on the half-sphere b₂ ≥ 0, the volume of S³ is b₂ dA dφ. Integrating over φ gives 2π∫_{b₂≥0}; the full Σ with |b₂| counts each fibre twice, so the factor is π. Also k_4(θ) = K_4(cosθ) = K_4(b₀). And ℓ_4 = −sinθ K_4′/K_4, n_x = u_x/sinθ, so ℓ_4²n_x² = (K_4′/K_4)²b₁².
+2. Let R_φ be the rotation by φ in the (u_y, u_z) plane, an isometry of S³ fixing 1 and i. Then ρ = (1/2π)∫ (Ψ∘R_φ)|_Σ dφ. Each Ψ∘R_φ has the same gradient and Hessian bounds as Ψ. Because Σ is totally geodesic, a unit-speed great circle of Σ is a geodesic of S³, so each (Ψ∘R_φ)|_Σ is κ-semi-log-convex along it with |∇ log| ≤ G₀.
+   A mixture of κ-semi-log-convex functions is κ-semi-log-convex (A14 A step 2). ∇log ρ is a weighted average of the ∇log(Ψ∘R_φ) restricted to Σ, so |∇log ρ| ≤ G₀.
+3. Evenness in b₂: R_π maps (b₂ cosφ, b₂ sinφ) to minus itself. Evenness in b₁: reflection b₁ ↦ −b₁ is an isometry of Σ that fixes f and w, and the class is closed under isometries and mixtures. Replacing ρ by its symmetrisation changes neither ∫ f w ρ nor ∫ w ρ. ∎
+
+**Why this is coupled.** A14's decoupling bounded β_Ψ(θ) by β*(θ) and then took the worst radial profile Φ separately. Here one function ρ carries both, so the antipodal Gaussian that made A14 sharp (radial, true β = 1/3) is no longer paired with the extremal anisotropy. U(1): there is no S² of directions, so there is nothing to couple. **U(1)-false.**
+
+### B. Lemma Q-dual and the certificate (proved; constant rigorous, arb)
+**Lemma Q-dual (proved).** Let a be a Lipschitz vector field and b ≥ 0 a Lipschitz function on Σ, both piecewise C¹. Suppose that for every b ∈ Σ,
+E(b) := div a + min_{|q| ≤ G₀} [q·(a + ∇b) + b|q|²] − 2κ b + (Λ − f) w ≥ 0.
+Then ∫ (Λ − f) w ρ ≥ 0 for every ρ ∈ C₂(κ, G₀), and so sup_c E[g² | c] ≤ Λ.
+
+*Proof.* Put V = log ρ and q = ∇V, so |q| ≤ G₀.
+- By the divergence theorem, 0 = ∫ div(aρ) = ∫ ρ(div a + a·q).
+- Also 0 = ∫ div(b∇ρ) = ∫ ρ(∇b·q + bΔV + b|q|²) ≥ ∫ ρ(∇b·q + b|q|² − 2κb), using b ≥ 0 and ΔV ≥ −2κ.
+- Adding both to ∫(Λ − f)wρ gives ∫(Λ − f)wρ ≥ ∫ ρ E ≥ 0. ∎
+
+**Certificate.** Work on the quarter sphere b₂ = cos α, b₀ = sin α cos η, b₁ = sin α sin η, with α ∈ [0, π/2] and η ∈ [0, π]. Here a = A e_α + C e_η, and A, C, b are bilinear on each cell of a 12 × 24 grid (continuous, so Lipschitz).
+- Boundary conditions: A = 0 on α = π/2 and C = 0 on η = 0, π, so the even reflections across b₂ = 0 and b₁ = 0 stay continuous. A = C = 0 and b is constant on rows i ≤ 2, so the fields are smooth at the pole α = 0. b ≥ 0 at the nodes.
+- div a = (1/sin α)[∂_α(sin α A) + ∂_η C] and ∇b = (∂_α b, ∂_η b / sin α).
+- The certificate is cert_q2_v3_12.json: 975 nodal values, from q2_dual_lp3.py, a cutting-plane LP (float; numeric). The LP's own convergence check did not close: 398 samples still fell short of the LP's *extra* margin ε + 0.03w, and HiGHS returned status Unknown/Feasible. Only the arb check below matters.
+
+**arb verification (rig_q2_verify.py v4; prec 80; rigorous).**
+- For every cell, subcells are split adaptively (4 × 4 start, depth ≤ 12). On each subcell a lower bound of E is computed in arb:
+  - The field ranges are exact: a bilinear field takes its extreme values at the corners, and its partial derivatives are linear in the other variable. Hulls are padded by 1e-15 relative.
+  - φ(v, b) = min_{|q|≤G}[q·v + b|q|²] is decreasing in |v|, increasing in b and decreasing in G. So φ ≥ φ(v̄, b̲; 9.993), with the closed forms −G v̄ + b̲G² when v̄ ≥ 2b̲G is proved in arb, and −v̄²/(4b̲) otherwise.
+  - A subcell is accepted only if arb proves E ≥ 0.
+- The boundary conditions are asserted exactly on the nodal data.
+- **Result: certified at Λ^{1/2} = 2.675, 2.54, 2.538 and 2.536** (verify4_v3_12.json), and reproduced from the committed JSON at 2.536 (verify4_cert_json.json): 588,628 subcells, 0 failed, max depth 10, worst lower margin +1.8e-8.
+
+**Verifier fixes made during A15 (they matter for reading the earlier rejections):**
+1. **v2 → v3.** v2 computed |v| as sqrt of a ball for v_α² + v_η² that could straddle 0, which gave NaN, and NaN counted as a failure. That rejected about 5,000 subcells in row i = 2 spuriously. This was conservative, never unsound. v3 uses |v_α|_up and |v_η|_up.
+2. **v3 → v4.** At depth 6 the 16:11 and 17:10 PT certificates failed only on the equator strip (row i = 11, where w → 0 and Λ has no effect). There the true margin is about +1.7e-3 (float, at node (12, 2)), which wrapping at 1/256 cells cannot resolve; a 1/4096 subcell gives +5e-4 in arb. Depth 12 resolves it. v4 also decides acceptance in arb rather than through float(E.lower()) ≥ 0.
+
+With v4, the earlier certificates read as follows:
+| certificate | float √λ | arb result |
+|---|---|---|
+| eps 0.002, 16:11 PT | 2.5288 | certified at 2.6; **fails at 2.54** (worst −0.029, row 8 at η ≈ 0) |
+| EPSR 0.03, 17:10 PT | 2.5347 | **fails at 2.54** (2.6 million bad subcells, worst −0.30, row 8 at η ≈ π/12) |
+| v3, 18:02 PT (+ equator samples) | 2.5347 | **certified at 2.536** |
+
+The earlier "−0.0176 at L = 2.6" rejection was therefore verifier resolution, not a defect of the certificate.
+
+### C. ψ-slice counts at S = 4 (psi_grid_P15.py; same rule as A14 C)
+| c_k | 0.60 | 0.65 | 0.70 | **0.715** | 0.75 | 0.80 | 0.85 | 0.88 | 0.90 |
+|---|---|---|---|---|---|---|---|---|---|
+| L_D = 2.675 (A14, arb) | 21 | 26 | 33 | 35 | 43 | 64 | 115 | 217 | 513 |
+| **L_Q = 2.536 (A15, arb)** | **20** | 25 | **31** | **34** | 41 | 61 | 109 | 206 | 487 |
+| quotient-route floor 2.4335 (numeric) | 19 | 24 | 30 | 32 | 40 | 58 | 105 | 198 | 467 |
+| L2* = 2.1467 (A13, numeric) | 17 | 21 | 26 | 29 | 35 | 51 | 93 | 175 | 412 |
+
+- Status: rigorous arithmetic on proved constants for the first two rows; numeric for the last two.
+- Slice certificates: **open**.
+
+### D. Other items (brief)
+1. **Twist constant (not improved).** Lemma Q applies verbatim to Lemma T-dir: the first moment, with f = |K′/K||b₁|, κ = 2.5κ₁, G₀ = 3L and the full kernel k. It was not run, because under the time bound an LP plus verification takes about 25 min.
+   - **Low value (estimate, not computed):** at c ≤ 0.70, A14's twist cover has 28 orbits at ρ = 0.03774. Going from 2.61 to the A14 float b = 0 value 2.5915 raises ρ by only 0.7%. Even a gain like this addendum's 5% would at best move the orbit count by a few. L_eff,dir ≤ 2.61 (A14, arb) stands.
+2. **What a better quotient certificate would need.** It would need finer (α, η) grids. The 12 × 24 LP optimum is 2.5347, against the class floor of at least 2.4335. It would also need an exact cone formulation: φ ≥ t is a rotated second-order cone with one multiplier μ ≥ 0, since φ(v,b) = max_{μ≥0}[−|v|²/(4(b+μ)) − μG²]. The cutting-plane LP stalls at about 400 samples short of its margin. No SOCP solver is installed in venv2. The best possible gain is 34 → 32 slices at 0.715, so this is **not worth pursuing**.
+3. **Below 2.4335** one needs information beyond (κ, G₀) on ρ, for example the three-factor product structure of Ψ, where the configuration sup is 2.1467. This is **conjectural**, and gains at most 5 slices.
+
+### E. Toward Δ(B_4^ex) ≤ 6.2274
+- Combined S = 4 plan (conjectural cost, A14 F rule): 28 twist-centre orbits × 31 ψ-slices (c_k = 0.70) = **868**, or 36 × 34 = 1224 at c_k = 0.715. A14 had 924–1260.
+- The transport side is now within about 10% of its numeric floor. **The bottleneck is entirely the cost and number of the S = 4 slice certificates.**
+- **Δ(B_4^ex) ≤ 6.2274: open.**
+
+### Status table (Addendum 15)
+| item | status | U(1) |
+|---|---|---|
+| Lemma Q: quotient by rotations about the motion axis; E[g²\|c] = ∫fwρ/∫wρ on a great S² with ρ ∈ C₂(κ, G₀) | proved | U(1)-false |
+| Lemma Q-dual: pointwise E ≥ 0 for (a, b ≥ 0) ⇒ sup_c E[g²\|c] ≤ Λ | proved | U(1)-true (method); used on S² |
+| sd_μ(a) ≤ 2.536 at S = 4 (cert_q2_v3_12.json, rig_q2_verify.py v4) | proved; constant rigorous (arb) | U(1)-false |
+| \|Δ arctan√h_e\| ≤ 2.536 r per link at S = 4 | proved | U(1)-false (constant) |
+| S = 4 ψ-slices: 34 at c_k = 0.715, 31 at 0.70, 20 at 0.60 | rigorous arithmetic on proved constants; slice certificates open | U(1)-false |
+| 12 × 24 LP optimum 2.5347; LP-side convergence not reached | numeric | – |
+| quotient-route floor ≥ 2.4335 (ridge profile in C₂) | numeric | U(1)-false |
+| earlier rejections (−0.0176 at 2.6) were verifier resolution / NaN, not certificate defects | rigorous (arb re-check) | – |
+| L2* ≈ 2.147 (29 slices) | conjectural (numeric sup) | U(1)-false |
+| L_eff,dir ≤ 2.61 (twist) unchanged; quotient version not run | proved (A14); improvement not attempted | U(1)-false |
+| combined S = 4 cover 868–1224 slice certificates | estimate (conjectural) | – |
+| Δ(B_4^ex) ≤ 6.2274; twist-centre and slice certificates | **open** | – |

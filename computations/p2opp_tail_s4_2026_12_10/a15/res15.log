@@ -1,0 +1,202 @@
+15:56:39 START lp12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp.py 12 24 0.002 /tmp/a15_t12.npz 30
+15:56:39 END lp12.log rc=0
+15:58:14 START lp12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp.py 12 24 0.002 /tmp/a15_t12.npz 30
+15:58:14 avail_MiB=12886 load=0.61
+15:58:44 avail_MiB=12700 load=0.76
+15:59:14 avail_MiB=12660 load=0.93
+15:59:44 avail_MiB=12059 load=1.29
+16:00:14 avail_MiB=11703 load=1.58
+16:00:44 avail_MiB=10759 load=1.99
+16:01:14 avail_MiB=12690 load=1.65
+16:01:44 avail_MiB=12643 load=1.40
+16:02:14 avail_MiB=12669 load=1.31
+16:02:44 avail_MiB=12696 load=1.24
+16:03:14 avail_MiB=12253 load=1.44
+16:03:44 avail_MiB=11658 load=1.73
+16:04:14 avail_MiB=11671 load=1.91
+16:04:44 avail_MiB=11266 load=1.79
+16:05:14 avail_MiB=12670 load=1.59
+16:05:44 avail_MiB=5231 load=1.81
+16:06:14 avail_MiB=4840 load=1.76
+16:06:44 avail_MiB=4293 load=2.34
+16:07:14 avail_MiB=4421 load=2.39
+16:07:53 avail_MiB=10537 load=2.15
+16:08:23 avail_MiB=12680 load=1.81
+16:08:53 avail_MiB=12574 load=1.65
+16:09:23 avail_MiB=12288 load=1.78
+16:09:53 avail_MiB=11928 load=2.15
+16:10:23 avail_MiB=11581 load=2.10
+16:10:53 avail_MiB=11527 load=2.42
+16:11:23 avail_MiB=10477 load=2.25
+16:11:23 END lp12.log rc=0
+16:20:16 START lp12e2.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp.py 12 24 0.02 /tmp/a15_t12e2.npz 14
+16:20:16 avail_MiB=11917 load=2.27
+16:20:46 avail_MiB=11354 load=2.14
+16:21:16 avail_MiB=11361 load=1.89
+16:21:46 avail_MiB=11351 load=1.77
+16:22:16 avail_MiB=11355 load=1.73
+16:22:46 avail_MiB=11770 load=1.57
+16:23:16 avail_MiB=11733 load=1.68
+16:23:46 avail_MiB=11669 load=1.83
+16:24:16 avail_MiB=11121 load=2.21
+16:25:26 avail_MiB=2984 load=2.07
+16:25:56 avail_MiB=3300 load=2.02
+16:26:26 avail_MiB=3484 load=2.11
+16:26:56 avail_MiB=3485 load=2.65
+16:28:09 avail_MiB=3428 load=2.43
+16:28:39 avail_MiB=10568 load=1.87
+16:29:09 avail_MiB=10553 load=1.75
+16:29:39 avail_MiB=11684 load=1.86
+16:30:09 avail_MiB=11594 load=2.06
+16:30:52 avail_MiB=2480 load=1.99
+16:31:22 avail_MiB=2760 load=2.54
+16:31:52 avail_MiB=2260 load=2.96
+16:32:22 avail_MiB=2457 load=2.58
+16:32:52 avail_MiB=2801 load=2.23
+16:33:22 avail_MiB=2709 load=2.36
+16:33:52 avail_MiB=2765 load=2.44
+16:34:36 avail_MiB=11236 load=3.14
+16:35:03 END lp12e2.log rc=0
+16:42:39 START lp2_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp2.py 12 24 0.002 /tmp/a15_v2_12.npz 30
+16:42:39 avail_MiB=11493 load=1.43
+16:43:09 avail_MiB=11153 load=1.26
+16:43:39 avail_MiB=11125 load=1.21
+16:44:09 avail_MiB=11088 load=1.27
+16:44:39 avail_MiB=11496 load=1.63
+16:44:41 END lp2_12.log rc=0
+16:54:36 START lp2_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp2.py 12 24 0.002 /tmp/a15_v2_12.npz 30
+16:54:36 avail_MiB=10668 load=1.21
+16:55:06 avail_MiB=10588 load=1.12
+16:55:36 avail_MiB=10584 load=1.18
+16:56:06 avail_MiB=10571 load=1.16
+16:56:36 avail_MiB=10566 load=1.25
+16:57:06 avail_MiB=11694 load=1.79
+16:57:36 avail_MiB=11563 load=1.93
+16:58:06 avail_MiB=11534 load=2.12
+16:58:36 avail_MiB=11512 load=2.33
+16:59:06 avail_MiB=10504 load=2.66
+16:59:36 avail_MiB=10516 load=2.13
+17:00:06 avail_MiB=10515 load=1.80
+17:00:36 avail_MiB=10521 load=1.64
+17:01:38 avail_MiB=3174 load=1.73
+17:02:08 avail_MiB=4525 load=2.19
+17:02:38 avail_MiB=4486 load=2.12
+17:03:08 avail_MiB=4461 load=2.34
+17:03:38 avail_MiB=4087 load=2.68
+17:04:08 avail_MiB=4417 load=2.43
+17:04:38 avail_MiB=4276 load=2.27
+17:07:10 avail_MiB=11443 load=2.65
+17:07:40 avail_MiB=11399 load=2.88
+17:08:10 avail_MiB=10371 load=2.31
+17:08:40 avail_MiB=10386 load=1.85
+17:09:10 avail_MiB=10360 load=1.52
+17:09:40 avail_MiB=10337 load=1.37
+17:10:10 avail_MiB=11404 load=1.51
+17:10:23 END lp2_12.log rc=0
+17:25:00 START verify_v2_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_v2_12.npz 2.6,2.67 4 6 /tmp/a15_v2_12v.json
+17:25:00 avail_MiB=11617 load=0.81
+17:25:06 END verify_v2_12.log rc=0
+17:25:15 START vbad.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P /tmp/a15_vbad.py /tmp/a15_v2_12.npz 2.67 4 6 /tmp/a15_vbad.json
+17:25:15 avail_MiB=11611 load=0.70
+17:25:15 END vbad.log rc=0
+17:25:20 START vbad.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P /tmp/a15_vbad.py /tmp/a15_v2_12.npz 2.67 4 6 /tmp/a15_vbad.json
+17:25:20 avail_MiB=11612 load=0.72
+17:25:20 END vbad.log rc=0
+17:25:26 START vbad.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P /tmp/a15_vbad.py /tmp/a15_v2_12.npz 2.67 4 6 /tmp/a15_vbad.json
+17:25:26 avail_MiB=11614 load=0.67
+17:25:28 END vbad.log rc=0
+17:26:24 START verify3_v2_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_v2_12.npz 2.67 4 6 /tmp/a15_v2_12v3.json
+17:26:24 avail_MiB=11923 load=0.78
+17:26:26 END verify3_v2_12.log rc=0
+17:26:26 START verify3_t12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_t12.npz 2.6,2.67 4 6 /tmp/a15_t12v3.json
+17:26:26 avail_MiB=11915 load=0.78
+17:26:30 END verify3_t12.log rc=0
+17:26:51 START lp3_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp3.py 12 24 0.002 /tmp/a15_v3_12.npz 20
+17:26:51 avail_MiB=11854 load=1.16
+17:27:21 avail_MiB=11436 load=1.66
+17:27:51 avail_MiB=11348 load=2.02
+17:27:58 END lp3_12.log rc=0
+17:34:32 START lp3_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P q2_dual_lp3.py 12 24 0.002 /tmp/a15_v3_12.npz 20
+17:34:32 avail_MiB=11878 load=0.82
+17:35:02 avail_MiB=11618 load=1.21
+17:35:32 avail_MiB=11527 load=1.53
+17:36:02 avail_MiB=11559 load=1.72
+17:36:32 avail_MiB=11513 load=2.03
+17:37:02 avail_MiB=11501 load=1.95
+17:37:32 avail_MiB=11600 load=2.05
+17:38:02 avail_MiB=11658 load=2.04
+17:38:32 avail_MiB=11594 load=1.91
+17:39:02 avail_MiB=11643 load=1.88
+17:39:32 avail_MiB=11612 load=1.94
+17:40:02 avail_MiB=11631 load=1.91
+17:40:32 avail_MiB=11606 load=1.94
+17:41:02 avail_MiB=11617 load=2.01
+17:41:32 avail_MiB=11636 load=1.87
+17:42:02 avail_MiB=11624 load=1.76
+17:42:32 avail_MiB=11622 load=1.46
+17:43:02 avail_MiB=11607 load=1.28
+17:43:32 avail_MiB=11552 load=1.17
+17:44:02 avail_MiB=11558 load=1.25
+17:44:32 avail_MiB=11479 load=1.61
+17:45:02 avail_MiB=11480 load=1.87
+17:45:32 avail_MiB=10787 load=1.99
+17:46:02 avail_MiB=11291 load=1.89
+17:46:32 avail_MiB=11275 load=1.54
+17:47:02 avail_MiB=11284 load=1.41
+17:47:32 avail_MiB=11235 load=1.24
+17:48:02 avail_MiB=11509 load=1.81
+17:48:32 avail_MiB=11358 load=2.03
+17:49:02 avail_MiB=11421 load=2.02
+17:49:32 avail_MiB=10886 load=2.21
+17:50:02 avail_MiB=11438 load=1.99
+17:50:32 avail_MiB=11603 load=2.06
+17:51:02 avail_MiB=11608 load=2.05
+17:51:32 avail_MiB=11591 load=1.96
+17:52:02 avail_MiB=11615 load=1.99
+17:52:32 avail_MiB=11600 load=1.93
+17:53:02 avail_MiB=11579 load=1.97
+17:53:32 avail_MiB=11567 load=1.99
+17:54:02 avail_MiB=11514 load=1.94
+17:54:32 avail_MiB=11464 load=2.02
+17:55:02 avail_MiB=11407 load=1.94
+17:55:32 avail_MiB=11452 load=1.97
+17:56:02 avail_MiB=11485 load=1.98
+17:56:32 avail_MiB=11520 load=2.06
+17:57:02 avail_MiB=11504 load=2.16
+17:57:32 avail_MiB=11524 load=2.10
+17:58:02 avail_MiB=11505 load=2.14
+17:58:32 avail_MiB=11457 load=2.16
+17:59:02 avail_MiB=11389 load=1.81
+17:59:32 avail_MiB=11672 load=1.63
+18:00:02 avail_MiB=11565 load=1.38
+18:00:32 avail_MiB=11536 load=1.23
+18:01:02 avail_MiB=11442 load=1.29
+18:01:33 avail_MiB=11118 load=1.57
+18:01:39 END lp3_12.log rc=0
+18:02:12 START verify3_v3_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_v3_12.npz 2.6,2.675 4 6 /tmp/a15_v3_12v3.json
+18:02:12 avail_MiB=11551 load=1.70
+18:02:17 END verify3_v3_12.log rc=0
+18:02:38 START verify3d12_v3_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_v3_12.npz 2.675,2.6,2.54 4 12 /tmp/a15_v3_12v3d12.json
+18:02:38 avail_MiB=11428 load=1.59
+18:02:59 END verify3d12_v3_12.log rc=0
+18:04:11 START verify4_v3_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_v3_12.npz 2.675,2.54,2.538,2.536 4 12 /tmp/a15_v3_12v4.json
+18:04:11 avail_MiB=11560 load=0.44
+18:04:41 avail_MiB=11897 load=0.74
+18:05:11 END verify4_v3_12.log rc=0
+18:05:11 START verify4_v2_12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_v2_12.npz 2.54 4 12 /tmp/a15_v2_12v4.json
+18:05:11 avail_MiB=11867 load=1.84
+18:05:41 avail_MiB=11819 load=1.96
+18:06:11 avail_MiB=11123 load=2.23
+18:06:41 avail_MiB=11822 load=2.23
+18:07:11 avail_MiB=11857 load=2.42
+18:07:41 avail_MiB=11859 load=2.25
+18:07:50 END verify4_v2_12.log rc=0
+18:07:50 START verify4_t12.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py /tmp/a15_t12.npz 2.54,2.6 4 12 /tmp/a15_t12v4.json
+18:07:50 avail_MiB=11883 load=2.21
+18:08:10 END verify4_t12.log rc=0
+18:08:39 START verify4_json.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py cert_q2_v3_12.json 2.536 4 12 verify4_cert_json.json
+18:08:39 avail_MiB=11861 load=1.69
+18:08:39 END verify4_json.log rc=0
+18:08:44 START verify4_json.log: /workspace/ym_tmgap_2026-11-15/venv2/bin/python3 -P rig_q2_verify.py cert_q2_v3_12.json 2.536 4 12 verify4_cert_json.json
+18:08:44 avail_MiB=11870 load=1.64
+18:09:07 END verify4_json.log rc=0
