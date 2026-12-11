@@ -3519,3 +3519,100 @@ For comparison, λ_min(G'(π/4, 0)) = −1.198e-4.
 **Next step.**
 1. Derive the analytic bound on ‖∂_{t0} G'(t0, 0)‖_op from the build25 trig structure. The slow decay of A_1 and A_2 makes this necessary for any edge covering.
 2. Continue p = 2, or run p = 3 warm-started from /tmp/ym35/p2. Either needs about 20 or more iterations to settle the sign of f_2. Consider extra nodes (t0 = 3π/4) once the joint margin is positive.
+
+
+## Addendum 37 (2026-12-11): p = 3 joint family on the t1 = 0 edge (sign still open, min λ_min = −1.65e-7) and the exact analytic t0-derivative of G'(t0, 0) [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are:
+- joint37.py: a copy of joint36.py that writes joint37_p<P>.json. It drives joint35core.Joint, which is unchanged.
+- texd37.py: texb22.py with the twisted pair phase replaced by its exact t0-derivative.
+- deriv37.py: the exact ∂_{t0}G' and its checks.
+- fourier37.py: where the cosine decay comes from.
+- lip37.py: the L'(t0) data.
+- chain37.sh, chain37b.sh, chain37c.sh, chain37d.sh and mon37.sh: drivers.
+
+Results are in joint37_p3.json, deriv37.json, fourier37.json and lip37.json. The logs (*.log, *.out, logs/) are .gitignore'd and not committed. All scratch is in /tmp/ym35: the p3 state, the it-12 backup a37best/, the texb builds td37/tp37/tm37/tq37, and Hd37/Hm37.npy. No binaries are committed. No new G' twist builds were made; there were only three cheap texb builds of about 40 s each.
+
+Limits: ulimit -v 1 GiB, OMP_NUM_THREADS=1, nice 19, python3 -P, one heavy job at a time. Setting: S = 2, c0 = 0.715, t1 = 0, t0 ∈ {0, π/4, π/2, π}, ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744.
+
+### 1. Joint p = 3: L(t0) = L_0 + L_1 cos t0 + L_2 cos 2t0 (joint37_p3.json; 13 it, 754 s ADMM, 845 s total)
+The A36 p = 2 stall had t0 = 0 and t0 = π lagging while π/4 led, which is a cos 2t0 curvature mode. p = 3 was warm-started from the A36 p = 2 state in /tmp/ym35/p2. The (Z_j, U_j) were copied, L_2 was taken from the LS extraction (L_2 = 0 in spirit), and ρ = 0.025 with cap 0.025.
+
+The LS primal at the start was already (−3.86e-6, −7.2e-8, −2.10e-6, −4.91e-6). Its minimum, −4.91e-6, compares with −6.05e-6 for p = 2.
+
+| it | 1 | 4 | 8 | **12** |
+|---|---|---|---|---|
+| λ_min at t0 = 0 | −3.378e-7 | +1.115e-6 | +6.361e-7 | +2.698e-7 |
+| λ_min at t0 = π/4 | −1.418e-6 | −5.822e-7 | −4.621e-7 | **−1.651e-7** |
+| λ_min at t0 = π/2 | −3.122e-6 | +1.474e-6 | +2.075e-6 | +2.309e-6 |
+| λ_min at t0 = π | +1.283e-6 | +2.819e-6 | +4.816e-6 | +5.228e-6 |
+| dual b0 | 6.557e-5 | 5.639e-5 | **4.543e-5** | 4.800e-5 |
+
+The cos 2t0 mode fixed the ends at once: t0 = 0 and t0 = π went positive by it 4. The binding twist moved to the midpoint π/4.
+
+**From-disk recheck of the best witnesses (it 12; rigorous* (float), U(1)-false):**
+- ‖P_V L_m‖_F = (1.04e-18, 3.16e-19, 3.45e-19) and max |L_m − L_mᵀ| = 0 for every m.
+- ‖L_0‖_op = 6.368e-3, ‖L_1‖_op = 2.661e-4 and ‖L_2‖_op = 7.678e-5.
+- Full eigvalsh gives λ_min(G'_j + L(t_j)) = (+2.6980e-7, **−1.6506e-7**, +2.3094e-6, +5.2284e-6).
+- Dual: Yf_j ⪰ 0 (min λ_min = 4.7e-13), Tr = 1, and ‖(I − P_V)Σ_j Φ_jm Yf_j‖_F ≤ 1.4e-16.
+
+**Joint bracket (rigorous* (float), U(1)-false): −1.651e-7 ≤ f_3 ≤ +4.543e-5.** The A36 p = 2 bracket was [−6.047e-6, +4.748e-5]. The lower end is 37 times closer to zero. **The sign is still open.** Three of the four twists are positive. The lower end was still rising by about 7e-8/it at it 12, so about 3 more iterations might cross zero (numeric extrapolation). The run hit its time budget, not a plateau.
+
+**L'(t0) = −L_1 sin t0 − 2 L_2 sin 2t0 (lip37.json):**
+- The bound max_{t0} ‖L'(t0)‖_op ≤ ‖L_1‖ + 2‖L_2‖ = 4.197e-4 is proved.
+- The sampled maximum over 9 points in [0, π] is 3.355e-4, at t0 = 3π/8 (numeric).
+
+### 2. Exact t0-derivative of G'(t0, 0) (deriv37.json, fourier37.json)
+**Structure (proved by construction, from mgap.py, texb22.py, kern.py and build25.py; U(1)-false):**
+- The twist enters only through the twisted pair factor's phase e^{i t0 (2a − t)}, with t ≤ T = 6.
+- So T_ex(t0) = Σ_{|q|≤6} e^{iq t0} T_q **exactly**: a degree-6 trigonometric polynomial, block-diagonal over charge blocks b.
+- With the 7-fold static kernel, G'(t0) = kreal(P_V Re H, P_V Im H), where H = Φ D M D Φ* − (τ/n) I.
+- Here M(t0) = (c+1) P_0 − |T|^7/λ_0^7, with modes |λ/λ_0|^7 < cut = 1e-7 dropped.
+- P_0 = x_0 x_0* is the Perron projector of block (0,0), and λ_0 = ‖T‖ (checked: λ_0 = ‖T‖ at π/4, no negative eigenvalues).
+- Φ is the contraction with φ(q) at link S0 = 0, D = diag(kh), and τ = (cut + 1e-8) NORM2. **All three are t0-independent.**
+- This representation reproduces the stored G'(π/4, 0) to max abs error 5.1e-19 (|G'| ≤ 1.5e-4).
+
+**Exact derivative formula (proved; it holds wherever λ_0 is simple and no mode crosses the cut):**
+- ∂_{t0}G' = kreal(P_V Re ∂H, P_V Im ∂H), with ∂H = Φ D ∂M D Φ*.
+- ∂M = (c+1)(R_0 Ṫ P_0 + P_0 Ṫ R_0) + 7(∂λ_0/λ_0)|T|^7/λ_0^7 − V(F ∘ V*ṪV)V*/λ_0^7, where Ṫ = ∂_{t0}T_ex.
+- **Hellmann–Feynman:** ∂λ_0 = x_0* Ṫ x_0.
+- **Reduced resolvent:** R_0 = Σ_{k≠0} x_k x_k*/(λ_0 − λ_k), on block (0,0) only, because Ṫ is block-diagonal. Then ∂x_0 = R_0 Ṫ x_0, and ‖∂P_0‖_op = ‖R_0 Ṫ x_0‖ ≤ ‖Ṫ_00‖/(λ_0 − λ_1).
+- **Daleckii–Krein:** F_jk is the divided difference of |x|^7.
+- On the Perron line the λ term and the DK term cancel, so the eigenvalue c of M is fixed.
+- The inner-product and projection factors (Φ, D, P_V, Q) carry no t0-dependence.
+- Where a mode crosses the cut, G' jumps by at most cut·‖ΦD‖²_op = 1.4e-6 (proved bound). This jump is absorbed in τ only up to the tail estimate.
+
+**Verification at (π/4, 0) (numeric, U(1)-false):**
+- Ṫ was built exactly by texd37.py, using the analytic phase derivative i(2a − t)e^{i t0(2a−t)}. Its central-difference check (h = 1e-4) has relative error 2.5e-9.
+- ∂λ_0: Hellmann–Feynman gives −0.64607130209 and finite difference gives −0.64607130107.
+- ∂P_0: the finite-difference error is 1.75e-10 against |∂P_0| ≤ 7.3e-2.
+- The ∂M finite-difference error is ≤ 5e-20 on three test blocks of size 296.
+- **The exact derivative ‖∂_{t0}G'(π/4, 0)‖_op = 5.700e-4**, with spectrum [−5.04e-4, +5.70e-4] and Frobenius norm 2.73e-3. For comparison, the secant from 0 to π/2 has op norm 5.21e-4 and differs from ∂G'(π/4) by 6.1e-5 in op norm. The A34 secant estimate, about 6.0e-4/rad, is confirmed.
+
+**Analytic Lipschitz bound (proved form):** ‖ΦD‖²_op = |φ|²·max kh² = 14, so
+
+L_t_bound = 14 · sup_{t0} [ (c+1)‖Ṫ_00‖_op/(λ_0 − λ_1) + 7‖Ṫ_00‖_op/λ_0 + 7 max_b ‖Ṫ_b‖_F/λ_0 ].
+
+The last term uses the Frobenius DK bound, since |x|^7 is not operator-Lipschitz with constant 7 in op norm. The supremum over t0 needs three quantities:
+- sup ‖Ṫ‖: Bernstein gives ‖Ṫ(t0)‖ ≤ 6 sup_s ‖T(s)‖ for the degree-6 polynomial (proved).
+- min λ_0: the node values (numeric) are 3.396, 3.129, 2.476 and 1.425 at t0 = 0, π/4, π/2, π.
+- min gap: the node values are 1.770, 1.635, 1.305 and 0.806 at the same t0.
+
+At π/4 the three terms are 0.738, 1.445 and 1.564. Their sum times 14 gives 52.5, and even 14‖∂M‖_op = 4.31. **Either way the norm bound is 10⁴–10⁵ times larger than the true 5.7e-4,** because the P_V compression (and the K-real projection) annihilates almost all of ∂H. A norm bound that ignores P_V is useless for covering. The edge needs one of two things:
+- (a) a P_V-aware bound, through ‖P_V Φ D R_0‖-type quantities;
+- (b) exact ∂G' and a bound on the second derivative, since ∂G' at any t0 costs one 40 s texd build plus a 2 min deriv37 run, with no G' rebuild.
+
+Cell-width estimate (numeric): Lip(G' + L) ≲ 5.7e-4 + 3.4e-4 ≈ 9e-4 per rad, against joint margins of about 1e-6. That gives cells of about 1e-3 rad, so roughly 3e3 cells on [0, π].
+
+**Why the cosine modes decay at 0.72 (fourier37.json, numeric):** the 3-node interpolant ratio ‖A_2‖/‖A_1‖ is 0.39 for T_ex itself (op norm over all blocks; 0.49 in Frobenius norm) and only 0.033 for λ_0(t0), but it is **0.712 for P_0 = x_0 x_0*** and 0.711 for |T|^7/λ_0^7. The latter is dominated by P_0, since (λ_1/λ_0)^7 ≈ 6e-3. So the slow decay comes from the rotation of the Perron vector x_0(t0) (‖A_1(P_0)‖_op = 0.40). The nonlinear spectral projection turns the degree-6 polynomial T_ex(t0) into a function with slowly decaying harmonics; neither T_ex itself nor 1/λ_0 causes it.
+
+### 3. Resources
+- Peak RSS: 543 MiB for joint37 (getrusage), 733 MiB for deriv37, 716 MiB for fourier37, about 576 MiB for each texb or texd build, and 290 MiB for lip37.
+- MemAvailable stayed at ≥ 10.5 GiB.
+- Free disk: /workspace 3.0 GB; /tmp 115 GB after the texb scratch.
+- deriv37 failed three times on the 1 GiB address-space cap. The fixes were a scatter-add assembly, H spilled to /tmp, a subset eigh for the Perron FD, and the rebuilt π/4 texb (the A34 data34/tq40 texb file is gone). The final run was started directly with run18.sh.
+
+**Next step.**
+1. Resume p = 3 in place from /tmp/ym35/p3 for about 4–6 more iterations. The lower end of −1.65e-7 is still rising, so this would give the first joint edge witness.
+2. Bound ∂G' through P_V (the P_V-aware form of the formula above), or bound ∂²G' using the exact ∂G', so that the [0, π] edge can be covered with eigvalsh-only cells.
+
