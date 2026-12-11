@@ -4771,3 +4771,39 @@ Unconditional (rigorous* (float), zero numeric D2G' stand-ins): I_0..I_7 = [0, p
 
 ### 5. Resources
 Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2). st1 ~20 s per centre (peak RSS 461 MiB); pb49 ~4.5 min (N = 32) / ~5.5 min (N = 40), peak RSS 537 MiB; pc49 ~1 min, peak RSS 648 MiB (664 MiB under run18). MemAvailable 11.4–12.0 GiB throughout. /tmp scratch Z*.bin (~6 GB per centre) deleted after each verified pc49; c0..c2 scratch deleted first; /tmp stayed >= 69 GB free. /workspace unchanged except small JSON/sh.
+
+
+## Addendum 51 (2026-12-11): I_8..I_11 UNCONDITIONAL (rigorous* (float), zero numeric D2G' stand-ins); pc49 wired to schur44_g16.json for I_10..I_15; I_12 running [U(1)-false]
+
+### 1. pc49.py wiring for I_10..I_15 [code change; U(1)-false]
+pc49.py now reads the Schur pair (Lc, rank, m, Lam, endpoint verify_lmin, FD stand-ins) from schur44_g16.json for j >= 10 (schur43_g16.json for j < 10, unchanged), and the endpoint node matrices from exactly the files schur44.py used (prep44.json: nodes8[k]['A'] = /tmp/ym35/a43/A8_k.bin, nodes16[j]['A'] = /tmp/ym35/a44/A16_j.bin for j = 11, 13, 15). The old path rule would have pointed at the non-existent /tmp/ym35/a43/A16_11.bin. Schema check: schur44_g16.json intervals carry the same fields as schur43_g16.json (i, I, cands[Lc, rank, PP, PQ, QQ, ...], best[Lc, rank, m, Lam, E_*, surplus, verify_lmin]); the rank of the recomputed A_mid spectral projector (eigenvalues < Lc) is asserted equal to best.rank (1931 / 1825 / 1705 at I_10 / I_11 / I_12), and eta_j is read from a48_psd.json with an added assert E[j].j == j. Units are unchanged (same h = pi/16, c8 = h^2/8, same G' normalisation). The output JSON now records schur_src, the node files, and A44_cond_surplus.
+
+### 2. Newly certified intervals [rigorous* (float), U(1)-false]
+Same pipeline as A49/A50: Cauchy-DFT on |z - s_j| = r = 1.05 pi/32, d = pi/32, Perron pair by certified inverse iteration (right and left vectors) at every complex point, Complex-Linear Cauchy-FFT Tail & Aliasing Theorem (A49, proved, U(1)-true) with crude certified disc bound M_R (only the b00 gap enters: D00(R) < g/2 asserted), A43 Schur chord inequality with the A48 transfer cost 2 eta_j (proved, U(1)-true). Disc plan from A50: I_8 N=40 R=0.210, I_9 N=48 R=0.200, I_10 N=48 R=0.185, I_11 N=64 R=0.170. Pi1 symmetric/idempotent to 1.1e-16, Q orthogonal to 3.1e-15 on every run; anti-Hermitian DFT term <= 1e-14.
+
+| I_j | N | R | M_R | Alias | Tail | NL | E_PP / E_PQ / E_QQ | 2 eta_j | E_Schur | Pi1 idem / Q orth | perron res / dist (g/2) | D00(R) / (g/2) | **surplus (unconditional)** | A44/A43 conditional surplus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| I_8 | 40 | 0.210 | 490.36 | 6.411e-08 | 9.640e-06 | 9 | 8.512e-07 / 8.523e-07 / 3.198e-06 | 2.636e-10 | 8.724e-07 | 1.1e-16 / 3.1e-15 | 3.2e-15 / 0.098 (0.630) | 0.613 / 0.630 | **2.689e-06** (PASS) | 2.742e-06 |
+| I_9 | 48 | 0.200 | 1300.81 | 7.522e-09 | 9.143e-07 | 9 | 1.007e-06 / 9.307e-07 / 3.442e-06 | 4.739e-10 | 1.031e-06 | 1.1e-16 / 3.1e-15 | 1.4e-13 / 0.097 (0.583) | 0.580 / 0.583 | **2.388e-06** (PASS) | 2.757e-06 |
+| I_10 | 48 | 0.185 | 674.04 | 2.454e-07 | 2.184e-05 | 10 | 1.267e-06 / 1.382e-06 / 4.251e-06 | 8.754e-10 | 1.320e-06 | 1.1e-16 / 3.1e-15 | 1.7e-13 / 0.093 (0.539) | 0.530 / 0.539 | **1.708e-06** (PASS) | 1.814e-06 |
+
+| I_j | PP exact / FD | PQ exact / FD | QQ exact / FD | ||G2(t_m)||_op |
+|---|---|---|---|---|
+| I_8 | 1.342e-04 / 1.670e-04 | 1.437e-04 / 1.481e-04 | 5.736e-04 / 5.859e-04 | 5.995e-04 |
+| I_9 | 1.632e-04 / 1.346e-04 | 1.534e-04 / 1.469e-04 | 6.095e-04 / 5.869e-04 | 6.353e-04 |
+| I_10 | 1.900e-04 / 2.426e-04 | 2.044e-04 / 2.657e-04 | 7.024e-04 / 7.983e-04 | 7.275e-04 |
+
+
+Honest notes. (i) At I_9 the exact sup PP (1.632e-4 at t_m) exceeds the A43 FD stand-in (1.346e-4) and QQ likewise (6.095e-4 vs 5.869e-4): the conditional surplus there was optimistic by ~13%; the unconditional surplus 2.388e-6 still passes with margin 0.70 m. At I_8 and I_10 the FD stand-ins were conservative. (ii) Max Perron residual 3.2e-15 / 1.4e-13 / 1.7e-13 at I_8 / I_9 / I_10 (l0 ~ 2.0–2.4, ~1e-13 relative); all Perron points within distance <= 0.098 of l0, inside g/2 >= 0.539. (iii) D00(R) is close to g/2 by design (R chosen near R_max): 0.613/0.630, 0.580/0.583, 0.530/0.539; the bound P0 <= (g/2)/(g/2 - D00) is large there but it is fully included in M_R, and Alias + Tail is then 9.70e-6 / 9.22e-7 / 2.21e-5 in sup units (x c8 = 3.6e-8 / 3.5e-9 / 8.4e-8 in E units), <= 5% of each surplus. (iv) Tail closed form agrees with the direct sum to 1e-15 relative. rigorous* = float64 eigvalsh / LAPACK without interval enclosure.
+
+### 3. I_11, I_12: first attempt failed on memory; fix; rerun running [operational]
+pb49 at N = 64 (I_11) died at block b59 with numpy ArrayMemoryError (106 MiB allocation on top of ~700 MiB, under the 1 GiB ulimit -v cap); nothing was certified from it. I stopped the I_12 attempt (same N = 64, would fail identically) and deleted both scratch dirs' Z*.bin. Fix: pb49.py's disk-DFT row chunk is now 40 for N > 48 (96 for N <= 48, so I_0..I_10 are bit-for-bit unaffected); this is a pure memory knob (the DFT over each row chunk is identical). chain51.sh was relaunched serially for I_11 (N = 64, R = 0.170) and I_12 (N = 64, R = 0.160, the tightest interval, A44 conditional surplus 8.675e-7); results land in a18/pc49_c11.json, pc49_c12.json and go into Addendum 52.
+
+### 4. Status of the t1 = 0 edge [U(1)-false]
+Unconditional (rigorous* (float), zero numeric D2G' stand-ins): I_0..I_10 = [0, 11 pi/16] x {0}, 11 of 16 intervals, and all psi in [0, pi/2] there by Theorem J (proved). I_11..I_15 remain conditional on the A44 D2G' stand-ins (I_11, I_12 running).
+
+### 5. Next (Addendum 52) [plan]
+Record I_11, I_12 from the rerun. Then I_13..I_15 by 2 sub-discs per interval (centres s_j +- pi/64, d = pi/64, N = 32, R ~ 0.100 / 0.095 / 0.095 with M_R evaluated on R + d; budgets from A50 rtable 2.3e-4 / 1.5e-3 / 4.0e-3 are too large as tabulated, so this needs either fresh st1 at the sub-centres (sharper M_R than the centre-based crude bound) or 4 sub-discs; the Schur chord needs only max of the sub-disc sups). pc49 already reads schur44_g16.json for these intervals.
+
+### 6. Resources
+Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2). pb49 ~5.5 min (N=40) / ~7 min (N=48), peak RSS 517 / 566 / 579 MiB at I_8 / I_9 / I_10; pc49 ~1 min, peak RSS 665–687 MiB. Failed N=64 attempt peaked at 708 MiB. MemAvailable 10.9–12.0 GiB throughout; /tmp >= 70 GB free; Z*.bin deleted after every pc49 (and after the failed run).

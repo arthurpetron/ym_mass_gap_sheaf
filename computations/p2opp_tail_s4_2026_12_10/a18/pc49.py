@@ -2,7 +2,7 @@
 project on the A43 Schur pair (P, Q) of interval I_j, and assemble the certified sup bound of the Complex-Linear Cauchy-FFT Tail & Aliasing Theorem (A49 sec. 1):
 sup_{|t-s|<=d} ||X G''_poly(t) Y|| <= sum_{n<NL} w_n (||X L(Zh_n) Y|| + ||W||^2 ||Za_n||_F) + sum_{NL<=n<N} w_n ||W||^2 ||Zhat_n||_F + sum_{2<=n<N} n(n-1) d^{n-2} Alias_n + Tail_N,
 w_n = n(n-1) d^{n-2} / r^n, Alias_n = (M_R/R^n) rho^N/(1-rho^N), Tail_N = (M_R/R^2) x^{N-2}[N(N-1)/(1-x) + 2N x/(1-x)^2 + 2x^2/(1-x)^3], x = d/R, rho = r/R.
-Then the A43/A48 Schur chord inequality.  usage: pc49.py tag iv d R  -> pc49_<tag>.json (in a18/)."""
+Then the A43/A48 Schur chord inequality.  A51: Schur pair + node files from schur44_g16.json / prep44.json for I_10..I_15 (same schema as schur43_g16.json).  usage: pc49.py tag iv d R  -> pc49_<tag>.json (in a18/)."""
 import sys, gc
 exec(open('/workspace/push_wt/computations/p2opp_tail_s4_2026_12_10/a18/common49.py').read())
 tag, IVJ, d, R = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]); t00 = time.time()
@@ -36,9 +36,12 @@ tail = MR / R ** 2 * xx ** (N - 2) * (N * (N - 1) / (1 - xx) + 2 * N * xx / (1 -
 tail_direct = MR / R ** 2 * sum(k * (k - 1) * xx ** (k - 2) for k in range(N, 4000))
 alias = sum(k * (k - 1) * d ** (k - 2) * MR / R ** k for k in range(2, N)) * rho ** N / (1 - rho ** N)
 # Schur pair of interval IVJ
-P43 = json.load(open(HERE + '/prep43.json')); SC = json.load(open(HERE + '/schur43_g16.json')); iv = [x for x in SC['intervals'] if x['i'] == IVJ][0]; bst = iv['best']
+P43 = json.load(open(HERE + '/prep43.json')); SC = json.load(open(HERE + ('/schur43_g16.json' if IVJ < 10 else '/schur44_g16.json'))); iv = [x for x in SC['intervals'] if x['i'] == IVJ][0]; bst = iv['best']
 SCR = '/tmp/ym35/a43'
-def Ap(j): return f'{SCR}/A8_{j // 2}.bin' if j % 2 == 0 else f'{SCR}/A16_{j}.bin'
+P44 = json.load(open(HERE + '/prep44.json'))
+def Ap(j):
+    if IVJ < 10: return f'{SCR}/A8_{j // 2}.bin' if j % 2 == 0 else f'{SCR}/A16_{j}.bin'   # A43 nodes (unchanged, I_0..I_9)
+    return P44['nodes8'][str(j // 2)]['A'] if j % 2 == 0 else P44['nodes16'][str(j)]['A']   # A51: exactly the node files schur44.py used (I_10..I_15)
 Am = np.fromfile(Ap(IVJ), dtype=np.float64).reshape(n, n); Am += np.fromfile(Ap(IVJ + 1), dtype=np.float64).reshape(n, n); Am *= 0.5
 w, E = np.linalg.eigh(Am); del Am; gc.collect(); rk = int(np.sum(w < bst['Lc'])); assert rk == bst['rank'], (rk, bst['rank'])
 def opn(X): e = np.linalg.eigvalsh(X); return float(max(abs(e[0]), abs(e[-1])))
@@ -61,11 +64,11 @@ NLu = max(coef) + 1
 sup = {}
 for key in ('PP', 'PQ', 'QQ'):
     ex = sum(wts[k] * (coef[k][key] + coef[k]['herm_term']) for k in coef); sup[key] = dict(exact_part=ex, frob_part=remF(NLu), alias=alias, tail=tail, total=ex + remF(NLu) + alias + tail)
-h = math.pi / 16; c8 = h * h / 8; A48 = json.load(open(HERE + '/a48_psd.json')); eta = A48['E'][IVJ]['E_op']
+h = math.pi / 16; c8 = h * h / 8; A48 = json.load(open(HERE + '/a48_psd.json')); assert A48['E'][IVJ]['j'] == IVJ; eta = A48['E'][IVJ]['E_op']
 m_, Lam = bst['m'], bst['Lam']; EPP, EPQ, EQQ = (c8 * sup[k]['total'] for k in ('PP', 'PQ', 'QQ'))
 gap = Lam - m_ - EQQ; ES = EPP + EPQ ** 2 / gap; surplus = m_ - 2 * eta - ES
 fd = [c for c in iv['cands'] if c['Lc'] == bst['Lc']][0]
-out = dict(tag=tag, interval=IVJ, I=iv['I'], s=s, d=d, r=r, R=R, N=N, NL_used=NLu, rho=rho, x=xx, checks=chk, D00=D00, gap_half=g / 2, lam0_lo=lam_lo, P0_bound=Pb,
+out = dict(tag=tag, interval=IVJ, I=iv['I'], schur_src=('schur43_g16.json' if IVJ < 10 else 'schur44_g16.json'), nodes=[Ap(IVJ), Ap(IVJ + 1)], A44_cond_surplus=bst['surplus'], s=s, d=d, r=r, R=R, N=N, NL_used=NLu, rho=rho, x=xx, checks=chk, D00=D00, gap_half=g / 2, lam0_lo=lam_lo, P0_bound=Pb,
            M_Z=MZ, M_R=MR, tail=tail, tail_direct=tail_direct, alias=alias, coef=coef, sup=sup, G2_mid=dict(PP=2 * coef[2]['PP'] / r ** 2, PQ=2 * coef[2]['PQ'] / r ** 2, QQ=2 * coef[2]['QQ'] / r ** 2, op=2 * coef[2]['op'] / r ** 2),
            FD_standin=dict(PP=fd['PP'], PQ=fd['PQ'], QQ=fd['QQ']), m=m_, Lam=Lam, eta=eta, E_PP=EPP, E_PQ=EPQ, E_QQ=EQQ, Lam_minus_m_minus_EQQ=gap, E_Schur=ES,
            surplus=surplus, passes=surplus > 0, verify_lmin_endpoints=bst['verify_lmin'], perron_max_res=max(max(p['res_right'], p['res_left']) for p in PB['perron']),

@@ -55,7 +55,7 @@ for b in order:
             Y = acc[a]; fro2[a] += np.vdot(Y, Y).real; herm2[a] += float(np.linalg.norm(Y - Y.conj().T)) ** 2; wr(b, n, 0, Y)
         del acc
     else:
-        fz.flush(); fh.flush(); ch = 96
+        fz.flush(); fh.flush(); ch = 96 if N <= 48 else 40   # A51: row-chunk of the disk DFT (pure memory knob; N=64 with ch=96 exceeded the 1 GiB AS cap)
         for i0 in range(0, m, ch):
             i1 = min(m, i0 + ch); c = i1 - i0; Zr = np.empty((H2 + 1, c, m), complex); Zc = np.empty((H2 + 1, c, m), complex)
             for j in range(H2 + 1):
