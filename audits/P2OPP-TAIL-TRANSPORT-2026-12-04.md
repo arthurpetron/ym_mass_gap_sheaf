@@ -3994,3 +3994,122 @@ Full eigvalsh of G'_k + L_A39(t_k), k = 0..8 (rigorous* (float), U(1)-false):
 2. Use an edge-wide ‖G''‖ profile, with the near-π value 2.63e-3, and ideally per-cell values, instead of the π/4 value.
 3. Compute a 9-node dual to bracket the 9-node optimum.
 4. For ∂R, the global κ_all = 0.128 is the useful constant. Turn the power-iteration estimate into a certified upper bound, e.g. with a residual or norm estimate.
+
+## Addendum 41 (2026-12-11): Decoupled Piecewise-Linear Chord Theorem (proved); all 9 nodes t0 = kπ/8 of the t1 = 0 edge certified positive with independent witnesses (min m_k = +2.467e-6 at 3π/4, rigorous* float); adaptive chord mesh N_adapt = 23 cells / 24 nodes (33 / 34 to keep m/2) with the interior ‖G''‖ stand-in [abstract theorem U(1)-true; application U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are:
+- node41.py: single-node primal trust-region ascent, one node k per run. It is the joint39/joint40 bottom-eigenspace step for one node, with a reusable pool of up to 24 directions (2 new per round: a cluster-weighted lift Qp(V diag(ev_{K−1} − ev) V^T) and Qp(v_0 v_0^T)) and K = 48 bottom eigenpairs. The warm start is the A40 p = 4 family evaluated at the node, L_k^0 = Σ_{m<4} cos(m t_k) L_m^{A40} from /tmp/ym35/a40p4. It ends with a re-check from disk.
+- mesh41.py: adaptive chord-mesh count (§3).
+- chain41.sh: strictly serial driver for k = 0..8 and then mesh41. Before each job it waits until pgrep shows no other heavy job. Every job ran through run18.sh: ulimit -v 1 GiB, OMP/OPENBLAS threads 1, nice 19, python3 -P (venv2), with peak RSS and MemAvailable logged.
+
+Results are in node41_k{0..8}.json and mesh41.json. Logs (logs/node41_k*.{out,res}, logs/mesh41.*, logs/chain41.out) are not committed. Scratch: the witnesses are /tmp/ym35/node41/k{0..8}/L.bin; the pool files B*.bin were deleted at the end of each run. Nothing binary is committed.
+
+Setting: S = 2, c0 = 0.715, t1 = 0, t0 ∈ {kπ/8 : k = 0..8}, ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744. G'_k are the certified (cut + τ) matrices: k = 0, 2, 4, 8 are /tmp/ym35/G{0,1,2,3}.bin and k = 1, 3, 5, 6, 7 are /tmp/ym35/grid8/G{k}.bin.
+
+### 1. Decoupled Piecewise-Linear Chord Theorem (proved; abstract statement U(1)-true)
+
+**Theorem (1D).** Let G' : [a, b] → Sym_n(ℝ) (or Herm_n) be C², and let V^⊥ ⊂ Sym_n be a fixed linear subspace that does not depend on t. (For our application, twist-independence of V^⊥ is proved in A34.) Let L_a, L_b ∈ V^⊥ be arbitrary. No bound on ‖L_b − L_a‖ is needed. Suppose G'(a) + L_a ⪰ m_a I and G'(b) + L_b ⪰ m_b I. For t = (1 − θ)a + θb, θ ∈ [0, 1], put L(t) = (1 − θ)L_a + θL_b. Then L(t) ∈ V^⊥ for every t, and
+
+  λ_min(G'(t) + L(t)) ≥ (1 − θ)m_a + θm_b − ½θ(1 − θ)(b − a)² · sup_{s∈[a,b]} ‖G''(s)‖_op ≥ min(m_a, m_b) − ((b − a)²/8) · sup_{s∈[a,b]} ‖G''(s)‖_op.
+
+*Proof.*
+1. V^⊥ is a linear subspace, so the convex combination L(t) lies in V^⊥.
+2. Exact identity: G'(t) + L(t) = (1 − θ)(G'(a) + L_a) + θ(G'(b) + L_b) + R(t), with R(t) := G'(t) − (1 − θ)G'(a) − θG'(b). L cancels identically in R.
+3. λ_min is concave and superadditive (Weyl): λ_min(X + Y) ≥ λ_min(X) + λ_min(Y), and λ_min(cX) = cλ_min(X) for c ≥ 0. So λ_min(G'(t) + L(t)) ≥ (1 − θ)m_a + θm_b − ‖R(t)‖_op.
+4. Peano kernel for linear interpolation: R(t) = −∫_a^b K(t, s) G''(s) ds, with K(t, s) = (s − a)(b − t)/(b − a) for s ≤ t and K(t, s) = (t − a)(b − s)/(b − a) for s ≥ t. K ≥ 0 and ∫_a^b K(t, s) ds = (t − a)(b − t)/2 = ½θ(1 − θ)(b − a)².
+5. The triangle inequality for the (Bochner) integral gives ‖R(t)‖_op ≤ ½θ(1 − θ)(b − a)² · sup‖G''‖_op.
+6. (1 − θ)m_a + θm_b ≥ min(m_a, m_b) and θ(1 − θ) ≤ ¼ give the second inequality. ∎
+
+Nothing in the proof uses the gauge group, so the abstract statement is U(1)-true. The application below (S = 2, c0 = 0.715, SU(2)-specific V and G') is U(1)-false.
+
+Consequences:
+- The node witnesses on a mesh are **completely decoupled**. Each node needs only its own L_k ∈ V^⊥ with λ_min(G'_k + L_k) ≥ m_k. The piecewise-linear interpolant of the L_k is a valid V^⊥-valued family, continuous on the edge.
+- The only cost is the chord remainder of G' itself. A39's chord bound (h²/8)·sup‖(G' + L)''‖ also needed L'' (and A38/A39 needed ‖L'‖); for a piecewise-linear L, L'' = 0 on every cell, and its kinks never enter because L cancels in R.
+- This removes the need for a joint smooth cos-family, which is exactly what failed out of sample in A40.
+
+**Simplex generalization (proved).** Let Δ = conv(p_1, p_2, p_3) be a triangle in the (t0, t1) torus (lifted to ℝ², inside one chart). Let G' be C² on Δ with sup_Δ ‖D²G'‖ ≤ M₂. Here ‖D²G'(x)‖ := sup_{|u|=1} ‖∂_u²G'(x)‖_op; bounding the bilinear form by its diagonal is enough, since the remainder only involves ∂_u² along segments. Let L_i ∈ V^⊥ with G'(p_i) + L_i ⪰ m_i I. For p = Σλ_i p_i, put L(p) = Σλ_i L_i ∈ V^⊥. Then:
+- G'(p) + L(p) = Σλ_i(G'(p_i) + L_i) + R(p), with R(p) = G'(p) − Σλ_i G'(p_i).
+- Taylor expansion along the segments [p, p_i]: G'(p_i) = G'(p) + DG'(p)(p_i − p) + ∫_0^1 (1 − s) ∂²_{p_i−p} G'(p + s(p_i − p)) ds. Since Σλ_i(p_i − p) = 0, the first-order terms cancel, so ‖R(p)‖_op ≤ (M₂/2) Σλ_i |p_i − p|².
+- For any c, Σλ_i|p_i − p|² = Σλ_i|p_i − c|² − |p − c|². Taking c to be the centre of the smallest enclosing ball of Δ (radius r_Δ) gives Σλ_i|p_i − p|² ≤ r_Δ².
+- Hence **λ_min(G'(p) + L(p)) ≥ min_i m_i − (r_Δ²/2) M₂**, and r_Δ ≤ R_Δ (the circumradius).
+- **Correction to the brief.** The form (diam(Δ)²/8)·M₂ is valid only when r_Δ = diam/2, i.e. for right or obtuse triangles. For acute triangles it is false: for an equilateral triangle with G' = |x|²·I and p the centroid, the remainder is exactly R_Δ² = diam²/3 > diam²/4 = (diam²/8)·2. The correct general constant is (r_Δ²/2) ≤ (R_Δ²/2). The 1D theorem is the case r = (b − a)/2.
+
+### 2. Nine independent node certificates (node41_k*.json; rigorous* (float), all ψ ∈ [0, π/2] by Thm J; U(1)-false)
+
+Each node was run separately: 150 s budget for k ∈ {0, 1, 2, 3, 4, 8} and 240 s for k ∈ {5, 6, 7}, strictly serial. Every λ_min below is the **full** LAPACK eigvalsh (all 2744 eigenvalues) of G'_k + L_k, recomputed from the witness on disk.
+
+| k | t0 | init λ_min (A40 p = 4 at t_k) | **m_k = λ_min(G'_k + L_k)** | λ_2 | accepted / trials | wall | ‖P_V L_k‖_F | ‖L_k‖_op |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | +9.999e-7 | **+2.8117e-6** | 2.831e-6 | 7 / 12 | 147 s | 1.56e-18 | 6.315e-3 |
+| 1 | π/8 | +1.9041e-6 | **+2.8217e-6** | 2.861e-6 | 7 / 13 | 150 s | 1.59e-18 | 6.321e-3 |
+| 2 | π/4 | +1.4682e-6 | **+2.9306e-6** | 2.982e-6 | 7 / 11 | 152 s | 1.63e-18 | 6.335e-3 |
+| 3 | 3π/8 | +8.061e-7 | **+3.2055e-6** | 3.216e-6 | 8 / 12 | 153 s | 1.74e-18 | 6.356e-3 |
+| 4 | π/2 | −1.722e-8 | **+3.6339e-6** | 3.675e-6 | 9 / 13 | 154 s | 1.84e-18 | 6.377e-3 |
+| 5 | 5π/8 | −2.5782e-6 | **+3.4886e-6** | 3.597e-6 | 13 / 21 | 236 s | 1.90e-18 | 6.392e-3 |
+| 6 | 3π/4 | −5.9076e-6 | **+2.4672e-6** | 2.520e-6 | 13 / 19 | 232 s | 1.89e-18 | 6.399e-3 |
+| 7 | 7π/8 | −2.9986e-6 | **+3.6991e-6** | 3.720e-6 | 13 / 20 | 233 s | 1.76e-18 | 6.402e-3 |
+| 8 | π | +1.444e-7 | **+5.7311e-6** | 5.733e-6 | 9 / 15 | 148 s | 1.72e-18 | 6.403e-3 |
+
+- **All 9 nodes are strictly positive. min_k m_k = +2.4672e-6 at k = 6 (3π/4)**, the A40 worst node, up from −5.9076e-6 under the A40 joint p = 4 family. For comparison, A39's 4-node joint margin was +2.128e-6.
+- Witness checks:
+  - L_sym = 0 exactly and G'_k is exactly symmetric for every k.
+  - ‖P_V L_k‖_F ≤ 1.90e-18 for every k: V^⊥ holds to roundoff, the same "rigorous* (float)" standard as A38–A40.
+  - The ‖L_k‖_op values (6.32–6.40e-3) are what a float-error budget would need. With ‖G'_k‖ + ‖L_k‖ = O(1e-2), LAPACK backward error is ~n·u·‖S‖ ~ 1e-15, which is negligible against m_k ~ 1e-6.
+- Every node was still climbing when its budget ran out (r was doubling on accepts), so these m_k are not the single-node optima.
+- Earlier attempts at node 6, which were not committed:
+  - A rank-1-only direction set (Q = 2 bottom eigvectors, K = 16) moved λ_min only from −5.91e-6 to −5.19e-6 in 75 s, because the bottom spectrum is a tight cluster (λ_1..λ_5 within 3e-7).
+  - With the cluster-weighted lift direction, it reached −1.12e-6 in 90 s. That direction is what node41.py uses.
+- By the theorem in §1, these 9 certificates combine into one V^⊥-valued piecewise-linear family on [0, π] × {0}. The 9 nodes alone do **not** certify the edge, however: E_k > m at every interval (§3).
+
+### 3. Adaptive chord-mesh count for [0, π] × {0} (mesh41.json; the count is numeric because the ‖G''‖ inputs are; the chord theorem is proved)
+
+Notation: h = π/8, I_k = [kh, (k+1)h], E_k = (h²/8)·M_k with M_k the local ‖G''‖ stand-in, and m̲_k = min(m_k, m_{k+1}). Then n_k = max(1, ⌈√(E_k/m̲_k)⌉), and n_k^{(m/2)} = ⌈√(2E_k/m̲_k)⌉ keeps margin ≥ m̲_k/2.
+
+‖G''‖ profile D2_k = ‖G'_{k+1} − 2G'_k + G'_{k−1}‖_op/h² for k = 1..7 (A40, numeric hat-kernel averages): 5.803e-4, 5.765e-4, 5.726e-4, 5.821e-4, 6.813e-4, 1.231e-3, 2.629e-3.
+
+**Endpoints k = 0 and 8.**
+- Even-reflection estimates 2‖G'_1 − G'_0‖/h² = 2.752e-3 and 2‖G'_7 − G'_8‖/h² = 6.805e-3 were computed.
+- They are **discarded**. If G'(·, 0) were even about t0 = 0, then ‖G'_1 − G'_0‖/h would be ≈ (h/2)·5.8e-4 = 1.14e-4. The measured value is 5.40e-4, so evenness is not supported, and the reflection formula is dominated by the 2‖∂G'‖/h term.
+- The primary profile therefore uses interior stand-ins only: I_0 → D2_1, I_k → max(D2_k, D2_{k+1}) for k = 1..6, I_7 → D2_7.
+
+| interval | M_k | E_k | m̲_k | E_k ≤ m̲_k? | n_k | n_k^{(m/2)} |
+|---|---|---|---|---|---|---|
+| I_0 [0, π/8] | 5.803e-4 | 1.119e-5 | 2.812e-6 | no | 2 | 3 |
+| I_1 | 5.803e-4 | 1.119e-5 | 2.822e-6 | no | 2 | 3 |
+| I_2 | 5.765e-4 | 1.111e-5 | 2.931e-6 | no | 2 | 3 |
+| I_3 | 5.821e-4 | 1.122e-5 | 3.205e-6 | no | 2 | 3 |
+| I_4 | 6.813e-4 | 1.313e-5 | 3.489e-6 | no | 2 | 3 |
+| I_5 | 1.231e-3 | 2.372e-5 | 2.467e-6 | no | 4 | 5 |
+| I_6 | 2.629e-3 | 5.069e-5 | 2.467e-6 | no | 5 | 7 |
+| I_7 [7π/8, π] | 2.629e-3 | 5.069e-5 | 3.699e-6 | no | 4 | 6 |
+
+- **N_adapt = 23 cells = 24 nodes** (33 cells / 34 nodes to keep m/2). 9 of those nodes are already certified, so **15 new nodes** are needed (25 for m/2).
+- Other profiles:
+  - Uniform interior max M = 2.629e-3 on every interval: 37 cells / 38 nodes (51 / 52).
+  - With the discarded reflection endpoints: local 28 / 29 (40 / 41), global 57 / 58 (80 / 81).
+- Comparison with earlier counts:
+  - A39's uniform 27–38 used ‖G''(π/4)‖ and was not conservative.
+  - A40's uniform 44–62 assumed a hypothetical 9-node margin of 2.1e-6 with sup = 2.629e-3. Under the same uniform M, the actual A41 margins give 37–51.
+- **Caveats:**
+  1. N_adapt still uses pointwise finite-difference ‖G''‖ stand-ins (hat-kernel averages over [t_{k−1}, t_{k+1}]). It is not a certified sup_{I_k}‖G''‖, and the steep rise toward π (×4.5 from π/2 to 3π/4) means a sup over I_6 and I_7 may exceed the node values.
+  2. Every new sub-node must get its own independent witness (node41.py) with margin ≥ m̲_k. The count assumes this is achievable, which is plausible since every node reached 2.5–5.7e-6 in ≤ 240 s while still climbing, but it is not shown.
+
+### 4. Resources (run18.sh logs, VmRSS sampled every 2 s)
+
+| job | wall | peak RSS | min MemAvailable |
+|---|---|---|---|
+| node41 k = 0..4, 8 | 147–154 s each | 673 MiB (ru_maxrss 657 MiB) | 9.9 GiB (k = 2), otherwise ≥ 10.4 GiB |
+| node41 k = 5, 6, 7 | 232–236 s each | 673 MiB | ≥ 10.3 GiB |
+| mesh41 (2 runs; the first failed on a Python string typo and was rerun) | 6 s | 207 MiB | 11.6 GiB |
+| 2 uncommitted node-6 smoke runs (direction-set selection) | 75 s, 90 s | 672 MiB | 12.1 GiB |
+
+- Strictly serial with zero job overlap: each job was gated on pgrep.
+- Disk: /workspace 3.0 GB free, /tmp 97 GB free.
+
+### Next step
+1. **Build the 15 sub-nodes of the primary adaptive mesh.** I_0–I_4 need their midpoints, I_5 needs quarters, I_6 fifths and I_7 quarters. Build each with build25/mkG40 (≈ 3–4 min each) and certify each with node41.py.
+2. **Replace the D2 stand-ins with a certified sup_{I_k}‖G''‖**, starting with I_5–I_7 where ‖G''‖ rises steeply. Candidate routes:
+   - the analytic cP_0 − R derivative route from A38–A40, with κ_all = 0.128 certified;
+   - the a-posteriori bound sup_{I}‖G''‖ ≤ max of node values + (h/2)·sup‖G'''‖ from third differences.
+3. **Start the t1 ≠ 0 interior using the barycentric simplex theorem** (constant r_Δ²/2), with per-vertex independent witnesses.
+
