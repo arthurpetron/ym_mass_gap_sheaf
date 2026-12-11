@@ -3184,3 +3184,63 @@ data27/kcp0 holds the K-real C0..C8/S* build (A27) but no B28_cp0.bin (needed by
 2. Build B28_cp0 and run (π, 0).
 3. Run (π/2, 3π/2) at a second ψ (e.g. ψ = 0).
 4. Do an arb interval re-check of the L31_c00 and L32_cq certificates.
+
+
+## Addendum 33 (2026-12-11): (π/2, 0) and (π, 0) closed: S = 2, c = 0.715 feasible at both, for all ψ (Theorem J) [U(1)-false]
+
+Code: computations/p2opp_tail_s4_2026_12_10/a18/admm33.py (= admm32 + RESUME_V default 32 and *33* output names, optional B: if B28_<TAG>.bin is absent and M = 0 the solver runs without B and b_B is reported as None, and Lwarm = 'zero' for a cold start from L = 0). The iteration, certificates and from-disk re-checks are A32 verbatim. Commands are in run33.sh, results in admm33_ch0_M0.json / admm33_cp0_M0.json, and checkpoints in ck33_*.json (the binaries are not committed). Setting: S = 2, c0 = 0.715, M = 0, α = 1.7, K-real basis, n = 2744, run at ψ = π/2.
+
+### 1. Square centre t = (π/2, 0) (admm33_ch0_M0.json) [U(1)-false]
+Resumed from ck32_ch0 (it 54, ρ = 0.028), with ρ clamped immediately to 0.015 (U rescaled so ρU is unchanged; the initial primal λ_min was −1.599e-6) and RHOMAX = 0.015. It stopped on the primal_lmin > +1e-6 criterion at it 75 (21 iterations, 267 s wall).
+
+| it | 55 | 60 | 65 | 70 | **75** |
+|---|---|---|---|---|---|
+| primal λ_min | −1.489e-6 | −6.425e-7 | +2.012e-7 | +8.244e-7 | **+1.241e-6** |
+| dual b0 | +1.437e-5 | +1.443e-5 | **+1.301e-5** | +1.459e-5 | +1.975e-5 |
+
+Re-checked from disk (rigorous* (float)):
+- **Primal (it 75):** ‖P_V(L)‖_F = 1.34e-18, L exactly symmetric (max |L − Lᵀ| = 0). Full eigvalsh gives **λ_min(G' + L) = +1.2413e-6**, about 10^5× above float noise (≲ 1e-11).
+- **Dual (it 65):** ‖(I − P_V)Y_f‖_F = 9.8e-17, λ_min(Y_f) = +9.4e-13, Tr Y_f = 1, b0 = +1.3009e-5 (b_B = 2.64e-5).
+
+**Bracket (rigorous* (float), U(1)-false):** **+1.241e-6 ≤ f(0.715) ≤ +1.301e-5** at (π/2, 0).
+
+**Verdict:** f(0.715) > 0, so **S = 2, c = 0.715 is feasible at t = (π/2, 0) for every ψ ∈ [0, π/2]** (by Theorem J, since t1 = 0). This is rigorous* (float); an arb re-check is needed to upgrade it to rigorous (arb). The lower ρ cap fixed the A32 wobble at 0.028, as the (0, 0) and (π/2, 3π/2) behaviour predicted. The A32 conjectural "f > 0" is now confirmed at float level.
+
+### 2. Corner t = (π, 0) (admm33_cp0_M0.json) [U(1)-false]
+There is no B28_cp0.bin, so the run used no B (b_B = None; B enters only that diagnostic when M = 0). It was a cold start from L = 0 (λ_min(G') = −1.1077e-4, Z0 the Boltzmann-weighted bottom-64 eigenprojector of G'), with ρ0 = 0.015 and RHOMAX = 0.020. It stopped on primal_lmin > +1e-6 at it 50 (541 s wall).
+
+| it | 0 | 1 | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | **50** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| primal λ_min | −1.108e-4 | −2.802e-4 | −1.275e-4 | −8.286e-5 | −4.700e-5 | −1.231e-5 | −6.430e-7 | +8.140e-7 | +6.848e-7 | +5.186e-7 | +5.871e-7 | **+1.323e-6** |
+| dual b0 | — | +1.155e-4 | +1.152e-4 | +1.215e-4 | +8.728e-5 | +6.247e-5 | +5.125e-5 | +4.757e-5 | +3.960e-5 | +4.186e-5 | +4.111e-5 | **+2.688e-5** |
+
+Re-checked from disk (rigorous* (float)):
+- **Primal (it 50):** ‖P_V(L)‖_F = 1.27e-18, L exactly symmetric. Full eigvalsh gives **λ_min(G' + L) = +1.3231e-6**.
+- **Dual (it 50):** ‖(I − P_V)Y_f‖_F = 9.0e-17, λ_min(Y_f) = +9.0e-13, Tr Y_f = 1, b0 = +2.6880e-5.
+
+**Bracket (rigorous* (float), U(1)-false):** **+1.323e-6 ≤ f(0.715) ≤ +2.688e-5** at (π, 0).
+
+**Verdict:** f(0.715) > 0, so **S = 2, c = 0.715 is feasible at t = (π, 0) for every ψ ∈ [0, π/2]** (Theorem J, t1 = 0). This is rigorous* (float). The primal was already positive from it 30 on (+8.14e-7), so the sign does not hinge on the final iterate.
+
+### 3. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| (π/2, 0), all ψ: +1.241e-6 ≤ f(0.715) ≤ +1.301e-5 ⇒ feasible | **rigorous* (float)** | U(1)-false |
+| (π, 0), all ψ: +1.323e-6 ≤ f(0.715) ≤ +2.688e-5 ⇒ feasible | **rigorous* (float)** | U(1)-false |
+| (0, 0), all ψ (A31): +1.204e-7 ≤ f(0.715) | rigorous* (float) | U(1)-false |
+| (π/2, 3π/2), ψ = π/2 (A32): +6.087e-7 ≤ f(0.715) | rigorous* (float) | U(1)-false |
+| All four tested corners/centres of the 2D twist fundamental domain are feasible at S = 2, c = 0.715 | rigorous* (float) at the tested points | U(1)-false |
+| Feasibility on the whole twist domain (between the tested points; (π/2, 3π/2) at ψ ≠ π/2) | open; needs a covering/Lipschitz argument | conjectural |
+| arb upgrade of L31_c00, L32_cq, L33_ch0, L33_cp0; S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.**
+- One heavy job at a time, with ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1 and python −P (venv2).
+- Peak RSS was 711.0 MiB (ch0) and 711.1 MiB (cp0) in-process. The sampled VmRSS peaks were 654 MiB and 711 MiB.
+- MemAvailable was ≥ 9.95 GiB (10184 MiB) in every sample, and load was ≤ 2.92.
+- Total compute was 13.5 min wall (05:17–05:31 PST).
+
+**Next step.**
+1. Do an arb interval re-check of the four L certificates: the λ_min margins are 1.2e-7 to 1.3e-6, so a ‖G' + L‖ rounding bound plus a Weyl perturbation should suffice.
+2. Run (π/2, 3π/2) at ψ = 0.
+3. Add a Lipschitz-in-t covering argument with a grid of intermediate twists, so the corner certificates extend to the whole fundamental domain.
