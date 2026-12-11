@@ -3616,3 +3616,105 @@ Cell-width estimate (numeric): Lip(G' + L) ≲ 5.7e-4 + 3.4e-4 ≈ 9e-4 per rad,
 1. Resume p = 3 in place from /tmp/ym35/p3 for about 4–6 more iterations. The lower end of −1.65e-7 is still rising, so this would give the first joint edge witness.
 2. Bound ∂G' through P_V (the P_V-aware form of the formula above), or bound ∂²G' using the exact ∂G', so that the [0, π] edge can be covered with eigvalsh-only cells.
 
+
+
+## Addendum 38 (2026-12-11): first joint p = 3 edge witness on t1 = 0 (all four twists positive, min λ_min = +2.81e-8) and the anatomy of the 10⁴× P_V suppression of ∂_{t0}G' [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are:
+- joint38.py: a copy of joint37.py that writes joint38_p<P>.json (joint35core.Joint unchanged).
+- deriv38.py: the P0 / T7 split of ∂H, the link-sector weights of P_V, and the P_V-aware constant κ_P(t0).
+- chain38.sh, chain38b.sh and mon38.sh: drivers and the resource monitor.
+
+Results are in joint38_p3.json and deriv38.json. Logs (*.log, logs/) are .gitignore'd and not committed. Scratch is in /tmp/ym35: the p3 state, the A37 final witnesses in a37final/, and GP38/G1P38.npy. No binaries are committed and no new G' or texb builds were made.
+
+Limits: ulimit -v 1 GiB, OMP_NUM_THREADS=1, nice 19, python3 -P (venv2). Setting: S = 2, c0 = 0.715, t1 = 0, t0 ∈ {0, π/4, π/2, π}, ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744.
+
+**Deviation from one-heavy-job-at-a-time.** The chain38b.sh wait loop did not catch joint38.py, so deriv38.py started at 07:38:07 PT while joint38.py was still in its final iteration and recheck (it ended about 07:40). The two jobs overlapped for about 2–3 minutes. MemAvailable stayed ≥ 9.0 GiB, and each job stayed under its own 1 GiB cap.
+
+### 1. Joint p = 3 resumed in place: L(t0) = L_0 + L_1 cos t0 + L_2 cos 2t0 (joint38_p3.json; 6 it, 604 s ADMM, 697 s total)
+The run resumed from the A37 (Z_j, U_j) state in /tmp/ym35/p3 with ρ = 0.025 (cap 0.025) and a check every 2 iterations. The best witness was saved at every check.
+
+| it | resume (LS) | **1** | 2 | 4 | 6 |
+|---|---|---|---|---|---|
+| λ_min at t0 = 0 | +2.002e-7 | **+1.125e-7** | +1.703e-8 | −1.595e-7 | −2.980e-7 |
+| λ_min at t0 = π/4 | −7.65e-8 | **+2.812e-8** | +1.147e-7 | +2.319e-7 | +2.896e-7 |
+| λ_min at t0 = π/2 | +2.274e-6 | **+2.224e-6** | +2.185e-6 | +2.156e-6 | +2.132e-6 |
+| λ_min at t0 = π | +5.232e-6 | **+5.212e-6** | +5.136e-6 | +4.980e-6 | +4.931e-6 |
+| dual b0 | | 4.740e-5 | 4.701e-5 | 4.596e-5 | **4.432e-5** |
+
+After it 1 the ADMM traded margin between t0 = 0 and t0 = π/4 (a see-saw: π/4 rose by +2.6e-7 while 0 fell by −4.1e-7). The minimum therefore peaked at it 1. **The +5e-7 target was not reached.**
+
+**From-disk recheck of the best witnesses (it 1; rigorous* (float), U(1)-false):**
+- ‖P_V L_m‖_F = (1.04e-18, 3.21e-19, 3.53e-19) and max |L_m − L_mᵀ| = 0 for every m.
+- ‖L_0‖_op = 6.366e-3, ‖L_1‖_op = 2.854e-4 and ‖L_2‖_op = 9.025e-5.
+- Full eigvalsh gives **λ_min(G'_j + L(t_j)) = (+1.1254e-7, +2.8119e-8, +2.2245e-6, +5.2115e-6)** at t0 = (0, π/4, π/2, π).
+- The smallest value, +2.81e-8, is about 2.8e3 times the float noise of ≲ 1e-11.
+- Dual: Yf_j ⪰ 0 (min λ_min = 4.8e-13), Tr = 1, and ‖(I − P_V)Σ_j Φ_jm Yf_j‖_F ≤ 1.4e-16.
+
+**Joint bracket (rigorous* (float), U(1)-false): +2.812e-8 ≤ f_3 ≤ +4.432e-5.** This is the first single smooth multiplier family L(t0) in V^⊥ that is positive at all four edge twists at once. The A37 bracket was [−1.651e-7, +4.543e-5].
+
+**L'(t0) = −L_1 sin t0 − 2 L_2 sin 2t0:** max_{t0} ‖L'(t0)‖_op ≤ ‖L_1‖ + 2‖L_2‖ = **4.659e-4** (proved).
+
+A covering caveat (numeric): a margin of 2.8e-8 against Lip(G' + L) ≈ 1e-3/rad gives cells of about 3e-5 rad. So this witness certifies the four nodes, not the edge.
+
+### 2. The 10⁴× P_V cancellation in ∂_{t0}G'(π/4, 0) (deriv38.json; numeric unless tagged)
+**Setup (proved by construction):**
+- P_V = Π1 ⊗ Π1 ⊗ Π1, acting on the three link pairs (i_k, j_k) of an n × n matrix, with n = 14³.
+- Π1 is an orthogonal projector on End(R^14) with Π1² = Π1 = Π1ᵀ. Its rank is 55 of 196, and it contains the identity.
+- So P_V has rank 55³ = 166375 of 2744², a fraction of 2.21%. A generic matrix keeps √0.0221 = 15% of its Frobenius norm under P_V.
+
+**(a) Split ∂M = ∂M_P0 + ∂M_T7.**
+- The Perron part is ∂M_P0 = (c+1)∂P_0 = (c+1)(x v_0* + v_0 x*), with x = R_0 Ṫ v_0 and x ⟂ v_0 (|⟨v_0, x⟩| = 6e-16).
+- So ∂H_P0 = (c+1)(a b* + b a*) is **exactly rank 2**, with a = ΦD x and b = ΦD v_0 (‖a‖ = 0.163, ‖b‖ = 0.666, ‖x‖ = ‖∂x_0‖ = 0.430).
+- The rest is ∂H_T7 = ∂H − ∂H_P0 = −ΦD ∂(|T|^7/λ_0^7) DΦ*.
+
+| matrix | ‖·‖_op before P_V | ‖P_V ·‖_op (after kreal) | op suppression | F suppression | VVV share of ‖·‖_F² |
+|---|---|---|---|---|---|
+| ∂H_P0 | 0.2041 | 4.460e-3 | 46× | 14× | 0.53% |
+| ∂H_T7 | 0.1451 | 3.959e-3 | 37× | 12× | 0.74% |
+| ∂H (sum) | 0.0606 | **5.700e-4** | 106× | 29× | 0.12% |
+| H_P0 = (c+1) b b* | 0.7618 | 9.919e-3 | 77× | 20× | 0.26% |
+| H_T7 | 0.5158 | 8.592e-3 | 60× | 16× | |
+
+- After P_V the two parts are almost exactly opposite: cos∠(P_V∂H_P0, P_V∂H_T7) = **−0.99951** in Frobenius inner product.
+- **Answer to (a): both happen.** Each part is crushed individually by about 40× in op norm, and the two survivors then cancel each other by another 14.8× ((4.460e-3 + 3.959e-3)/5.700e-4). The recombined op norm, 5.70045e-4, reproduces A37 exactly.
+- **G' itself has the same structure.** P_V H_P0 and P_V H_T7 have op norms near 1e-2 and cos = −0.99965, and they sum to op norm 1.33e-3. The suppression is not special to the derivative. G' is a small residual of a P_V-compressed Perron-versus-|T|^7 near-cancellation.
+- **Why they cancel (proved identity):** |T|^7/λ_0^7 = P_0 + R with R = Σ_{k≥1}(λ_k/λ_0)^7 P_k. Hence M = c P_0 − R and ∂M = c ∂P_0 − ∂R. The surviving 5.7e-4 is the P_V-image of c ∂P_0 − ∂R. Splitting into P_0 and T7 adds and subtracts the same (c+1)∂P_0 inside each part.
+
+**Exact factorization of the A37 slack.** The A37 bound 14‖∂M‖_op = 4.31 overshoots the true value by 7.56e3 = 12.3 × 41.6 × 14.8:
+- 12.3×: the ΦD sandwich. The bound |φ|²·max kh² = 14 versus the actual ‖∂H_P0‖ + ‖∂H_T7‖ = 0.349, because kh decays over most of the support.
+- 41.6×: P_V acting on each part separately (0.349 → 8.42e-3).
+- 14.8×: the P0 / T7 cancellation that survives P_V (8.42e-3 → 5.70e-4).
+
+**(b) How P_V acts on ΦD (link-sector weights, an orthogonal decomposition whose shares sum to 1).**
+- ∂H puts **74.7% of its ‖·‖_F² in the all-perp sector ppp**, 11.9% in ppV, and only **0.12% in VVV**. That is 18× below the 2.21% of a generic matrix.
+- For ∂H_P0 and ∂H_T7 separately the VVV share is 0.53% and 0.74%, so the cancellation takes place mostly inside VVV.
+- The weights are spread smoothly over the mixed sectors (pVV 1.0%, VpV 1.1%, VVp 0.5%, pVp 5.6%, Vpp 5.1%). No single link carries the suppression.
+- The rank-1 vectors a and b (and ΦD's range in general) are mostly orthogonal to range(Π1) on every link.
+- The P_V-aware constant κ_P(t0) = ‖y ↦ P_V(ΦD y b*)‖_{2→F} (y on block (0,0), b = ΦD v_0(t0)) was found by power iteration, with the Rayleigh quotient converged to 1e-9 relative:
+
+| t0 | 0 | π/4 | π/2 | π |
+|---|---|---|---|---|
+| κ_P | 0.02953 | 0.02948 | 0.02925 | 0.02478 |
+| unprojected max|vals|·‖b‖ | 0.661 | 0.666 | 0.687 | 0.793 |
+| λ_0 | 3.396 | 3.129 | 2.476 | 1.425 |
+| gap λ_0 − λ_1 | 1.770 | 1.635 | 1.305 | 0.806 |
+
+So P_V shrinks the Perron sandwich by 22–32×, and κ_P is almost twist-independent.
+
+**(c) P_V-aware bound.**
+- **Proved inequality:** ‖P_V ∂H_P0‖_op ≤ ‖P_V ∂H_P0‖_F ≤ 2(c+1) κ_P ‖∂x_0‖ ≤ 2(c+1) κ_P ‖Ṫ_00‖_op/(λ_0 − λ_1). kreal is a Q-rotation followed by a block restriction, so it is nonexpansive in op and F norm.
+- **At π/4 (κ_P numeric):** the bound is 0.0435 with the exact ‖∂x_0‖ and 0.0938 via the gap (‖Ṫ_00‖_op = 1.517). The true value is 4.46e-3, and the A37 analogue (c+1)·14·‖Ṫ_00‖/gap is 22.3. That makes the bound 238× sharper than A37 but still 21× above the truth.
+- **Triangle floor:** any bound that treats the P0 and T7 parts separately is at least ‖P_V∂H_P0‖ + ‖P_V∂H_T7‖ = 8.42e-3, which is 14.8× above the true 5.70e-4. **A useful analytic L_t must keep c∂P_0 − ∂R together.**
+- **Across [0, π]:** κ_P/gap rises from 0.0167 (t0 = 0) to 0.0307 (t0 = π). ‖Ṫ_00‖ is known only at π/4 (no texd builds at the other nodes this round), so the full-edge P0-part bound would need Bernstein (‖Ṫ‖ ≤ 6 sup‖T‖).
+- **So no P_V-aware analytic L_t for the full ∂G' is proved yet.** The best available rigorous* route remains the exact ∂G' at nodes plus a bound on ∂²G'.
+
+### 3. Resources
+- Peak RSS: 543 MiB for joint38 (getrusage) and 653–659 MiB for deriv38.
+- MemAvailable stayed ≥ 9.0 GiB (minimum in mon38.log) and was 11.7–12.5 GiB at the end.
+- Free disk: /workspace 2.7 GB; /tmp 115 GB.
+- Wall time: 697 s for joint38 and 275 s for deriv38.
+
+**Next step.**
+1. Break the 0 / π/4 see-saw. Options are a larger family, p = 4 (+ L_3 cos 3t0), or a max-min step weighted toward the binding twist. The aim is to lift the joint minimum from 2.8e-8 to ≳ 1e-6.
+2. Bound P_V ΦD(c∂P_0 − ∂R)DΦ* jointly, for example with a κ-type constant for the combined reduced-resolvent / Daleckii–Krein operator. Alternatively bound ∂²G' through the exact ∂G' formula, so the edge can be covered with eigvalsh-only cells.
