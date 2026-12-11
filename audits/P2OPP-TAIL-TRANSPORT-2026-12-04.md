@@ -4632,3 +4632,44 @@ a47.py was strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python
 ### Next step
 1. **Certify λ_min(T(t)) ≥ −0.05 on each I_j** using the exact A_q. Only the blocks whose midpoint λ_min is below Δ_b need work, and the bottom eigenspaces are kh-suppressed. Use a per-block relative bound ‖T_m^{-1/2}(T(t) − T_m)T_m^{-1/2}‖, or a sub-grid restricted to the bottom spectral window. Then G'_smooth = G'_poly + O(1e-7) by sec. 2.
 2. Run the Cauchy-through-𝓛 bound on G'_poly with discs of radius R_j (two sub-discs on I_12..I_14), subtracting the exact Taylor polynomial at t_m, and plug the result into the A43 Schur chord.
+
+
+## Addendum 48 (2026-12-11, 12:40–12:52 PT): λ_min(T_ex(t0, 0)) ≥ −0.03 certified on ALL of [0, π]; so G'_smooth = G'_poly + E with ‖E‖_op ≤ 4.75e-9 everywhere on the edge, and the exact transfer cost is 2η (proved); the exact G''_poly(t_m) and the Cauchy-through-𝓛 sup were NOT run this round, so 0/16 intervals are unconditional [U(1)-false unless noted]
+
+**Status in one line.** Item 1 of the A47 plan is done, and it is cheaper than planned: ε = 0.03, not 0.05. The analytic surrogate G'_poly(t) = 𝓛((c+1)P_0 − T^7/λ_0^7) now differs from the exact model operator G'_smooth by at most 4.75e-9 in operator norm on every I_j. **Items 2–3 (exact G''_poly(t_m) and the certified sup) were not run.** The edge stays conditional on the A44 numeric D2 stand-ins (min surplus +8.68e-7 at I_12). From now on that surplus is reduced by at most 2η ≤ 9.5e-9.
+
+Script: psd48.py → a48_psd.json (computations/p2opp_tail_s4_2026_12_10/a18/). Input: /tmp/ym35/a47/Aq.bin (exact A_q, A47 sec. 3) and blk.jsonl (A47 per-block midpoint eigvalsh). No scratch was written, and nothing binary was committed.
+
+### 1. Certificate: λ_min(T(t)) ≥ −0.03 for every t ∈ [0, π] (rigorous* (float); U(1)-false)
+- **Perturbation lemma (proved).** T_b(t) = A_{0,b} + Σ_{q=1}^{6} (A_{q,b} e^{iqt} + h.c.) per charge block, so sup_{|t−s|≤d} ‖T_b(t) − T_b(s)‖_op ≤ Δ_b(d) := Σ_{q=1}^{6} 4 sin(q d/2) ‖A_{q,b}‖_op. If T_b(s) + (ε − Δ_b(d)) I ≻ 0, Weyl gives λ_min(T_b(t)) ≥ −ε on [s − d, s + d].
+- **(i) No new work needed (120/145 blocks on every I_j; rigorous* float from the A47 midpoint eigvalsh):** Tmin_b(t_m) − Δ_b(h/2) ≥ −0.03.
+- **(ii) The 25 remaining blocks** (b = 45–48, 54–56, 62–65, 71–73, 79–82, 88–90, 96–99, sizes 512–1468, including the Perron block b00 = 72) fail (i) on all 16 intervals, which gives 400 (block, interval) pairs. Each I_j is split into K_b equal sub-intervals, with K_b the least integer such that Δ_b(h/(2K_b)) ≤ 0.9ε. That gives K_b ∈ {3, 5, 8, 10} and Δ_b ∈ [0.0214, 0.0244]. At each sub-midpoint s, **Cholesky of T_b(s) + (ε − Δ_b(d) − 1e-10) I succeeded**: 1888 Cholesky certificates (118 per interval), **0 failures, 0 adaptive splits**. The worst diagonal shift used is +5.22e-3, so the true sub-point minimum eigenvalue is ≥ −5.2e-3 with room to spare. This is rigorous* (float): a Cholesky backward error of ~m·u·‖T‖ ≈ 1e-12 is far below both the 1e-10 margin and the 5e-3 shift.
+- **Conclusion (rigorous* float): λ_min(T_ex(t0, 0)) ≥ −0.03 for all t0 ∈ [0, π]**, and by Thm J for all ψ ∈ [0, π/2]. (The A47 Weyl-only value was −0.2475.) Why it is cheap: the bottom eigenvalues are only ~1e-5 negative-safe, but the per-block derivative radius is about 2.4 · d, so d ≈ 0.01–0.03 suffices.
+
+### 2. ‖E‖_op on each interval (A47 sec. 2 lemma; constants rigorous* float)
+η_j := ‖W‖² · 2ε^7 · √N_neg / λ_{0,lo,j}^7, with ‖W‖² = 4.1114, ε^7 = 2.187e-11, √N_neg ≤ 14² = 196, and λ_{0,lo,j} = λ_0(t_m) − min(Δ_{b00}(h/2), first-order A47 radius). The chain is ‖𝓛(Z)‖_op ≤ ‖𝓛(Z)‖_F ≤ ‖W‖² ‖Z‖_F, with ‖|T|^7 − T^7‖_F = 2‖T_−^7‖_F ≤ 2ε^7 √N_neg and P_0, λ_0 unaffected since λ_0 > 0.
+
+| I_j | 0 | 4 | 8 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|
+| λ_{0,lo} | 3.2508 | 2.8959 | 2.2220 | 1.8719 | 1.7128 | 1.5718 | 1.4555 | 1.3723 | 1.3316 |
+| η_j | 9.2e-12 | 2.1e-11 | 1.3e-10 | 4.4e-10 | 8.2e-10 | 1.49e-9 | 2.55e-9 | 3.85e-9 | **4.75e-9** |
+
+(All 16 rows are in a48_psd.json.) **sup_{[0,π]} ‖G'_smooth − G'_poly‖_op ≤ 4.75e-9.**
+
+### 3. Exact transfer inequality (proved; U(1)-true as an abstract statement)
+Let η ≥ sup_{I_j} ‖E‖_op, where G'_smooth = G'_poly + E, and assume the endpoint LMIs G'_smooth(x) + L_x ⪰ mP + ΛQ hold at x ∈ {a, b} (A45: true for all 32).
+1. Endpoints: G'_poly(x) + L_x ⪰ mP + ΛQ − ηI = (m − η)P + (Λ − η)Q, using P + Q = I. **The gap Λ − m is unchanged.**
+2. G'_poly is real-analytic on I_j, because the Perron eigenvalue is simple there (A46/A47). So the A43 Schur chord theorem applies to G'_poly with (m − η, Λ − η): λ_min(G'_poly(t) + L(t)) ≥ m − η − E_PP − E_PQ²/(Λ − m − E_QQ), with E_XY = (h²/8) sup_{I_j} ‖X G''_poly Y‖.
+3. Interior: G'_smooth(t) + L(t) = G'_poly(t) + L(t) + E(t) ⪰ (λ_min(G'_poly + L) − η) I.
+**So λ_min(G'_smooth(t) + L(t)) ≥ m − 2η − E_PP − E_PQ²/(Λ − m − E_QQ). The total cost is exactly 2η, the denominator is unaffected, and no derivative of E (which is only C^6) is needed.** On the edge, 2η ≤ 9.5e-9, which is 1.1% of the smallest A44 surplus (8.68e-7 at I_12, where 2η = 3.0e-9). The A44 conditional surpluses therefore carry over to the exact model operator as soon as the stand-ins are replaced by certified sup_{I_j} ‖X G''_poly Y‖.
+
+### 4. Exact G''_poly(t_m) and the Cauchy-through-𝓛 sup: NOT DONE [honest status]
+- Not run this round, so there is no comparison with the A44 FD stand-ins yet. **Unconditional intervals: 0/16.**
+- **Planned method (with its cost now quantified, conjectural until run):** (a) exact G''_poly(t_m) in the eigenbasis of T(t_m). For x^7, the second divided difference is polynomial, so (T^7)'' = 2 Σ_{q=0}^{5} (X Λ^q X) ∘ h_{5−q}(λ_i, λ_j) + X_2 ∘ g[λ_i, λ_j]. That is about 12 block matmul sets per midpoint (not O(m³) elementwise loops). P_0'', λ_0' and λ_0'' come from rank-one reduced-resolvent formulas in b00. (b) Certified sup: an N-point FFT of 𝓛^ℂ(M(T(z))) on circles |z − c_s| = r_s, with 𝓛^ℂ(Z) := 𝓛(Z_h) + i 𝓛(Z_a) as the holomorphic extension, because kreal/PVfull are only real-linear. Aliasing and Taylor tails are bounded by a crude disc bound M_R ≤ 2‖W‖² sup ‖M(T(z))‖_F times (r/R)^N and (s/R)^K. **The tolerance is looser than A45 assumed:** E_XY = (h²/8)·sup, so an error of 1e-5 in sup‖G''‖ costs only 5e-8 of surplus. Even so, with R_j/(h/2) ∈ [0.98, 1.68], two or three sub-discs and N ≈ 20–30 complex 𝓛-evaluations per sub-disc are needed, i.e. about 40–90 evaluations per interval at about 30–60 s each. That is too long for this round.
+
+### 5. Resources
+psd48.py ran strictly serially (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P). CPU 179 s, wall 241 s, peak RSS 417 MiB, MemAvailable 11.0–11.9 GiB, 12:43–12:47 PT. Disk: unchanged.
+
+### Next step
+1. Exact G''_poly(t_m) at the 16 midpoints with the eigenbasis polynomial divided-difference formula (about 2–3 min per midpoint), compared with the A44 stand-ins.
+2. Cauchy-FFT certified sup on I_0 (R/(h/2) = 1.68), end to end, then I_12–I_14 with sub-discs. Feed the results into sec. 3 with the 2η ≤ 9.5e-9 transfer cost.
