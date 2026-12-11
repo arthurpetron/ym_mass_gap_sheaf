@@ -1,0 +1,9 @@
+{
+ "note": "A17 end kernel p = sum_s c_s U_s(cos theta), s<=3 (exact decimals); designed by opt_E.py (float), spin cut k_3 has c = (1, 2w^3, 3w^8, 4w^15)",
+ "c": [
+  "0.999270",
+  "0.938252",
+  "0.388601",
+  "0.0703762"
+ ]
+}

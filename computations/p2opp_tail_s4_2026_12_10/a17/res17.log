@@ -1,0 +1,10 @@
+A17 resources (box, 10 Dec 2026, 18:45-19:05 PT). Every job: ulimit -v 1 GiB, 1 thread, nice 19, python3 -P (venv2).
+free -m before jobs: MemAvailable 11839-11923 MiB of 16002; load average 1.33-1.51 (other tenants); 8 cores.
+explore_p.py 8192: 0.6 s wall.
+opt_p.py (4 targets x 3 starts, N=2048): 104 s wall / 101 CPU-s.
+opt_E.py (2 starts x 250 NM iterations, block_comb_mixed subprocess per evaluation): 86 s wall.
+block_comb_mixed NOPT=3 NFLOAT=3 (float-constant designs): ~2 CPU-s, 12 MiB each.
+rig_p.py p_A17 (NA=40000, N=131072, 6 certificates): 6.7 CPU-s, 63 MiB max RSS.
+block_comb_mixed c34_rig_A17 NOPT=3 NFLOAT=4: 42.3 CPU-s, 12 MiB.
+cover_A17.py: 3 s each.
+No ADMM, no Gram, no certificate of the model was run. computations/r1w_iftoy_2026_12_01/ untouched.

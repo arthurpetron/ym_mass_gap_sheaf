@@ -1684,3 +1684,145 @@ The full c-tables are in cover_joint_A16.json. At c_k = 0.715, for example: c = 
 | one S = 4 slice: 2.3–4.3 h per ADMM iteration, 3–18 days per slice; ≥ 17 years serial | estimate (conjectural) | – |
 | Birkhoff-insertion twist transport loses (τ ≈ 0.92 > 0.79) | conjectural (heuristic Δ inputs) | U(1)-true |
 | Δ(B_4^ex) ≤ 6.2274; twist-centre and slice certificates | **open** | – |
+
+
+## ADDENDUM 17 (10 Dec, 18:45–19:10 PT): change the end kernel, not the cover. A cubic end kernel p (spin ≤ 3, chosen for relative-sup accuracy, not the spin cut k_3) has ε_p ≤ 0.1968 < 1 (arb). The A8/A10 tail machinery carries over verbatim (Lemma R). With p at the 8 end steps and k_4 inside, E_{p,4} ≤ 0.19073 (rigorous), so Δ(B) ≤ Δ(B_{p,4}^ex) + 0.77238. The model target is Δ(B_{p,4}^ex) ≤ 5.5276 (h ≤ 0.88137) on a 27,000-dim free-link Gram (was 166,375). Lemma C16 cover: 10,374 slices at c_k = 0.70 (proved constants). One slice costs about 230× fewer flops. Δ(B_4^ex) ≤ 6.2274 and the P2opp target are still open.
+
+Branch tail-s4-2026-12-10, on a0f27138. Files: computations/p2opp_tail_s4_2026_12_10/a17/{explore_p.py, opt_p.py, opt_p_single.json, opt_E.py, opt_E.json, mk_consts.py, c34_{eps,L1,v}.json, bcm34_{eps,L1}.json, allp_check.py, c33_allp.json, bcm33_allp.json, p_A17.json, rig_p.py, rig_p_A17.json, c34_rig_A17.json, bcm34_rig_A17.json, cover_A17.py, cover_A17*.json, run17.sh, res17.log}.
+
+Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2). The largest run (the arb certificates) took 6.7 CPU-s at 63 MiB; the combinatorics took 42 CPU-s at 12 MiB. Box MemAvailable was ≥ 11.8 GiB and load ≤ 1.5 throughout. No Gram, ADMM or model certificate was run.
+
+### Summary
+- **The end-step obstruction at S = 3 was an artefact of the spin cut.** ε_3 = 6.657 measures how badly k_3 = Σ_{s≤3}(s+1)w^{s(s+2)}χ_s fits k at the relative antipode, where k(π) = 0.00825 and k_3(π) < 0. Any real class function p of spin ≤ 3 (a cubic in x = cos θ) gives the same 30-dim per-link feature space. Choosing its 4 coefficients for relative accuracy instead of L²(Haar) accuracy changes everything:
+  - **p = 0.999270 U_0 + 0.938252 U_1 + 0.388601 U_2 + 0.0703762 U_3** (k_3 has 1, 0.945458, 0.406837, 0.094433).
+  - Rigorous (arb): **ε_p ≤ 0.19672**, **min p ≥ 0.0070641 > 0**, **L_p = sup|d log p/dθ| ≤ 3.3783**, and all four ĉ_s > 0. So p is positive pointwise and K_p is a positive semidefinite operator.
+- **Lemma R (re-split; proved; U(1)-true framework).** Lemmas V, V2, V3, C and the block_comb_mixed bound hold with k_> replaced by g = k − p, for any real class function p with p(u⁻¹) = p(u). Their constants are the same radial quantities with g in place of k_>.
+- **Rigorous end constants for p (arb):** vertex J/I ∈ [−0.027, 0.0255] (k_3: 0.103); end-2 J/I ∈ [−0.0191, 0.0193] (k_3: 0.0365); ε_L1 ≤ 0.058 (k_3: 0.254); γ2* ≤ 0.0063 (k_3: 0.45).
+- **E_{p,4} ≤ 0.190732 (rigorous: arb constants, exact rationals for orders 1–3, float order 4 with a 1e-9 margin, convergent rule tail).** The rule polynomial alone gives 0.4433 < 1. So **ε < 1 holds in exactly the sense A10 D needs.** The Δ shift is 0.772384, and closure against 6.30 needs **Δ(B_{p,4}^ex) ≤ 5.52762, i.e. h ≤ 0.88137.**
+- **Literal candidates from the brief fail (numeric):**
+  - k_3 + δ·1 has best ε = 1.32 (δ = 0.0453), and its cancellation constants get worse (0.47–0.63), because a constant shift gives g a nonzero mean.
+  - The all-cubic model (p on all 32 steps) gives E ≈ 0.90: 24 interior edges at about 0.016 each.
+  - Interior steps must stay at k_4.
+- **Cover (Lemma C16 with the new tail; rigorous arithmetic, certificates open):** N_A = 3,245 / 5,412 / **10,374** / 13,020 at c_k = 0.60 / 0.65 / **0.70** / 0.715, using the proved ψ constant L_p = 3.3783. With a hypothetical L_Q,p = 2.536 (A15 machinery redone for p; not done) it is 2,475 / 4,092 / 7,826 / 9,870. That is about 3× the S = 4 counts, because the tail allowance 0.772 shrinks the twist radius.
+- **Cost (estimate, conjectural):**
+  - A ψ > 0 slice is 4 Z2×Z2 blocks of about 6,750 (largest U(1) block at ψ = 0: 3,096). That is 0.68 GiB per complex128 block and about 3 GiB peak per ADMM. Each eigh is about 5e12 flop, 9–17 s on the Mac, so one iteration takes 35–70 s.
+  - At 30–100 iterations per slice that is 0.3–1.9 h per slice, against 3–18 days at S = 4. The total for 10,374 slices is **0.35–2.3 years serial**, against ≥ 17 years at S = 4.
+  - Interior S = 4 T-modes add 1–2 days per twist orbit, and there are 91 orbits.
+  - **The route verdict improves by 1–2 orders of magnitude but is still not a single-Mac job.** The slices are independent, so it is embarrassingly parallel.
+
+### A. Lemma R (re-split of the end kernel) — proved; U(1)-true framework (constants SU(2))
+**Setting.** For each step σ let p_σ be k_4 (interior) or a real class function p with p(u⁻¹) = p(u) (end steps), and write k = p_σ + g_σ. Let B^{(p)} be the path integral of Addendum 4 with k → p_σ on every step and m exact. Let ε_σ = sup|g_σ|/k. The block constants (vertex, vertex2 by Cauchy–Schwarz, edge, end-2, ε_L1) are defined as in Addenda 4, 5, 7, 8 and 10 with k_> replaced by g_σ.
+
+**Statement.** |B^{(p)}(x,y)/B(x,y) − 1| ≤ E, where E is the block_comb_mixed bound (Lemma V3 optimal covers for low orders, plus the Addendum-4 rule polynomial for the rest) evaluated at these constants.
+
+*Proof.* Expand ∏(p_σ) = ∏(k − g_σ), so B^{(p)} − B = Σ_{A≠∅}(−1)^{|A|}T_A, with g on the A-steps. Each step of the proofs of Lemmas V, V2, V3 and C uses only:
+1. k > 0 and m ≥ 0;
+2. each g-factor is a function of the relative angle of its two endpoints, so it is a translate in each variable and the twist is absorbed exactly as before;
+3. |g| ≤ ε k pointwise for orphans;
+4. the radial reduction and the dual-certificate lemma (A5 Steps 1–3), which take an arbitrary continuous M(θ) = (γk ± g)sin²θ, (γk − |g|)sin²θ or (γk − g²/k)sin²θ;
+5. Lemma K, which concerns only the exact kernels in the block.
+
+No step uses that k_> has spin > S (no orthogonality or spectral property). The Cauchy–Schwarz step for vertex2 with one end step and one interior step gives √(γ2*_p · γ2*_4). ∎
+
+**Model properties (proved).**
+- (i) p has spin ≤ 3, so K_p maps into spin ≤ 3 on each link. The x-features of B^{(p)} = K_p m K_4 ⋯ K_4 m K_p are 30 per link, and the free-link Gram is 30³ = 27,000.
+- (ii) K_p is real symmetric, so B^{(p)} = FFᵀ with F = K_p(mK_4)³m^{1/2}. The free-vector lemma (A10 C) applies.
+- (iii) ε_p < 1 gives p ≥ (1 − ε_p)k > 0, so F > 0. Lemma P′ (A13) applies to link 0 with L_S = L_p ≤ 3.3783.
+- (iv) The reduction lemma (§8.2) needs only gauge covariance, which class functions keep.
+- (v) The T0 caveat is unchanged: the certificate must be for the exact path-integral model. Any computed compression with intermediate cutoffs needs its own tail, as for B_4^ex.
+
+### B. Design and rigorous constants
+**Design (float, numeric).**
+- explore_p.py reproduces the k_3 constants with the b = 0 certificate: end-2+ 0.03605, vertex 0.1025, ε_L1 0.2533, γ2* 0.4451. These match A7, A8 and A10.
+- opt_p.py minimises single targets. The four designs give (ε, end-2, vertex, ε_L1):
+  - min ε: 0.0693, 0.0313, 0.0416, 0.0467;
+  - min end-2: 2.04, 0.0161, 0.0290, 0.0644;
+  - min vertex: 1.28, 0.0200, 0.0214, 0.0476;
+  - min ε_L1: 0.674, 0.0252, 0.0268, 0.0306.
+- With A8's rigorous S = 4 interior constants, the min-ε and min-ε_L1 designs give E = 0.308 and 0.280.
+- opt_E.py minimises E directly (Nelder–Mead over the 4 coefficients, block_comb_mixed in the loop) and gives E = 0.190 at float constants. That design, rounded to 6 digits, is p_A17.json.
+
+**Rigorous (rig_p.py; arb prec 110; 131,072 θ-cells; series to s = 30 plus tail ball; κ1 ≤ 1.66872 recomputed in-run; b = 0 certificates):**
+
+| constant | κ | certified | float (b = 0) | Gaussian-centre lower bound (numeric) | k_3 value (A7/A8/A10) |
+|---|---|---|---|---|---|
+| ε_p = sup\|k − p\|/k | – | **≤ 0.19672** | 0.19317 | – | 6.657 |
+| vertex J/I | 3κ1 | **[−0.027, 0.0255]** | 0.0250 | 0.0247 | 0.103 |
+| end-2 J/I | 2.25κ1 | **[−0.0191, 0.0193]** | 0.01897 | 0.0177 | 0.0365 |
+| ε_L1 | 3κ1 | **≤ 0.058** | 0.0550 | – | 0.254 |
+| γ2* (∫(g²/k)Φ / ∫kΦ) | 3κ1 | **≤ 0.0063** | 0.00591 | – | 0.45 |
+| min p | – | ≥ 0.0070641 | 0.0070642 | – | k_3 < 0 |
+| L_p | – | ≤ 3.3783 | 3.3724 | – | (L_4 = 3.3909) |
+
+- In arb the b = 0 certificate switches sharply: vertex+ fails at 0.026 and passes at 0.027, and float at 2,048–16,384 cells is about 5% optimistic.
+- b-knots were not used. They could gain at most about 8% on end-2 (class bound 0.0177).
+
+### C. E_{p,4} (block_comb_mixed.py, Se = 3 with p, Si = 4 with A8 rigorous constants; c34_rig_A17.json → bcm34_rig_A17.json)
+| order | 1 | 2 | 3 | 4 (float ×(1+1e-9)) | > 4 (rule tail) | **E_{p,4}** |
+|---|---|---|---|---|---|---|
+| sum | 0.16208 | 0.024987 | 0.0022267 | 2.1014e-4 | 1.2272e-3 | **0.190732** |
+
+- Rule polynomial alone: 0.4433 (A10 D with k_3: 397). Shift: 2 log((1+E)/(1−E)) = **0.772384**. Needed: **Δ(B_{p,4}^ex) ≤ 5.52762, h ≤ 0.88137.** E is two-sided, so also Δ(B_{p,4}^ex) ≤ Δ(B) + 0.7724.
+- The first order is dominated by the 8 end-2 blocks (8 × 0.0193 = 0.154). The Gaussian-at-π class floor 0.0177 caps the gain from sharper end-2 certificates at about 8%.
+- Comparison: mixed k_3/k_4 (A10 D) has E ≥ 0.6502 with a divergent rule tail. S = 4 (A8) has E = 0.01814 on a 166,375-dim Gram.
+- Plausibility (numeric/conjectural): Δ(B) ≈ 3.2 sampled, so Δ(B_{p,4}^ex) ≲ 3.2 + 0.77 in the worst case. The certifiable slice level is ≥ tanh(Δ/4) (A16), i.e. ≈ 0.66–0.72, against the target 0.881.
+
+### D. Cover re-sized with Lemma C16 (cover_A17.py; same geometry and rules as cover_joint_A16.py; rigorous arithmetic; certificates open)
+ρ_Δ(c) = (6.30 − 4 artanh c − 0.772384)/(28 · 2.61) (Lemma T-dir, exact B). The ψ-transport is Lemma P′(iii) for the end kernel p with L_p ≤ 3.3783 (proved). c ranges below c_t = 0.88137.
+
+| c_k | N_A (L_p = 3.3783, proved) | best c: orbits × slices | N_A (L_Q,p = 2.536, hypothetical) | S = 4, A16 (proved) |
+|---|---|---|---|---|
+| 0.60 | 3,245 | 0.7225: 55 × 59 | 2,475 | 1,332 |
+| 0.65 | 5,412 | 0.7425: 66 × 82 | 4,092 | 2,070 |
+| **0.70** | **10,374** | 0.77: 91 × 114 | 7,826 | 3,510 |
+| 0.715 | 13,020 | 0.78: 105 × 124 | 9,870 | 4,235 |
+| 0.75 | 24,327 | 0.8025: 153 × 159 | 18,360 | 6,864 |
+
+Hypothetical smaller tails (cover_A17_hypTAIL*.json) give, at c_k = 0.70 (proved L_p): 8,346 (tail 0.6) and 6,600 (tail 0.4).
+
+### E. Cost of one S_e = 3 slice and of the cover (estimate; conjectural)
+- Gram: 27,000 free-link features.
+  - At ψ = 0 the largest U(1) block is 3,096. This is exact enumeration, and the same code gives 15,735 for S = 4 (A8).
+  - At ψ > 0 there are about 4 Z2×Z2 blocks of about 6,750 each: 0.68 GiB in complex128, about 3 GiB ADMM peak. That fits the Mac but not the box's 1 GiB rule.
+- Flops (A8 scaling): eigh ≈ 5.1e12, which is 9–17 s at 0.3–0.6 TFLOP/s. Shifted Cholesky ≈ 8.5e11, 2–4 s. So 35–70 s per ADMM iteration (4 blocks). That is **≈ 230× cheaper than one S = 4 iteration** (2.3–4.3 h).
+- Per slice:
+  - 30–100 iterations (optimistic, A16): 0.3–1.9 h.
+  - A fresh 1.25e4-iteration solve (A9, S = 2): 5–10 days.
+- Cover at c_k = 0.70 (10,374 slices): **≈ 3,000–20,000 h ≈ 0.35–2.3 years serial (optimistic)**, against ≥ 17 years for S = 4.
+- Interior: the k_4 chain still needs S = 4 T-modes or exact compression per twist centre, 1–2 days each (A8). With 91 orbits that is 3–6 months serial.
+- **Verdict:** the certificate type changed at the model level (first rigorous tail at Gram size 27,000), and the cost improves by 1–2 orders of magnitude. The route is **still infeasible on one Mac** and becomes cluster-scale (parallel over slices and twist centres). Estimate.
+
+### F. The two A16 D alternatives, briefly
+1. **Certificate uniform in ψ (link 0 kept as a variable) — now more attractive; feasibility open.**
+   - At S = 2, G(ψ) has trig degree 4 = 2S in ψ (A12, numeric). At S_e = 3 the degree is presumably 6 (conjectural).
+   - A ψ-uniform certificate is then a PSD condition on a matrix trig polynomial. By the matrix Fejér–Riesz / Markov–Lukács parametrisation (exact in one variable; literature, U(1)-true), it becomes a Gram of size (3 + D/2 + 1) × 27,000 if the slice multipliers may vary with ψ at degree D.
+   - D = 0 gives 108,000, about 64× one slice in flops. That would replace about 114 slices per centre and would also remove the ψ margin from Lemma C16: the centre level is then c_k itself, so ρ_Δ(0.70) = 0.0282, about 45 orbits.
+   - Open question: whether a D = 0 (or small-D) multiplier exists with margin. S-fixed transport of a single-point dual (D = 0, not jointly optimised) reaches only 1e-4 to 3e-3 in ψ (A9), so joint optimisation is essential. Conjectural.
+2. **Δ-level ψ-transport — reduces to Lemma P / P′ (no gain; argument).**
+   - Rows of B satisfy d_H(B(x,·), B(x′,·)) ≤ 2L_p r when x, x′ differ by r in link 0.
+   - But the slice certificates bound h_e for one G-invariant e, and Δ ≤ 4 artanh(sup_x h_e) needs sup over all x. Extending from slices to all x is exactly h-level ψ-transport, i.e. Lemma P′.
+   - A row-metric (Δ-level) statement on a net does not help, because Δ is a sup over 4 independent points and the gauge reduction fixes link 0 for only one point at a time.
+   - Conjectural no-gain; U(1)-true logic.
+
+### G. Next mathematical step (suggested)
+1. **Box pilot for the ψ-uniform certificate (F1) at S = 2.** On one Z2×Z2 block (about 690–2,744 dims × 3 for degree 4), test whether one jointly optimised multiplier (D = 0, then D = 2) certifies h ≤ c over a ψ-interval of length ≫ 3e-3. That decides whether the S_e = 3 route needs about 45 certificates of 108k or 10⁴ slices of 27k.
+2. **Shrink the 0.772 tail.** First-order end terms of the form a(x) or b(y) drop out of Δ. A rigorous version needs the y-oscillation of the end-step error ratio, i.e. a Birkhoff contraction of the subchain (A10 E1), possibly bootstrapped from the model certificate itself. That would raise c_t and enlarge the twist radius.
+3. **Redo Lemma D/Q (A14–A15) for p** to replace L_p = 3.3783 by an averaged constant. The hypothetical gain is 25% in N_A.
+
+### Status table (Addendum 17)
+| item | status | U(1) |
+|---|---|---|
+| Lemma R: V/V2/V3/C/block_comb_mixed with k_> → g = k − p, for any real symmetric class function p | proved | U(1)-true framework |
+| p_A17 (spin ≤ 3): ε_p ≤ 0.19672, min p ≥ 0.0070641, L_p ≤ 3.3783, ĉ_s > 0 | rigorous (arb) | SU(2) |
+| p_A17 vertex [−0.027, 0.0255], end-2 [−0.0191, 0.0193], ε_L1 ≤ 0.058, γ2* ≤ 0.0063 | rigorous (arb) | SU(2) |
+| E_{p,4} ≤ 0.190732; Δ(B) ≤ Δ(B_{p,4}^ex) + 0.772384 (and the reverse) | rigorous (arb constants, exact rationals, float order 4 with margin) | method U(1)-true |
+| rule polynomial converges (0.4433 < 1); ε < 1 at S_e = 3 | rigorous | U(1)-true method |
+| Δ(B_{p,4}^ex) ≤ 5.52762 (h ≤ 0.88137) needed; 27,000-dim free-link Gram | **open** (target); Gram size proved | – |
+| k_3 + δ·1: best ε = 1.32, cancellation 0.47–0.63 | numeric | SU(2) |
+| all-cubic model E ≈ 0.90 | numeric (float constants) | U(1)-true method |
+| N_A = 3,245 / 5,412 / 10,374 / 13,020 (c_k = 0.60 / 0.65 / 0.70 / 0.715), proved L_p | rigorous arithmetic; certificates open | U(1)-false constants |
+| N_A with L_Q,p = 2.536: 2,475 / 4,092 / 7,826 / 9,870 | numeric (hypothetical constant) | – |
+| slice cost 35–70 s per ADMM iteration (≈ 230× < S = 4); cover 0.35–2.3 years serial; T-modes 3–6 months | estimate (conjectural) | – |
+| ψ-uniform Fejér–Riesz certificate: 108k Gram per centre, ~45 orbits | conjectural (feasibility open) | U(1)-true |
+| Δ-level ψ-transport reduces to Lemma P′ | argument (conjectural no-gain) | U(1)-true |
+| Δ(B_4^ex) ≤ 6.2274; Δ(B_{p,4}^ex) ≤ 5.5276; P2opp Δ ≤ 6.30 | **open** | – |
