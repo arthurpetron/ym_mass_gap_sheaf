@@ -2360,3 +2360,109 @@ What the probe shows:
 **Resources.** Peak RSS 781 MiB (probe23, 160 CPU-s); box MemAvailable 11.1–11.7 GiB; one job at a time with nice 19 and OMP_NUM_THREADS = 1.
 
 **Next mathematical step.** Write a complex-Hermitian, ψ-local solver that handles one window at a time: a single-ψ dual first, then a window. The memory plan is to keep only P_V-compressed blocks (m_modes = 130 for the V-part) and to stream the V⊥ part. An alternative, possibly better, is to prove a **twist-perturbation lemma**: a bound on ‖G_tw − G_centre‖ against the centre margin, which would decide whether shrinking the twist cell, rather than re-solving, closes the transfer.
+
+
+---
+
+## Addendum 24 (2026-12-10, 23:17–23:50 PT): twist-perturbation lemma, symmetry analysis and an off-centre single-ψ re-solve (S = 2, c = 0.715, ex model) [U(1)]
+
+Setup. Diagonal twists (π/2+a, π/2+a) with a ∈ {0, ρ, 2ρ, 4ρ, −4ρ}, ρ = 0.028166. The new T_ex data at ρ, 2ρ and −4ρ comes from texb24.sh → texb22.py and is stored in data24/, not committed. Each run has error ≤ 2.7e-14 against dense and peak RSS 520 MiB. Scripts: pert24.py (Part S symmetry tests in low-rank Gram form; Part N full complex 2744 norms) and ascent24.py (single-ψ re-solve). Outputs: pert24_a24.json and ascent24_r4_pi2.json. All eigenvalue computations are float with no directed rounding. Numbers below are **numeric** unless marked otherwise.
+
+### 1. Twist-perturbation lemma
+
+**Lemma T (Weyl transport) — proved.** Let G_a(ψ) be the free-link Gram at twist offset a. Let L be any Hermitian matrix, in particular an element of V⊥. For Hermitian A and E, Weyl's inequality gives λ_min(A + E) ≥ λ_min(A) − ‖E‖_op. Taking A = P_V G_0(ψ) + L and E = P_V(G_a − G_0)(ψ) gives
+
+  λ_min(P_V G_a(ψ) + L) ≥ λ_min(P_V G_0(ψ) + L) − ‖P_V(G_a − G_0)(ψ)‖_op .
+
+Only Hermiticity is used, so the statement holds for the complex off-centre G_a. It combines with the verify18b walk if the walk's margin is reduced by sup_ψ ‖E(ψ)‖. **U(1)-true** (pure linear algebra; no gauge-group input).
+
+**Lipschitz bound in a — numeric, not proved.** The measurements give ‖P_V(G_a − G_0)‖_op = α(ψ)|a| + β(ψ)a² + …:
+- The imaginary part is exactly linear: at ψ = π/2, ‖Im E‖ = 2.33e-5 at ρ, 4.66e-5 at 2ρ, 9.31e-5 at 4ρ.
+- The real part is exactly quadratic: 8.6e-7, 3.43e-6, 1.37e-5.
+- Over the sampled ψ, sup α ≈ 8.3e-4 per radian and sup β ≈ 1.1e-3.
+
+A rigorous uniform bound would need sup over the twist of ‖∂_a T_ex‖, pushed through B = K^{1/2}T^7K^{1/2} (‖B_a − B_0‖ ≤ 7‖T‖^6 ‖T_a − T_0‖) and through the mode evaluation at link 0. That is not done. Status: **conjectural** as a rigorous bound; **numeric** as an estimate. A third-order remainder is not excluded, but the r1/r2/r4 data fit α|a| + βa² to about 1%.
+
+**Measured norms against the actual λ_min change.** The table uses the certified centre multiplier for each ψ's window. The certified grid minima are 3.6e-7 (w715_75), 1.2e-7 (cb3_81_1335) and 1.3e-7 (a3_14865).
+
+| ψ | L | λ_min at centre | ‖E‖_op at ρ / 2ρ / 4ρ | actual Δλ_min at ρ / 2ρ / 4ρ | Weyl / actual at ρ |
+|---|---|---|---|---|---|
+| 0 | w715_75 | 3.58e-7 | 6.50e-6 / 1.39e-5 / 3.60e-5 | −1.6e-10 / −1.7e-8 / −4.00e-6 | 4e4 |
+| 0.8 | w715_75 | 2.06e-7 | 1.97e-5 / 4.06e-5 / 8.60e-5 | −4.4e-8 / −1.86e-6 / −7.42e-6 | 450 |
+| 1.2 | cb3_81_1335 | 8.22e-7 | 2.33e-5 / 4.79e-5 / 1.01e-4 | −3.3e-8 / −1.44e-7 / −6.96e-6 | 700 |
+| π/2 | a3_14865 | 2.00e-7 | 2.40e-5 / 4.94e-5 / 1.05e-4 | −5.34e-6 / −1.47e-5 / −3.28e-5 | 4.5 |
+
+- **The Weyl bound is far too coarse.** Even at a = ρ, ‖E‖ is 20–100 times the centre margin.
+- The true change is much smaller than ‖E‖ wherever the bottom of the spectrum is non-degenerate. At ψ = 0 it is 4e4 times smaller.
+- Lemma P below explains this.
+
+**Cell size and orbit count.**
+- **(a) Via Lemma T plus the numeric α.** This needs a ≤ m/α with m ≈ 1.2e-7 (the minimum certified grid margin), so a* ≈ 1.4e-4 rad ≈ ρ/195. For a 2-parameter twist cell, the count grows by about 195² ≈ 3.8e4. That gives about 2.1e6 orbits and N ≈ 6.3e6 at c_k = 0.70 (3 windows), or about 4.1e6 at 0.65. That count is not practical, and the bound is not even rigorous until α is.
+- **(b) Empirically, with the same multipliers (numeric, 4 ψ samples only).** At a = ρ, direct transport survives at ψ = 0, 0.8 and 1.2: the λ_min left are 3.6e-7, 1.6e-7 and 7.9e-7. It fails at π/2, where the λ_min left is −5.1e-6. The failure is linear in a there, at slope ≈ 1.9e-4 per rad. With the a3_14865 margin of 1.3e-7, that gives a* ≈ 6.7e-4 ≈ ρ/42, so cells grow about 1.8e3-fold and N ≈ 2.9e5 at c_k = 0.70.
+- The binding constraint is the π/2 end. Away from it, the sampled points tolerate a ≈ ρ. This is not a certificate: intermediate ψ were not walked.
+
+### 2. Symmetry: what fails off-centre, and what survives
+
+These tests run on G = X diag(c, −1, …) X^* − τI at 5 values of ψ (0, 0.4, 0.8, 1.2, π/2). They use relative Frobenius distances; the Gram floor is about 4e-8.
+- **Centre (a = 0).** The A18 group g1 = R(j,−j)^{⊗3}, g2 = R(i,i)^{⊗3}∘swap(1↔3) and complex conjugation in the rotor basis (conj) all commute with G_0. Defects are ≤ 4e-8.
+- **Off-centre (a = ±ρ, ±2ρ, ±4ρ).** g1, g2 and conj each **fail**. Defect = 2 × the imaginary fraction, linear in a: 0.0126 / 0.0251 / 0.0499 at ψ = 0, and 0.0346 / 0.0691 / 0.137 at ψ = π/2.
+  - **Survivor at every ψ:** the antiunitary K = g1∘conj, with defect ≤ 8e-8.
+  - At ψ = 0 two more survive: g1g2 (unitary) and g2∘conj. At ψ > 0 they fail.
+- **Exact mirror relations (numeric at the Gram floor, defect ≤ 4e-8):** G_{−a} = conj(G_a) = g1 G_a g1^{-1}.
+  - Spectra of G_{±a} agree to 2e-16.
+  - λ0(T_ex) is even in a: 912.400 at 0, 913.493 at ρ, 916.777 at 2ρ, 930.014 at ±4ρ (quadratic).
+- **Why the symmetry fails.** conj and g1 each act on the twist as t ↦ π − t, mirroring the twist orbit through the centre. t = π/2 is their common fixed point, so at the centre each is a symmetry on its own. Off-centre each maps G_a to G_{−a}, and only the composite K fixes the twist. Status: **numeric** (identity verified at the Gram floor). It is **conjectural** as an exact identity until it is derived from the conjugation action on the twist plaquette. **U(1)-false** as a statement about the SU(2) quaternion actions R(j,−j) and R(i,i); a U(1) analogue would use the corresponding charge-conjugation action and was not tested.
+- **Consequence R (real form) — proved, conditional on [K, G_a] = 0.**
+  - K is antiunitary and K² = g1 ḡ1 = g1² = 1 (g1 is a real involution). So G_a is real symmetric in the K-real basis U = [Q_+, iQ_−], where Q_± are real orthonormal bases of the g1 = ±1 eigenspaces.
+  - P_V commutes with K (Π1 is real and g1-invariant; this is the A18 leak check).
+  - λ_min(P_V G_a + L) is concave in L and K-invariant, so V⊥ multipliers can be K-symmetrised at no loss.
+  - Effect on a re-solve: it is a **real** 2744 problem (60 MiB per matrix instead of 115). At generic ψ there is no block splitting (Z2×Z2 shrinks to one antiunitary Z2); at ψ = 0 there are two blocks (g1g2).
+- **No unitary or gauge transport.**
+  - At fixed ψ the spectra of G_a and G_0 differ: at ψ = 0 the top eigenvalue goes from 0.21359 to 0.21453 at 4ρ, and the Perron λ0 differs. So no unitary U with U G_0 U^* = G_a exists, and in particular no gauge change u^{⊗3} that preserves P_V. Status: numeric, decisive.
+  - A ψ-reparametrisation is not excluded by this test and was not checked.
+- **Lemma P (parity / first order) — proved, given the mirror relations.**
+  - Re G_a is even and Im G_a is odd in a. So G_a = G_0 + i a A1 + a² B2 + O(a³), with A1 real antisymmetric and B2 real symmetric. This matches the measured linear imaginary part and quadratic real part.
+  - Let L be real (all A18–A22 multipliers are) and let λ be a simple eigenvalue of F_0 = P_V G_0 + L, with real eigenvector v. Then dλ/da = v^T(i P_V A1)v = 0, so the shift is O(a²).
+  - Now let λ have multiplicity k with real eigenbasis V. The first-order shifts are the eigenvalues of the Hermitian, purely imaginary matrix i a V^T P_V A1 V. They come in ± pairs, so λ_min drops **linearly**.
+  - This explains the table. At ψ = π/2, G_0 has exact doubled eigenvalues (e.g. −0.0555097 twice; link 0 is the identity there), so the drop is linear. Elsewhere the drop is superlinear (level crossings, with ratios 108 and 232 per doubling at ψ = 0).
+  - **U(1)-true** as linear algebra. Its input (the mirror relations) is SU(2)-specific.
+
+### 3. Off-centre single-ψ re-solve (a = 4ρ, ψ = π/2) — numeric, inconclusive
+
+ascent24.py runs a smoothed projected spectral ascent over L ∈ V⊥ on the full complex 2744 matrices, starting from a3_14865. Each step uses the bottom 24 eigenpairs, softmin weights, a P_⊥ projection and a backtracking line search.
+- Over 30 iterations λ_min rose from −3.26e-5 to **−1.25e-5** (final full eigvalsh). The ascent stalled with step size about 3e-8.
+- The 24th eigenvalue stayed at about −9.5e-6 throughout, so there are at least 24 eigenvalues below −9.5e-6: a wide negative cluster. A first-order method is the wrong tool for that.
+- Cost: 645 CPU-s, peak 657 MiB (within the 1 GiB cap).
+- **No fresh multiplier found. Feasibility is undecided.** It is not refuted: no dual witness was computed.
+- Centre reference: at π/2, the centre single-ψ ADMM itself sat at −1.3e-7 (A20, e715_pi2), while A3/A21 hold positive margins of about 2e-7. So the π/2 end is tight even at the centre.
+
+### Counts
+
+No change: N = 165 at c_k = 0.70 and 108 at 0.65, **centre twist only**. Transfer to off-centre orbits remains **conjectural**. The two ways of making it work by brute force give N ≈ 2.9e5 (empirical, same multipliers) and ≈ 6.3e6 (Weyl plus numeric α) at c_k = 0.70.
+
+| Item | Status | Tag |
+|---|---|---|
+| Lemma T (Weyl transport for Hermitian G_a) | proved | U(1)-true |
+| Uniform Lipschitz bound ‖P_V(G_a − G_0)‖ ≤ α\|a\| + βa², α ≈ 8.3e-4, β ≈ 1.1e-3 | numeric (rigorous bound conjectural) | U(1) |
+| Weyl route at a = ρ | fails (‖E‖ is 20–100 × margin); cell ρ/195 needed | U(1) |
+| Direct transport, same multipliers, a = ρ | numeric pass at ψ = 0, 0.8, 1.2; fail at π/2 (−5.1e-6) | U(1) |
+| Mirror relations G_{−a} = conj G_a = g1 G_a g1 | numeric (Gram floor); exactness conjectural | U(1)-false (SU(2) actions) |
+| Lost: g1, g2, conj separately; kept: K = g1∘conj (plus g1g2 and g2∘conj at ψ = 0) | numeric | U(1)-false |
+| Real form of G_a in the K-real basis (real 2744 re-solve) | proved given [K, G_a] = 0 | U(1)-true (linear algebra) |
+| No unitary or gauge equivalence G_a ~ G_0 at fixed ψ | numeric, decisive (spectra differ) | U(1) |
+| Lemma P (first-order shift 0 for simple, ± split for degenerate eigenvalues) | proved given the mirror relations | U(1)-true |
+| Single-ψ re-solve at (4ρ, π/2) | numeric, inconclusive (−1.25e-5 after 30 ascent steps) | U(1) |
+| Counts 165 / 108 | centre twist only | U(1) |
+
+**Resources.** One heavy job at a time, all with 1 GiB ulimit, nice 19, OMP_NUM_THREADS = 1:
+- texb24: 3 × about 48 s, peak 521 MiB.
+- pert24 Part S: 136 CPU-s, 398 MiB.
+- pert24 Part N: 224 CPU-s, 735 MiB. A first attempt at Part N ran out of memory at 739 MiB and was re-run with lean real/imaginary assembly.
+- ascent24: 645 CPU-s, 657 MiB.
+
+Box MemAvailable stayed at 10.0–11.9 GiB and load at 0.6–2.8.
+
+**Next mathematical step.** Work at the π/2 end, which is the binding constraint, and use Lemma P:
+1. Re-solve the off-centre windows in the **K-real** basis (real 2744, 60 MiB matrices), using a proper second-order method (ADMM with J = 1, or a spectral bundle) rather than plain ascent. Start at a = ρ, where the deficit is only 5.3e-6.
+2. Alternatively, choose the centre multiplier near π/2 to **split the degenerate pairs** of P_V G_0(π/2) + L. That makes the bottom eigenvalue simple, so the first-order term vanishes by Lemma P and transport becomes O(a²). That would turn a* from about ρ/42 into about √(m/β) ≈ 1e-2 ≈ ρ/3. This is crude: it ignores the second-order A1²/gap term; at ψ = 0 the observed quadratic coefficient is about 2e-7/ρ².
+3. Prove the mirror relations exactly from the conjugation action on the twist plaquette.
