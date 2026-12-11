@@ -3244,3 +3244,127 @@ Re-checked from disk (rigorous* (float)):
 1. Do an arb interval re-check of the four L certificates: the λ_min margins are 1.2e-7 to 1.3e-6, so a ‖G' + L‖ rounding bound plus a Weyl perturbation should suffice.
 2. Run (π/2, 3π/2) at ψ = 0.
 3. Add a Lipschitz-in-t covering argument with a grid of intermediate twists, so the corner certificates extend to the whole fundamental domain.
+
+## Addendum 34 (2026-12-11): t1 = 0 edge structure (P_V fixed, witnesses do not interpolate), c = 0.90 headroom at (0, 0), and (π/2, 3π/2) feasible at ψ = 0 [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new scripts are struct34.py and admm34.py. admm34.py is admm33 with three changes:
+- BFULL=1 adds the **full** dG'/dc matrix B = B28_<TAG>.bin, so Gpen = G'(c0) + M·B = G'(c0 + M) exactly. This works because G' is affine in c: in build25 the weight is w0 = c on the Perron mode and −1 elsewhere. With BFULL set, Gpen itself is the certified target.
+- An STOP_P threshold.
+- Outputs are named *34*.
+
+Commands are in chain34a.sh (the (π/4, 0) build), chain34b.sh and chain34c.sh. Results are in struct34.json, admm34_c00_M0.185.json, admm34_cq_M0.json, ck34_*.json and build25_kq40.json. Binaries (data34/, *34*.bin) are not committed.
+
+Setting: S = 2, K-real basis, n = 2744, n+ = 1376, ex model, c0 = 0.715, α = 1.7.
+
+### 1. Structure along the ψ-independent edge t1 = 0 (struct34.json)
+
+**(a) P_V is the same operator at every twist (proved, by construction; U(1)-true as a statement about the code path).**
+- In K-real coordinates, P_V acts as X ↦ U*·PVfull(U X U*)·U, with U = Q·diag(1_{n+}, i·1_{n−}).
+- Q and Pi1 come from the single twist-independent data18/basis.npz, and n+ = 1376 in all five builds (kc00, kch0, kcp0, kcq, and the new kq40).
+- Hence V(t) = V for all t, and V^⊥ projection is never needed when moving multipliers between twists.
+- Numerically, ‖P_V L‖_F is 1.22e-18 (L31_c00), 1.34e-18 (L33_ch0), 1.27e-18 (L33_cp0) and 1.25e-18 (cosine interpolant).
+
+**(b) The corner witnesses are far apart (numeric).**
+
+| pair | ‖ΔL‖_F | ‖ΔL‖_op |
+|---|---|---|
+| L31_c00 − L33_ch0 | 4.092e-3 | 1.704e-3 |
+| L33_ch0 − L33_cp0 | 1.348e-2 | 8.014e-3 |
+| L31_c00 − L33_cp0 | 1.321e-2 | 7.916e-3 |
+
+For scale, ‖L‖_F is 1.24e-2, 1.29e-2 and 7.06e-3. The data moves much less: ‖G'(0,0) − G'(π/2,0)‖_op = 8.18e-4, ‖G'(π,0) − G'(π/2,0)‖_op = 9.44e-4, ‖G'(π/4,0) − G'(0,0)‖_op = 4.23e-4 and ‖G'(π/4,0) − G'(π/2,0)‖_op = 4.54e-4. So the multipliers differ by 2–10× more than the matrices they correct.
+
+**(c) Cross table λ_min(G'(t_a) + L_b) at ψ = π/2 (ψ-independent by Thm J); LAPACK evr; rigorous* (float) on the diagonal, numeric off it.**
+
+| t_a \ L_b | L = 0 | L31_c00 | L33_ch0 | L33_cp0 |
+|---|---|---|---|---|
+| (0, 0) | −1.195e-4 | **+1.204e-7** | −1.289e-4 | −1.927e-4 |
+| (π/2, 0) | −1.210e-4 | −9.400e-5 | **+1.241e-6** | −1.653e-4 |
+| (π, 0) | −1.108e-4 | −9.491e-5 | −7.472e-5 | **+1.323e-6** |
+
+Each witness is useless away from its own twist. It is no better than, and is often worse than, L = 0.
+
+**(d) Midpoint t = (π/4, 0) (new kq40 build: K-leak rel 1.35e-15, off-grid recon rel 1.1e-15; numeric).**
+
+| L | L = 0 | L31_c00 | L33_ch0 | L33_cp0 | linear ½(L31_c00 + L33_ch0) | cosine L_cos(π/4) |
+|---|---|---|---|---|---|---|
+| λ_min(G'(π/4,0) + L) | −1.198e-4 | −6.194e-5 | −7.505e-5 | −1.868e-4 | **−1.249e-5** | −3.795e-4 |
+
+The cosine interpolant is L_cos(t0) = A + B·cos t0 + C·cos 2t0, fitted through t0 = 0, π/2 and π. At t0 = π/4 this gives L_cos = (L0 + Lπ + 2·Lπ/2)/4 + (L0 − Lπ)/(2√2).
+
+- The **actual interpolation residual** is −1.25e-5 for the best (linear) choice. That is about 10× (L33_ch0, 1.24e-6) to 100× (L31_c00, 1.2e-7) larger than the margins being interpolated.
+- The cosine fit makes it 30× worse, because it extrapolates the large cp0 difference.
+
+**Naive constant-L Weyl radius** is r_a = m_a / Lip. The secant lower bounds on Lip are ‖ΔG'‖_op/|Δt0|: 5.39e-4/rad from (0,0), 5.79e-4/rad from (π/2,0) and 6.01e-4/rad from (π,0). This gives:
+- r ≈ 2.2e-4 rad at (0, 0)
+- r ≈ 2.1e-3 rad at (π/2, 0) and at (π, 0)
+
+These are upper bounds on r, because the true Lipschitz constant is at least the secant value. Covering t0 ∈ [0, π] on the edge t1 = 0 would therefore need **≳ 7.5e2 cells** at the ~1.3e-6 margins (≳ 7e3 at the (0,0) margin), each with its own ≈ 5–9 min ADMM solve. That is ~10² h per edge: **not viable**.
+
+**Implication (conjectural route; U(1)-false).** Independent per-point ADMM optima are non-unique and land far apart in the feasible set, so pointwise witnesses cannot be stitched. The edge needs a **jointly solved smooth family**:
+- Take L(t0) = Σ_k f_k(t0)·L_k in V^⊥, with low-degree trig f_k. P_V is t-independent by (a), so the family stays in V^⊥ automatically.
+- Impose it as one SDP over a t0-grid, as the ψ-families D = 2/4 did (fbasis).
+- Then cover with the D-family Lipschitz/Weyl argument, whose constant is the t0-derivative of G'(t0) + L(t0) rather than of G' alone.
+
+### 2. c = 0.90 headroom at (0, 0) (admm34_c00_M0.185.json; BFULL=1, M = 0.185, exact G'(0.90))
+Run settings: warm start L31_c00, ρ0 = 0.02, RHOMAX = 0.025, no primal early stop, 36 iterations, 437 s wall.
+
+- λ_min(G'(0.90) + L31_c00) = **+1.423e-7**, against +1.2035e-7 at c = 0.715. The A31 witness is already feasible at c = 0.90, but raising c by 0.185 moves λ_min by only +2.2e-8.
+
+| it | 1 | 10 | 20 | 30 | 35 |
+|---|---|---|---|---|---|
+| primal λ_min(G'(0.90) + L_k) | −9.47e-5 | **+9.912e-7** | +1.589e-7 | +3.670e-7 | +5.775e-7 |
+
+**Re-checked from disk (rigorous* (float), U(1)-false):**
+- Primal witness: ‖P_V L‖_F = 1.57e-18, exact symmetry, full eigvalsh λ_min = **+9.912e-7**.
+- Dual witness Yf: λ_min = 9.6e-13, Tr = 1, ‖(I − P_V)Yf‖_F = 1.05e-16, Tr(Yf G'(0.90)) = **+1.0503e-5**.
+- Result: **+9.912e-7 ≤ f(0.90) ≤ +1.050e-5 at (0, 0), all ψ (Thm J).**
+
+Caveat: the in-loop dual_b0 values printed by admm34 under BFULL use Tr G'(0.715) in the δ-shift term, which is a diagnostic bug. They are slightly biased, so only the from-disk Tr(Yf G'(0.90)) above is certified. M = 0 runs are unaffected.
+
+**Verdict.** At c = 0.715 the bracket was [+1.204e-7, +8.084e-6]. Raising c to 0.90 (inside the Clay budget 0.91491) moves the certified upper bound only to 1.05e-5, at most 1.3×. There is **no 10–100× boost**.
+- f(c) is concave in c (max over L of a jointly concave function), and it is capped near 1e-5.
+- The near-null space of G' + L is almost orthogonal to the Perron direction: Tr(Yf B) = 1.51e-5, against the Perron weight ‖x0‖² = 0.437.
+- So increasing c does not buy covering margin. The bottleneck is the x0^⊥ modes, as conjectured.
+- The larger primal lower bound (9.9e-7 vs 1.2e-7) comes mostly from extra ADMM iterations, not from c.
+
+### 3. (π/2, 3π/2) at ψ = 0 (admm34_cq_M0.json; M = 0, c = 0.715)
+- Warm-start check (struct34): λ_min(G'_cq(ψ=0) + L32_cq) = −4.369e-5, worse than L = 0 (−3.144e-5). At ψ = π/2, L32_cq reproduces +6.087e-7, consistent with A32. The A32 witness does not transfer in ψ at this twist either.
+- So the run was a **cold start** (L = 0, ρ0 = 0.015, RHOMAX = 0.020), 40 iterations, 524 s wall.
+
+| it | 1 | 10 | 15 | 20 | **25** | 30 | 35 | 40 |
+|---|---|---|---|---|---|---|---|---|
+| primal λ_min | −2.311e-4 | −4.209e-5 | −2.090e-5 | +9.496e-7 | **+9.745e-7** | +6.962e-7 | +6.094e-7 | +5.620e-7 |
+| dual b0 | +3.927e-5 | +4.034e-5 | +2.763e-5 | +1.830e-5 | +1.464e-5 | +1.345e-5 | +1.292e-5 | **+1.283e-5** |
+
+**Re-checked from disk (rigorous* (float), U(1)-false):**
+- Primal witness: ‖P_V L34_cq‖_F = 6.17e-19, exact symmetry, full eigvalsh λ_min = **+9.745e-7**.
+- Dual witness Yf: λ_min = 8.8e-13, Tr = 1, ‖(I − P_V)Yf‖_F = 6.2e-17.
+- Result: **+9.745e-7 ≤ f(0.715) ≤ +1.283e-5 at (π/2, 3π/2), ψ = 0 ⇒ S = 2, c = 0.715 feasible there.**
+
+Together with A32 (ψ = π/2), the off-Thm-J point (π/2, 3π/2) is feasible at both ψ endpoints. The ψ-interval in between is open, and per (1d) it will need a ψ-family rather than per-point witnesses.
+
+### Status
+
+| claim | status | U(1) |
+|---|---|---|
+| P_V (hence V, V^⊥) identical at every twist in the K-real pipeline | proved (by construction: twist-independent Q, Pi1, n+) | U(1)-true |
+| Corner witnesses do not transfer: off-diagonal λ_min(G'(t_a) + L_b) ≤ −7.5e-5; at (π/4, 0) best interpolant −1.25e-5, cosine −3.8e-4 | numeric | U(1)-false |
+| Naive constant-L Weyl covering of the t1 = 0 edge needs ≳ 7.5e2 cells | numeric (secant Lipschitz, so a lower bound on the cell count) | U(1)-false |
+| (0, 0), all ψ: +9.912e-7 ≤ f(0.90) ≤ +1.050e-5 | rigorous* (float) | U(1)-false |
+| f(0.90)/f(0.715) upper ≤ 1.3×; no c-headroom boost | rigorous* (float) at (0,0) | U(1)-false |
+| (π/2, 3π/2), ψ = 0: +9.745e-7 ≤ f(0.715) ≤ +1.283e-5 ⇒ feasible | rigorous* (float) | U(1)-false |
+| Whole-domain feasibility via jointly-solved smooth L(t0) / L(ψ) families | open | conjectural |
+| arb upgrade of the A31–A34 witnesses | open | conjectural |
+
+**Resources.**
+- One heavy job at a time, with ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1 and python −P (venv2).
+- In-process peak RSS was 711.4 MiB (c = 0.90 run) and 711.1 MiB (cq run). Sampled VmRSS peaks were 519 MiB (texb), 628 MiB (build), 608 MiB (struct34), 728 MiB and 728 MiB.
+- MemAvailable was ≥ 10115 MiB (9.88 GiB) in every sample, and load was ≤ 3.32.
+- The texb_SP4.bin intermediate (870 MiB) for (π/4, 0) was deleted after the build because the disk was 98% full.
+- Total compute was 05:39–06:00 PST (~21 min wall).
+
+**Next step.**
+1. Run a joint multi-twist SDP for L(t0) = L_0 + Σ_{m≤2} (a_m cos m·t0 + b_m sin m·t0) on the t1 = 0 edge, with grid t0 ∈ {0, π/4, π/2, 3π/4, π} and one shared ADMM over the stacked blocks. Then cover the edge with the family Weyl bound.
+2. Do the same with a D = 2 ψ-family at (π/2, 3π/2).
+3. Do an arb re-check of the A31–A34 witnesses.
