@@ -3718,3 +3718,137 @@ So P_V shrinks the Perron sandwich by 22–32×, and κ_P is almost twist-indepe
 **Next step.**
 1. Break the 0 / π/4 see-saw. Options are a larger family, p = 4 (+ L_3 cos 3t0), or a max-min step weighted toward the binding twist. The aim is to lift the joint minimum from 2.8e-8 to ≳ 1e-6.
 2. Bound P_V ΦD(c∂P_0 − ∂R)DΦ* jointly, for example with a κ-type constant for the combined reduced-resolvent / Daleckii–Krein operator. Alternatively bound ∂²G' through the exact ∂G' formula, so the edge can be covered with eigvalsh-only cells.
+
+
+## Addendum 39 (2026-12-11): joint t1 = 0 edge margin lifted 76× to min λ_min = +2.13e-6 (p = 3) / +2.24e-6 (p = 4) by a primal worst-twist ascent; M = c P_0 − R split of ∂_{t0}G'; proved chord-interpolation Weyl bound with numeric ‖∂²_{t0}G'(π/4, 0)‖_op = 5.897e-4 ⇒ ~27–38 edge cells instead of ~750 [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are:
+- joint39.py: a primal max-min ascent with a trust region in the degenerate bottom subspace (replaces the ADMM for this round). RECHECK_ONLY=1 re-checks a saved witness from disk.
+- deriv39.py: the c P_0 / R split through P_V, ‖R‖ and ‖∂R‖, and G'_full at π/4 + {0, ±1e-4, ±2e-4} for second differences.
+- chain39a.sh and chain39b.sh: strictly serial drivers. Every job ran through run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python3 -P (venv2), with peak RSS and MemAvailable logged.
+
+Results are in joint39_p3.json, joint39_p4.json (re-check-only rerun), joint39_p4_loop.json (trials parsed from the first p = 4 log), deriv39.json and grid39.json. Logs are not committed. Scratch is in /tmp/ym35: a39p3/ and a39p4/ (Lbest*.bin), tp39/ and tm39/ (texb at π/4 ± 2e-4, 0), and Gf39_*.npy, GcP39.npy, dG39.npy. No binaries are committed.
+
+Setting: S = 2, c0 = 0.715, t1 = 0, t0 ∈ {0, π/4, π/2, π}, ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744.
+
+**Serial execution.** No jobs overlapped this round (the A38 overlap is fixed). The jobs ran one after another: joint39 p3 (07:50:59–07:57:38 PT), joint39 p4 (–08:00:54), texb39p (08:00:56–08:01:52), texb39m (–08:02:48), deriv39 (–08:08:03), then the p4 re-check (–08:09:31).
+
+### 0. Disk
+- /workspace: 3.0 GB free of 125 GB (98% used). /tmp: 111 GB free.
+- The largest /workspace users are push_wt 37G (almost all of it computations/), ymmc 29G, backchain_wt 7.0G, ym_seedgap 6.3G and openai_existence 5.3G. Nothing outside /tmp was deleted.
+- Free space on /workspace rose from 2.7 GB to 3.0 GB since A38, so nothing there is growing.
+- All A39 scratch (≈ 0.9 GB) is in /tmp/ym35. The A39 direction scratch B*.bin was deleted after the runs.
+
+### 1. Joint edge margin
+
+**Why A38 see-sawed (diagnosis from joint38_p3.json).**
+- ρ was pinned at its cap of 0.025 while rp/rd = 31.5, 30.7, 28.7, 26.8. The balance rule asks for 2ρ whenever rp > 10 rd, so the ADMM was held far from balance.
+- With α = 1.7 over-relaxation and an unconverged dual (min λ(Y_j) ≈ −1.2e-4 before the δ-shift), the least-squares primal extraction L = −(ΦᵀΦ)⁻¹Φᵀ[(I − P_V)(G_j + ρU_j)] shifted mass between t0 = 0 and π/4 at every check.
+- This was an **ADMM artefact, not p = 3 being near its optimum.** The duality gap was [2.8e-8, 4.43e-5], and the primal ascent below gained 76× in four accepted steps.
+
+**Method (joint39.py).** Validity of any witness does not depend on the method: any L_m ∈ V^⊥ gives a valid lower bound.
+1. At the current L, take the bottom K = 10 eigenpairs (ev_j, V_j) of S_j = G_j + L(t_j).
+2. Form 8 directions B_{i,a} = (I − P_V)(v_a v_aᵀ)/‖·‖_F (twist i, a < 2) and their compressions C_{j,d} = V_jᵀ B_d V_j.
+3. Maximise the concave model min_j λ_min(diag ev_j + Σ_{d,m} β_{d,m} Φ_{jm} C_{j,d}) over ‖β‖_2 ≤ r by projected soft-min super-gradient ascent.
+4. Take the exact step L_m += Σ_d β_{d,m} B_d. Accept it if the exact min_j λ_min rises (then r ← 2r); otherwise r ← r/4.
+
+The model handles degenerate bottom clusters exactly, which is first-order degenerate perturbation theory. The predicted values matched the exact ones to 1–16%.
+
+**1a. p = 3, warm start from the A38 best witness (/tmp/ym35/p3/Lbest*), 330 s budget.**
+
+| trial | r | model | exact min | t0 = 0 | π/4 | π/2 | π | |
+|---|---|---|---|---|---|---|---|---|
+| start (A38) | | | 2.812e-8 | 1.125e-7 | 2.812e-8 | 2.224e-6 | 5.212e-6 | |
+| 1 | 2e-6 | 1.543e-6 | 1.489e-6 | 1.489e-6 | 1.502e-6 | 3.066e-6 | 5.275e-6 | acc |
+| 2 | 4e-6 | 1.719e-6 | 1.450e-6 | | | | | rej |
+| 3 | 1e-6 | 1.614e-6 | 1.592e-6 | | | | | acc |
+| 4 | 2e-6 | 1.777e-6 | 1.697e-6 | | | | | acc |
+| 5 | 4e-6 | 2.051e-6 | 1.986e-6 | | | | | acc |
+| 6 | 8e-6 | 2.156e-6 | **2.128e-6** | 2.169e-6 | 2.128e-6 | 3.282e-6 | 3.908e-6 | acc |
+
+**Re-check from disk (rigorous* (float), U(1)-false):**
+- Full eigvalsh gives λ_min(G_j + L(t_j)) = **+2.1686e-6, +2.1275e-6, +3.2818e-6, +3.9075e-6**, so **min = +2.1275e-6**. That is 76× the A38 value and above the +1e-6 target.
+- ‖P_V L_m‖_F = 1.17e-18, 3.3e-19, 3.5e-19. The L_m are exactly symmetric.
+- ‖L_0‖_op = 6.366e-3, ‖L_1‖_op = 2.854e-4, ‖L_2‖_op = 9.023e-5. These barely moved from A38: the step norms were ~1e-6.
+- Proved trig bounds: max‖L'‖_op ≤ ‖L_1‖ + 2‖L_2‖ = **4.658e-4** and max‖L''‖_op ≤ ‖L_1‖ + 4‖L_2‖ = **6.463e-4**.
+- **Dual, re-verified from disk (rigorous* (float)):** the A38 certificate Yf = (Ybest + δI)/Tr with δ = 1.203e-4 has min λ(Yf_j) = 4.83e-13 ≥ 0 and V^⊥ leakage ‖(I − P_V)Σ_j Φ_{jm} Yf_j‖_F = 1.4e-16, 6.9e-17 and 4.7e-17. This gives **f_3 ≤ 4.432e-5**.
+- **Hence f_3 ∈ [+2.128e-6, +4.432e-5]** (rigorous* (float)). The dual was not improved this round, since the primal method gives no dual.
+- **The ascent had not plateaued.** Each accepted step gained 1–5e-7 when the budget ran out.
+- Twist-specific note: after the last step the binding pair is t0 = 0 and π/4 together (2.17e-6 / 2.13e-6). The margin at π was spent from 5.2e-6 down to 3.9e-6.
+
+**1b. p = 4 (L_3 cos 3t0 added, L_3 = 0 start, warm start from the 1a witness), 200 s budget.**
+- Three trials, all accepted: 2.190e-6, 2.234e-6, **2.241e-6**.
+- The loop finished, but the first run's disk re-check hit the 1 GiB cap: L and Lb were both resident when it allocated inside kreal. It was rerun as a re-check only (RECHECK_ONLY=1, one L_m resident at a time, peak 491 MiB).
+- **Re-check from disk (rigorous* (float), U(1)-false):**
+  - λ_min = **+2.2726e-6, +2.2412e-6, +3.3858e-6, +5.3745e-6**, so **min = +2.2412e-6**.
+  - ‖P_V L_m‖_F ≤ 1.27e-18, and the L_m are symmetric.
+  - ‖L_m‖_op = 6.366e-3, 2.854e-4, 9.020e-5 and **‖L_3‖_op = 9.73e-7** (‖L_3‖_F = 1.63e-6).
+  - Proved bounds: max‖L'‖_op ≤ ‖L_1‖ + 2‖L_2‖ + 3‖L_3‖ = **4.687e-4** and max‖L''‖_op ≤ ‖L_1‖ + 4‖L_2‖ + 9‖L_3‖ = **6.549e-4**.
+- **Reading:** the +1.1e-7 over p = 3 cannot be credited to the cos 3t0 mode. ‖L_3‖ is about 1e-6, and the p = 3 ascent was still climbing at a similar rate, so the gain is mostly three more ascent steps.
+- On 4 twists, p = 4 decouples: Φ is 4×4 and invertible, so L(t_j) can be set independently and f_4 = min_j f_single(t_j). The cost of using that freedom shows up in ‖L_3‖, and so far it is negligible.
+- **No p = 4 dual was computed.** A p = 4 dual needs each Y_j ∈ V separately.
+
+### 2. Derivative structure and second derivative at (π/4, 0)
+
+**2a. M = c P_0 − R split (proved identity from A38; numbers are numeric).**
+- With ∂H_{cP0} = c(ab* + ba*) and ∂H_R = ∂H_{cP0} − ∂H, P_V∂H_{cP0} − P_V∂H_R = ∂G' holds to 2.9e-19 (op norm, linearity check). The recombined ‖∂G'‖_op is 5.70045e-4, as in A37/A38.
+
+| | unprojected ‖·‖_op | ‖P_V ·‖_op | ‖P_V ·‖_F | suppression (op) |
+|---|---|---|---|---|
+| ∂H_{cP0} = c ΦD ∂P_0 DΦ* | 0.0851 | **1.859e-3** | 8.06e-3 | 46× |
+| ∂H_R = ΦD ∂R DΦ* | 0.0293 | **1.359e-3** | 5.41e-3 | 22× |
+| ∂H = difference | 0.0606 | 5.700e-4 | | 106× |
+
+- cos_F(P_V∂H_{cP0}, P_V∂H_R) = **+0.9953**. They enter with opposite signs, so this is still cancellation.
+- Triangle floor: ‖P_V∂H_{cP0}‖ + ‖P_V∂H_R‖ = 3.22e-3, which is **5.65×** above ‖∂G'‖ (A38's P0/T7 floor was 8.42e-3, i.e. 14.8×).
+- **Answer:** removing the artificial (c+1)∂P_0 self-cancellation buys 2.6×. A genuine 5.65× cancellation between c∂P_0 and ∂R remains after P_V. Neither part is negligible: after P_V they are 1.86e-3 and 1.36e-3.
+- **Size of R and ∂R** (all charge blocks, t0 = π/4):
+  - ‖R‖_op = 0.1409 = 0.7559⁷. It is attained in block (1, −1), not in the Perron block, where (λ_1/λ_0)⁷ = 0.477⁷ = 5.6e-3.
+  - ‖∂R‖_op = **0.0667** (max over blocks; 3.07e-3 in the Perron block).
+  - For comparison, ‖c ∂P_0‖_op = 0.3076 (‖∂P_0‖ = ‖∂x_0‖ = 0.4302) and ‖∂(|T|⁷/λ_0⁷)‖_op = 0.430.
+  - So c∂P_0 is 4.6× larger than ∂R before P_V, but only 1.37× larger after it: P_V crushes the Perron part harder.
+- **P_V-aware bound on the parts:**
+  - ‖P_V∂H_{cP0}‖_op ≤ 2cκ_P‖∂x_0‖ = **0.0181** (proved inequality, κ_P = 0.02948 numeric), or 0.0391 via the gap. The truth is 1.86e-3, so this is 9.8× loose.
+  - ‖P_V∂H_R‖_op ≤ ‖ΦD‖²‖∂R‖_op = 14 × 0.0667 = **0.933**. This is the A37-type crude bound with the same op-norm premise for P_V. The truth is 1.36e-3, so this is 686× loose.
+  - The total, 0.951, is 4.5× sharper than the A37 bound of 4.31 but still 1.7e3× above ‖∂G'‖. **The R part now dominates the slack.** It needs a κ_R-type P_V-aware constant for the non-Perron Daleckii–Krein part, block by block, with (1, −1) the worst block.
+
+**2b. Chord-interpolation Weyl bound (proved).**
+- Statement: let A ∈ C²([a, b]; Herm) with A(a) ⪰ mI and A(b) ⪰ mI. Then for every t ∈ [a, b], λ_min(A(t)) ≥ m − ((b − a)²/8)·sup_{[a,b]}‖A''‖_op.
+- Proof: write t = (1 − θ)a + θb. The linear interpolation error is E(t) = A(t) − (1 − θ)A(a) − θA(b) = −∫_a^b k(t, s)A''(s) ds, with the Peano kernel k ≥ 0 and ∫k = θ(1 − θ)(b − a)²/2. Hence ‖E(t)‖_op ≤ ½θ(1 − θ)(b − a)² sup‖A''‖ ≤ ((b − a)²/8) sup‖A''‖. Since (1 − θ)A(a) + θA(b) ⪰ mI, Weyl's inequality gives the claim. ∎
+- So for cells of width h with A(t_k) ⪰ mI at every grid point, λ_min ≥ 0 on the edge as soon as h ≤ h_2 = √(8m/L_2) with L_2 ≥ sup‖G''‖ + sup‖L''‖. Taking h ≤ √(4m/L_2) keeps λ_min ≥ m/2.
+
+**‖∂²_{t0}G'(π/4, 0)‖_op (numeric).**
+- Method: G'_full(t0) = kreal(P_V ΦD M_full DΦ*), with M_full = cP_0 − R. No 1e-7 mode cut and no τ shift are applied, because the cut family is not C². It was evaluated at π/4 + {0, ±1e-4 (A37 tp37/tm37), ±2e-4 (new texb39p/m)}.
+- Results:
+  - Central second difference: ‖D²_δ‖_op = **5.8970379e-4** at δ = 1e-4 and 5.8970210e-4 at δ = 2e-4. ‖D²_{1e-4} − D²_{2e-4}‖_op = 1.7e-9 (3e-6 relative). Richardson gives 5.89704e-4. ‖D²‖_F = 2.37e-3.
+  - First-difference check: ‖(G'(+δ) − G'(−δ))/2δ − ∂G'_exact‖_op = 1.07e-12, which confirms the pipeline against the A37 analytic formula.
+  - Smooth versus certified family at π/4: ‖G'_full − G1.bin‖_op = 1.15e-8, the effect of the cut and τ. That is 0.5% of the margin.
+- **‖G''‖_op = 5.90e-4 is comparable to the proved ‖L''‖_op ≤ 6.46e-4 (p = 3).** Both terms matter.
+
+**Grid counts (numeric: ‖G''‖ and ‖G'‖ at π/4 stand in for the sup over [0, π]; grid39.json):**
+
+| family | m | L_2 = ‖G''‖ + ‖L''‖ bound | h_2 = √(8m/L_2) | **N_2 = ⌈π/h_2⌉** | N_2 (keep m/2) | L_1 = ‖G'‖ + ‖L'‖ bound | **N_1 = ⌈πL_1/(2m)⌉** |
+|---|---|---|---|---|---|---|---|
+| p = 3 | 2.128e-6 | 1.236e-3 | 0.1173 | **27** | 38 | 1.036e-3 | **765** |
+| p = 4 | 2.241e-6 | 1.245e-3 | 0.1200 | **27** | 38 | 1.039e-3 | **729** |
+
+- The second-order route needs 28× fewer cells, and the gap widens as m grows (N_2 ∝ m^{−1/2}, N_1 ∝ m^{−1}).
+- **Caveats (honest):**
+  1. The joint family is certified only at the 4 nodes. λ_min(G'(t) + L(t)) at the ~27–38 intermediate grid points is unknown and must be computed: one texb build plus G' plus eigvalsh each, about 2.5 min per point.
+  2. sup_{[0,π]}‖G''‖ is replaced by its value at π/4. A rigorous* edge needs ‖G''‖ at every cell, or an analytic bound.
+  3. The certified (cut + τ) family must be related to the smooth one, numerically 1.15e-8 at π/4.
+
+### 3. Resources (run18.sh logs, VmRSS sampled every 2 s)
+
+| job | wall | peak RSS | min MemAvailable |
+|---|---|---|---|
+| joint39 p3 (+ dual re-check) | 396 s | 848 MiB | 10.3 GiB |
+| joint39 p4 loop (re-check hit the 1 GiB cap) | 196 s | 830 MiB | 11.9 GiB |
+| joint39 p4 re-check only | 41 s | 491 MiB | 11.4 GiB |
+| texb39p / texb39m | 56 / 56 s | 586 MiB | 12.6 GiB |
+| deriv39 | 314 s | 776 MiB | 11.3 GiB |
+
+### Next step
+1. **Cover the whole edge (ψ-free by Thm J):** evaluate λ_min(G'(t_k) + L(t_k)) and ‖G''(t_k)‖ (with ±δ builds) on a 38-point grid t_k = kπ/38. This takes about 1.5–2 h, strictly serially. If the joint family dips anywhere, add those nodes to the joint ascent. All four nodes already have ≥ 2.1e-6 of slack.
+2. Keep the primal ascent going for 2–3 more budgets. It was still gaining about 1e-7 per step, and m enters N_2 as m^{−1/2}.
+3. Find a κ_R-type P_V-aware constant for ∂R. The worst block is (1, −1) with ‖R‖ = 0.756⁷. This would make the ∂G' (and then ∂²G') bound analytic instead of pointwise.
