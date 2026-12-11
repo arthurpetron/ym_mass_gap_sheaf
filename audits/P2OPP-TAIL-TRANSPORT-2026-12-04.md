@@ -2568,3 +2568,117 @@ Still, this is one twist centre. W2 reuses the centre multiplier unchanged and W
 **Resources.** One heavy job at a time, ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1. Peak RSS 741 MiB (verify25), build25 598 MiB, solve25 541 MiB. MemAvailable ≥ 9.9 GiB, load ≤ 2.8.
 
 **Next step.** Move the same K-real pipeline to (2ρ, 2ρ) and (ρ, 3ρ), starting with the end window near π/2 (where Lemma P says degenerate pairs split linearly). Record how the W2 margin shrinks with a, to find the twist-cell size that lets one multiplier set serve a whole cell. The orbit count then depends on that cell size, not on the centre-twist 165.
+
+
+## Addendum 26 (2026-12-11, 02:07–02:45 PT): twist transport at (2ρ, 2ρ), (ρ, 3ρ), (3ρ, ρ), (4ρ, 4ρ); Weyl twist-sensitivity, W2 headroom lift, and a conditional twist-ball certificate for W3, S = 2, c = 0.715 [U(1)-false]
+
+Setting is A25 throughout: ρ = 0.028166, twist (π/2 + a1, π/2 + a2), K-real basis (n+ = 1376, real symmetric 2744), A25 window multipliers W1 = Lgap_t0.985, W2 = cb3_81_1335, W3 = Lend_r1. Scripts in computations/p2opp_tail_s4_2026_12_10/a18: chain26a–e.sh, check26.py, diff26.py, mirror26.py, verify26.py (verify25 + extra allowance); solve25.py and verify25.py unchanged. Raw .bin data in data26/ is not committed.
+
+### 1. K-real data at the new twists
+
+- build25.py at (2ρ, 2ρ) [kr2], (ρ, 3ρ) [kod], (3ρ, ρ) [kdo; new texb22 run] and (−4ρ, −4ρ) [km4]. All four have K-odd leakage ≤ 4.5e-18 Frobenius (relative 1.3e-15), asymmetry ≤ 1.1e-19 and off-grid reconstruction ≤ 1.2e-19 absolute (build25_kr2/kod/kdo/km4.json).
+- **(4ρ, 4ρ) via Theorem M.** G_{−a} = g1 G_a g1 = conj G_a gives, in the K-real basis, G'_{−a} = D G'_a D with D = diag(1_{n+}, −1_{n−}). The same conjugation maps multipliers: L'_{−a} = D L'_a D (mirror26.py). So the km4 data with off-diagonal blocks sign-flipped is exactly G'_{(4ρ,4ρ)}. This is **proved** (exact transfer), and every (4ρ, 4ρ) number below uses it.
+
+### 2. Do W1/W2/W3 transport as-is? Coarse grid (check26_r1.json; numeric λ_min)
+
+λ_min(G' + W_i) at the points that bind each window (full grid ψ ∈ {0, 0.4, 0.8, 0.813, 1.05, 1.317, 1.45, π/2} in the json):
+
+| twist | W1 @0 | W1 @0.4 | W1 @0.813 | W2 @0.813 | W2 @1.05 | W2 @1.317 | W3 @1.317 | W3 @1.45 | W3 @π/2 |
+|---|---|---|---|---|---|---|---|---|---|
+| (ρ, ρ) | +1.35e-7 | +1.94e-6 | +2.26e-7 | +4.40e-8 | +1.10e-6 | +1.12e-7 | +2.18e-6 | +2.41e-6 | +2.16e-6 |
+| (2ρ, 2ρ) | +1.23e-7 | +1.93e-6 | −1.74e-6 | −5.79e-7 | +1.03e-6 | −3.40e-6 | −1.33e-6 | +3.51e-7 | −7.08e-6 |
+| (ρ, 3ρ) | +7.51e-8 | +1.93e-6 | −2.01e-6 | −5.88e-7 | +1.02e-6 | −3.45e-6 | −1.33e-6 | +3.62e-7 | −7.12e-6 |
+| (3ρ, ρ) | +7.51e-8 | +1.93e-6 | −2.01e-6 | −5.88e-7 | +1.02e-6 | −3.45e-6 | −1.33e-6 | +3.62e-7 | −7.12e-6 |
+| (4ρ, 4ρ) | −3.39e-6 | +1.34e-6 | −7.29e-6 | −3.01e-6 | −1.83e-6 | −1.26e-5 | −1.14e-5 | −1.50e-5 | −2.55e-5 |
+
+- **None of the three windows transports unchanged** to 2ρ-scale offsets. Each fails at its window edges (0.813, 1.317, π/2), while the window interiors (ψ = 0.4, 1.05, 1.45) keep most of their margin. At (4ρ, 4ρ) every edge fails and W2 fails inside too.
+- **Margin decay rates** (numeric) per window, worst edge, from (ρ, ρ) to (2ρ, 2ρ) (|Δa| = √2 ρ = 0.0398) and to (4ρ, 4ρ) (0.1195):
+  - W1 @0.813: 4.9e-5 /rad and 6.3e-5 /rad.
+  - W2 @1.317: 8.8e-5 /rad and 1.06e-4 /rad.
+  - W3 @π/2: 2.32e-4 /rad and 2.32e-4 /rad.
+  - The decay is linear in |Δa| to within 10–25%.
+- **Off-diagonal ≈ diagonal at equal a1 + a2** (numeric observation). At the same a1 + a2 = 4ρ, (ρ, 3ρ) and (2ρ, 2ρ) differ by ≤ 5.2e-8 at the W2 and W3 edges and by ≤ 2.7e-7 at W1 @0.813.
+- **Swap a1 ↔ a2** (numeric observation, not proved). (ρ, 3ρ) and (3ρ, ρ) have λ_min equal to ≤ 5e-10 with multipliers, and to 1e-18 for G' alone. Yet their K-real matrices differ: diff26 gives sup_ψ‖ΔG'‖ ≤ 2.72e-5. So a1 ↔ a2 acts as a hidden orthogonal symmetry that is not diagonal in the A18 basis. It is a candidate extra Z2 on the twist plane. Proving it is open.
+
+### 3. Primal K-real ascents (solve25.py; numeric searches)
+
+| run | twist, ψ set | start → final worst λ_min | iters, CPU, RSS |
+|---|---|---|---|
+| m4_pi2 | (−4ρ, −4ρ) ≅ (4ρ, 4ρ) by Theorem M; ψ = π/2; start D·Lend_r1·D | −2.554e-5 → **−1.031e-5** | 20, 129 s, 539 MiB |
+| end_r2 | (2ρ, 2ρ); ψ ∈ {1.317, 1.45, π/2}; start Lend_r1 | −7.08e-6 → −2.73e-6 (per ψ: −5.99e-7, +1.25e-6, −2.73e-6) | 10, 150 s, 540 MiB |
+| W2up_r1 | (ρ, ρ); ψ ∈ {0.8125, 0.93, 1.05, 1.17, 1.26, 1.3175}; start cb3_81_1335 | +2.70e-8 → **+2.04e-6** (per ψ: 2.04, 2.45, 2.59, 2.57, 2.35, 2.09 e-6) | 8, 222 s, 541 MiB |
+
+- **(4ρ, 4ρ), ψ = π/2: still inconclusive (numeric).** The K-real run improves on A24's complex-basis plateau (−1.245e-5 after 30 iterations) to −1.031e-5 after 20 iterations and was still rising at the cut-off (+0.6e-7 to +5.4e-7 per iteration over the last three). No feasibility claim. A strict verify25 probe at π/2 stops at the first point (n_eval = 2, verify25_m4_pi2.json), as it must with a negative λ.
+- **(2ρ, 2ρ) end window: not yet feasible on the grid** after 10 iterations (−2.73e-6, still rising). verify25_W3_r2.json stops at ψ = 1.317 (λ = −5.99e-7).
+- **W2 headroom (positive answer, numeric).** Eight K-real iterations lift W2's grid minimum on [0.8125, 1.3175] at (ρ, ρ) from +2.70e-8 to +2.04e-6, about a 75× gain and on par with W3 (2.16e-6). It has not been verify-walked yet (est. ~300 evaluations, ~7 min). That is the first item of the next session.
+
+### 4. Twist-sensitivity and Weyl twist-ball radius
+
+**Uniform-in-ψ twist differences (rigorous*, float).** Since |w_k(ψ)| ≤ 1, sup_ψ‖G'_X(ψ) − G'_Y(ψ)‖_op ≤ Σ_k ‖C_k^X − C_k^Y‖_op. Grid values are numeric. Sources: check26_r1.json and diff26_r1.json.
+
+| pair | Δa | Σ_k‖ΔC_k‖ (sup bound) | grid max ‖ΔG'‖ | secant L = bound / abs(Δa) |
+|---|---|---|---|---|
+| (2ρ,2ρ) − (ρ,ρ) | (ρ, ρ), 0.0398 | 3.47e-5 | 2.54e-5 | 8.72e-4 /rad (diagonal) |
+| (ρ,3ρ) − (ρ,ρ) | (0, 2ρ), 0.0563 | 3.89e-5 | 2.57e-5 | 6.90e-4 /rad (∂_{a2}) |
+| (3ρ,ρ) − (ρ,ρ) | (2ρ, 0), 0.0563 | 3.89e-5 | 2.57e-5 | 6.90e-4 /rad (∂_{a1}) |
+| (4ρ,4ρ) − (ρ,ρ) | (3ρ, 3ρ), 0.1195 | 1.122e-4 | 8.06e-5 | 9.39e-4 /rad (diagonal, long) |
+| (ρ,3ρ) − (2ρ,2ρ) | (−ρ, ρ), 0.0398 | 1.39e-5 | 8.3e-6 | 3.48e-4 /rad (anti-diagonal) |
+| (3ρ,ρ) − (ρ,3ρ) | (2ρ, −2ρ), 0.0797 | 2.72e-5 | 1.61e-5 | 3.42e-4 /rad (anti-diagonal) |
+
+- The grid ‖ΔG'(ψ)‖ grows monotonically from ψ = 0 to π/2. The sensitivity is about 2.5× weaker along the anti-diagonal (a1 − a2) than along a1 + a2, consistent with §2.
+- **L_t.** Take the working value L_t ≈ 9.4e-4 /rad, the largest secant, with ∂_{a1} ≈ ∂_{a2} ≈ 6.9e-4.
+  - This is numeric. Secants are lower bounds on sup‖∇_a G'‖, not upper bounds.
+  - A rigorous degree bound is **not** available as asked. The twist enters M_ex as a trigonometric polynomial of degree T = min(S + S', 2S') = 6 in each of t0 and t1 (phases e^{i t0 (2a − t)} e^{i t1 (2b − t)}, t ≤ 6, mgap.py).
+  - Bernstein's inequality therefore bounds ‖∂_t M_ex‖ ≤ 6 sup_t ‖M_ex‖. But G = P_V (c P_0 − rest) P_V is built from the K^{1/2}-dressed T_ex and the mode tensor with the twist-dependent λ0 and cut. That makes G a non-polynomial (spectral) function of (t0, t1).
+  - A rigorous L_t needs either an arb Lipschitz bound through the eigen-projector (Davis–Kahan with a gap) or a twist grid fine enough to use Taylor remainders. **Open.**
+- **Weyl twist-ball radius r_t = m / L_t and covering count.**
+  - Fundamental domain of the twist torus: 4π² / 2 (the (t0, t1) ~ (t0 + π, t1 + π) identification, since all phases have even total degree) / 2 (K mirror a → −a, Theorem M) = π² ≈ 9.87 rad². The numerically observed swap a1 ↔ a2 would halve it again; it is not used.
+  - Squares inscribed in balls of radius r have area 2r², so N ≈ π² / (2 r_t²).
+
+| margin m | r_t = m / 9.4e-4 | N (Weyl) |
+|---|---|---|
+| 2.70e-8 (A25 W2, certified) | 2.9e-5 rad | 6.0e9 |
+| 1.35e-7 (A25 W1, certified) | 1.4e-4 rad | 2.4e8 |
+| 5e-7 (W3 ball, §5) | 5.3e-4 rad | 1.8e7 |
+| 2.04e-6 (W2up, numeric) | 2.2e-3 rad | 1.0e6 |
+
+- **Weyl is the bottleneck.** The observed λ_min decay (§2: ≤ 2.3e-4 /rad) is 4–19× smaller than L_t, because ΔG' is concentrated away from the bottom eigenvectors.
+- With the observed decay rate and m = 2e-6, the effective radius is ≈ 8.7e-3 rad and N ≈ 6.5e4 (numeric heuristic). Exploiting the anti-diagonal softness (3.5e-4 vs 9.4e-4) with elongated cells gives a further ≈ 2.7× fewer cells.
+- **Conclusion.** Single constant multipliers per cell, certified by Weyl, cannot cover the torus at practical cost (≥ 10^6 cells). The covering route needs (i) margins lifted to ~1e-5 or (ii) a first-order (eigenvector-restricted) twist perturbation bound replacing Weyl.
+
+### 5. New certificate: conditional twist ball around (ρ, ρ) for W3 (verify26_W3ball_r1.json)
+
+verify26.py is verify25.py with an extra allowance EXTRA added to allow. Run: W3 = Lend_r1 at (ρ, ρ), window [1.317, π/2], EXTRA = 5e-7, base Λ = 7.1141e-4. Result: up_complete = True, 66 evaluations, min λ_min 2.179e-6, min radius 2.36e-3, CPU 102 s, RSS 741 MiB.
+
+**Statement (Weyl).** At S = 2, c = 0.715: for every twist b = (π/2 + b1, π/2 + b2), on or off the diagonal, with sup_{ψ ∈ [1.317, π/2]} ‖P_V (G_b(ψ) − G_{(ρ,ρ)}(ψ)) P_V‖_op ≤ 5e-7, the constant multiplier Lend_r1 certifies λ_min > 0 (D = 0) on ψ ∈ [1.317, π/2].
+- Here G_b is the K-real form, which exists for every b by Theorem M.
+- Status: **rigorous\*** (float) as a conditional statement. **U(1)-false.**
+- With the numeric L_t ≈ 9.4e-4 /rad, the hypothesis holds on a ball of radius ≈ 5.3e-4 rad around (ρ, ρ); this radius is numeric.
+- None of the computed twists lies in the ball: the smallest difference bound is 1.39e-5. So no new full slice is certified this session.
+
+### 6. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| (4ρ, 4ρ) data = D·G'(−4ρ, −4ρ)·D; multiplier transfer L' → D L' D | proved (Theorem M) | U(1)-false |
+| Uniform twist-difference bounds Σ‖ΔC_k‖ (table §4) | rigorous* (float) | U(1)-false |
+| W1/W2/W3 fail unchanged at (2ρ, 2ρ), (ρ, 3ρ), (3ρ, ρ), (4ρ, 4ρ) (edges) | numeric | U(1)-false |
+| Equal-(a1 + a2) near-degeneracy; a1 ↔ a2 hidden symmetry | numeric observation; proof open | U(1)-false |
+| (4ρ, 4ρ) ψ = π/2 K-real ascent −1.031e-5, still rising | numeric, inconclusive | U(1)-false |
+| (2ρ, 2ρ) end window ascent −2.73e-6, still rising | numeric | U(1)-false |
+| W2 headroom at (ρ, ρ): +2.04e-6 grid minimum (LW2up_r1) | numeric; verify walk pending | U(1)-false |
+| L_t ≈ 9.4e-4 /rad (secant); rigorous L_t via spectral-projector bound | numeric / open | conjectural |
+| Conditional W3 twist ball (EXTRA = 5e-7) | rigorous* (float), conditional | U(1)-false |
+| Weyl covering count 1e6–6e9; effective ~6.5e4 | numeric estimate | conjectural |
+| S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.** One heavy job at a time, ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1, python −P (venv2).
+- Peak RSS: verify26 / verify25 759 MiB, build25 612 MiB, solve25 554 MiB, texb22 553 MiB, check26 511 MiB, diff26 282 MiB.
+- MemAvailable ≥ 8.4 GiB (min sample 8646 MiB), load ≤ 3.7. Wall time 02:07–02:42 PT.
+
+**Next step.**
+1. verify25 walk of LW2up_r1 on [0.8125, 1.3175]. That would lift the W2 window margin at (ρ, ρ) from 2.7e-8 to ~2e-6; W1 (1.35e-7) would then bind, so W1 needs the same treatment.
+2. Continue the end-window ascents at (2ρ, 2ρ) and (4ρ, 4ρ) for ~30 more iterations each.
+3. Replace Weyl in the twist direction by a gap-based first-order bound, λ_min(b) ≥ λ_min(a) + min_v⟨v, ΔG' v⟩ − ‖ΔG'‖² / gap.
+4. Prove the a1 ↔ a2 symmetry.
+
