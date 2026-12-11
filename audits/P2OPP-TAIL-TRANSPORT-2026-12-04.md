@@ -2682,3 +2682,111 @@ verify26.py is verify25.py with an extra allowance EXTRA added to allow. Run: W3
 3. Replace Weyl in the twist direction by a gap-based first-order bound, λ_min(b) ≥ λ_min(a) + min_v⟨v, ΔG' v⟩ − ‖ΔG'‖² / gap.
 4. Prove the a1 ↔ a2 symmetry.
 
+
+
+## Addendum 27 (2026-12-11, 02:45–03:20 PT): the a1 ↔ a2 swap symmetry proved (fundamental domain π²/2), the high-symmetry corners t = (0, 0), (π/2, 0), (π, 0), and lifted W2 certified at (ρ, ρ), S = 2, c = 0.715 [U(1)-false]
+
+Setting is A25/A26: ρ = 0.028166, twist t = (π/2 + a1, π/2 + a2), K-real basis (n+ = 1376, real symmetric 2744). Scripts in computations/p2opp_tail_s4_2026_12_10/a18: chain27a/b/d.sh, sym27.py, swap27.py, probe27.py (new); verify25.py, check26.py, solve25.py, build25.py, texb22.py unchanged. Raw .bin/.npy data in data27/ is not committed.
+
+### 1. The swap symmetry S12 (proved; numerically confirmed to machine precision) [U(1)-false]
+
+**Search (sym27_psi1.100.json, numeric).** 388 candidates S = perm ∘ A^{⊗3} ∘ [conj] (A ∈ {I, inv, c_i, c_j, c_k, inv∘c_x}, perm ∈ S_3 on the three free links, ψ' ∈ {ψ, π−ψ, −ψ, π+ψ}) were tested by ‖S M_(ρ,3ρ)(ψ) S⁻¹v − M_(3ρ,ρ)(ψ')v‖ / ‖M v‖ on random probes, M = U G' U^*. Four candidates hit 6.8e-15 to 7.5e-15; the next best is 2.36e-2, the plain (ρ,3ρ) vs (3ρ,ρ) difference. The four are one operator and its products with K = g1∘conj and with the ψ ↦ π − ψ map. The linear, ψ-preserving representative is:
+
+**S12 = A^{⊗3}, A: f ↦ f∘σ, σ(g) = k g⁻¹ k⁻¹** (inversion composed with conjugation by the quaternion unit k), on every link, with **no link permutation**.
+
+**Theorem S (swap).** For all (t0, t1) and all ψ: S12 G(ψ; t0, t1) S12⁻¹ = G(ψ; t1, t0), [S12, P_V] = 0 and [S12, K] = 0. Hence in the K-real basis S' = U^* S12 U is real orthogonal and G'(ψ; t1, t0) = S' G'(ψ; t0, t1) S'^T. Multipliers transfer as L' ↦ S' L' S'^T with identical λ_min. Status: **proved**, U(1)-false.
+
+Proof.
+1. σ is an anti-automorphism of SU(2) (σ(gh) = σ(h)σ(g)) and an involution. It preserves Haar measure and maps each spin-j isotypic block to itself, so f ↦ f∘σ is unitary on L²(SU(2)) and commutes with every spin truncation (s ≤ S and the intermediate cut S'). In the A18 coefficient basis A is a real signed permutation (entries ±1, A² = I).
+2. Charge swap. On matrix coefficients, D^{t/2}_{ab}∘σ = ε_{ab} D^{t/2}_{ba} with ε_{ab} = ±1. Inversion gives D_{ab}(g⁻¹) = conj D_{ba}(g) = ±D_{t−b,t−a}(g), and conjugation by k (k ⊥ the U(1) axis) reverses both charges again. So the multiplication operators satisfy A Y^t_{ab} A⁻¹ = ε_{ab} Y^t_{ba}, and also A (Y^t_{ab})^T A⁻¹ = ε_{ab} (Y^t_{ba})^T, because A is real orthogonal.
+3. Plaquettes. The twisted plaquette on links (3, 0) is Σ_t c_t Σ_{a,b} ph_{t0,t1}(a, b) Y_{ab} ⊗ Y_{ab}^T, with ph_{t0,t1}(a, b) = e^{i t1(2b − t)} e^{i t0(2a − t)}. Conjugating with A ⊗ A and using ε² = 1 gives Σ ph_{t0,t1}(a, b) Y_{ba} ⊗ Y_{ba}^T. Relabelling a ↔ b turns this into Σ ph_{t0,t1}(b, a) Y_{ab} ⊗ Y_{ab}^T, and ph_{t0,t1}(b, a) = ph_{t1,t0}(a, b). So it becomes the twisted plaquette at (t1, t0). The untwisted plaquettes (ph = 1) are invariant. Every factor of M_ex (pair(), any S') is conjugated termwise, so A^{⊗4} M_ex(t0, t1) A^{⊗4 −1} = M_ex(t1, t0) exactly, independent of the plaquette order.
+4. Kernel. The dressing w^{diagK/2} depends only on spins, so it commutes with A^{⊗4}. The kernel at (t1, t0) is therefore unitarily conjugate to the kernel at (t0, t1). The spectra are equal, so λ0, the cut and τ agree, and the mode projectors map to each other. The signed sums (c on the Perron mode, −1 on the rest) are invariant within degenerate eigenspaces.
+5. Pinned link. q(ψ) = sin ψ + j cos ψ, and σ(q(ψ)) = sin ψ − (k j k⁻¹) cos ψ = q(ψ). So σ fixes the ψ-line pointwise, and contracting link S0 with φ(q(ψ)) commutes with A on that link. This gives S12 G(ψ; t0, t1) S12⁻¹ = G(ψ; t1, t0) on the three free links.
+6. Commutators. [S12, P_V] = 0 because Pi1 (two-link) satisfies (A ⊗ A) Pi1 (A ⊗ A)^T = Pi1. [S12, K] = 0 because inversion commutes with inner automorphisms, c_k c_j = c_i = c_j c_k, and f ↦ f∘σ is real. ∎
+
+**Checks (swap27.json, float).**
+
+| check | value |
+|---|---|
+| A fit / unitarity / A² = I | 8.7e-15 / 4.4e-15 / 4.4e-15; entries {−1, +1} |
+| σ fixes the ψ-line | 0.0 (exact) |
+| A Y^t_{ab} A⁻¹ − ε Y^t_{ba} (t ≤ 4), ε ∈ {±1} | 2.6e-15 |
+| [A, R1] (⇒ [S, K]); (A⊗A) Pi1 (A⊗A)^T − Pi1; [S, P_V] | 1.5e-15; 3.1e-15; 2.0e-30 |
+| S has no (g1 = +1) ↔ (g1 = −1) block; S' orthogonal | 6.1e-16; 9.1e-15 |
+| max_k max abs(S' C_k(ρ,3ρ) S'^T − C_k(3ρ,ρ)), k = 0..8 | **7.1e-19** (relative Frobenius ≤ 9.8e-14) |
+| unswapped ‖C_k(ρ,3ρ) − C_k(3ρ,ρ)‖_F | up to 1.13e-4 |
+| S' diagonal content: Σ diag² / n, trace | 0.034, 216 |
+
+- Uniform in ψ: sup_ψ ‖S' G'_(ρ,3ρ)(ψ) S'^T − G'_(3ρ,ρ)(ψ)‖_op ≤ n · Σ_k max abs ≤ 2744 · 1.92e-18 = 5.3e-15 (rigorous*, float). This is at the Gram/round-off floor and about 10^10 below the 2.7e-5 A26 difference.
+- S' is far from diagonal in the A18 basis (3.4% diagonal weight). That is why A26 saw identical spectra but different matrices.
+
+**Fundamental domain (proved, elementary).** In a-coordinates the symmetry group is generated by the 2π-periods, (t0, t1) ~ (t0 + π, t1 + π) (even total degree), the mirror a ↦ −a (Theorem M) and the swap (a1, a2) ↦ (a2, a1) (Theorem S).
+- Use s = a1 + a2, d = a1 − a2. The translation lattice {(mπ, nπ): m + n even} becomes (2πZ)², and the point group becomes the two independent reflections s ↦ −s and d ↦ −d. The anti-swap (a1, a2) ↦ (−a2, −a1) is their product.
+- So the orbifold is a reflection square: **F = {0 ≤ a1 + a2 ≤ π, 0 ≤ a1 − a2 ≤ π}**, i.e. π ≤ t0 + t1 ≤ 2π and 0 ≤ t0 − t1 ≤ π. Its area is π² / 2 = 4.93 rad² (was π² in A26).
+- The four corners are t = (π/2, π/2) (the A18–A26 centre), (0, 0) ≅ (π, π) (untwisted), (π, 0) ≅ (0, π), and (π/2, 3π/2) ≅ (3π/2, π/2).
+- **t = (π/2, 0) is not a corner.** It is the centre of F, at (s, d) = (π/2, π/2) after reflection. It is the point farthest from all four corners.
+- Covering counts in A26 §4 halve: for example 1.0e6 → 5.0e5 at m = 2.04e-6 (Weyl), and ≈ 3.3e4 effective (numeric heuristic).
+
+### 2. High-symmetry twists t = (0, 0), (π/2, 0), (π, 0) at c = 0.715 [U(1)-false]
+
+**Build.** build25 (c = 0.715) at TA = TB = −π/2 [kc00], TA = 0, TB = −π/2 [kch0] and TA = π/2, TB = −π/2 [kcp0]. K-odd leakage is 7.9e-18 / 8.8e-18 / 1.3e-17 Frobenius (relative 1.3e-15). The Perron eigenvalue λ0 is 5214 / 571 / 11.9 (913 at (ρ, ρ)); mode counts are 144 / 149 / 158 (132 at (ρ, ρ)).
+
+**Transport of the A25 windows (check26_c27_r1.json, check26_c27_r2.json; numeric λ_min).**
+
+| twist | G' alone (every ψ) | W1 @0 | W1 @0.8 | W2 @0.8 | W2 @1.317 | W3 @1.317 | W3 @π/2 | Σ_k‖ΔC_k‖ vs (ρ,ρ) |
+|---|---|---|---|---|---|---|---|---|
+| (ρ, ρ) (A26) | −3.0e-5 … −3.3e-5 | +1.35e-7 | – | +4.4e-8 | +1.1e-7 | +2.2e-6 | +2.2e-6 | 0 |
+| (0, 0) | −1.195e-4 | −9.94e-5 | −8.70e-5 | −8.43e-5 | −1.03e-4 | −1.24e-4 | −1.38e-4 | 2.02e-3 |
+| (π/2, 0) | −1.210e-4 | −1.01e-4 | −1.00e-4 | −8.92e-5 | −1.03e-4 | −1.27e-4 | −1.35e-4 | 2.07e-3 |
+| (π, 0) | −1.108e-4 | −9.52e-5 | −8.37e-5 | −6.98e-5 | −5.87e-5 | −5.57e-5 | −5.45e-5 | 1.54e-3 |
+
+- The window multipliers fail by 5e-5 to 1.4e-4, which is 25 to 1000 times their margins.
+- Unweighted G' is 3.5 to 4 times more negative at the corners than near the centre. The twist differences are about 1e-3 in operator norm, about 40 times the A26 2ρ-scale.
+- **The spectrum is ψ-independent at all three twists (numeric observation).** λ_min(G'(ψ)) agrees to ≤ 1e-18 across ψ ∈ {0, 0.8, 1.317, π/2}. At (0, 0) the bottom 8 eigenvalues are ψ-independent (probe27_kc00.json: −1.1947, −1.1286, −1.1271, −0.8340 (×3), −0.7904 (×2) e-4), while the bottom eigenvectors rotate (overlap with ψ = 0 down to 0.26 at π/2).
+- All three twists have t1 ≡ 0 (mod π). A conjectural explanation: the ψ-line q(ψ) = j e^{−jψ} is a coset of the j-U(1), and at t1 ≡ 0 the twisted plaquette has a global one-parameter symmetry that moves along it. If that is proved, each such twist needs only one ψ-slice. Open.
+
+**K-real primal ascents at ψ = π/2 from Lend_r1 (solve25_c00_pi2.json, solve25_ch0_pi2.json; numeric searches).**
+
+| twist | start → final worst λ_min | iters | last-3 trend | CPU, RSS |
+|---|---|---|---|---|
+| (0, 0) | −1.382e-4 → **−8.66e-5** | 25 | +0.6e-7 … +2e-7 per iter (plateau) | 155 s, 539 MiB |
+| (π/2, 0) | −1.354e-4 → **−7.06e-5** | 25 | +6e-7 … +8e-7 per iter (slowly rising) | 150 s, 540 MiB |
+
+- **c = 0.715 is not reached at either far twist (numeric, not an infeasibility proof).** Final gaps are 7e-5 to 9e-5, about 7 to 8 times the (4ρ, 4ρ) gap (−1.03e-5) and 35 to 40 times the best certified margins. On this evidence the hardest twists are the far side of F (the untwisted corner and the centre of F), not the A18 centre. The ψ-independence of the spectrum there means the obstruction is a single-slice one.
+- **c-monotonicity (proved).** G(ψ; c) = c P_V x0 x0^* P_V − Σ_{k≥1} P_V x_k x_k^* P_V − (τ/n) P_V, so ∂G/∂c = P_V x0 x0^* P_V ⪰ 0 has rank 1. Feasibility is therefore monotone **increasing** in c: if c = 0.715 is infeasible at a twist, so are 0.70 and 0.65, and probing them is pointless. In addition, for any fixed L, raising c moves at most one eigenvalue: λ_min(G(c) + L) ≤ λ_2(G(0.715) + L) for all c (Weyl interlacing). At (0, 0), ψ = π/2 with Lend_r1, λ_2 = −1.343e-4 (probe27_kc00.json). The meaningful landscape probe is **larger** c (A8's 0.9149 margin) with a re-solved L. Not run this session; it is the first item of the next one.
+- **Dual.** No dual (infeasibility) certificate was attempted. Separating "no constant multiplier works" from "the ascent is too slow" at the corners needs an ADMM/dual run at a single ψ, which is allowed by the ψ-independence.
+
+### 3. Lifted W2 certified at (ρ, ρ) (verify25_W2up_r1_L1.0.json) [U(1)-false]
+
+Strict verify25 of LW2up_r1 on [0.8125, 1.3175], base Λ = 7.1141e-4: up_complete = True, 99 evaluations, **λ_min ≥ +2.0415e-6**, min radius 2.87e-3; rv = 2.0e-18, δ_K = 3.8e-16, recon = 4.8e-16; CPU 155 s, RSS 741 MiB. Status: **rigorous\* (float)**, U(1)-false.
+- The W2 window margin at (π/2 + ρ, π/2 + ρ) rises from 2.70e-8 (A25) to 2.04e-6, a 76× gain. W1 (1.35e-7) is now the binding window of the slice.
+- Λ × 1.05 and the twist-ball variant (EXTRA = 5e-7) were not run this session. Margin and radius make both near-certain: the radius at EXTRA = 5e-7 shrinks by about 25%.
+
+### 4. (2ρ, 2ρ) end window, continued (solve25_end_r3.json; numeric)
+
+Fifteen more K-real iterations from Lend_r2 on ψ ∈ {1.317, 1.45, π/2}: worst λ_min −2.734e-6 → **−1.824e-6**. Per ψ: −5.70e-7, +1.31e-6, −1.82e-6. CPU 216 s, RSS 540 MiB. Still rising, at +2.4e-8 to +2.9e-8 per iteration over the last three, with the step size collapsed to ~1e-7. At this rate it would need ≳ 60 more iterations, so **(2ρ, 2ρ) does not cross > 0 this session** (numeric). Lend_r3.bin is in data26/kr2 (not committed). Recommended: re-centre with a fresh ψ grid (add 1.38, 1.52) or warm-start from W2up-style combinations rather than continuing this ascent.
+
+### 5. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| Swap S12 = (f ↦ f∘σ)^{⊗3}, σ(g) = k g⁻¹ k⁻¹: S12 G(t0, t1) S12⁻¹ = G(t1, t0), [S12, P_V] = [S12, K] = 0 | **proved**; numeric defect 7.1e-19 abs (sup_ψ op ≤ 5.3e-15) | U(1)-false |
+| Fundamental domain of the twist torus: square 0 ≤ a1 ± a2 ≤ π (s, d), area π²/2; corners (π/2,π/2), (0,0), (π,0), (π/2,3π/2); (π/2,0) is the centre | proved (elementary) | U(1)-false |
+| Corners (0,0), (π/2,0), (π,0): A25 windows fail by 5e-5 to 1.4e-4; G' 4× more negative than near the centre | numeric | U(1)-false |
+| ψ-independent spectrum at t1 ≡ 0 (mod π) | numeric observation; proof open | U(1)-false |
+| ψ = π/2 ascents: (0,0) → −8.66e-5 (plateau), (π/2,0) → −7.06e-5 (rising) | numeric, not feasible at c = 0.715 | U(1)-false |
+| Feasibility monotone increasing in c (rank-1 PSD ∂G/∂c) | proved | U(1)-false |
+| Lifted W2 (LW2up_r1) on [0.8125, 1.3175] at (ρ,ρ), λ_min ≥ 2.04e-6, base Λ | rigorous* (float) | U(1)-false |
+| (2ρ,2ρ) end window ascent −2.73e-6 → −1.82e-6 (15 more iters), still negative | numeric | U(1)-false |
+| Global c*(t) landscape; corner dual certificates; larger-c probe | open | conjectural |
+| S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.** One heavy job at a time, ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1, python −P (venv2).
+- Peak RSS: verify25 759 MiB, build25 634 MiB, solve25 553 MiB (r2end 553 MiB), texb22 565 MiB, check26 519 MiB, swap27 449 MiB, probe27 337 MiB, sym27 322 MiB.
+- MemAvailable ≥ 10.1 GiB (min sample 10378 MiB), load ≤ 3.2. Wall time 02:45 to 03:20 PT.
+
+**Next step.**
+1. At the corner (0,0) or the centre of F (π/2, 0): run a larger-c probe (c = 0.80, 0.9149) and a single-ψ dual/ADMM (allowed by the ψ-independence) to locate c*(t) at the far side of F.
+2. Lift W1 at (ρ, ρ), now the binding window (1.35e-7), the same way W2 was lifted. Run W2up at Λ × 1.05 and with EXTRA = 5e-7.
+3. Prove the t1 ≡ 0 ψ-independence.
+4. Replace Weyl in the twist direction by a first-order gap bound. The twist landscape spans ~1e-4 in λ_min across F, so the cover must be adaptive.
