@@ -1985,3 +1985,108 @@ Let B, B′ > 0 be kernels on X × Y and φ = log(B′/B). Write Δ(B) = sup log
 | net serial gain ≈ 1.5–4×; per-window 8–65 h on Mac | estimate (conjectural) | – |
 | Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
 
+
+
+## ADDENDUM 19 (10 Dec, 20:09–21:15 PT): the long ψ window survives at the tight S = 2 level. At c = 0.715, which is 0.005 above the S = 2 floor 0.71026, one D = 0 multiplier certifies h ≤ 0.715 on ψ ∈ [0, 0.75] (rigorous*). That is longer than the 0.45 reached at c = 0.9149, and it survives Λ × 1.05 and × 1.20. The S_e = 3 p-model is not runnable under the 1 GiB box cap (blocks 6,782 / 6,748 / 6,748 / 6,722). The ψ-uniform count at c_k = 0.70 becomes 165 (S = 2-measured window, level-shifted). Δ(B_{p,4}^ex) ≤ 5.5276 is still open.
+
+Branch tail-s4-2026-12-10, on 3cefeab7. New files in computations/p2opp_tail_s4_2026_12_10/a18/: {p715.json, p80.json, a715_p0.json, w715_{10,45,75,105,full}.json, verify18b_w715_{10,45,75}.json, verify18b_stress.py, verify18b_stress_w715_75.json (Λ × 1.05), verify18b_stress120_w715_75.json (Λ × 1.20), verify18b_stress_j45_D0.json (Λ × 1.20 stress record for A18's j45), cover_A19.py, cover_A19.json}. Scripts (admm18.py, verify18b.py, common18.py) and the S = 2 data18 build are unchanged from A18. The npz files (data18/) are not committed.
+
+Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2), one heavy job at a time. Peak RSS was 794 MiB (J = 11 ADMM) and ≤ 380 MiB for the verifiers. Box MemAvailable was ≥ 10.5 GiB and load ≤ 2.5. Total about 40 CPU-min. No numerics ran on the Mac.
+
+### Which model, and why S = 2 here
+- **The relevant S_e = 3 model is the A17 p-model B_{p,4}^ex**: p (spin ≤ 3) on the 8 end steps, k_4 inside, target h ≤ 0.88137 and cover level c_k ≈ 0.70. It is the only S_e = 3 model with a rigorous, convergent tail (E_{p,4} ≤ 0.1907).
+  - The plain S = 3 ex model with the spin cut k_3 has ε_3 = 6.657 and a divergent rule tail (A10 D), so a certificate for it bounds nothing.
+  - The p-model is not runnable on the box (section C). This addendum therefore runs the **largest feasible case: the A18 S = 2 ex model at the tightest feasible level**.
+- **c = 0.70 is infeasible at S = 2.** The ψ = 0 slice has sup h (Perron e) = 0.71026 (A11, numeric), and by Lemma G no free vector does better than 0.7101 (A12). So no certificate exists at 0.70.
+- **c = 0.715 is the tight analogue.** It is the A3 march level, 0.0047 above the floor, and it plays the role c_k = 0.70 plays at S_e = 3: a centre level close to the attainable sup h. A16: sup h_e ≥ tanh(Δ/4), so c_k = 0.70 at S_e = 3 is plausibly also near its floor (conjectural).
+
+### A. Windows at c = 0.715 (admm18.py search; verify18b.py certificate; S = 2 ex, centre twist, link 0 = q(ψ))
+- **S-fixed baseline.** Lowering the level breaks the A18 dual badly. The j45_D0 multiplier (c = 0.9149) has sampled λ_min ≈ −3.1e-4 at c = 0.80 and ≈ −7.5e-4 at c = 0.715 on [0, 0.45] (p80.json, p715.json; numeric). So fresh joint solves were needed.
+
+| run | window | J | iterations (warm from) | best sampled λ_min | verify18b (Λ × (1+1e-6), eig_err × 10, leakage δ = 4.7e-10, step 1.5r) | status |
+|---|---|---|---|---|---|---|
+| a715_p0 | {0} | 1 | 180 (j45_D0 Y/U) | 4.53e-7 | – (warm start for the windows) | numeric |
+| w715_10 | [0, 0.10] | 6 | 80 (a715_p0) | 5.71e-7 | **certified [0, 0.10]**, 81 evaluations, min radius 8.1e-4 | **rigorous*** |
+| w715_45 | [0, 0.45] | 11 | 40 (w715_10) | 6.00e-7 | **certified [0, 0.45]**, 248 evaluations, min radius 8.5e-4 | **rigorous*** |
+| **w715_75** | **[0, 0.75]** | 11 | 180 + 100 (w715_45) | 3.58e-7 (at ψ = 0) | **certified [0, 0.75]**, 284 evaluations, min radius 5.1e-4 | **rigorous*** |
+| w715_105 | [0, 1.05] | 13 | 20 (w715_75) | −2.71e-6 (negative at ψ ≤ 0.22 and ψ ≥ 0.96; rising) | not run | numeric (negative within budget) |
+| w715_full | [0, π/2] | 13 | 70 (w715_45) | −1.01e-5 (at ψ = 0; slowly rising) | not run | numeric (negative within budget) |
+
+- **Λ at c = 0.715 is 7.04e-4, against 2.57e-3 at c = 0.9149.** The Perron weight c enters the ψ-coefficients, as in A9 (Λ_F 4.25× larger at 0.9149). The margins are about the same (≈ 4–6e-7), so a lower level gives **longer**, not shorter, ψ-uniform windows at S = 2.
+  - At c = 0.9149 the D = 0 limit was in (0.45, 0.60). At c = 0.715 it is ≥ 0.75, and [0, 1.05] was still improving when stopped (numeric).
+  - This reverses A18 D's caveat that windows may be shorter at lower levels. **Measured at S = 2.**
+- **Binding pattern.** The ψ = 0 end of the window binds throughout, and the far end as the window grows. The middle stays at 1–2e-6. ψ = 0 is the U(1)-enhanced slice, where the multiplier has to do the most work.
+
+### B. Recheck and stress of w715_75 (rigorous*; same logic as A18 A)
+- verify18b.py rerun on w715_75 reproduces the stored record exactly: certified [0, 0.75], 284 evaluations, λ_min min 3.575e-7.
+- **Stress** (verify18b_stress.py = verify18b with LAMF / STEP env):
+  - Λ × 1.05: certified [0, 0.75] in 298 evaluations.
+  - Λ × 1.20: certified [0, 0.75] in 341 evaluations.
+  - Same outcome as the A18 j45 stress (591 evaluations at × 1.20; verify18b_stress_j45_D0.json).
+- The allowances are δ = 4.73e-10 (Z2×Z2 leakage, c-weighted), rv = 1.6e-18, recon 7e-18, eig_err ≈ 1.7e-14 × 10. Their total is about 1/750 of the minimum margin.
+- **The rigorous* caveats of A18 A carry over unchanged:** no directed rounding in eigvalsh; float construction of G; the inherited mode-tail term −tail/n·I.
+
+### C. S_e = 3 feasibility under the 1 GiB box cap (dimensions exact; memory and cost estimates)
+- **Dimensions (exact, character count).** Per link there are spins U_0..U_3: 1 + 4 + 9 + 16 = 30 features, so with three free links n = 27,000.
+  - The Z2×Z2 isotypic dimensions are (1/4)(n ± tr g1 ± tr g2 ± tr g1g2). Here tr g1 = (tr R1)³ = 2³ = 8, tr g2 = tr(R2²) tr R2 = 30 · 2 = 60, and tr g1g2 = 60.
+  - That gives **6,782 / 6,722 / 6,748 / 6,748**. The same formula at S = 2 reproduces the A18 blocks 702 / 674 / 684 / 684 exactly (tr = 8, 28, 28).
+- **Memory per object (float64).**
+  - One 6,782² block is 351 MiB, and one ADMM block step needs Y, U, W and the eigenvectors: ≥ 4 × 351 MiB = 1.4 GiB (eigh workspace extra).
+  - The full n×n matrices used by the A18 P_V are 5.4 GiB each, and the symmetry bases Q_b (27,000 × 6,782) are 1.4 GiB each.
+  - **ADMM in float64 does not fit 1 GiB, even for one block at one ψ sample with disk-backed states.** It fits the Mac (A17 E: about 3 GiB peak per slice; × J for a window).
+- **A lean blockwise version is possible in principle, but not built.**
+  - g1 and g2 act as signed permutations on the product basis (R1 and R2 are ±1-diagonal or permutation in the real rotor basis, as the S = 2 build shows), so Q_b can be stored sparsely, at ≤ 4 nonzeros per column.
+  - P_V = Π1^{⊗3} (Π1 is 900 × 900 at S = 3) can then act on block entries without forming n×n matrices.
+  - In float32 with disk-memmapped Y/U, one block step needs ≈ 3 × 176 MiB + C ≈ 0.7–0.8 GiB. That is borderline under 1 GiB, and the certificate itself would then be a float64 in-place LDLᵀ per block (351 MiB, fits).
+  - **Cost estimate (conjectural):** single-thread eigh of 6,782 ≈ 3e12 flop ≈ 60–100 s, i.e. 4–7 min per sample-iteration and 45–75 min per J = 11 iteration. At 100–300 iterations per window that is **3–15 days per window on the box**.
+- **The build is blocked independently.** The p-model features need the interior k_4 chain compressed exactly (S = 4 T-modes; A8 / A17 E: 1–2 days per twist centre on the Mac).
+- **Verdict: S_e = 3 cannot run on the box under the 1 GiB rule (estimate on exact dimensions).** It is a Mac (or cluster) job.
+- **Feasible proxies (not started).**
+  - (a) A symmetric mixed cut with spin ≤ 3 on the middle free link only, (2, 3, 2): n = 5,880, blocks ≈ 1,470, 17 MiB each. ADMM at J ≈ 5–6 fits if P_V is blockwise. It needs new P_V code but no new model tail, since it is only a window-length proxy. Its features still come from the p-model interior.
+  - (b) S = 2 at further levels between 0.715 and 0.9149, to map window length against level.
+
+### D. ψ-uniform certificate counts with the measured window (cover_A19.py; rigorous arithmetic given ℓ; certificates at S_e = 3 open)
+- Each twist centre carries ⌈(π/2)/ℓ⌉ ψ-uniform certificates at level c_k, with ρ_Δ(c) = (6.30 − 4 artanh c − 0.772384)/(28 · 2.61) on the A14 diamond lattice (as in cover_A18.py).
+- **The window ℓ = 0.75 is measured at S = 2, c = 0.715.** Using it at S_e = 3, c_k = 0.70 assumes:
+  - (i) the S_e = 3 p-model behaves like S = 2 at a comparably tight level;
+  - (ii) windows away from ψ = 0 are at least as long. Only windows starting at ψ = 0 were certified; the full line and [0, 1.05] are still negative at both ends.
+  - **Both are conjectural.**
+
+| c_k | orbits | N (ℓ = 0.75, S = 2-measured) | N (ℓ = 0.45) | N (ℓ = 0.30) | one per centre | A17 D slices |
+|---|---|---|---|---|---|---|
+| 0.60 | 28 | 84 | 112 | 168 | 28 | 3,245 |
+| 0.65 | 36 | **108** | 144 | 216 | 36 | 5,412 |
+| **0.70** | 55 | **165** | 220 | 330 | 55 | 10,374 |
+| 0.715 | 55 | 165 | 220 | 330 | 55 | 13,020 |
+| 0.75 | 78 | 234 | 312 | 468 | 78 | 24,327 |
+
+**Cost (estimate, conjectural).**
+- Mac (A17 E scaling): one window with J = 11 at 35–70 s per sample-iteration is 6.5–13 min per iteration. At 100–300 iterations (S = 2 needed 280 from a warm start at the tight level) that is 11–65 h per window.
+- 165 windows ≈ 1,800–10,700 h serial, against 3,000–20,000 h for the 10,374 slices of A17 (both are Mac estimates).
+- Box (section C lean route): 3–15 days per window, so not viable for the cover.
+- The gain is mainly fewer, independent, larger jobs, about 1.5–2× in serial time. Warm-starting each window from its neighbour (as here: 40–100 iterations) is what could make it larger.
+
+### E. Next mathematical step (suggested)
+1. **Windows not starting at ψ = 0.** Certify [0.75, 1.5708] (or [0.75, 1.3] plus [1.3, π/2]) at c = 0.715, S = 2. This decides whether ⌈(π/2)/0.75⌉ = 3 per centre is real or whether the π/2 end needs shorter windows. It is cheap on the box (about 10–30 CPU-min each).
+2. **Proxy (2, 3, 2) with blockwise P_V** on the box, to test window length when one link carries spin 3.
+3. **Mac plan for S_e = 3:**
+   - build the p-model data once at the centre twist (interior compression 1–2 days);
+   - then one window [0, 0.3] at c_k = 0.70, J ≈ 6, warm-started from a ψ = 0 solve;
+   - this is the real test of section D's assumption (i).
+4. **arb verify18** (interval LDLᵀ at the walk points) for w715_75 and j45_D0, to upgrade them from rigorous* to rigorous.
+
+### Status table (Addendum 19)
+| item | status | U(1) |
+|---|---|---|
+| relevant S_e = 3 model = A17 p-model (k_3 ex model has a divergent tail) | argument (from A10 D / A17, proved there) | U(1)-true |
+| c = 0.70 infeasible at S = 2 (sup h ≥ 0.7101 on ψ = 0, Lemma G) | numeric (A11/A12) | U(1)-true method |
+| j45_D0 (c = 0.9149) multiplier at c = 0.80 / 0.715: λ_min ≈ −3.1e-4 / −7.5e-4 | numeric | – |
+| w715_10 / w715_45: h ≤ 0.715 on [0, 0.10] / [0, 0.45], D = 0 | **rigorous*** | SU(2) |
+| **w715_75: h ≤ 0.715 on ψ ∈ [0, 0.75], D = 0 (λ_min ≥ 3.58e-7, Λ = 7.04e-4)** | **rigorous***; rerun identical; stress Λ × 1.05 and × 1.20 pass | SU(2) |
+| [0, 1.05] (−2.7e-6, it 20) and [0, π/2] (−1.0e-5, it 70) at D = 0 | numeric (negative within budget) | – |
+| Λ(0.715) = 7.04e-4 vs Λ(0.9149) = 2.57e-3: lower level, longer windows at S = 2 | numeric (rigorous* per run) | U(1)-true method |
+| S_e = 3 Z2×Z2 blocks 6,782 / 6,722 / 6,748 / 6,748 (n = 27,000) | proved (character count; S = 2 cross-check exact) | U(1)-false (SU(2) symmetry) |
+| S_e = 3 ADMM does not fit 1 GiB (≥ 1.4 GiB per block step, float64); lean float32 route borderline, 3–15 days per window | estimate | – |
+| N = 165 (c_k = 0.70) / 108 (0.65) ψ-uniform certificates with ℓ = 0.75 | rigorous arithmetic; **ℓ measured at S = 2, c = 0.715 (level-shifted, conjectural for S_e = 3)** | U(1)-false constants |
+| 165 windows ≈ 1,800–10,700 h serial on the Mac | estimate (conjectural) | – |
+| Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
