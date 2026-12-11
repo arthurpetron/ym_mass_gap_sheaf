@@ -2466,3 +2466,21 @@ Box MemAvailable stayed at 10.0–11.9 GiB and load at 0.6–2.8.
 1. Re-solve the off-centre windows in the **K-real** basis (real 2744, 60 MiB matrices), using a proper second-order method (ADMM with J = 1, or a spectral bundle) rather than plain ascent. Start at a = ρ, where the deficit is only 5.3e-6.
 2. Alternatively, choose the centre multiplier near π/2 to **split the degenerate pairs** of P_V G_0(π/2) + L. That makes the bottom eigenvalue simple, so the first-order term vanishes by Lemma P and transport becomes O(a²). That would turn a* from about ρ/42 into about √(m/β) ≈ 1e-2 ≈ ρ/3. This is crude: it ignores the second-order A1²/gap term; at ψ = 0 the observed quadratic coefficient is about 2e-7/ρ².
 3. Prove the mirror relations exactly from the conjugation action on the twist plaquette.
+
+
+### Addendum 24, item 3 continued (optional extra, 23:50–00:01 PT): single-ψ re-solve at (ρ, ρ), ψ = π/2 — numeric, positive
+
+ascent24.py ran with a = ρ = 0.028166 (data24/r1), ψ = π/2 and start a3_14865:
+- λ_min went from −5.14e-6 to **+2.01e-6** (final full eigvalsh) in 30 steps.
+- That is about 10× the centre a3_14865 margin at π/2 (2.0e-7).
+- The bottom 24 eigenvalues lie in [1.98e-6, 2.36e-6].
+- Cost: 610 CPU-s, peak 662 MiB.
+
+So **a fresh off-centre multiplier exists at the single point (ρ, ρ, π/2)**. This is a numeric primal witness only: it is a single point with no window or verify walk, and the L is not saved as a certificate. The failure of direct transport there (Lemma P: linear splitting of a degenerate pair) is therefore a multiplier-choice issue, not an obstruction, at a = ρ. At a = 4ρ the same method stalled at −1.25e-5. That case stays undecided.
+
+| Item | Status | Tag |
+|---|---|---|
+| Single-ψ re-solve at (ρ, π/2) | numeric, feasible (+2.0e-6) | U(1) |
+| Single-ψ re-solve at (4ρ, π/2) | numeric, inconclusive (−1.25e-5) | U(1) |
+
+Next step, revised: run re-solves per window at a = ρ in the K-real basis (ADMM with J = 1, then windows, then verify), starting with the a3 window [1.33, π/2]. A ρ-lattice of twist centres, each with its own 3 windows, would keep N at the orbits × 3 scale. In that case N stays at 165 and 108, provided every orbit centre re-solves.
