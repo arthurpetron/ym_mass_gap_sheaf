@@ -2902,3 +2902,74 @@ Caveat: steps 2–4 are argued at the level of the model's definition (texb22/bu
 2. Run a K-real ascent at (π/2, 3π/2) from L = 0 or from a combination.
 3. Use Theorem J to reduce the t1 ≡ 0 edges of F to single-ψ problems.
 
+
+
+## Addendum 29 (2026-12-11, 03:38–04:05 PT): first dual SDP (ADMM) at the untwisted corner (0, 0), ψ = π/2, and a primal ascent at the fourth corner (π/2, 3π/2), S = 2, c0 = 0.715 [U(1)-false]
+
+Setting is A25–A28 (K-real basis, n = 2744, ex model, c0 = 0.715). New script: computations/p2opp_tail_s4_2026_12_10/a18/admm29.py (commands in run29.sh). solve25.py is unchanged. Raw .bin data (Y29_*.bin, L0.bin, Lcq_pi2.bin) stays uncommitted in data27/kc00 and data28/kcq. JSON: admm29_c00_M1_rhof0.05.json, admm29_c00b_M1_rhof0.005.json, solve25_cq_pi2.json. The rhof = 0.05 JSON was rebuilt from its run log because the second run wrote to the same file name.
+
+### 1. The ADMM dual at (0, 0), ψ = π/2 (one ψ is enough by Theorem J)
+
+**Problem.** min Tr(Y Gpen) over PSD Y with Tr Y = 1 and P_V(Y) = Y, where Gpen = G'(c0) + M B, B = x0 x0^* (K-real, rank 1, ‖x0‖² = 0.43665) and M = 1.
+
+**Splitting.**
+- Y lives in the affine set {P_V Y = Y, Tr Y = 1}. Its projection is exact: Π(X) = P_V(X) + (1 − Tr P_V X)/n · I.
+- Z lives in the PSD cone (eigh, negative eigenvalues clipped).
+- Scaled-form ADMM: Y ← Π(Z − U − Gpen/ρ), Z ← Π_PSD(Y + U), U ← U + Y − Z, with residual balancing every 6 iterations.
+
+**Warm start** from the A27 primal ascent multiplier Lc00_pi2 (complementary slackness):
+- Z0 = softmin(T = 1e-6) over the bottom 64 eigenvectors of Gpen + L, where λ_min(Gpen + L) = −8.6561e-5 (the same value as at M = 0, as expected from A28 §2).
+- ρ U0 = −(Gpen + L − λ_min I).
+
+**Certificate (the A28 §3 construction applied to the ADMM iterate Y, which lies in V by construction).** Set δ = max(0, −λ_min(Y))(1 + 1e-9) + 1e-12 and Yf = (Y + δI)/Tr. Then for every L in V⊥ and every c ≥ c0:
+λ_min(G'(c) + L) ≤ b0 + (c − c0) bB, with b0 = Tr(Yf G'(c0)) and bB = x0^* Yf x0 ≥ 0 (Lemma C).
+
+Cost: one P_V in the K-real basis (≈ 6 s) plus one eigh (≈ 3 s) per iteration, single thread.
+
+| run | ρ0 (final) | iterations | wall | best b0 | bB | λ_min(Y) before repair | Tr(Y G') before repair | primal residual ‖Y − Z‖_F |
+|---|---|---|---|---|---|---|---|---|
+| rhof = 0.05 | 0.1022 (0.1022) | 55 | 531 s | **+1.7896e-5** | 4.206e-5 | −7.40e-5 | +1.34e-5 (objZ) | 7.1e-4 |
+| rhof = 0.005 | 0.0102 (0.0204) | 37 | 407 s | +3.2558e-5 | 8.516e-5 | −2.39e-4 | +1.96e-5 | 7.0e-3 |
+
+Final re-check of the best witness (rhof = 0.05), rigorous* (float): Yf is exactly symmetric, λ_min(Yf) = +8.9e-13 ≥ 0, Tr Yf = 1.0, ‖Yf − P_V Yf‖_F = 7.7e-17.
+
+- **No infeasibility certificate.** b0 > 0 in both runs, so there is **no rigorous lower bound on c*(0, 0)**. In particular c*(0, 0) > 0.91491 is **not** established. Goal 2, the same dual at (π/2, 0), was gated on success here and was **not run**.
+- **What is rigorous* (float), U(1)-false.** For every L in V⊥ at (0, 0), ψ = π/2:
+  - λ_min(G'(0.715) + L) ≤ +1.790e-5;
+  - more generally λ_min(G'(c) + L) ≤ 1.790e-5 + 4.21e-5 (c − 0.715) for c ≥ 0.715.
+  Together with the A27/A28 primal value (rigorous* for that L) this gives the bracket
+  **−8.656e-5 ≤ f(0.715) ≤ +1.790e-5** at (0, 0), ψ = π/2.
+- **Convergence (numeric).** In the rhof = 0.05 run the dual objective falls steadily but slowly: objZ goes 2.92e-5 (it 1) → 2.16e-5 (25) → 1.59e-5 (43) → 1.34e-5 (55), and the certified b0 goes 4.84e-5 (it 4) → 2.63e-5 (24) → 1.79e-5 (55). It is still dropping by about 2e-7 per iteration, and the primal residual is 7e-4. Smaller ρ converges worse: rhof = 0.005 reached b0 = 3.26e-5 at it 37 with λ_min(Y) about 3× more negative. The δI repair costs δ·Tr G' / (1 + nδ) ≈ 7.4e-5 × 0.1435 / 1.20 ≈ 8.8e-6 of the 1.79e-5, so even the unrepaired Tr(Y G') is still +1.3e-5 to +1.6e-5. The bound is limited by dual suboptimality, not only by the repair.
+- **Effect on the A28 conjecture.** c*(0, 0) = ∞ (A28 §2) stays **conjectural**. The duality gap is still about 1.0e-4 wide. This run cannot tell whether the A27 ascent plateau at −8.66e-5 is the true optimum (a dual Y with Tr(Y G') < 0 would then exist) or a stall of the smoothed ascent (then f(0.715) could be ≥ 0 and (0, 0) feasible). Settling this needs a much longer dual solve, for example a few hundred ADMM iterations warm-started from Y29_c00_M1.bin with U saved, or a dual restricted to a low-rank face. That is out of the A29 time budget.
+- **Value of M = 1.** In the best witness, b0 is ≈ 0.43 bB, so a negative b0 of the same size would give c* ≥ c0 + 2.3. Within this budget the penalty did not change the sign question.
+
+### 2. Primal ascent at the fourth corner t = (π/2, 3π/2), ψ = π/2 (solve25_cq_pi2.json; numeric) [U(1)-false]
+
+The ascent started from L = 0, since λ_min(G') = −3.015e-5 is 5× closer than the transported centre multiplier Lend_r1 at −1.61e-4 (A28 §5). It ran 25 K-real iterations, single ψ = π/2, c = 0.715.
+
+| it | 1 | 5 | 10 | 15 | 20 | 25 |
+|---|---|---|---|---|---|---|
+| λ_min(G' + L) | −2.791e-5 | −1.780e-5 | −1.669e-5 | −1.616e-5 | −1.578e-5 | **−1.5707e-5** |
+
+- The step size η decayed to 1.3e-7 and the gain over the last 5 iterations is 7e-8. This is a plateau at about −1.57e-5, still negative, so this corner is **not shown feasible** at c = 0.715.
+- It is about 5.5× closer to 0 than the (0, 0) plateau (−8.66e-5) and about 4.5× closer than (π/2, 0) (−7.06e-5). (π/2, 3π/2) therefore stays the "easy" corner, but the D = 0 single-ψ ascent stalls there as well. (The centre (ρ, ρ) is certified only with the A22/A25 windows, and those use a different, ψ-window multiplier.)
+- t1 = 3π/2 ≢ 0 (mod π), so Theorem J does not apply. A feasible single-ψ L would still need ψ-windows here.
+
+### 3. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| ADMM dual at (0, 0), ψ = π/2, M = 1: best witness b0 = +1.790e-5, bB = 4.206e-5; f(0.715) ≤ +1.790e-5 for all L ∈ V⊥ | rigorous* (float) (upper bound only) | U(1)-false |
+| Bracket −8.656e-5 ≤ f(0.715) ≤ +1.790e-5 at (0, 0) | rigorous* (float) | U(1)-false |
+| Rigorous lower bound on c*(0, 0) (e.g. > 0.91491) | **not obtained** (b0 > 0) | conjectural |
+| c*(0, 0) = c*(π/2, 0) = ∞ for S = 2 | conjectural (A28 numeric evidence; dual still inconclusive) | U(1)-false |
+| ADMM dual at (π/2, 0) | not run (gated on (0, 0) success) | open |
+| (π/2, 3π/2) ascent from L = 0: −3.015e-5 → −1.5707e-5 (25 it, plateau) | numeric | U(1)-false |
+| S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.** One heavy job at a time, ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1, python −P (venv2). Peak RSS: admm29 669 MiB (both runs), solve25 553 MiB. MemAvailable ≥ 11.2 GiB in every sample, load ≤ 2.1. Wall time 03:38 to 04:05 PT.
+
+**Next step.**
+1. Run a long warm-started dual at (0, 0): save U and resume from Y29_c00_M1.bin, run several hundred iterations, and possibly add an accelerated or low-rank-face variant. Stop when b0 changes sign or the primal and dual values meet.
+2. Run a matching longer primal ascent with smaller T, to tell a stall from the true optimum.
+3. At (π/2, 3π/2), try a ψ-window/D = 2 multiplier, or a larger primal step budget.
