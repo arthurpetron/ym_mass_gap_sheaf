@@ -3055,3 +3055,69 @@ The final re-checks are rigorous* (float):
 2. At iteration 30–60 the (0, 0) primal oscillated, which suggests ρ = 0.113 was too large. Cap ρ, or take the primal certificate from a ρ-averaged U.
 3. Run the same ADMM at (π/2, 0).
 
+
+
+## Addendum 31 (2026-12-11): warm-started, ρ-capped primal-dual ADMM — **(0, 0) is feasible at S = 2, c = 0.715 for every ψ** (rigorous* (float)); (π/2, 3π/2) bracket narrowed to [−4.281e-7, +5.294e-6] [U(1)-false]
+
+Setting as in A30 (K-real basis, n = 2744, ex model, c0 = 0.715, M = 0, α = 1.7). New script: computations/p2opp_tail_s4_2026_12_10/a18/admm31.py (commands in run31.sh). JSON: admm31_cq_M0.json, admm31_c00_M0.json. Raw witnesses Y31_*.bin, L31_*.bin and checkpoints Z31_*.bin, U31_*.bin (+ ck31_*.json) stay uncommitted in data27/kc00 and data28/kcq.
+
+### 1. What changed relative to admm30.py
+- **Full warm start** from the A30 witnesses: Z0 = Π_psd(Y30)/Tr, U0 = −(G' + L30 − λ0 I)/ρ with λ0 = λ_min(G' + L30). This keeps the A30 convention U = W − Π_psd(W) ≤ 0 (the −λ0 I shift makes −ρU0 ⪰ 0). Sign check: the it = 0 primal multiplier L_0 = −(I − P_V)(G' + ρU0) reproduces L30 exactly. λ_min(G' + L_0) agreed with the warm λ_min to 8e-19 at (0, 0) and to 9e-20 at (π/2, 3π/2).
+- **ρ clamped to [5e-4, 0.04]** after each Boyd balancing step, with U rescaled so ρU is unchanged. Both runs sat at the 0.04 cap from it 10 on. In A30, (0, 0) drifted to 0.113.
+- **(Z, U, ρ) checkpoints** are written at every check and at exit (Z31_/U31_<TAG>.bin, ck31_<TAG>.json). RESUME=1 restarts from them.
+- **Early stop** (checked every 5 iterations) on primal_lmin > +1e-6 or dual_b0 < −1e-6. Neither fired in the budget, but see §3.
+
+### 2. Fourth corner t = (π/2, 3π/2), ψ = π/2 (admm31_cq_M0.json) [U(1)-false]
+52 iterations in 611 s (ρ0 = 0.028).
+
+| it | 0 | 1 | 10 | 20 | 30 | 40 | 50 |
+|---|---|---|---|---|---|---|---|
+| primal λ_min(G' + L_k) | −2.651e-6 | −1.47e-6 | −1.36e-6 | −1.54e-6 | −1.17e-6 | −6.94e-7 | **−4.281e-7** |
+| dual b0 | — | +6.38e-6 | +9.46e-6 | +6.64e-6 | +5.97e-6 | +5.49e-6 | **+5.294e-6** |
+
+Re-checked from disk (rigorous* (float)):
+- **Primal (it 50):** ‖P_V(L)‖_F = 4.6e-19, exactly symmetric; full eigvalsh gives λ_min(G' + L) = −4.2811e-7.
+- **Dual (it 50):** ‖(I − P_V)Y_f‖_F = 9.7e-17, λ_min(Y_f) = +9.9e-13, Tr Y_f = 1, b0 = +5.2941e-6 (b_B = 1.04e-5).
+
+**Bracket (rigorous* (float), U(1)-false):** **−4.281e-7 ≤ f(0.715) ≤ +5.294e-6** at (π/2, 3π/2), for ψ = π/2 only. This is 1.6× narrower than A30's [−2.651e-6, +6.458e-6]. The primal end improved monotonically from it 15 on, by about 1.3e-7 per 5 iterations. The sign is **not yet determined**, but the trend points to f > 0 (conjectural).
+
+### 3. Untwisted corner t = (0, 0), ψ = π/2 (admm31_c00_M0.json) [U(1)-false]
+50 iterations in 655 s (ρ0 = 0.028).
+
+| it | 0 | 1 | **5** | 10 | 20 | 30 | 35 | 50 |
+|---|---|---|---|---|---|---|---|---|
+| primal λ_min(G' + L_k) | −5.072e-6 | −1.85e-6 | **+1.204e-7** | −1.21e-6 | −2.02e-6 | −2.09e-6 | −2.00e-6 | (best kept: it 5) |
+| dual b0 | — | +8.77e-6 | +2.09e-5 | +1.41e-5 | +9.85e-6 | +9.35e-6 | +8.74e-6 | **+8.084e-6** |
+
+At it 5 (ρ = 0.028, just before the first ρ increase) the primal multiplier was already **positive**. This is below the +1e-6 early-stop threshold, so the run went on, and later iterates (ρ = 0.04) dropped back to about −2e-6. The best primal witness L31_c00_M0.bin (it 5) was re-checked from disk with full eigvalsh:
+- ‖P_V(L)‖_F = **1.22e-18** (< 1e-15), max |L − Lᵀ| = 0. So L ∈ V⊥ to roundoff.
+- **λ_min(G' + L) = +1.2035e-7 > 0.** The estimated float eigenvalue error is about n·u·‖G' + L‖ ≲ 1e-11, and the P_V leak contributes ≤ 1.2e-18. So the margin is about 10⁴× the roundoff.
+- Dual (it 50): ‖(I − P_V)Y_f‖_F = 7.3e-17, λ_min(Y_f) = +9.6e-13, b0 = +8.0841e-6 (b_B = 1.61e-5).
+
+**Bracket (rigorous* (float), U(1)-false):** **+1.204e-7 ≤ f(0.715) ≤ +8.084e-6** at (0, 0).
+
+**Verdict:** f(0.715) > 0 at (0, 0). So **S = 2, c = 0.715 is feasible at t = (0, 0)** (rigorous* (float); an arb/interval re-check of λ_min(G' + L) and of L ∈ V⊥ is needed to upgrade it to rigorous (arb)). By Theorem J (A28), U(ψ) transports L ↦ U(ψ) L U(ψ)* within V⊥ and G'(π/2) ↦ G'(ψ) along t1 ≡ 0 (mod π). The same certificate therefore gives feasibility at (0, 0) **for every ψ ∈ [0, π/2]**. This settles the A30 open item "sign of f(0.715) at (0, 0)" in favour of feasibility, consistent with the withdrawal of the c*(0, 0) = ∞ / "clearly infeasible" conjecture. No c* lower bound applies, since b0 > 0.
+
+Observation: the positive primal appeared at small ρ (0.028) and was lost once ρ rose to the 0.04 cap. That suggests a lower cap (e.g. 0.02–0.03) for (π/2, 3π/2) and (π/2, 0) (numeric).
+
+### 4. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| admm31 warm start reproduces L30 (λ_min agreement ≤ 1e-18) | checked | numeric |
+| (0, 0): +1.204e-7 ≤ f(0.715) ≤ +8.084e-6 ⇒ S = 2, c = 0.715 feasible at (0, 0), all ψ (Thm J) | **rigorous* (float)** | U(1)-false |
+| (π/2, 3π/2), ψ = π/2: −4.281e-7 ≤ f(0.715) ≤ +5.294e-6 | rigorous* (float) | U(1)-false |
+| Sign at (π/2, 3π/2) (trend says > 0) | open | conjectural |
+| (π/2, 0) ADMM (gated on time; not run, since the budget was spent on the two runs above) | open | — |
+| arb upgrade of the (0, 0) certificate; S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.**
+- One heavy job at a time, with ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1 and python −P (venv2).
+- Peak RSS was 711 MiB in-process (VmRSS sampled 728 MiB) for each run.
+- MemAvailable was ≥ 10.2 GiB in every sample, and load was ≤ 2.5.
+- Total compute was 21 min wall.
+
+**Next step.**
+1. Resume (π/2, 3π/2) from ck31_cq with RHOMAX ≈ 0.028. About 20–60 more iterations should push the primal past 0.
+2. Run admm31 at (π/2, 0) (ψ-independent by Thm J).
+3. Do an arb interval re-check of the (0, 0) L31 certificate (λ_min(G' + L) > 0 and the P_V leak bound).
