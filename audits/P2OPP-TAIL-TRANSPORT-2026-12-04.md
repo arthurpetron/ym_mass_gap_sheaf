@@ -4113,3 +4113,123 @@ Notation: h = π/8, I_k = [kh, (k+1)h], E_k = (h²/8)·M_k with M_k the local �
    - the a-posteriori bound sup_{I}‖G''‖ ≤ max of node values + (h/2)·sup‖G'''‖ from third differences.
 3. **Start the t1 ≠ 0 interior using the barycentric simplex theorem** (constant r_Δ²/2), with per-vertex independent witnesses.
 
+
+## Addendum 42 (2026-12-11): h = π/16 refinement of the t1 = 0 edge on [0, 5π/8]: 5 new midpoints G'(jπ/16, 0) built and certified (m_j = 2.892/2.933/3.159/3.475/3.773e-6, rigorous* float); neighbour-average warm starts land within 1.1% of the neighbour average, while the Weyl/chord prediction allows a drop of 1.14e-5; the h = π/16 ‖G''‖ profile is flat at 5.82–6.12e-4; with the binding nodes 0 and π/8 topped up, all 10 sub-intervals have positive chord surplus (min +4.26e-8), so λ_min ≥ 0 on [0, 5π/8] × {0}, conditional on sup_{I_j}‖G''‖ ≤ M_j (numeric stand-in) [application U(1)-false]
+
+Scope: S = 2, c0 = 0.715, t1 = 0, ψ = π/2 (all ψ ∈ [0, π/2] by Thm J), K-real basis n = 2744. Every result below is **U(1)-false**. Scripts are in `computations/p2opp_tail_s4_2026_12_10/a18/`: `chain42a.sh`, `chain42b.sh`, `chain42c.sh`, `node42.py`, `mesh42.py`. JSON outputs: `build25_g16j{1,3,5,7,9}.json`, `node42_j{0,1,2,3,5,7,9}.json`, `mesh42.json`. Binaries live only in `/tmp/ym35/grid16` and `/tmp/ym35/node42` and are not committed.
+
+### 1. Building the 5 midpoints (`chain42a.sh`, NUMERIC setup, float)
+
+- Built G'(jπ/16, 0) for j ∈ {1, 3, 5, 7, 9}, i.e. t0 ∈ {π/16, 3π/16, 5π/16, 7π/16, 9π/16}.
+- The pipeline is identical to A40's `chain40a.sh`: texb22 (T_ex blocks), then build25 (K-real, c = 0.715, cut = 1e-7 + τ = 3.1431e-5), then mkG40 (G = sym G'(ψ = π/2)).
+- Build diagnostics (`build25_g16j*.json`):
+  - K-leak (relative) ≤ 1.35e-15.
+  - Asymmetry ≤ 1.7e-19.
+  - Off-grid reconstruction (relative) ≤ 1.5e-15.
+  - λ0 = 5028.6 / 3770.0 / 2139.1 / 938.3 / 331.1.
+- **Caveat for the sup‖G''‖ step:** the number of retained modes is not constant along the edge. It is 144 at π/16, 145 at 3π/16, 5π/16, 7π/16 and at π/8 (A40), and 152 at 9π/16. The cut + τ truncation changes the mode count as t0 moves. Any certified sup_{I}‖G''‖ must therefore control what happens at those mode-entry points (either the entering mode's contribution is continuous at the cut, or the bound has to absorb a kink). The finite differences below do not see such a kink: the profile is smooth.
+
+### 2. Certifying the midpoints independently (`node42.py`, rigorous* (float), all ψ ∈ [0, π/2] by Thm J)
+
+**Method.**
+- Warm start: L_j^0 = ½(L^{A41}_{(j−1)/2} + L^{A41}_{(j+1)/2}). This lies in V_⊥ because V_⊥ is linear.
+- Then the A41 single-node primal trust-region ascent: K = 48, Q = 2, NPOOL = 24, budget 150 s, strictly serial.
+- Each witness is re-checked from disk with full `eigvalsh` (2744 eigenvalues), ‖P_V L‖_F, symmetry and ‖L‖_op.
+- **Proved prediction** (concavity of λ_min plus Weyl): λ_min(G'_j + L_j^0) ≥ ½(m_{j−1} + m_{j+1}) − δ_j, where δ_j = ‖G'_j − ½(G'_{j−1} + G'_{j+1})‖_op = h² D2_j / 2.
+
+| j | t0 | ½(m_{j−1}+m_{j+1}) (A41) | δ_j | predicted lower bound | **warm-start λ_min** | **final m_j** (recheck) | accepted | ‖P_V L‖_F | ‖L‖_op |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | π/16 | 2.8167e-6 | 1.1396e-5 | −8.579e-6 | **2.8236e-6** | **2.8916e-6** | 7 | 1.58e-18 | 6.318e-3 |
+| 3 | 3π/16 | 2.8761e-6 | 1.1345e-5 | −8.469e-6 | **2.8788e-6** | **2.9329e-6** | 7 | 1.64e-18 | 6.328e-3 |
+| 5 | 5π/16 | 3.0681e-6 | 1.1257e-5 | −8.189e-6 | **3.0775e-6** | **3.1585e-6** | 7 | 1.70e-18 | 6.345e-3 |
+| 7 | 7π/16 | 3.4197e-6 | 1.1228e-5 | −7.808e-6 | **3.4082e-6** | **3.4753e-6** | 7 | 1.78e-18 | 6.366e-3 |
+| 9 | 9π/16 | 3.5613e-6 | 1.1796e-5 | −8.235e-6 | **3.5231e-6** | **3.7734e-6** | 8 | 1.93e-18 | 6.384e-3 |
+
+All rechecks give L_sym = G_sym = 0 exactly and n_eigs = 2744.
+
+**Finding (numeric observation; the prediction itself is proved).**
+- The chord prediction holds at all 5 midpoints, but it is extremely pessimistic.
+- The averaged witness loses essentially nothing at the midpoint. The warm-start λ_min equals the neighbour average to within +0.25% / +0.09% / +0.31% / −0.34% / −1.07%.
+- The Weyl defect δ_j ≈ 1.13e-5 allows a drop of about 4× the margin itself.
+- So G'' acts almost entirely outside the bottom spectral cluster of G' + L. The chord remainder that matters is the compression of G'' onto the low-lying eigenspace (plus a gap-controlled correction), not ‖G''‖_op. This is the main lever for the next addendum (see Next step).
+- Two midpoints finish just below the requested +3e-6 (j = 1: 2.892e-6; j = 3: 2.933e-6). They still exceed the local chord errors E ≈ 2.85e-6 (sec. 3).
+
+**2b. Top-up of the two binding even nodes** (`chain42c.sh`, rigorous* (float)).
+- With the A41 margins alone, intervals I_0–I_2 failed by −3.73e-8 / −2.73e-8 / −2.24e-8 (table below), because m(0) = 2.8117e-6 and m(π/8) = 2.8217e-6 sit just under E ≈ 2.849e-6.
+- Each of these two nodes was rerun with `node42.py`, warm-started from its own A41 witness, for 150 s.
+- j = 0 (t0 = 0): 2.8117e-6 → **2.8925e-6** (8 accepted; ‖P_V L‖_F = 1.62e-18; ‖L‖_op = 6.315e-3).
+- j = 2 (t0 = π/8): 2.8217e-6 → **2.9031e-6** (9 accepted; 1.60e-18; 6.321e-3).
+- Same full re-check from disk. The witnesses are in `/tmp/ym35/node42/j0` and `/tmp/ym35/node42/j2`; A41's `/tmp/ym35/node41/k*` is unchanged.
+
+**Certified node margins on the 11-node grid** (rigorous* float, all ψ by Thm J). The minimum is +2.8916e-6 at j = 1.
+
+| j | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| m_j (×1e-6) | 2.8925 | 2.8916 | 2.9031 | 2.9329 | 2.9306 | 3.1585 | 3.2055 | 3.4753 | 3.6339 | 3.7734 | 3.4886 |
+| source | A42 top-up | A42 | A42 top-up | A42 | A41 k2 | A42 | A41 k3 | A42 | A41 k4 | A42 | A41 k5 |
+
+### 3. The h = π/16 ‖G''‖ profile and the 10-interval chord surplus (`mesh42.py`)
+
+**Profile (numeric).** D2_j = ‖G'_{j+1} − 2G'_j + G'_{j−1}‖_op / (π/16)² at the interior nodes j = 1..9:
+
+| j | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| D2_j (×1e-4) | 5.9118 | 5.9016 | 5.8853 | 5.8637 | 5.8399 | 5.8211 | 5.8248 | 5.8918 | 6.1192 |
+
+- The profile is flat (5.82–6.12e-4) and slightly above the A40 h = π/8 values at the same even nodes (5.80 / 5.77 / 5.73 / 5.82e-4 at π/8, π/4, 3π/8, π/2).
+- The h = π/8 value at 5π/8 (6.81e-4) shows the rise toward 3π/4 starting. That value is used in the conservative profile for I_9.
+
+**Chord surplus.**
+- E_j = ((π/16)²/8) M_j, the remainder of the proved Decoupled PL Chord Theorem (A41).
+- Primary profile: M_j = max(D2_j, D2_{j+1}), with D2_0 → D2_1 and D2_10 → D2_9.
+- Surplus_j = min(m_j, m_{j+1}) − E_j.
+
+| I_j | M_j | E_j | min(m_j, m_{j+1}) | **surplus** (A42 margins) | surplus (A41 even margins only) |
+|---|---|---|---|---|---|
+| I_0 [0, π/16] | 5.9118e-4 | 2.8490e-6 | 2.8916e-6 | **+4.262e-8** | −3.728e-8 |
+| I_1 | 5.9118e-4 | 2.8490e-6 | 2.8916e-6 | **+4.262e-8** | −2.731e-8 |
+| I_2 | 5.9016e-4 | 2.8441e-6 | 2.9031e-6 | **+5.902e-8** | −2.243e-8 |
+| I_3 | 5.8853e-4 | 2.8362e-6 | 2.9306e-6 | **+9.442e-8** | +9.442e-8 |
+| I_4 | 5.8637e-4 | 2.8258e-6 | 2.9306e-6 | **+1.048e-7** | +1.048e-7 |
+| I_5 | 5.8399e-4 | 2.8143e-6 | 3.1585e-6 | **+3.442e-7** | +3.442e-7 |
+| I_6 | 5.8248e-4 | 2.8070e-6 | 3.2055e-6 | **+3.984e-7** | +3.984e-7 |
+| I_7 | 5.8918e-4 | 2.8393e-6 | 3.4753e-6 | **+6.360e-7** | +6.360e-7 |
+| I_8 | 6.1192e-4 | 2.9489e-6 | 3.6339e-6 | **+6.850e-7** | +6.850e-7 |
+| I_9 [9π/16, 5π/8] | 6.1192e-4 | 2.9489e-6 | 3.4886e-6 | **+5.396e-7** | +5.396e-7 |
+
+- **Primary profile: all 10 intervals have positive surplus (min +4.26e-8 at I_0 and I_1).** By the Decoupled PL Chord Theorem with L(t) piecewise linear between the 11 independent node witnesses, this gives λ_min(G'(t0, 0) + L(t0)) ≥ 0 on all of [0, 5π/8] × {0}, for all ψ ∈ [0, π/2] by Thm J. The ≥ m/2 version does not hold: surplus/E is only 1.5% at I_0.
+- **Conservative profile** (also max with the A40 h = π/8 node values at the even endpoints, which only changes I_9 to M = 6.813e-4): all 10 positive, min +4.26e-8, with I_9 at +2.05e-7.
+- **Global max** M = 6.1192e-4 on every interval: fails on I_0–I_4 (min −5.74e-8). The surplus is therefore sensitive to how sup‖G''‖ is localised.
+
+**Tags.**
+- Node margins m_j: **rigorous* (float)**.
+- Chord-theorem logic: **proved** (A41).
+- The positive surplus, and hence λ_min ≥ 0 on [0, 5π/8] × {0}: **conditional on sup_{I_j}‖G''‖ ≤ M_j**, where M_j is a numeric finite-difference (hat-kernel-average) stand-in, not a certified sup. With a margin of only +4.3e-8 (1.5% of E), a certified sup has to stay within 1.5% of the D2 values on I_0 and I_1. That is unlikely from a crude analytic bound. The realistic paths are the eigenspace-compressed chord bound below, or more ascent at the nodes.
+
+### 4. Resources and hygiene
+
+- Strictly serial with zero overlap. Each job was gated by `pgrep` inside `chain42a`/`chain42b`/`chain42c`, and `chain42b`/`chain42c` waited for the previous chain to exit.
+- Every job ran under run18.sh: `ulimit -v 1048576`, 1 thread, `nice 19`, `python -P`, venv2. VmRSS was sampled every 2 s.
+
+| job | wall | peak RSS | min MemAvailable |
+|---|---|---|---|
+| texb22 j = 1..9 (5 runs) | 56–63 s | 573 MiB | 9.8 GiB |
+| build25 j = 1..9 (5 runs) | 128–142 s | 621 MiB | 9.6 GiB |
+| mkG40 j = 1..9 | 2 s | (too short for the 2 s sampler) | 10.6 GiB |
+| node42 j = 1, 3, 5, 7, 9 | 145–154 s | 657 MiB | 9.9 GiB |
+| node42 top-up j = 0, 2 | 149–152 s | 657 MiB | 10.9 GiB |
+| mesh42 (2 runs: before and after the top-up; the first run's JSON was superseded) | 16–18 s | 375 MiB | 10.7 GiB |
+
+- The minimum MemAvailable is a 20 s sample (9.6 GiB, during build42_j1).
+- Disk: /workspace 3.0 GB free. /tmp 85 GB free (grid16 adds about 7.5 GB, including the T_ex blocks).
+- Nothing binary was committed.
+
+### Next step
+
+1. **Eigenspace-compressed chord bound (the main lever from sec. 2).**
+   - Split G''(t) into the part acting on the bottom cluster of G'_a + L_a and the rest, then bound the λ_min chord defect by (h²/8) sup‖P_low G'' P_low‖ plus a correction controlled by ‖P_high G'' P_low‖² / gap.
+   - The warm-start data say the true defect is under about 1% of the Weyl defect, so this could cut E by ~10–100× and turn the +4e-8 surplus into a robust one. It would also make the certified-sup requirement far easier to meet.
+2. **Certified sup_{I_j}‖G''‖ on [0, 5π/8]:**
+   - an a-posteriori third-difference bound, or the analytic cP_0 − R route (κ_all = 0.128);
+   - handle the cut + τ mode-count changes (144/145/152).
+3. **Extend the h = π/16 grid to [5π/8, π],** where A41's π/8 profile rises 4.5×, so finer sub-nodes (π/32 near 3π/4–π) will be needed. Then start the t1 ≠ 0 interior with the barycentric simplex theorem.
