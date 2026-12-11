@@ -4842,3 +4842,69 @@ With x = d/R = 0.32–0.35 and rho = r/R = 0.33–0.36, N = 32 already gives Ali
 
 ### 5. Resources
 Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P). pb49 N = 64: ~9.5 min, peak RSS 692 / 691 MiB (I_11 / I_12); pc49 ~1 min, peak RSS 670 MiB; st1_49 at sub-centres ~15 s each, peak RSS 357–411 MiB. MemAvailable 11.3–12.2 GiB throughout; /tmp 68–70 GB free.
+
+
+## Addendum 53 (2026-12-11, 14:43–15:25 PT): I_13, I_14, I_15 UNCONDITIONAL by half-interval sub-discs => the whole edge [0, π] × {0} (all ψ ∈ [0, π/2] by Theorem J) is UNCONDITIONAL, 16/16, zero numeric D2G' stand-ins; complete edge ledger; roadmap for the t1 ≠ 0 interior [U(1)-false unless noted]
+
+### 1. The 6 sub-discs (chain53.sh: pb49 + pc49 per sub-centre, N = 32, NL = 16, d = π/64, r = 1.05 d = 0.051542) [rigorous* (float), U(1)-false]
+Strictly serial, 14:43:41–15:17:08 PT, CHAIN53_DONE. Z*.bin deleted after every pc49 (all six /tmp/ym35/a49/c1{3,4,5}{m,p}/ contain only pb.json).
+
+| sub-disc | s | R | M_R | NL | Alias + Tail | c8 (Alias + Tail) | Dop_00(R) / (g/2) | Perron res / dist | sup PP / PQ / QQ (incl. Frobenius rem. + Alias + Tail) |
+|---|---|---|---|---|---|---|---|---|---|
+| c13m | 2.60163 | 0.1540 | 646.7 | 9 | 5.20e-8 | 2.5e-10 | 0.4319 / 0.4400 | 4.3e-14 / 0.032 | 2.488e-4 / 4.495e-4 / 2.390e-3 |
+| c13p | 2.69981 | 0.1490 | 530.8 | 10 | 1.25e-7 | 6.0e-10 | 0.4164 / 0.4278 | 4.3e-14 / 0.028 | 2.885e-4 / 5.318e-4 / 2.992e-3 |
+| c14m | 2.79798 | 0.1465 | 600.9 | 10 | 2.46e-7 | 1.2e-9 | 0.4087 / 0.4178 | 3.8e-14 / 0.023 | 2.733e-4 / 5.035e-4 / 3.574e-3 |
+| c14p | 2.89616 | 0.1440 | 592.7 | 10 | 4.24e-7 | 2.0e-9 | 0.4010 / 0.4104 | 2.8e-14 / 0.018 | 2.896e-4 / 5.468e-4 / 3.999e-3 |
+| c15m | 2.99433 | 0.1415 | 516.8 | 10 | 6.54e-7 | 3.2e-9 | 0.3934 / 0.4056 | 1.3e-14 / 0.012 | 2.706e-4 / 5.812e-4 / 4.102e-3 |
+| c15p | 3.09251 | 0.1415 | 582.3 | 11 | 7.37e-7 | 3.6e-9 | 0.3934 / 0.4032 | 3.0e-15 / 0.005 | 3.193e-4 / 6.043e-4 / 3.933e-3 |
+
+Checks on all six: Π1 symmetric exactly, Π1 idempotency 1.1e-16, Q orthogonality 3.1e-15, max anti-Hermitian term ≤ 6.8e-15, Dop_00(R) < g/2 (margins 0.008–0.012), Perron points within g/2, tail closed form = direct sum (relative ≤ 4.4e-16). Alias + Tail matches the A52 plan52.json budgets.
+
+### 2. I_13, I_14, I_15 by the A52 half-interval sub-disc lemma (pc53_sub.py; independently recomputed in gen53.py) [rigorous* (float), U(1)-false]
+E_XY = c8 · max(sup_-, sup_+), c8 = (π/16)²/8; endpoint LMIs, Schur pair (P, Q), m, Λ from schur44_g16.json; η_j from a48_psd.json (A48).
+
+| I_j | max sup PP / PQ / QQ | E_PP / E_PQ / E_QQ | E_Schur | 2 η_j | **surplus (unconditional)** | A44 conditional | ratio |
+|---|---|---|---|---|---|---|---|
+| I_13 | 2.885e-4 / 5.318e-4 / 2.992e-3 | 1.390e-6 / 2.563e-6 / 1.442e-5 | 1.811e-6 | 5.09e-9 | **+1.444e-6** (PASS) | 1.671e-6 | 0.86 |
+| I_14 | 2.896e-4 / 5.468e-4 / 3.999e-3 | 1.396e-6 / 2.635e-6 / 1.927e-5 | 2.162e-6 | 7.69e-9 | **+1.344e-6** (PASS) | 2.098e-6 | 0.64 |
+| I_15 | 3.193e-4 / 6.043e-4 / 4.102e-3 | 1.539e-6 / 2.912e-6 / 1.977e-5 | 2.315e-6 | 9.50e-9 | **+2.501e-6** (PASS) | 3.511e-6 | 0.71 |
+
+Honest note: the unconditional sups over I_13..I_15 (QQ 2.99e-3–4.10e-3) exceed the A44 FD stand-ins (e.g. QQ 2.80e-3 on I_13), so the conditional surpluses were optimistic by 14–36%; all three still pass with ≥ 0.4 m. Alias + Tail contributes ≤ 3.6e-9 to any E (≤ 0.3% of the surplus).
+
+### 3. Complete 16/16 ledger of the t1 = 0 edge (gen53.py → ledger53.json) [rigorous* (float), U(1)-false]
+
+| I_j | (N, R) | E_Schur | 2 η_j | **unconditional surplus** | A43/A44 conditional |
+|---|---|---|---|---|---|
+| I_0 | 32, 0.25 | 5.861e-7 | 1.8e-11 | 2.248e-6 | 2.282e-6 |
+| I_1 | 32, 0.25 | 5.624e-7 | 2.0e-11 | 2.271e-6 | 2.307e-6 |
+| I_2 | 32, 0.25 | 5.211e-7 | 2.4e-11 | 2.324e-6 | 2.367e-6 |
+| I_3 | 32, 0.25 | 5.071e-7 | 3.0e-11 | 2.365e-6 | 2.417e-6 |
+| I_4 | 32, 0.25 | 5.147e-7 | 4.1e-11 | 2.357e-6 | 2.419e-6 |
+| I_5 | 32, 0.25 | 5.653e-7 | 6.0e-11 | 2.530e-6 | 2.632e-6 |
+| I_6 | 40, 0.235 | 5.467e-7 | 9.3e-11 | 2.595e-6 | 2.640e-6 |
+| I_7 | 40, 0.225 | 6.376e-7 | 1.5e-10 | 2.768e-6 | 2.798e-6 |
+| I_8 | 40, 0.210 | 8.724e-7 | 2.6e-10 | 2.689e-6 | 2.742e-6 |
+| I_9 | 48, 0.200 | 1.031e-6 | 4.7e-10 | 2.388e-6 | 2.757e-6 |
+| I_10 | 48, 0.185 | 1.320e-6 | 8.8e-10 | 1.708e-6 | 1.814e-6 |
+| I_11 | 64, 0.170 | 1.430e-6 | 1.6e-9 | 9.862e-7 | 9.840e-7 |
+| I_12 | 64, 0.160 | 1.711e-6 | 3.0e-9 | **7.041e-7 (min)** | 8.675e-7 |
+| I_13 | 2 × (32, 0.154/0.149) | 1.811e-6 | 5.1e-9 | 1.444e-6 | 1.671e-6 |
+| I_14 | 2 × (32, 0.1465/0.144) | 2.162e-6 | 7.7e-9 | 1.344e-6 | 2.098e-6 |
+| I_15 | 2 × (32, 0.1415/0.1415) | 2.315e-6 | 9.5e-9 | 2.501e-6 | 3.511e-6 |
+
+- **Nodes and endpoint LMIs.** All 17 nodes t0 = kπ/16 have G' + L_k ≻ 0 and all 32 endpoint LMIs G' + L ⪰ m P + Λ Q hold in the original basis (min verify_lmin = 2.09e-10 for G'_cut, I_12 left end; ≥ 1.03e-8 for the exact G'_smooth by the A45 transfer lemma). rigorous* (float).
+- **T_ex near-PSD.** λ_min(T_ex(t0, 0)) ≥ −0.03 on all of [0, π] (A48: 145 blocks, 1,888 Cholesky certificates, 0 failures), so ‖G'_smooth − G'_poly‖_op ≤ η_j, max 2η_j = 9.50e-9 (I_15). rigorous* (float).
+- **Worst checks over all 13 single discs + 6 sub-discs.** Π1 idempotency 1.1e-16, Q orthogonality 3.1e-15, anti-Hermitian term ≤ 1.4e-14, Perron residual ≤ 3.0e-13, min margin g/2 − Dop_00(R) = 0.0039 (I_9), max c8 (Alias + Tail) = 1.06e-7 (single discs; ≤ 3.6e-9 on every sub-disc), tail closed form vs direct ≤ 4.4e-16 relative.
+- **All 16 intervals PASS the Schur-Complement Decoupled Chord Theorem (A43, proved, U(1)-true abstractly) with exact Cauchy-FFT sups of X D²G'_poly Y (A49, proved, U(1)-true) plus the 2η_j transfer (A48, proved, U(1)-true). No numeric D2G' stand-in enters anywhere.**
+
+**Edge Theorem (rigorous* (float), U(1)-false).** For the exact S = 2 / SP = 4 model operator G'_smooth and the piecewise-linear multiplier L(t0) ∈ V⊥ interpolating the 17 node witnesses (within each I_j), λ_min(G'_smooth(t0, 0, ψ) + L_ψ(t0)) ≥ **7.041e-7** for all (t0, ψ) ∈ [0, π] × [0, π/2], where L_ψ = U(ψ) L U(ψ)^* (Theorem J, proved; U(ψ) preserves V⊥). The minimum is attained in the bound at I_12 = [3π/4, 13π/16]. "rigorous*" = float64 eigvalsh / LAPACK without interval enclosure; an arb/interval re-run would upgrade it to rigorous (arb). The A17 tail shift of the physical P2opp gap is separate and unchanged.
+
+### 4. Next frontier: the t1 ≠ 0 interior (read-only inspection of A24, A28, A41, A43, A45, A47) [plan / conjectural unless tagged]
+1. **[proved, from the A45 (1a) formula]** T_ex(t0, t1) is a trigonometric polynomial with harmonics (q0, q1) = (2a − t, 2b − t), 0 ≤ a, b ≤ t ≤ 6. So |q0|, |q1| ≤ 6 and q0 ≡ q1 (mod 2): at most 49 + 36 = 85 harmonic blocks A_{q0,q1} (A_{−q} = A_q^* after sym). [plan] Build them by harmonic index as in A47 (not a fit), then 2D Weyl / Bauer–Fike Perron gaps and a 2D A48 near-PSD certificate on each cell.
+2. **[proved abstractly, A41/A43, U(1)-true]** On a triangle Δ the Schur chord bound holds with c8 replaced by r_Δ²/2 (smallest-enclosing-ball radius, not diam²/8 for acute Δ) and sup_Δ ‖X ∂_u² G' Y‖ over unit directions u. [plan] A 2D A49: Cauchy-FFT on a bidisc in (z0, z1) bounds ∂_u² = u0² ∂00 + 2u0u1 ∂01 + u1² ∂11 by the three mixed sups; needs 3 common-(P, Q, m, Λ) vertex LMIs per triangle. On right isoceles triangles of a π/16 grid r_Δ²/2 = (π/16)²/4 = 2 c8, so margins are ≈ 2× tighter than on the edge; I_12-type cells will need refinement (conjectural).
+3. **[proved, A28/A31]** Theorem J needs t1 ≡ 0 (mod π). Off those lines ψ is a genuine third variable (e.g. (π/2, 3π/2) is certified at ψ = π/2 only; A24: ψ-windows do not transport to 2ρ offsets). [plan] Treat ψ as a third chord direction: G(ψ) is an exact trigonometric polynomial of degree 4 in ψ (A13, recon 2.3e-15), so ∂_ψ² is exact by harmonic index and the simplex theorem runs on tetrahedra in (t0, t1, ψ).
+4. **[plan, cheapest next step]** The t1 = π edge [0, π] × {π} is also covered by Theorem J (all ψ from one ψ) and runs through the identical A44–A53 pipeline (17 nodes, 16 intervals, ~3 h serial). It closes the second boundary edge of the fundamental square before any 2D work.
+5. **[conjectural]** The A24 mirror G_{−a} = conj(G_a) (numeric at the Gram floor; t ↦ π − t) would halve the 2D domain once derived exactly. Cost estimate (numeric): a π/16 grid on [0, π]² is 289 nodes (~7 min each for build + witness, ~34 h serial), so an adaptive coarse mesh plus the symmetry is needed.
+
+### 5. Resources
+Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2), zero overlap (chain53.sh gated on pgrep). pb49 4.3–4.6 min per sub-disc at N = 32, peak RSS 506–534 MiB; pc49 ~1 min, peak RSS 670 MiB (all six). MemAvailable 11.9–12.2 GiB; /tmp 70 GB free throughout; /workspace unchanged (3.0 GB free). Committed: gen53.py, ledger53.json, pc49_c1{3,4,5}{m,p}.json, pc53_c1{3,4,5}.json, chain53.sh, this addendum. No binaries.
