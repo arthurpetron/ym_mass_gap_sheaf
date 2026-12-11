@@ -3121,3 +3121,66 @@ Observation: the positive primal appeared at small ρ (0.028) and was lost once 
 1. Resume (π/2, 3π/2) from ck31_cq with RHOMAX ≈ 0.028. About 20–60 more iterations should push the primal past 0.
 2. Run admm31 at (π/2, 0) (ψ-independent by Thm J).
 3. Do an arb interval re-check of the (0, 0) L31 certificate (λ_min(G' + L) > 0 and the P_V leak bound).
+
+## Addendum 32 (2026-12-11): ρ ≤ 0.025 resume — **(π/2, 3π/2) is feasible at S = 2, c = 0.715 for ψ = π/2** (rigorous* (float)); (π/2, 0) bracket [−1.147e-6, +1.590e-5] (all ψ by Thm J), sign open; (π, 0) not run [U(1)-false]
+
+Setting as in A30/A31 (K-real basis, n = 2744, ex model, c0 = 0.715, M = 0, α = 1.7, EVERY = 5). New script: computations/p2opp_tail_s4_2026_12_10/a18/admm32.py (commands in run32.sh). It is admm31.py verbatim except for three changes: (i) RESUME_V selects the checkpoint generation to resume from (here 31); (ii) on resume, ρ is clamped to [RHOMIN, RHOMAX] immediately, with U rescaled so ρU (hence the multiplier) is unchanged — admm31 only clamped at the next it ≡ 0 (mod 5); (iii) outputs and checkpoints are renamed *32*. JSON: admm32_cq_M0.json, admm32_ch0_M0.json, ck32_cq.json, ck32_ch0.json. Raw witnesses Y32_*.bin, L32_*.bin and checkpoints Z32_*.bin, U32_*.bin stay uncommitted in data28/kcq and data27/kch0.
+
+### 1. Fourth corner t = (π/2, 3π/2), ψ = π/2 (admm32_cq_M0.json) [U(1)-false]
+Resumed from ck31_cq (it 52, ρ = 0.04), clamped to ρ = 0.025 (RHOMAX = 0.025), budget 470 s: 36 iterations (it 52 → 88), 494 s wall. The resumed it-52 iterate gives primal λ_min = −3.697e-7 (A31's best saved witness, it 50, was −4.281e-7).
+
+| it | 55 | 60 | 65 | 70 | 75 | 80 | **85** |
+|---|---|---|---|---|---|---|---|
+| primal λ_min(G' + L_k) | −2.551e-7 | −5.586e-8 | +1.442e-7 | +2.678e-7 | +3.768e-7 | +5.028e-7 | **+6.087e-7** |
+| dual b0 | +5.485e-6 | +5.835e-6 | +6.190e-6 | +5.488e-6 | +5.620e-6 | +5.660e-6 | **+4.966e-6** |
+
+The primal crossed zero between it 60 and it 65 and then rose monotonically by about 1.1e-7 per 5 iterations. It stayed below the +1e-6 early-stop threshold, so the run ended on its time budget.
+
+Re-checked from disk (rigorous* (float)):
+- **Primal (L32_cq_M0.bin, it 85):** ‖P_V(L)‖_F = **4.52e-19** (< 1e-15), max |L − Lᵀ| = 0. Full eigvalsh gives **λ_min(G' + L) = +6.0872e-7 > 0**. The float eigenvalue error is about n·u·‖G' + L‖ ≲ 1e-11, so the margin is about 5·10⁴× the roundoff.
+- **Dual (Y32_cq_M0.bin, it 85):** ‖(I − P_V)Y_f‖_F = 1.19e-16, λ_min(Y_f) = +9.9e-13, Tr Y_f = 1, b0 = +4.9665e-6 (b_B = 9.94e-6).
+
+**Bracket (rigorous* (float), U(1)-false):** **+6.087e-7 ≤ f(0.715) ≤ +4.966e-6** at (π/2, 3π/2), ψ = π/2.
+
+**Verdict:** f(0.715) > 0, so **S = 2, c = 0.715 is feasible at t = (π/2, 3π/2), ψ = π/2** (rigorous* (float); an arb upgrade is still needed for rigorous (arb)). Theorem J does **not** apply here (t1 = 3π/2 ≢ 0 mod π), so this certificate covers ψ = π/2 only. This settles the A31 open item "sign at (π/2, 3π/2)" at ψ = π/2, as the A31 trend predicted. The lower ρ cap (0.025 vs 0.04) was decisive, consistent with the A31 (0, 0) observation.
+
+### 2. Square centre t = (π/2, 0), ψ = π/2 (admm32_ch0_M0.json) [U(1)-false]
+Fresh run (no A31 checkpoint existed). Warm start from the A27 ascent multiplier data27/kch0/Lch0_pi2.bin (λ_min(G' + L) = −7.0642e-5, the A27 plateau), with Z0 the Boltzmann-weighted bottom-64 eigenprojector, ρ0 = 0.02 and RHOMAX = 0.028. Budget 660 s: 54 iterations in 676 s wall (ρ at the 0.028 cap from it 10 on).
+
+| it | 0 | 1 | 5 | 10 | 15 | 20 | 25 | **30** | 35 | 40 | 45 | **50** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| primal λ_min | −7.064e-5 | −2.386e-4 | −5.823e-5 | −2.862e-5 | −1.053e-5 | −3.533e-6 | −1.252e-6 | **−1.147e-6** | −1.811e-6 | −2.306e-6 | −2.335e-6 | −2.004e-6 |
+| dual b0 | — | +6.218e-5 | +6.208e-5 | +5.634e-5 | +4.448e-5 | +3.221e-5 | +2.910e-5 | +2.403e-5 | +2.103e-5 | +3.953e-5 | +2.036e-5 | **+1.590e-5** |
+
+Re-checked from disk (rigorous* (float)):
+- **Primal (it 30):** ‖P_V(L)‖_F = 1.34e-18, exactly symmetric; full eigvalsh gives λ_min(G' + L) = −1.1474e-6.
+- **Dual (it 50):** ‖(I − P_V)Y_f‖_F = 1.19e-16, λ_min(Y_f) = +9.4e-13, Tr Y_f = 1, b0 = +1.5896e-5 (b_B = 3.04e-5).
+
+**Bracket (rigorous* (float), U(1)-false):** **−1.147e-6 ≤ f(0.715) ≤ +1.590e-5** at (π/2, 0). By Theorem J (t1 = 0), this holds **for every ψ**. The primal end is 62× better than the A27 plateau (−7.064e-5), so the A27 "clearly negative" reading was a first-order artefact here too. After it 30, though, the primal wobbled back to about −2e-6 at the 0.028 cap, the same pattern (0, 0) showed in A31 at 0.04. The **sign is open**. The trend toward the (0, 0) and (π/2, 3π/2) behaviour suggests f > 0 (conjectural).
+
+### 3. Corner t = (π, 0) [not run]
+data27/kcp0 holds the K-real C0..C8/S* build (A27) but no B28_cp0.bin (needed by admm31/32 for b_B) and no warm multiplier. The build plus a ≥ 10 min ADMM would not fit the A32 time budget, so this was **not run**.
+
+### 4. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| (π/2, 3π/2), ψ = π/2: +6.087e-7 ≤ f(0.715) ≤ +4.966e-6 ⇒ S = 2, c = 0.715 feasible there | **rigorous* (float)** | U(1)-false |
+| (0, 0): feasible for all ψ (A31, unchanged) | rigorous* (float) | U(1)-false |
+| (π/2, 0), all ψ (Thm J): −1.147e-6 ≤ f(0.715) ≤ +1.590e-5 | rigorous* (float) | U(1)-false |
+| Sign at (π/2, 0) (trend says > 0) | open | conjectural |
+| (π/2, 3π/2) at ψ ≠ π/2 (Thm J does not apply) | open | — |
+| (π, 0) ADMM (needs B28_cp0 + warm L) | open | — |
+| arb upgrade of the (0, 0) and (π/2, 3π/2) certificates; S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.**
+- One heavy job at a time, with ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1 and python −P (venv2).
+- Peak RSS was 711.4 MiB (cq) and 711.5 MiB (ch0) in-process. The sampled VmRSS peaks were 654 MiB and 711.5 MiB.
+- MemAvailable was ≥ 10.46 GiB in every sample, and load was ≤ 2.9.
+- Total compute was 20 min wall.
+
+**Next step.**
+1. Resume (π/2, 0) from ck32_ch0 with RHOMAX ≈ 0.015–0.02 (the (π/2, 3π/2) recipe).
+2. Build B28_cp0 and run (π, 0).
+3. Run (π/2, 3π/2) at a second ψ (e.g. ψ = 0).
+4. Do an arb interval re-check of the L31_c00 and L32_cq certificates.
