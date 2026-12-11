@@ -4583,3 +4583,52 @@ fit46: strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P)
 2. Refit A_q from 13 full-period texb builds, to bring cond(X) to about 1 and the residual to ≤ 1e-14.
 3. Use first-order per-block perturbation (δ‖T'(t_m)‖ + ½δ² · 3.358) in place of the uniform 0.2476, to widen the certified gaps on I_11..I_14.
 
+
+## Addendum 47 (2026-12-11, 12:10–12:40 PT): exact harmonic blocks A_q by harmonic index (residual 2.2e-15); T_ex ⪰ 0 is NOT structural at SP = 4 (diagnosis), but |T|^7 = T^7 is not needed exactly (near-PSD transfer lemma, proved); per-block first-order Perron gaps widened 7.1× at I_13; holomorphic Bauer–Fike radius R_j > h/2 on 12/16 intervals; exact G''(t_m) and the certified Cauchy sup were NOT done, so 0/16 intervals pass unconditionally [U(1)-false unless noted]
+
+Script: a47.py → a47.json (computations/p2opp_tail_s4_2026_12_10/a18/). Scratch: /tmp/ym35/a47/Aq.bin (q = 0..6, texb offsets, 3.2 GB) and blk.jsonl. **Not committed.**
+
+### 1. Is T_ex(t0, 0) ⪰ 0 structurally? Diagnosis
+- **The exact-compression limit is PSD (proved; U(1)-true as an abstract lemma).** In the rotor basis, the pair operators are compressions of **multiplication operators**: Σ_ab Y_ab ⊗ Y_ab^T is multiplication by χ_t(z_i z_j^{-1}). The twisted pair with phases e^{i t0 (2a−t)} e^{i t1 (2b−t)} is multiplication by χ_t(g(t0) z_3 g'(t1) z_0^{-1}) for torus elements g, g'. Multiplication operators commute. So with untruncated intermediate spins (S' → ∞), M_∞(t0, t1) = P m_F P with F = f(z0 z1^{-1}) f(z1 z2^{-1}) f(z2 z3^{-1}) f(g z3 g' z0^{-1}). If f ≥ 0 pointwise, then M_∞ ⪰ 0 for **all (t0, t1) ∈ ℝ²**, and T_∞ = K^{1/2} M_∞ K^{1/2} ⪰ 0 by congruence.
+- **f > 0 (numeric).** f = Σ_{t≤6} (t+1) w^{t(t+2)} χ_t with w = 0.779 has min f = f(−1) = **8.76e-3** and max f(1) = 4.558 on a 20001-point θ grid (numeric, not certified this round). It is positive but small, so min F ≈ 6e-9. Even in the exact limit, the structural margin is essentially nil.
+- **The SP = 4 model is not of that form (proved diagnosis).** Moving per-link cutoffs through the multiplication operators gives M_ex = Π_A m01 p1 m12 p2 m23 p3 m_tw p0 Π_A. That is a cyclic chain of non-commuting spin-≤4 compressions, and M_ex is **not Hermitian** (defect 4.2e-3, texb json). T_ex = kh sym(M_ex) kh, and the symmetric part of a product of non-commuting compressions has no Gram or P m_F P factorisation. **So T_ex(t0, 0) ⪰ 0 is NOT proved algebraically.** At SP = 4 it is "exact-limit PSD + truncation error". The 2.08e-5 floor is a truncation-scale number, not a structural one.
+- **The certificate route fails at this resolution (rigorous* float).** The exact midpoint minimum is λ_min(T(t_m)) = **+2.077e-5** (all 145 blocks, all 16 t_m; it lies between 2.08e-5 at I_0 and 2.57e-5 at I_9/I_10). The per-block Weyl radius is up to **0.24756**. So Weyl only certifies λ_min(T(t)) ≥ −0.2475 on each I_j, which is useless. An earlier probe on S = sym(M_ex) (block 40: λ_min(S) = 1.44e-2 against Δ_S = 2.13) fails the same way. A grid certificate would need a mesh of about 1e-5.
+- **2D (t0, t1) check:** not run this round. Only the exact-limit lemma above covers ℝ².
+
+### 2. Near-PSD transfer lemma (proved; U(1)-true): exact PSD is not needed
+For Hermitian T, |T|^7 − T^7 = 2 (T_−)^7 with T_− = max(−T, 0). If λ_min(T(t)) ≥ −ε on I_j, then ‖|T|^7 − T^7‖_op ≤ 2ε^7 and ‖·‖_F ≤ 2ε^7 √N_neg, with N_neg ≤ 14⁴. P_0 and λ_0 are untouched, since the Perron eigenvalue λ_0 > 0. So G'_smooth = G'_poly + E with G'_poly(t) := 𝓛((c+1)P_0 − T^7/λ_0^7), which is **real-analytic and holomorphic** wherever the Perron eigenvalue is isolated, and ‖E‖_op ≤ ‖W‖² · 2ε^7 √N_neg / λ_{0,lo}^7. The A43 chord theorem runs on G'_poly with the endpoint LMIs shifted by η = sup‖E‖, at a cost of 2η in the surplus, and **no derivative of E is needed**. With ‖W‖² = 4.111, √N_neg ≤ 196 and λ_{0,lo} ≥ 1.18, η ≤ 1e-7 needs ε ≤ about 0.05. The current Weyl ε is 0.2475, which is **not enough**. A local certificate of λ_min(T) ≥ −0.05 on each I_j is therefore enough to remove the PSD question entirely. That is a much weaker target than exact PSD.
+
+### 3. Exact A_q by harmonic index (rigorous* float)
+- Ptw(t0, 0) = Σ_{q=−6..6} e^{iqt0} Ptw_q, where Ptw_q collects the terms with 2a − t = q. The check Σ_q Ptw_q = Ptw at t0 = 0 holds exactly (difference **0.0**). The chain is linear in Ptw, so M_q is the chain with Ptw_q, B_q = (M_q + M_{−q}^*)/2 and A_q = kh B_q kh (exact algebra).
+- **Reconstruction at all 17 certified nodes: max_b ‖T_ex(jπ/16) − Σ A_q e^{iqjπ/16}‖_F = 2.19e-15.** This meets the ≤ 1e-14 target and is 390× better than A46's 8.52e-13. The difference from the A46 least-squares A_q is 2.28e-12 Fro, consistent with A46's cond 2.8e4.
+- ‖A_q‖_op for q = 0..6: 1.99859, 0.888048, 0.166034, 1.33118e-2, 4.4500e-4, 4.612e-6, **1.0139e-8**. So A_6 ≠ 0 is genuine (degree exactly 6).
+
+### 4. Widened per-block Perron gaps and holomorphic radii (rigorous* float; Weyl/Taylor/Bauer–Fike per charge block, proved)
+- **Per-block first order:** sup_{|t−t_m|≤h/2} ‖T_b(t) − T_b(t_m)‖ ≤ min(Δ_b, r‖T'_b(t_m)‖ + r² Σ q²‖A_{q,b}‖), with r = h/2 and the exact ‖T'_{b00}(t_m)‖ from eigvalsh. The global bound 2Σ q‖A_{q,b}‖ is used for the other blocks.
+- **Holomorphic radius R_j:** the largest R with 2Δ_{b00}(R) < λ_0 − λ_1^{b00} and Δ_{b00}(R) + Δ_b(R) < λ_0 − max|λ^b| for all b ≠ b00. Here Δ_b(R) = Σ_{q≥1} 2(e^{qR} − 1)‖A_{q,b}‖ ≥ sup_{|w|≤R} ‖T_b(t_m + w) − T_b(t_m)‖ for complex w. T(t_m) is Hermitian, so by Bauer–Fike the Perron eigenvalue of T(z) stays simple and isolated on the whole disc.
+
+| I_j | gap_mid | A46 gap | **A47 gap ≥** | ρ ≤ | R_j | R_j/(h/2) |
+|---|---|---|---|---|---|---|
+| 0 | 0.8234 | 0.3854 | 0.4917 | 0.8488 | 0.1647 | 1.678 |
+| 2 | 0.8000 | 0.3620 | 0.4523 | 0.8555 | 0.1605 | 1.635 |
+| 4 | 0.7490 | 0.3111 | 0.3918 | 0.8647 | 0.1513 | 1.541 |
+| 6 | 0.6784 | 0.2404 | 0.3197 | 0.8760 | 0.1383 | 1.408 |
+| 8 | 0.5990 | 0.1610 | 0.2471 | 0.8888 | 0.1234 | 1.256 |
+| 10 | 0.5238 | 0.0858 | 0.1856 | 0.9009 | 0.1089 | 1.110 |
+| 11 | 0.4927 | 0.0547 | 0.1632 | 0.9047 | 0.1029 | 1.048 |
+| 12 | 0.4696 | 0.0317 | 0.1496 | 0.9048 | 0.0984 | 1.002 |
+| 13 | 0.4589 | **0.0209** | **0.1488** | 0.8978 | 0.0963 | **0.981** |
+| 14 | 0.4668 | 0.0288 | 0.1666 | 0.8786 | 0.0978 | 0.997 |
+| 15 | 0.5012 | 0.0632 | 0.2108 | 0.8417 | 0.1046 | 1.065 |
+
+  (The odd rows I_1..I_9 interpolate monotonically and are in a47.json.) **The minimum certified gap rises from 0.0209 to 0.1488, a 7.1× gain, and ρ ≤ 0.9048 everywhere.** **R_j > h/2 on 12/16 intervals.** I_13 and I_14 fall just short (0.981 and 0.997), and I_12 is barely above (1.002). Those three need two sub-discs, or the exact per-block ‖T'_b(t_m)‖ for the non-Perron blocks in place of the global 2Σ q‖A_{q,b}‖.
+
+### 5. Exact G''(t_m) and the certified Cauchy sup: NOT DONE [honest status]
+Neither the T^7 product-rule G''(t_m) through 𝓛 nor the circle evaluation of G'_poly(z) was run this round. One 𝓛 evaluation (Gfull) costs about 40 s, and (T^7)'' costs about 18 block-matmul sets per point. The certified sup also needs λ_min(T) ≥ −ε with ε ≲ 0.05 (sec. 2), which is not yet certified. **Unconditional intervals: 0 / 16.** The edge remains conditional on the A44 numeric D2 stand-ins (min surplus +8.68e-7 at I_12).
+
+### 6. Resources
+a47.py was strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P). CPU 386 s, wall 505 s, peak RSS 751 MiB (734 MiB by run18), MemAvailable 11.3–11.9 GiB, 12:23–12:31 PT. Two earlier attempts aborted: one on a path bug, one at the 1 GiB cap at block 61 (m = 1260) before in-place kh scaling. Neither wrote anything to the repo. Disk: /tmp/ym35/a47 = 3.2 GB, and /workspace is unchanged apart from the script and json.
+
+### Next step
+1. **Certify λ_min(T(t)) ≥ −0.05 on each I_j** using the exact A_q. Only the blocks whose midpoint λ_min is below Δ_b need work, and the bottom eigenspaces are kh-suppressed. Use a per-block relative bound ‖T_m^{-1/2}(T(t) − T_m)T_m^{-1/2}‖, or a sub-grid restricted to the bottom spectral window. Then G'_smooth = G'_poly + O(1e-7) by sec. 2.
+2. Run the Cauchy-through-𝓛 bound on G'_poly with discs of radius R_j (two sub-discs on I_12..I_14), subtracting the exact Taylor polynomial at t_m, and plug the result into the A43 Schur chord.
