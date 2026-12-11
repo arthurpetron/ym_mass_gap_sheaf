@@ -2090,3 +2090,67 @@ Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2), on
 | N = 165 (c_k = 0.70) / 108 (0.65) ψ-uniform certificates with ℓ = 0.75 | rigorous arithmetic; **ℓ measured at S = 2, c = 0.715 (level-shifted, conjectural for S_e = 3)** | U(1)-false constants |
 | 165 windows ≈ 1,800–10,700 h serial on the Mac | estimate (conjectural) | – |
 | Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
+
+
+## ADDENDUM 20 (10 Dec, 21:05–22:20 PT): windows away from ψ = 0 at S = 2, c = 0.715. [0.75, 1.20] is certified by one D = 0 multiplier (rigorous*; also passes Λ × 1.05). The π/2 end did not certify in this round: [0.75, π/2], [1.20, π/2], [1.40, π/2] and the single point π/2 all stayed negative in ADMM, and so did D = 2 on [1.20, π/2]. This is a solver/warm-start obstruction, not a level obstruction: Addendum 3 already holds a rigorous* dual witness at c = 0.715 up to ψ = π/2. Best certified tiling of [0, π/2]: 6 windows per centre (2 from A19/A20 plus 4 from A3), giving N = 330 at c_k = 0.70 and 216 at 0.65. 3 windows per centre is not established. Δ(B_{p,4}^ex) ≤ 5.5276 is still open.
+
+Branch tail-s4-2026-12-10, on 46ae1643. New files in computations/p2opp_tail_s4_2026_12_10/a18/: {e715_75pi.json, e715_75_120.json, e715_120pi.json, e715_pi2.json, e715_120pi_D2.json, e715_140pi.json, verify18b_e715_75_120.json, verify18b_stress_e715_75_120.json (Λ × 1.05)}. Scripts are unchanged (admm18.py, verify18b.py, verify18b_stress.py). The npz files are not committed.
+
+Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2), one heavy job at a time. Peak RSS was 771 MiB (D = 2, J = 9) and ≤ 735 MiB for D = 0 runs. Box MemAvailable was ≥ 7.5 GiB (other agents' load) and load ≤ 2.1. About 75 CPU-min in total. No numerics ran on the Mac.
+
+### A. Runs (S = 2 ex model, centre twist, link 0 = q(ψ), c = 0.715; same data18 build as A18/A19)
+| run | window | D | J | iterations (warm from) | best sampled λ_min | verify18b | status |
+|---|---|---|---|---|---|---|---|
+| e715_75pi | [0.75, π/2] | 0 | 11 | 40 (w715_full) | −4.6e-6 (ends ψ = 0.75 and π/2 bind; 0.98–1.3 positive) | – | numeric (negative) |
+| **e715_75_120** | **[0.75, 1.20]** | 0 | 9 | 35 + 213 (e715_75pi; restart from own best) | **9.14e-8** (at ψ = 0.75) | **certified [0.75, 1.20], 309 evaluations, min radius 1.3e-4**; Λ × 1.05: certified, 325 evaluations | **rigorous*** |
+| e715_120pi | [1.20, π/2] | 0 | 9 | 210 (e715_75pi) | −6.6e-7 (π/2 end binds; rising about 1e-8 per 10 iterations at the end) | – | numeric (negative) |
+| e715_pi2 | {π/2} | 0 | 1 | 182 (e715_120pi) | −1.3e-7 at the warm start, −1.2e-6 after the restart transient | – | numeric (negative) |
+| e715_120pi_D2 | [1.20, π/2] | 2 | 9 | 123 (e715_120pi) | −4.1e-7 at the warm start, −1.0e-6 to −1.3e-6 after | – | numeric (negative) |
+| e715_140pi | [1.40, π/2] | 0 | 5 | 210 (e715_120pi) | −3.9e-7 at the warm start, −4.1e-7 to −5.8e-7 at it 210 | – | numeric (negative) |
+
+**Solver behaviour (numeric).** Every warm restart in this round first dropped by about 1–2e-6 within 10 iterations. The restarted Y/U come from a different window or from nearest-ψ maps, so they are inconsistent with the new constraint set. Recovery near π/2 was only about 1e-8 to 1e-7 per 10 iterations. [0.75, 1.20] needed 213 iterations after its restart, and the π/2-end windows did not recover within 600–900 CPU-s each.
+
+### B. Is c = 0.715 infeasible near ψ = π/2? No (rigorous*, A3 witness; no primal infeasibility witness)
+- **What we have is a dual feasibility witness from Addendum 3**: the ex_c715 march, same P2OPP_MODEL = ex, s ≤ 2, centre twist, c = 0.715.
+  - The dual solved at ψ = 1.4865 (λ_min 3.62e-7, certified) was transported with a constant multiplier. That is exactly a D = 0 ψ-uniform certificate, and it covered **[1.4705, 1.5709]** with λ_min ≥ 1.95e-7, the last point at ψ = 1.5705 (results/k3/ex_c715/psi_cover2_1.4865.json; rigorous* as recorded in A3).
+  - So h ≤ 0.715 holds at and near ψ = π/2, and **the level is feasible there**.
+  - The negative estimates of this round are dual estimates from an unconverged ADMM. They are not evidence of infeasibility. No primal witness (a PSD moment with the constraints and negative objective) was produced, and none is expected.
+- The c = 0.72 check was not run, because the A3 witness already settles feasibility at 0.715.
+- **Caveat on the A3 windows.** They use A3's representation: U(1)/complex blocks, psi_cover2 with Λ_F = 4.66e-4 per A9, and code-model duals transported into the ex model. They were checked with A3's allowances (eig_err, resid), **not** with the A18 verify18b allowances (Λ inflation, ×10 eig_err, 1.5r step). They cannot be rechecked now, because the dual npz files were deleted in A3.
+  - The A18 Λ for the same model is 7.04e-4 (different norm bookkeeping: sum over the Z2×Z2-projected coefficients). The A3 records are rigorous* with that caveat.
+
+### C. Tiling of [0, π/2] and ψ-uniform counts (cover_A19.py geometry; rigorous arithmetic given the windows; S_e = 3 windows open)
+**Certified D = 0 windows at c = 0.715 (S = 2, centre twist):**
+- [0, 0.75] (A19, w715_75): rigorous*, passes stress.
+- [0.75, 1.20] (A20, e715_75_120): rigorous*, passes stress.
+- The A3 S-fixed transports, each one constant multiplier, rigorous* (A3 caveat): [1.1083, 1.2498], [1.2498, 1.3670], [1.3670, 1.4705], [1.4705, 1.5709].
+  - Shorter A3 windows cover [0, 1.108] too (22 in total), but those are superseded by the two long windows.
+- **Best certified tiling: 6 windows per centre.** It is the uniform-length assumption of A19 that fails here, at the π/2 end.
+
+| tiling (per twist centre) | status | N at c_k = 0.70 (55 orbits) | N at c_k = 0.65 (36 orbits) |
+|---|---|---|---|
+| **6 = [0, 0.75], [0.75, 1.20], 4 A3 end windows** | **certified at S = 2, c = 0.715 (rigorous*, mixed provenance)** | **330** | **216** |
+| 4 = [0, 0.75], [0.75, 1.20], [1.20, 1.40], [1.40, π/2] | open (end windows not certified this round) | 220 | 144 |
+| 3 = [0, 0.75], [0.75, 1.20], [1.20, π/2] | open (A19's assumption; not established) | 165 | 108 |
+| A17 D slices | proved constants | 10,374 | 5,412 |
+
+- **Level caveat (as in A19).** The windows are measured at S = 2, c = 0.715, which is 0.005 above the S = 2 floor. They stand in for S_e = 3 at c_k = 0.70 only by analogy. Using them for the S_e = 3 cover is **conjectural**, and so is assuming that each twist centre (not only the centre twist) has the same tiling.
+- **Cost (estimate, conjectural, Mac).** 330 windows at 11–65 h each (A19 D scaling, J ≈ 5–11) ≈ 3,600–21,000 h serial. That is the same order as the A17 slices (3,000–20,000 h). **The ψ-uniform route therefore gains in job count (31×) but not clearly in serial time, unless the π/2 end can be closed with 1–2 windows.**
+
+### D. Next mathematical step (suggested)
+1. **Close the π/2 end properly.** Re-solve ψ = π/2 (J = 1) from scratch, not from a mismatched warm start, and with a longer budget (≥ 2,000 iterations, about 1 CPU-h). Then grow the window downward from π/2 using its own state, as the [0, 0.75] window was grown from ψ = 0. If this works, the tiling drops to 3–4 windows (N = 165–220 at c_k = 0.70).
+   - An ADMM fix is also worth trying: re-initialise U from the fitted multiplier L (U = −S/ρ with S = F at each sample) instead of from nearest-ψ copies, to remove the restart transient.
+2. **Symmetry at π/2.** At ψ = π/2, link 0 is the identity, so the stabiliser is larger (as at ψ = 0, the other U(1)-enhanced endpoint). A U(1)-adapted block solve at π/2 (as in A3) may be both faster and better conditioned. U(1)-true idea.
+3. S_e = 3: the plan is unchanged from A19 E (Mac build, one window at c_k = 0.70).
+
+### Status table (Addendum 20)
+| item | status | U(1) |
+|---|---|---|
+| e715_75_120: h ≤ 0.715 on ψ ∈ [0.75, 1.20], D = 0 (λ_min ≥ 9.1e-8, Λ = 7.04e-4) | **rigorous***; Λ × 1.05 stress passes | SU(2) |
+| [0.75, π/2], [1.20, π/2], [1.40, π/2], {π/2} at D = 0, and [1.20, π/2] at D = 2 | numeric (negative within 600–900 CPU-s; restart transient) | – |
+| c = 0.715 feasible at ψ ∈ [1.4705, π/2] (A3 constant-multiplier transport, λ_min ≥ 1.95e-7) | rigorous* (A3 record; not rechecked, duals deleted) | U(1)-true method |
+| π/2 obstruction is solver-side, not level-side | argument from the A3 witness (no primal infeasibility witness exists) | – |
+| certified tiling: 6 D = 0 windows per centre on [0, π/2] at S = 2, c = 0.715 | rigorous* (mixed A19/A20/A3 provenance) | SU(2) |
+| N = 330 (c_k = 0.70) / 216 (0.65) from the certified tiling; 220/144 or 165/108 if the end closes in 2 or 1 windows | rigorous arithmetic; windows S = 2, level-shifted (conjectural for S_e = 3) | U(1)-false constants |
+| A19 "3 windows per centre" | **not established** (open) | – |
+| Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
