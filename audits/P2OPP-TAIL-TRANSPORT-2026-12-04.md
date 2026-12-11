@@ -2790,3 +2790,115 @@ Fifteen more K-real iterations from Lend_r2 on ψ ∈ {1.317, 1.45, π/2}: worst
 2. Lift W1 at (ρ, ρ), now the binding window (1.35e-7), the same way W2 was lifted. Run W2up at Λ × 1.05 and with EXTRA = 5e-7.
 3. Prove the t1 ≡ 0 ψ-independence.
 4. Replace Weyl in the twist direction by a first-order gap bound. The twist landscape spans ~1e-4 in λ_min across F, so the cover must be adaptive.
+
+## Addendum 28 (2026-12-11, 03:15–03:42 PT): the c-direction corrected (∂G/∂c is not PSD; the correct rank-1 family), far-twist c-probes at (0, 0), (π/2, 0), (π/2, 3π/2), first dual attempt, and the t1 ≡ 0 (mod π) ψ-transport U(ψ) = (f ↦ f(e^{jψ} g))^{⊗3}, S = 2 [U(1)-false]
+
+Setting is A25–A27 (K-real basis, n = 2744, n+ = 1376, ex model, c0 = 0.715). Scripts in computations/p2opp_tail_s4_2026_12_10/a18: chain28a–e.sh, probe28.py, probe28b.py, sym28.py (new); build25.py, texb22.py, probe27.py unchanged. Raw .bin data in data28/ (and B28_*.bin in data27/k*, data28/kcq) is not committed. chain28b's probe28 calls failed on kern.ex_block's centre-twist assertion; probe28/probe28b now patch ex_block from the texb data (as build25 does), and chain28c/e re-ran them.
+
+### 0. What c the downstream needs (audit lines 739, 796, 928, 1012)
+
+c is the Perron-mode bound h of the certificate. Closing P2opp Δ ≤ 6.30 needs Δ(B_4^ex) ≤ 6.22743, i.e. **h ≤ 0.91491**. So any c ≤ 0.91491 is useful at the centre. Twist transport (A9 §B, proved) has zero radius at c = 0.91491, so twist centres need c ≲ 0.70–0.715. The question at a far twist is therefore whether c*(t) ≤ 0.91491 at all, where c*(t) is the smallest c for which an S = 2 multiplier exists.
+
+### 1. Correction to A27: ∂G/∂c = P_V(x0 x0^*) is not PSD and not rank 1 (numeric, machine-exact structure) [U(1)-false]
+
+A27 §2 wrote ∂G/∂c = P_V x0 x0^* P_V ⪰ 0 (rank 1). P_V is the superoperator Pi1^{⊗3} on operator space, not a sandwich. The true derivative A' = U^* P_V(x0 x0^*) U is **full rank and indefinite** (probe28_*.json, ψ = π/2):
+
+| twist | ‖x0‖² = Tr A' | A' eigenvalues (min … max) | rank (1e-10 rel) |
+|---|---|---|---|
+| (0, 0) | 0.43665 | −6.087e-4 … +5.870e-3 | 2744 |
+| (π/2, 0) | 0.47144 | −5.568e-4 … +5.463e-3 | 2744 |
+| (π/2, 3π/2) | 0.53338 | −1.152e-3 … +1.110e-2 | 2744 |
+
+- With L fixed, λ_min(G'(c) + L) **falls** with c. At (0, 0) with the A27 ascent end Lc00_pi2 it goes from −8.656e-5 (0.715) to −1.330e-4 (0.80), −1.992e-4 (0.9149), −8.39e-4 (2.0) and −6.09 (1e4), slope ≈ λ_min(A'). (π/2, 0) and (π/2, 3π/2) behave the same way. So the A27 interlacing remark (λ_min(G(c)+L) ≤ λ_2(G(0.715)+L)) is **withdrawn** as stated.
+- Checks: P_V(I) = I (max abs defect 8.9e-16, trace 2744.000) and P_V is self-adjoint for the Frobenius pairing (defect 7.6e-21). K-odd leakage of A' is 3.0e-17.
+
+**Lemma C (monotonicity in c, proved; replaces the A27 argument).** Let B = x0 x0^* and B⊥ = B − P_V(B), so P_V(B⊥) = 0. For any L in V⊥ and any s ≥ 0, L + s B⊥ is again in V⊥, and
+G(c0 + s) + (L + s B⊥) = G(c0) + L + s B.
+B ⪰ 0 has rank 1, so λ_min is nondecreasing in s. Hence f(c) := sup_{L ∈ V⊥} λ_min(G(c) + L) is **nondecreasing** in c, and it is also concave (a sup of jointly concave functions of an affine argument). The A27 conclusion "infeasible at 0.715 ⇒ infeasible below" stands; only its proof changes. In the K-real basis B is exactly rank 1 (eigenvalues ‖x0‖² and |·| ≤ 3.7e-16; K-odd part 3–4e-16), so x0 is K-invariant up to a phase. Dually, Tr(Y P_V(B)) = x0^* Y x0 ≥ 0 for every PSD Y in V.
+
+### 2. The correct rank-1 c-scan at the far twists (probe28b_*.json; numeric, single ψ = π/2) [U(1)-false]
+
+Primal lower bounds λ_min(G'(c0) + L + (c − c0) B), i.e. the multiplier L + (c − c0) B⊥ at c:
+
+| twist (L) | c = 0.715 | 1.0 | 2.0 | 1e4 | 1e6 | λ_2(G'+L), λ_3 |
+|---|---|---|---|---|---|---|
+| (0, 0) (Lc00_pi2) | −8.65610e-5 | −8.65610e-5 | −8.65610e-5 | −8.65610e-5 | −8.65610e-5 | −8.6436e-5, −8.5674e-5 |
+| (π/2, 0) (Lch0_pi2) | −7.0642e-5 | −7.0392e-5 | −7.0391e-5 | −7.0391e-5 | −7.0391e-5 | −6.8839e-5, −6.8270e-5 |
+| (π/2, 3π/2) (Lend_r1) | −1.60536e-4 | −1.60534e-4 | −1.60534e-4 | −1.60534e-4 | −1.60534e-4 | −1.5513e-4, −1.4589e-4 |
+
+- **The obstruction lies in x0^⊥.** At (0, 0) the bottom eigenvector of G' + L has essentially no overlap with x0: λ_min moves by < 1e-14 between c = 0.715 and c = 1e6. At (π/2, 0) raising c gains 2.5e-7 and then saturates. For each of these L, rank-1 interlacing gives λ_min ≤ λ_2(G' + L) < 0 for **every** c (rigorous* float for the stated L). So no amount of c rescues these multipliers.
+- **c → ∞ (numeric evidence, not proved).** f(∞) = inf over PSD Y in V with Tr Y = 1 and Y x0 = 0 of Tr(Y G'). At (0, 0) the A27 ascent had reached a plateau with a flat bottom cluster (32 eigenvalues of G' + L within 1.0e-6 of −8.656e-5), and that cluster is orthogonal to x0. This is strong numeric evidence that **c*(0, 0) = ∞ for S = 2, D = 0**: no c works, in particular none ≤ 0.91491. The same holds for (π/2, 0), where the A27 ascent was still rising slowly (+6e-7 per iteration) when stopped. Status: **conjectural** (numeric). It needs a dual witness Y ⪰ 0, Y ∈ V, Y x0 = 0, Tr(Y G') < 0.
+- **c* brackets.** No rigorous bracket was obtained. Primal: not feasible for any tested c ∈ [0.715, 1e6] with the available multipliers (numeric). Dual: see §3. The honest bracket is c*(0, 0), c*(π/2, 0) ∈ (?, ∞], with numeric evidence for = ∞. c*(π/2, 3π/2) is open: only the transported centre multiplier was tried, and no ascent was run.
+
+### 3. Dual witnesses: first attempt, no certificate (probe28_*.json) [U(1)-false]
+
+Construction (valid because P_V(I) = I and P_V is self-adjoint): Y_f = P_V(Ȳ) + δ I, with δ = −λ_min(P_V(Ȳ))₊. Then Y_f is PSD, lies in V, and for every L in V⊥ we have λ_min(G'(c) + L) ≤ Tr(Y_f G'(c)) / Tr Y_f = b0 + (c − c0) b1. Ȳ was taken as the softmin-weighted bottom eigenvectors of G' + L_ascent (T ∈ {0, 1e-6, 3e-6, 1e-5}), followed by 6 alternating rounds Y ← P_V(PSD part of Y). The best rows were:
+
+| twist | λ_min(P_V(Ȳ)) (T = 1e-6) | best b0 (after alternation) | Tr G' |
+|---|---|---|---|
+| (0, 0) | −4.1e-3 (max +0.113) | **+4.22e-5** (δ = 1.5e-4) | +0.1435 |
+| (π/2, 0) | −1.8e-2 | **+5.25e-5** (δ = 2.4e-4) | +0.1720 |
+| (π/2, 3π/2) | – | **+3.38e-5** | +0.0952 |
+
+- b0 > 0 in every case, so **no infeasibility certificate yet**. Two things defeat this witness. First, P_V of the near-optimal primal subgradient is far from PSD. Second, Tr G' > 0, so the δ I repair always pushes the bound up. Even the PSD point in V that the alternating rounds approach has Tr(Y G') ≈ +4e-5. The residual P_V⊥(Y_f) is 1.5e-16 in Frobenius norm, so the construction itself is exact.
+- What is needed is a genuine dual SDP solve (min Tr(Y G') over PSD Y in V with Tr Y = 1, plus Y x0 = 0 for the c = ∞ question), e.g. ADMM on Y with the P_V projection, at a single ψ. By §4 a single ψ suffices at t1 ≡ 0 (mod π).
+
+### 4. The t1 ≡ 0 (mod π) ψ-transport (sym28.json) [U(1)-false]
+
+**Search.** For each twist, sym28 tested all 343 operators U = u1 ⊗ u2 ⊗ u3 on the three free links, with u ∈ {I, L_h^{±1}, R_h^{±1}, C_h^{±1}}, h = e^{jψ}. It used the relative probe defect ‖U G(ψ) U^* v − G(0) v‖ / ‖G(0) v‖ at ψ = 0.8.
+
+| twist | best U | defect | next best | identity (no U) |
+|---|---|---|---|---|
+| (0, 0) | (f ↦ f(h g))^{⊗3}, and also (f ↦ f(g h))^{⊗3} | 1.0e-14, 1.0e-14 | 0.52 | 0.544 |
+| (π/2, 0) | (f ↦ f(h g))^{⊗3} only | 7.2e-15 | 0.52 | 0.523 |
+| (ρ, ρ) control (t1 ≢ 0) | none | – | 0.43 (identity is best) | 0.431 |
+
+- **Uniform in ψ (numeric, machine zero).** For U(ψ) = (f ↦ f(e^{jψ} g))^{⊗3} the relative probe defect on 4 random vectors is ≤ 1.35e-14 at (0, 0) and ≤ 8.4e-15 at (π/2, 0) for ψ ∈ {0.3, 0.8, 1.317, π/2, 2.5, 4.0}. In the (ρ, ρ) control the same U fails, with defect 0.17–1.07.
+- **Structure (numeric to 1e-15).** u is unitary (4.7e-15) and real in the A18 link basis. The group law U(a)U(b) = U(a + b) holds to 2.3e-15. [Ad u, Pi1] = 2.4e-15 on each link, hence [U, P_V] = 0 and U V⊥ U^* = V⊥. R1 ū R1⁻¹ = u to 1.8e-15, hence [U, K] = 0 and U' = U_K^* U U_K is real orthogonal in the K-real basis.
+
+**Theorem J (ψ-transport at t1 ≡ 0 mod π).** Let t1 ≡ 0 (mod π). Then U(ψ) G(ψ; t0, t1) U(ψ)^* = G(0; t0, t1) for all ψ, with U(ψ) = (f ↦ f(e^{jψ} g))^{⊗3} on the three free links. Status: **proved (argument below) and numerically confirmed to 1e-14**, U(1)-false.
+Proof.
+1. q(ψ) = sin ψ + j cos ψ = j e^{−jψ} = e^{−jψ} j. So the pinned link runs along a left coset of the j-U(1): q(ψ) = h⁻¹ q(0), with h = e^{jψ}.
+2. A gauge transformation by h at the vertex shared by the pinned link and the three free links multiplies all four link variables on that side by h. It maps the pinned value h⁻¹ q(0) back to q(0) and acts on each free link by f ↦ f(h g).
+3. Every untwisted plaquette, the spin truncations (Peter–Weyl blocks are translation-invariant), the dressing w^{diagK/2} and the Perron/mode construction are gauge-covariant.
+4. The twisted plaquette (3, 0) carries the insertion e^{i t1 X} at that vertex, where X is the twist U(1) generator. For t1 ≡ 0 (mod π) this insertion is ±1, which is central, so it commutes with h. The t0 insertion sits at the other vertex, which the transformation does not touch.
+5. Hence the whole kernel, and with it G, is conjugated by U(ψ).
+6. P_V commutes with U because each Ad u commutes with Pi1. For t1 ≢ 0 the insertion does not commute with e^{jψ}, which matches the failed control.
+7. At (0, 0) the t0 insertion is central too, so the gauge transformation at the second vertex also works (f ↦ f(g h)), which explains the second solution there. ∎
+Caveat: steps 2–4 are argued at the level of the model's definition (texb22/build25) and not re-derived line by line in code; the 1e-14 identity at two twists, plus the clean failure of the control, is the check.
+
+**Consequences.**
+- At t1 ≡ 0 (mod π) the spectrum of G'(ψ) is ψ-independent. This proves the A27 observation. The optimal value f(c) of the D = 0 problem at any single ψ equals the optimal value for the ψ-dependent family L(ψ) = U'(ψ)^T L U'(ψ), with L ∈ V⊥ for every ψ.
+- So one single-ψ primal certificate L at ψ0 certifies **every** ψ through the transported (ψ-dependent) multiplier L(ψ). In general that multiplier is not constant. Its entries are trigonometric polynomials in ψ of degree ≤ 12 (frequency ≤ 2 per spin-1 link, three links, applied on both sides), so this matches a D ≤ 24 family, not D = 0.
+- Conversely, one single-ψ dual (infeasibility) witness rules out **all** multiplier families at that twist, whatever their ψ-dependence.
+
+### 5. The fourth corner t = (π/2, 3π/2) (s = π, d = π) (build25_kcq.json, probe27_kcq.json, probe28(b)_cq.json) [U(1)-false]
+
+- **Build (TA = 0, TB = π).** λ0 = 912.40, 134 modes (centre (ρ, ρ): 913, 132). K-odd leakage 4.4e-18 (rel 1.3e-15). Off-grid reconstruction is at the float floor. Peak RSS: texb 587 MiB, build 563 MiB.
+- **G' alone is ψ-dependent**, as expected since t1 = 3π/2 ≢ 0 (mod π): λ_min = −3.144e-5 (ψ = 0), −3.230e-5 (0.8), −3.015e-5 (π/2). That is close to the centre's −3.0e-5 … −3.3e-5 and about 4 times less negative than the corners (0, 0) and (π/2, 0) (−1.2e-4).
+- The centre multiplier Lend_r1 does not transport. G' + Lend_r1 has λ_min −1.38e-4 / −1.46e-4 / −1.61e-4 at ψ = 0 / 0.8 / π/2, so the ψ = π/2 point needs its own ascent.
+- The rank-1 c-scan is flat (§2): −1.60536e-4 → −1.60534e-4 up to c = 1e6. The dual attempt gave b0 = +3.4e-5 (no witness).
+- **Verdict.** (π/2, 3π/2) looks like the centre at the level of G' alone, so it is a plausible "easy" corner. No c* bracket yet (numeric; no ascent was run).
+
+### 6. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| ∂G/∂c = P_V(x0x0^*) is full rank and indefinite (λ_min −6.1e-4 at (0,0)); the A27 "rank-1 PSD" claim and the interlacing remark are withdrawn | numeric (exact structure) | U(1)-false |
+| Lemma C: f(c) is nondecreasing and concave in c, via L ↦ L + (c−c0)(B − P_V B); x0 K-invariant, B rank 1 | proved | U(1)-false |
+| P_V(I) = I, P_V self-adjoint (8.9e-16, 7.6e-21) | numeric (structural) | U(1)-false |
+| Rank-1 c-scan at (0,0), (π/2,0), (π/2,3π/2): flat to ≤ 2.5e-7 up to c = 1e6; λ_min ≤ λ_2(G'+L) < 0 for all c, for the given L | rigorous* (float) for these L; numeric overall | U(1)-false |
+| c*(0,0) = c*(π/2,0) = ∞ for S = 2 (no c ≤ 0.91491 works) | conjectural (numeric evidence) | U(1)-false |
+| Dual witness Y_f = P_V(Ȳ) + δI: b0 = +4.2e-5 / +5.3e-5 / +3.4e-5, no certificate | numeric (negative result) | U(1)-false |
+| Theorem J: U(ψ) = (f ↦ f(e^{jψ}g))^{⊗3} transports G(ψ) → G(0) at t1 ≡ 0 (mod π); [U,P_V] = [U,K] = 0; defect ≤ 1.35e-14; control fails | proved (gauge argument) + numeric | U(1)-false |
+| Fourth corner (π/2,3π/2): λ0 912.4, G' λ_min −3.0…−3.2e-5 (ψ-dependent), centre L fails (−1.6e-4) | numeric | U(1)-false |
+| Dual SDP (ADMM on Y ∈ V ⪰ 0, plus Y x0 = 0) at (0,0), ψ = π/2; ascent at (π/2,3π/2) | open | conjectural |
+| S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.** One heavy job at a time, ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1, python −P (venv2). Peak RSS: probe28 785 MiB, probe28b 603 MiB, texb22 587 MiB, build25 563 MiB, sym28 412 MiB (a first sym28 full-matrix check hit the 1 GiB cap and was replaced by probe checks). MemAvailable ≥ 10.6 GiB (min sample 10608 MiB), load ≤ 2.5. Wall time 03:15 to 03:42 PT.
+
+**Next step.**
+1. Run an ADMM dual on Y at (0, 0), ψ = π/2 (single ψ suffices by Theorem J): min Tr(Y G') over PSD Y in V with Tr Y = 1, with and without Y x0 = 0. A negative value with Y x0 = 0 proves that S = 2 cannot reach any c at the untwisted corner, which would force S_e = 3 (or a twist-adapted P_V) for the far side of F.
+2. Run a K-real ascent at (π/2, 3π/2) from L = 0 or from a combination.
+3. Use Theorem J to reduce the t1 ≡ 0 edges of F to single-ψ problems.
+
