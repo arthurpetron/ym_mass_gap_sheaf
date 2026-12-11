@@ -2242,3 +2242,60 @@ The windows overlap (1.10 < 1.20, 1.33 < 1.365) and cover [0, π/2]. h is even a
 | N = 220 (c_k = 0.70) / 144 (0.65); 3-window tiling 165 / 108 open | rigorous arithmetic; windows S = 2, level-shifted (conjectural for S_e = 3) | U(1)-false constants |
 | 220 certificates ≈ 1,300–7,700 h serial (Mac, S_e = 3) | estimate (conjectural) | – |
 | Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
+
+
+## ADDENDUM 22 (10 Dec, 22:31–23:05 PT): 3 windows per centre. A convex combination of three existing constant multipliers certifies the bridge [0.81, 1.335], and the A19 multiplier reaches [0, 0.815]. So [0, π/2] at S = 2, c = 0.715 is tiled by **3 D = 0 windows per centre** (rigorous*; all pass Λ × 1.05). That gives N = 165 at c_k = 0.70 and 108 at 0.65. The off-centre transfer test follows in Addendum 23. Δ(B_{p,4}^ex) ≤ 5.5276 is still open.
+
+Branch tail-s4-2026-12-10, on 908a0920. New files in computations/p2opp_tail_s4_2026_12_10/a18/: {combo22.py, warm22.py, combo22_{cb_75_134, cb_80_134, cb3_81_1335}.json, j22_75_134.json, reach21_w715_75_L1.0.json, verify18b_{cb3_81_1335, w715_75ext}.json, verify18b_stress_{cb3_81_1335, w715_75ext}.json}. data18/w715_75ext.npz is a symlink to w715_75.npz, used so the A19 verify record is not overwritten. The npz files are not committed.
+
+Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2), one at a time. Peak RSS was 641 MiB (combo22). Box MemAvailable was ≥ 10.8 GiB and load ≤ 1.8. About 25 CPU-min. No numerics ran on the Mac.
+
+### A. Combination lemma (proved; U(1)-true) and search (combo22.py; numeric)
+- If L_1, …, L_K are constant multipliers in V_⊥, then so is every convex combination Σ t_k L_k. Also, λ_min(P_V G_c(ψ) + Σ t_k L_k) is concave in t (a minimum of linear functions), so the minimum over a ψ-grid is concave in t, and a grid search over the simplex is a sound search heuristic. The certificate is verify18b on the chosen combination.
+- Results on a 24-point grid:
+
+| window | multipliers | best t | grid min λ_min |
+|---|---|---|---|
+| [0.75, 1.34] | e715_75_120, a3_12364 | (0.92, 0.08) | −4.6e-7 |
+| [0.80, 1.34] | e715_75_120, a3_12364 | (0.80, 0.20) | −3.5e-8 |
+| **[0.81, 1.335]** | **e715_75_120, a3_11142, a3_12364** | **(0.70, 0.20, 0.10)** | **+1.21e-7** |
+
+- Joint ADMM from a consistent warm start was tried first: warm22.py takes Y_j from the nearest source state and sets U_j = −(C_j + L_c)/ρ, so that the initial estimate equals the fitted combination. On [0.75, 1.34] (J = 11, 150 iterations) it still had the restart transient at the ψ = 0.75 end (−2.6e-7 → −3.6e-6, then recovering about 1e-7 per 10 iterations). The upper end improved to +1.1e-7. It was stopped, and the combination route replaced it. Status: numeric (negative within budget).
+
+### B. Reach of the A19 multiplier (reach21.py; rigorous*)
+w715_75 (the joint ADMM on [0, 0.75]) used as a constant multiplier reaches **[0, 0.8156]**, with the downward walk complete to 0.
+
+### C. The 3-window tiling (S = 2 ex model, centre twist, c = 0.715, D = 0; verify18b: Λ × (1 + 1e-6), eig_err × 10, Z2×Z2 leakage δ = 4.7e-10, step 1.5r)
+| window | multiplier | verify18b | min λ_min / min radius | Λ × 1.05 |
+|---|---|---|---|---|
+| **[0, 0.815]** | w715_75 (A19 joint ADMM) | certified, 445 evaluations | 9.4e-9 at the top end / 1.3e-5 | passes (467) |
+| **[0.81, 1.335]** | 0.70·e715_75_120 + 0.20·a3_11142 + 0.10·a3_12364 | certified, 341 evaluations | 1.21e-7 / 1.7e-4 | passes (358) |
+| **[1.33, π/2]** | a3_14865 (A3 dual at ψ = 1.4865, converted in A21) | certified, 336 evaluations (A21) | 1.27e-7 / 1.8e-4 | passes (353, A21) |
+
+- The overlaps are 0.81 < 0.815 and 1.33 < 1.335, and h is even about π/2, so this covers ψ ∈ [0, π/2] at the centre twist.
+- The [0, 0.815] window is thin at its top end (margin 9.4e-9, about 20× the total allowance 4.7e-10). It still passes the Λ × 1.05 stress.
+
+**Counts (cover_A19.py geometry; rigorous arithmetic given the windows; certificates at S_e = 3 open).**
+
+| tiling per centre | status | N at c_k = 0.70 (55 orbits) | N at c_k = 0.65 (36 orbits) |
+|---|---|---|---|
+| **3 (this addendum)** | **certified at S = 2, c = 0.715, centre twist (rigorous*, stressed)** | **165** | **108** |
+| 4 (A21) | superseded | 220 | 144 |
+| 6 (A20) | superseded | 330 | 216 |
+| A17 D slices | proved constants | 10,374 | 5,412 |
+
+- **Level and twist caveat.** These windows are S = 2 at c = 0.715 and at the centre twist only. Their use for the S_e = 3 p-model at c_k = 0.70, and at other twist centres, is **conjectural**; the latter is tested in A23.
+- **Cost (estimate, conjectural, Mac, S_e = 3).** Per centre: 1 joint window (J ≈ 11), 2–3 single-point solves feeding the combination, and 1 single-point solve for the end. That is about 11–65 h + 3–4 × (1–4 h) ≈ 14–80 h per centre, and 55 centres ≈ 800–4,400 h serial. That is 4–5× less than the A17 slices (3,000–20,000 h).
+- **Structural remark (numeric).** The tiling uses only constant multipliers obtained from single-point or short-window solves, combined convexly. So the S_e = 3 work per centre is dominated by a few single-point duals plus cheap λ_min sweeps. That is a cheaper certificate pipeline than joint long-window ADMM.
+
+### Status table (Addendum 22)
+| item | status | U(1) |
+|---|---|---|
+| convex combinations of V_⊥ multipliers are multipliers; grid-min concave in t | proved | U(1)-true |
+| [0.81, 1.335] by 0.70·e715_75_120 + 0.20·a3_11142 + 0.10·a3_12364 | **rigorous***; Λ × 1.05 passes | SU(2) |
+| w715_75 reaches [0, 0.8156]; [0, 0.815] certified | **rigorous***; Λ × 1.05 passes | SU(2) |
+| **3-window tiling [0, 0.815], [0.81, 1.335], [1.33, π/2] at S = 2, c = 0.715, centre twist** | **rigorous*** | SU(2) |
+| joint ADMM [0.75, 1.34] with consistent warm start (warm22) | numeric (negative within budget; ψ = 0.75 transient) | – |
+| N = 165 (c_k = 0.70) / 108 (0.65) | rigorous arithmetic; windows S = 2, centre twist, level-shifted (conjectural for S_e = 3 and other centres) | U(1)-false constants |
+| 55 centres ≈ 800–4,400 h serial (Mac, S_e = 3) | estimate (conjectural) | – |
+| Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
