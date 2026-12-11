@@ -3463,3 +3463,59 @@ p = 3 was not run because of the wall-clock budget.
 1. Resume p = 2 from /tmp/ym35/p2 (the Z_j, U_j and ρ = 0.025 state is kept) for about 10–15 iterations, aiming for min_j λ_min > 0. Alternatively lower ρ to about 0.015, which is the A33 sweet spot.
 2. If that stalls, try p = 3 warm-started from p = 2.
 3. Derive an analytic bound on ‖∂_{t0} G'(t0)‖_op from the build25 trig structure, so the edge can be covered with eigvalsh-only cells and no new dataset builds.
+
+## Addendum 36 (2026-12-11): p = 2 resume on the t1 = 0 edge (sign still open; (π/4, 0) now has a positive witness) and the trig-2 residual of G'(t0, 0) [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are joint36.py (a resume driver over joint35core.Joint, which is unchanged), trig36.py (trig-2 diagnostic), chain36.sh and mon36.sh. Results are in joint36_p2.json and trig36.json. The logs joint36_p2.log, trig36.log and mon36.log are .gitignore'd and not committed. Scratch stayed in /tmp/ym35, which is on the separate root disk. The A35 best p = 2 witness was copied to /tmp/ym35/a35best before the resume. No binaries are committed and no new twist builds were made.
+
+Setting (unchanged from A35): S = 2, c0 = 0.715, t1 = 0, t0 ∈ {0, π/4, π/2, π} (builds kc00, kq40, kch0, kcp0), ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744, α = 1.7. Limits: ulimit -v 1 GiB, OMP_NUM_THREADS=1, nice 19, python3 -P, one job at a time.
+
+### 1. p = 2 (L(t0) = L_0 + L_1 cos t0), resumed in place from the A35 p2w state (joint36_p2.json; 12 it, 647 s ADMM + recheck)
+The run resumed from (Z_j, U_j) in /tmp/ym35/p2 with ρ = 0.025 (cap 0.025, which the balancer never moved). The LS primal at the start of the resume was (−7.85e-6, −4.35e-6, −7.01e-6, −9.32e-6).
+
+| it | 1 | 4 | 8 | **12** |
+|---|---|---|---|---|
+| primal min_j λ_min | −8.847e-6 | −9.280e-6 | −7.020e-6 | **−6.047e-6** |
+| λ_min at t0 = 0 | −7.753e-6 | −6.318e-6 | −5.459e-6 | −5.351e-6 |
+| λ_min at t0 = π/4 | −3.086e-6 | −8.343e-7 | −2.297e-7 | **+1.399e-7** |
+| λ_min at t0 = π/2 | −5.982e-6 | −4.232e-6 | −2.887e-6 | −2.186e-6 |
+| λ_min at t0 = π | −8.847e-6 | −9.280e-6 | −7.020e-6 | −6.047e-6 |
+| dual b0 | 5.745e-5 | 5.139e-5 | 4.901e-5 | **4.748e-5** |
+
+**From-disk recheck of the best witnesses (it 12; rigorous* (float), U(1)-false):**
+- ‖P_V L_0‖_F = 9.77e-19 and ‖P_V L_1‖_F = 2.87e-19. Both L_m are exactly symmetric (max |L − Lᵀ| = 0).
+- ‖L_0‖_op = 6.381e-3 and ‖L_1‖_op = 1.623e-4. ‖L_1‖_op was 8.76e-5 in A35.
+- Full eigvalsh gives λ_min(G'_j + L(t_j)) = (−5.3509e-6, **+1.3992e-7**, −2.1859e-6, −6.0465e-6) at t0 = (0, π/4, π/2, π).
+- Dual witness: Yf_j ⪰ 0 (min λ_min = 4.3e-13), Tr = 1, and ‖(I − P_V)Σ_j Φ_jm Yf_j‖_F = (7.1e-17, 2.8e-17).
+
+**Joint bracket (rigorous* (float), U(1)-false): −6.047e-6 ≤ f_2 ≤ +4.748e-5.** A35 had [−1.026e-5, +6.062e-5]. Over 12 iterations the lower end moved +4.2e-6 and the upper end moved −1.31e-5. **The sign is still open.** The binding twists are t0 = π and t0 = 0. The lower end gains about 3.5e-7/it and the rate is slowing, so crossing zero would take at least about 17 more iterations (numeric extrapolation). Goal 3 (p = 3) was skipped because p = 2 did not cross zero.
+
+**By-product (rigorous* (float), U(1)-false):** at the single twist (π/4, 0), the matrix L(π/4) = L_0 + L_1/√2 lies in V^⊥, since P_V is twist-independent (A34). Its full eigvalsh gives λ_min = +1.399e-7, which is about 10⁴ times float noise. This is **the first feasibility witness at the edge midpoint (π/4, 0)**, valid for all ψ by Thm J. A34's best value there was −1.25e-5.
+
+### 2. Trig-2 residual of G'(t0, 0) at t0 = π/4 (trig36.json; 10 s, numeric, U(1)-false)
+G_trig2(t0) = A_0 + A_1 cos t0 + A_2 cos 2t0 is the exact interpolant through t0 ∈ {0, π/2, π}:
+- A_1 = (G'_0 − G'_π)/2
+- A_0 = ((G'_0 + G'_π)/2 + G'_{π/2})/2
+- A_2 = ((G'_0 + G'_π)/2 − G'_{π/2})/2
+
+| quantity | op norm | Frobenius |
+|---|---|---|
+| A_0 | 1.057e-3 | n/a |
+| A_1 | 4.688e-4 | 4.142e-3 |
+| A_2 | 3.391e-4 | 2.091e-3 |
+| R = G'(π/4, 0) − G_trig2(π/4) | **1.109e-4** (spectrum in [−1.076e-4, +1.109e-4]) | 6.260e-4 |
+
+For comparison, λ_min(G'(π/4, 0)) = −1.198e-4.
+
+- **Residual of G' + L:** with the A36 p = 2 witness, the residual of G'(t0) + L(t0) at π/4 has op norm 1.109e-4 and Frobenius norm 6.260e-4. It differs from R by 1.4e-18 (Frobenius), because L(t0) has cos-degree ≤ 1 and the three-node interpolant reproduces it exactly. The L family therefore cannot absorb the residual. (This is proved by construction. The value is numeric.)
+- **Reading:** the cosine modes of G'(t0, 0) decay slowly. ‖A_2‖_op/‖A_1‖_op = 0.72. The trig-2 interpolation error at the midpoint (1.1e-4) is about **10²–10³ times larger** than every margin we have certified (1e-7 to 1e-6), and it is as large as the unregularized λ_min(G'(π/4)) itself. Interpolating G' from three nodes cannot cover the edge. A covering argument needs one of two things: an analytic Lipschitz bound on ‖∂_{t0} G'‖_op, giving cell width about margin/Lip, or many more twist nodes.
+
+### 3. Resources
+- Peak RSS: 543 MiB (getrusage) for the joint36 job and 571 MiB for trig36 with the L check; the largest sampled value was 557 MiB.
+- CPU: 489 s; total wall time 698 s.
+- MemAvailable stayed at 11.4–12.1 GiB, except for two samples (06:42 PST at 5.45 GiB and 06:46 PST at 3.77 GiB). Those dips came from another process on the box: this job's RSS was below 0.45 GiB at both samples.
+- Free disk: /workspace 3.0 GB, /tmp 120 GB.
+
+**Next step.**
+1. Derive the analytic bound on ‖∂_{t0} G'(t0, 0)‖_op from the build25 trig structure. The slow decay of A_1 and A_2 makes this necessary for any edge covering.
+2. Continue p = 2, or run p = 3 warm-started from /tmp/ym35/p2. Either needs about 20 or more iterations to settle the sign of f_2. Consider extra nodes (t0 = 3π/4) once the joint margin is positive.
