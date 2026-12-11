@@ -4908,3 +4908,116 @@ Honest note: the unconditional sups over I_13..I_15 (QQ 2.99e-3–4.10e-3) excee
 
 ### 5. Resources
 Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2), zero overlap (chain53.sh gated on pgrep). pb49 4.3–4.6 min per sub-disc at N = 32, peak RSS 506–534 MiB; pc49 ~1 min, peak RSS 670 MiB (all six). MemAvailable 11.9–12.2 GiB; /tmp 70 GB free throughout; /workspace unchanged (3.0 GB free). Committed: gen53.py, ledger53.json, pc49_c1{3,4,5}{m,p}.json, pc53_c1{3,4,5}.json, chain53.sh, this addendum. No binaries.
+
+
+## Addendum 54 (2026-12-11, 15:20–15:45 PT): exact twist-plane and ψ symmetries; the t1 = π, t0 = 0 and t0 = π edges collapse onto the certified [0, π] × {0} edge at zero cost; a new t1 ↦ −t1 / ψ ↦ π/2 − ψ symmetry halves the (t, ψ) domain again; first interior reconnaissance [U(1)-false unless noted]
+
+Scripts (computations/p2opp_tail_s4_2026_12_10/a18): chain54.sh, a54_sym.py → a54_sym.json, chain54b.sh, a54_sym2.py → a54_sym2.json. Scratch: /tmp/ym35/a54/p{1,2,4,6,9,10} (texb22 builds, ~0.9 GB each). **Not committed.**
+Probe points: p6 = (3π/16, π), p2 = (π/2, π/4), p9 = (π/2, −π/4), p1 = (π/4, π/4), p10 = (π/4, −π/4), p4 = (π/2, π/2). G'_smooth = the exact S = 2 / SP = 4 model operator (smooth43 Gfull), with the pinned link at q(ψ) = sin ψ + j cos ψ.
+
+### 1. Symmetry group of (t0, t1, ψ)
+Already proved: Theorem M (A25), Theorem S (A27), Theorem J (A28). Combined here.
+- **(G1) Translations** (proved, A25): T_ex and G(ψ) are invariant under t ↦ t + (mπ, nπ) with m + n even, because every phase e^{i(q0 t0 + q1 t1)} has q0 ≡ q1 (mod 2). The twisted pair is the only t-dependent factor and enters linearly, so this holds verbatim for G(ψ), G'_smooth and P_V. No basis twist appears: the identity is an equality of matrices, not a conjugation.
+- **(G2) Point reflection t ↦ −t** (proved, Theorem M(b)): g1 G(ψ; t) g1⁻¹ = G(ψ; −t) for the same ψ, because j fixes q(ψ). [g1, P_V] = [g1, K] = 0. In the K-real basis, g1 = diag(1_{n+}, −1_{n−}), since Q_± are the g1 = ±1 eigenspaces (verified in §2). The antiunitary conj, t ↦ π − t, is (G1)∘(G2) composed with K, so it adds nothing new.
+- **(G3) Swap t0 ↔ t1** (proved, Theorem S): S12 G(ψ; t0, t1) S12⁻¹ = G(ψ; t1, t0), with [S12, P_V] = [S12, K] = 0.
+- **(G4) NEW: t1 ↦ −t1 together with ψ ↦ π/2 − ψ** (gauge argument at the level of Theorem J, plus a numeric check at 4.8e-18). Gauge by h = j at the t1-vertex, which is the vertex shared by the pinned link and the three free links: U_j = (f ↦ f(j g))^{⊗3} = U(π/2) of Theorem J.
+  - It maps the pinned value q(ψ) to j q(ψ) = q(ψ − π/2). Combined with (G5), this is ψ ↦ π/2 − ψ.
+  - It conjugates the t1 insertion e^{i t1 X} into e^{−i t1 X}, because j inverts the twist torus (Theorem M step (b)).
+  - It leaves the t0 insertion alone, because that insertion sits at the other vertex.
+  - [U_j, P_V] = [U_j, K] = 0 (Theorem J step 6).
+  - Hence U_j G(ψ; t0, t1) U_j⁻¹ = G(π/2 − ψ; t0, −t1), up to the (G5) reflection in ψ. This is the general-t1 version of Theorem J. At t1 ≡ 0 (mod π), the insertion is central and it reduces to the ψ-shift of Theorem J.
+- **(G5) ψ ↦ −ψ and ψ ↦ π − ψ** (numeric at the float floor, at a generic interior twist; implementing operator found in the A27 search). They are exact spectral symmetries at fixed t. ψ ↦ π/2 − ψ **alone** (at fixed t) is **not** a symmetry: the spectral difference is 6.2e-5 at p2, ψ = π/8. ψ = 0 vs π/2 alone is not one either: 1.03e-4.
+- **Not symmetries.** t1 ↦ −t1 at fixed ψ is not a symmetry of G' (spectral difference 6.2e-5 / 1.03e-4). It is a symmetry of T_ex alone, though: spec T(p2) = spec T(p9) to 1.3e-15, and spec T(p1) = spec T(p10) to 3.0e-15, as expected since T does not see ψ. Earlier tables give no evidence for any further (anti)unitary symmetry: the A27 search found 388 candidates and no others.
+
+**Fundamental domain (proved from G1–G4, elementary; G4 at gauge-argument level).**
+- In s = t0 + t1, d = t0 − t1, (G1) is the lattice (2πZ)². (G2) and (G3) are s ↦ −s and d ↦ −d, which gives the A27 orbifold F = [0, π]_s × [0, π]_d, of area π²/2. (G4) is s ↔ d, paired with ψ ↦ π/2 − ψ.
+- **Minimal (t, ψ) domain:** {0 ≤ d ≤ s ≤ π} × ψ ∈ [0, π/2], which is the t-triangle **Δ* = {0 ≤ t1 ≤ t0, t0 + t1 ≤ π}** (vertices (0, 0), (π, 0), (π/2, π/2)) times ψ ∈ [0, π/2]. An equivalent choice is F × [0, π/4].
+- Area: π²/4 · π/2. The reduction factors are:
+  - **16×** vs the full torus [0, 2π)² × [0, π/2];
+  - **4×** vs [0, π]² × [0, π/2];
+  - 2× vs the A27 domain F × [0, π/2].
+- Correction to A27/A53: [0, π]² is **not** a fundamental square. It covers only the orbits with d̄ ≤ s̄, so the corner (π/2, 3π/2) ≅ (π/2, −π/2) lies outside it. With (G4) that half is now the mirror image (ψ ↦ π/2 − ψ) of the other.
+- **The certified edge [0, π] × {0} is the bottom side t1 = 0 of Δ*.** The other two sides of Δ* are the mirror lines t1 = t0 (d = 0) and t0 + t1 = π (s = π). These are new territory.
+
+**Edge collapse (proved; each is a 3-line consequence of G1–G3 plus Theorem J).**
+- (i) **t1 = π edge:** G(ψ; t0, π) = G(ψ; t0 − π, 0) by (G1), and this equals g1 G(ψ; π − t0, 0) g1⁻¹ by (G2). So λ_min(G'(t0, π, ψ) + g1 L(π − t0) g1⁻¹) = λ_min(G'(π − t0, 0, ψ) + L(π − t0)) ≥ 7.041e-7, and g1 L g1⁻¹ ∈ V⊥.
+- (ii) **t0 = 0 edge:** G(ψ; 0, t1) = S12⁻¹ G(ψ; t1, 0) S12 by (G3).
+- (iii) **t0 = π edge:** G(ψ; π, t1) = G(ψ; 0, t1 − π) by (G1), which by (ii) and (G2) is conjugate to G(ψ; π − t1, 0).
+- In every case ψ is unchanged and Theorem J transports L to all ψ. **So the whole boundary of [0, π]², and indeed every line t0 ∈ πZ or t1 ∈ πZ, is certified: λ_min ≥ 7.041e-7 for all ψ ∈ [0, π/2]** (rigorous* (float), inherited from A53 at zero compute).
+
+### 2. Numerical confirmation of the t1 = π collapse (a54_sym.py) [rigorous* (float)]
+p6 = (3π/16, π) vs node 13 = (13π/16, 0), K-real basis, g1 = diag(1_{1376}, −1_{1368}):
+
+| ψ | max\|G'(p6) − g1 G'(t13) g1\| | spec diff | λ0 (p6 / t13) | λ_min(G'(p6) + g1 L13 g1) | λ_min(G'(t13) + L13) |
+|---|---|---|---|---|---|
+| π/2 | **1.08e-19** | 8.0e-18 | 1.6347482 / 1.6347482 | 3.33825e-6 | 3.33825e-6 |
+| 0 | 1.08e-19 | 6.5e-18 | same | −7.02e-5 | −7.02e-5 |
+
+- At ψ = 0 the **constant** L13 is not the right multiplier. By Theorem J the multiplier must be transported, L(ψ) = U'(ψ) L U'(ψ)^T, as in the A53 Edge Theorem. The point of the row is that both sides agree to 2e-18, i.e. the collapse is an exact matrix identity at every ψ.
+- The matrix identity holds at the float floor, about 1e-15 relative to ‖G'‖ = 1.4e-3.
+
+### 3. Interior reconnaissance (texb22 + Gfull; numeric unless tagged)
+
+| point | λ0(T) | max non-Perron | **Perron gap** | ρ | **λ_min(T_ex)** |
+|---|---|---|---|---|---|
+| p1 (π/4, π/4) | 2.97862 | 2.40784 | 0.5708 | 0.808 | +2.29e-5 |
+| p2 (π/2, π/4) | 2.56732 | 2.14020 | 0.4271 | 0.834 | +2.58e-5 |
+| p9 (π/2, −π/4) | 2.56732 | 2.14020 | 0.4271 | 0.834 | +2.58e-5 |
+| p4 (π/2, π/2) | 2.64779 | 2.25763 | 0.3902 | 0.853 | +2.71e-5 |
+| p6 (3π/16, π) ≅ 13π/16 | 1.63475 | 1.17238 | 0.4624 | 0.717 | +2.46e-5 |
+
+- These are full per-block eigvalsh values, rigorous* (float) at the points.
+- At all five points T_ex ≻ 0 (min +2.3e-5), so |T|^7 = T^7 there.
+- The interior Perron gaps of 0.39–0.57 are far wider than the edge minimum of 0.021 at I_13. The thin-gap region is the far end of the t1 = 0 edge, not the interior (numeric lead).
+
+**ψ-dependence at p2 = (π/2, π/4); L8 = the certified edge witness at node (π/2, 0):**
+
+| ψ | λ_min(G') | λ_min(G' + L8) | ‖G'(ψ) − G'(π/2)‖_op |
+|---|---|---|---|
+| 0 | −5.863e-5 | −9.850e-5 | 6.40e-4 |
+| π/8 | −6.463e-5 | −7.975e-5 | 5.44e-4 |
+| π/4 | −7.011e-5 | −6.003e-5 | 4.03e-4 |
+| 3π/8 | −6.963e-5 | −4.341e-5 | 2.15e-4 |
+| π/2 | −6.749e-5 | −4.024e-5 | 0 |
+
+- The spectrum of G' is genuinely ψ-dependent off t1 ∈ πZ. The variation in op norm (6.4e-4) is about 45% of ‖G'‖.
+- At p1 and p4 (ψ = π/2, nearest edge node L): λ_min(G' + L) = −2.59e-5 and −9.50e-5.
+- **Edge multipliers do NOT transport into the interior** (numeric): (π/2, π/4) is a quarter period away and is −4.0e-5 short at the best ψ. The interior needs fresh multipliers.
+  - The deficit is similar in size to the A24 off-centre deficits, which were closed by re-solves (A24/A25).
+  - L must be ψ-dependent, or windowed in ψ, off the edge.
+  - A single constant L is ruled out as a matter of design, because ‖ΔG'‖ over ψ is ~10² × the A53 margins.
+
+### 4. Not done this round (honest status)
+- **The exact 2D harmonic blocks A_{q0,q1} (85 harmonics, 43 independent) were NOT extracted.** The cost estimate is ~45–60 min serial and 43 × 0.46 GB ≈ 20 GB of /tmp. No reconstruction residual exists yet.
+- Structural notes, proved from the A45 (1a) formula:
+  - A_q is real, because Y and c_t are real and ph = e^{iq·t}.
+  - A_{−q} = A_q^T.
+  - (G3) gives A_{q1,q0} = S12 A_{q0,q1} S12^T.
+  - (G2) gives A_{−q} = g1 A_q g1⁻¹, so A_q^T = g1 A_q g1⁻¹.
+- Neither a 2D Perron-gap/near-PSD certificate nor any interior LMI was attempted.
+- **Erratum (A53 §5):** chain53.sh was committed in A52 (6eb3c654), not in A53.
+
+| Item | Status | Tag |
+|---|---|---|
+| G1 translations (π,π), G2 t ↦ −t (g1), G3 swap (S12) act on G(ψ), P_V, K with ψ unchanged | proved (A25/A27) | U(1)-false |
+| G4: G(ψ; t0, −t1) ≅ G(π/2 − ψ; t0, t1) via U_j = U(π/2) | proved at the Theorem J level (gauge argument) + numeric 4.8e-18 | U(1)-false |
+| ψ ↦ −ψ, ψ ↦ π − ψ spectral symmetries at fixed t | numeric (4.7e-18) | U(1)-false |
+| t1 ↦ −t1 at fixed ψ; ψ ↦ π/2 − ψ at fixed t: NOT symmetries | numeric, decisive (6.2e-5, 1.03e-4) | U(1)-false |
+| Minimal domain Δ* × [0, π/2] (16× vs torus, 4× vs [0, π]²); [0, π]² alone is not fundamental | proved (elementary, given G4) | U(1)-false |
+| t1 = π, t0 = 0, t0 = π edges ≅ [0, π] × {0}: λ_min ≥ 7.041e-7 for all ψ | rigorous* (float) (A53 + proved collapse); t1 = π checked to 1.1e-19 | U(1)-false |
+| Interior T_ex ≻ 0 (min 2.3e-5) and Perron gaps 0.39–0.57 at 5 points | rigorous* (float) pointwise | U(1)-false |
+| Edge multipliers fail in the interior (−2.6e-5 … −9.5e-5) | numeric | U(1)-false |
+| 2D A_{q0,q1} extraction | not done | — |
+
+### 5. Resources
+- Strictly serial: chain54.sh, then chain54b.sh gated on pgrep. ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2.
+- texb22: 6 builds at ~40 s each, peak RSS 573 MiB.
+- a54_sym: 14 Gfull, peak RSS ~580 MiB, 15:28–15:38 PT.
+- a54_sym2: ~580 MiB.
+- MemAvailable 11.4–11.9 GiB. /tmp/ym35/a54 ≈ 5.5 GB; /workspace unchanged.
+- Committed: the 4 scripts, 2 JSONs, this addendum. No binaries.
+
+### Next step (Addendum 55)
+1. Extract the 43 independent A_{q0,q1} into /tmp/ym35/a54. Check the residual against the p1/p2/p4/p9/p10 texb builds and check the G2/G3 identities blockwise.
+2. Run a 2D A48-style near-PSD and Perron-gap certificate on Δ*.
+3. Solve fresh K-real multipliers at the Δ* vertex (π/2, π/2) (the A18–A25 centre, already certified at c = 0.715) and at the mid-side points (π/2, π/4) and (3π/4, π/4). Start the Schur simplex chord (r_Δ²/2) on Δ*, with ψ ∈ [0, π/2] as the third direction (G'(ψ) exact degree-4 trig polynomial).
