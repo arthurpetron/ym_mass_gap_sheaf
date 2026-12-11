@@ -1826,3 +1826,162 @@ Hypothetical smaller tails (cover_A17_hypTAIL*.json) give, at c_k = 0.70 (proved
 | ψ-uniform Fejér–Riesz certificate: 108k Gram per centre, ~45 orbits | conjectural (feasibility open) | U(1)-true |
 | Δ-level ψ-transport reduces to Lemma P′ | argument (conjectural no-gain) | U(1)-true |
 | Δ(B_4^ex) ≤ 6.2274; Δ(B_{p,4}^ex) ≤ 5.5276; P2opp Δ ≤ 6.30 | **open** | – |
+
+
+## ADDENDUM 18 (10 Dec, 19:01–20:10 PT): a ψ-uniform joint multiplier works at S = 2. One ψ-independent (D = 0) multiplier certifies h ≤ 0.9149 on all of ψ ∈ [0, 0.45] (rigorous*, float), against 1e-4 to 3e-3 for an S-fixed single-point dual. Independent recheck with extra allowances passes. [0, 0.60] and the full line fail at D = 0, and D = 2 on the full line is still negative. Lemma X (separable perturbations drop out of Δ) is proved, but the A17 shift 0.7724 is sharp given only E, so the tail is unchanged rigorously. Δ(B_{p,4}^ex) ≤ 5.5276 and Δ(B_4^ex) ≤ 6.2274 are still open.
+
+Branch tail-s4-2026-12-10, on fd8541f6. Files: computations/p2opp_tail_s4_2026_12_10/a18/{build18.py, build18.json, sym18.py, sym18.json, common18.py, warm18.py, admm18.py, verify18.py, verify18b.py, leak18.py, leak18.json, scurve18.py, hilbert_check.py, cover_A18.py, cover_A18.json, j*_D*.json, verify_*.json, verify18b_*.json, run18.sh}; logs/ is gitignored and kept on the box. The data18/*.npz files (≈ 2.7 GB, built and solver data) and sym18.npz are not committed.
+
+Every job ran under ulimit -v 1 GiB, one thread (OMP/OPENBLAS/MKL = 1), nice 19, python3 -P (venv2), one heavy job at a time. Box MemAvailable was ≥ 9.9 GiB and load ≤ 2.4 throughout. The largest peaks were jf2_D2 (928 MiB RSS, then an ArrayMemoryError under the cap), jf2b_D2 (835 MiB, 605 CPU-s), and build (759 MiB, 103 CPU-s).
+
+**Tags.** rigorous* = float64 with Weyl allowances and no directed rounding. It is not arb-rigorous, so it is not a certificate for Lean or for the audit chain until it is redone with interval arithmetic.
+
+### Summary
+- **Setting (numeric setup, A12 data).** The S = 2 ex model has the centre twist and link 0 on the ψ-line q(ψ) = (sin ψ, 0, cos ψ, 0), with three free links (n = 2744).
+  - There is an exact Z2×Z2 symmetry (g1 = conjugation by j on every free link; g2 = R(i,i) composed with the swap of free links 1 ↔ 3), with blocks 702 / 674 / 684 / 684.
+  - G(ψ) is a real trig polynomial of degree 4. Reconstruction from 17 samples has error 2.3e-15, and the m = 5..8 coefficients vanish.
+  - The mode tail is handled as −tail/n·I, with tail = 3.14e-5 (as in A9/A12).
+- **Joint ψ-uniform multiplier (admm18.py search; verify18.py certificate).** We want L ∈ V_⊥, constant in ψ (D = 0), with P_V G_c(ψ) + L ≥ 0 for all ψ in a window, at c = 0.9149. Results:
+
+| run | window | D | J (sample ψ) | iterations | sampled λ_min (best) | verify18 | status |
+|---|---|---|---|---|---|---|---|
+| j06_D0 | [0, 0.06] | 0 | – | – | > 0 | certified [0, 0.06] | rigorous* |
+| j30_D0 | [0, 0.30] | 0 | – | – | > 0 | certified [0, 0.30]; recheck (verify18b) passes, 282 evaluations | rigorous* |
+| **j45_D0** | **[0, 0.45]** | 0 | 11 | 70 | 4.11e-7 (at ψ = 0) | **certified [0, 0.45], 389 evaluations; recheck passes, 492 evaluations** | **rigorous*** |
+| j60_D0 | [0, 0.60] | 0 | – | 85 | −1.44e-6 at ψ = 0 | fails at ψ = 0 | numeric (negative) |
+| jfull_D0 | [0, π/2] | 0 | – | 30 | ≈ −5.4e-5 | not certified | numeric (negative) |
+| jf2_D2 | [0, π/2] | 2 | 15 | 20 (then OOM in Pperp) | −1.0e-5 | fails at ψ = 0 (−9.4e-7) | numeric (negative) |
+| jf2b_D2 (retry) | [0, π/2] | 2 | 11 | 70 (600 CPU-s, peak 835 MiB, fits 1 GiB) | −2.08e-6 (it 40); the it-70 iterate oscillates between −2.9e-6 and +8e-7 | not run (sampled negative) | numeric (negative; stalls) |
+
+  - The certified window is 0.45. That is 150–4500× the S-fixed single-point transport of A9 (1e-4 to 3e-3), and 17× the S-fixed ψ-slice width 0.027 used in A17 D.
+  - Joint optimisation is essential. The warm-start single-point dual stays positive only to ψ ≈ 0.025 (numeric).
+  - The limit of D = 0 lies in (0.45, 0.60). The certified window has margin 4e-7 at ψ = 0, the window end where the window begins. Lengthening the window breaks positivity at the end, not in the middle.
+- **Lemma X (proved; U(1)-true; pure kernel statement).** Δ is invariant under B → diag(a) B diag(b), and |Δ(B′) − Δ(B)| ≤ Ω(log B′/B), the mixed oscillation. Ω drops all additively separable parts. A Birkhoff averaging bound controls the one-sided oscillation of one end's perturbation.
+  - **Sharpness (proved): given only sup|B′/B − 1| ≤ E, the bound 2 log((1+E)/(1−E)) cannot be improved.** So the A17 tail 0.772384 stands rigorously. Any gain needs structure: a one-sided oscillation version of the end-2 and vertex certificates, plus a bound on the subchain Δ.
+  - Conjectural gain if the first-order end part (0.154 of E) contracts by t = tanh(Δ_sub/4): tail 0.72 (t = 0.918) to 0.56 (t = 0.66).
+- **Extrapolated S_e = 3 counts (from S = 2; not checked at S_e = 3 or at level c_k).**
+  - With ψ-uniform windows of length 0.45 at every twist centre, there are 4 windows per centre, so N = 220 certificates at c_k = 0.70 (144 at 0.65). Windows of 0.30 give 330. A full-line certificate would need 55.
+  - A17 D needs 10,374 slices for the same twist geometry.
+  - Each window certificate is a ψ-sampled joint problem: about 11 × the 27,000-dim slice Gram, but one run.
+
+### A. The ψ-uniform certificate (verify18.py) — logic and its soundness (checked; rigorous* numerics)
+**Claim.** Let F(ψ) = P_V G_c(ψ) + Σ_r f_r(ψ) L_r with L_r real, Z2×Z2-invariant, and (numerically) in V_⊥. Suppose that for every ψ in [ψ_lo, ψ_hi],
+
+  λ_min F(ψ) > eig_err + rv + δ,
+
+where rv ≥ sup_ψ ||P_V Σ f_r L_r||_op and δ bounds the parts dropped by the block representation. Then h_e(ψ, ·) ≤ c on the window, in the same sense as the A9/A12 slice certificates.
+
+*Proof.*
+- For each feature vector Φ with link 0 at q(ψ), ΦΦ* lies in the range of P_V = Π1⊗Π1⊗Π1, where Π1 is the real orthogonal projector onto the per-link product features. Hence Φ*MΦ = Φ*(P_V M)Φ for every M.
+- Then Φ* G_c Φ = Φ* F(ψ) Φ − Φ* P_V(Σ f_r L_r) Φ ≥ (λ_min F(ψ) − rv)|Φ|².
+- The rest is identical to A9 (dual-certificate lemma) and A12 (G_c ≥ 0 on features ⇒ h ≤ c). ∎
+
+**Continuity in ψ.**
+- F is a fixed matrix trig polynomial: F′(ψ) = Σ_{m=1..4} m(−sin mψ · P_V A_m + cos mψ · P_V C_m) + Σ_r f_r′ L_r.
+- By Weyl, λ_min of the symmetric part is Λ-Lipschitz with Λ = Σ_m m(||P_V A_m||_op + ||P_V C_m||_op) + Σ_r sup|f_r′| · ||L_r||_op.
+- For block-diagonal matrices ||·||_op = max over blocks, and the triangle inequality over m holds. Symmetrising is harmless, because λ_min of the quadratic form only sees the symmetric part.
+- A point ψ_k with value λ_k certifies (ψ_k − r_k, ψ_k + r_k), where r_k = (λ_k − allowances)/Λ. The adaptive walk fails if a ball does not touch the covered set.
+- **Logic checked: sound.**
+- For D = 0, Λ = Λ_G = 0.0025739 and the multiplier term vanishes.
+
+**Allowances checked in the recheck (verify18b.py, new).**
+1. Λ is inflated by (1 + 1e-6), since the op norms are float eigvalsh with relative error ~1e-15.
+2. eig_err is taken ×10 (10·n·eps·||B|| per block, i.e. ×100 n·eps).
+3. **New: the Z2×Z2 off-block leakage of P_V(A_k)**, which the blocks drop. build18 reported only the relative value 1.16e-7, and verify18 did not include it.
+   - leak18.py computes it in absolute terms: Σ_k (c·||O0_k||_F + ||O1_k||_F) = **δ = 5.0e-10**.
+   - It is nonzero only for k = 2, 3, 4, 6, 7, 8, at 2e-12 to 2.5e-10.
+   - This is float noise of the symmetry-adapted construction (the symmetry is exact), and it is 1/800 of the margin.
+4. Degree-4 reconstruction: 1e-14 · Σ||PG_k|| ≈ 3e-17.
+5. rv = 4.1e-18, i.e. L is in V_⊥ to float precision.
+6. The step is 1.5r instead of 1.9r (larger overlaps).
+
+**Recheck outcome.**
+- verify18.py rerun on j45_D0 reproduces the original output bit for bit: 389 evaluations, Λ and all points identical, CERTIFIED [0, 0.45].
+- verify18b.py certifies [0, 0.45] with 492 evaluations: min λ = 4.114e-7 at ψ = 0, min radius 1.6e-4. It also certifies j30_D0 on [0, 0.30].
+- Sensitivity: the original walk (step 1.9r) tolerates almost no inflation of Λ. At Λ × 1.05 it stops at 0.341, because the overlap is only 5%. The recheck's denser walk is what makes the margin robust.
+
+**What rigorous* does not cover.**
+1. Directed rounding in eigvalsh.
+2. The float construction of G (features and Gram, A12). The symmetry commutators are 5e-8 relative, which is the Gram-trick floor of the commutator test, not of G.
+3. The mode-tail bound −tail/n·I (inherited from A9/A12, where it is stated).
+
+An arb or Lean-grade version needs interval eigenvalue enclosures (for example an LDLᵀ of F(ψ_k) − τI in interval arithmetic) at 389–492 points per window. Feasible; not done.
+
+### B. D = 2 on the full line (item 1)
+- The first run (J = 15) died in Pperp/full with an ArrayMemoryError under the 1 GiB cap, at peak RSS 928 MiB. Its saved iterate (it 10) fails at ψ = 0 (−9.4e-7).
+- The retry jf2b_D2 used J = 11 and a nearest-ψ warm start from jf2_D2. admm18.py gained a warm map for J mismatch; nothing else changed.
+- It **fits under 1 GiB (peak 835 MiB)**. In 70 iterations (600 CPU-s) the sampled minimum improved from −9.4e-6 to −2.08e-6 (it 40), then stalled and oscillated.
+  - At it 70, ψ ∈ [0.56, 1.12] is positive at the samples and the ends (ψ ≈ 0.22–0.34 and ψ = π/2) are negative.
+- **Status: numeric, negative within budget.** It is not settled whether a degree-2 multiplier on the full line exists. The ADMM is at the ~1e-6 level, where convergence is slow.
+- Memory note: J ≥ 15 at D = 2 does not fit the 1 GiB box rule with dense full-matrix P_V. It would need block-wise P_V (Π1 acting on the Q_b-images without forming 2744² matrices) or the Mac.
+
+### C. Lemma X — separable perturbations and Δ (item 2; proved, U(1)-true)
+Let B, B′ > 0 be kernels on X × Y and φ = log(B′/B). Write Δ(B) = sup log[B(x,y)B(x′,y′)/(B(x,y′)B(x′,y))], the projective (Hilbert) diameter, and define the mixed oscillation
+
+  Ω(φ) = sup |φ(x,y) − φ(x,y′) − φ(x′,y) + φ(x′,y′)|.
+
+- **(i)** Δ(D_a B D_b) = Δ(B) for positive a(x), b(y).
+  *Proof:* the cross ratio cancels a and b exactly.
+- **(ii)** |Δ(B′) − Δ(B)| ≤ Ω(φ), and Ω(φ) ≤ 2 min(sup_x osc_y φ(x,·), sup_y osc_x φ(·,y)) ≤ 2 osc φ. Also Ω(φ + a(x) + b(y)) = Ω(φ), and Ω is subadditive.
+  *Proof:* the log cross ratio of B′ is that of B plus the mixed second difference of φ. Group that difference as [φ(x,y) − φ(x,y′)] − [φ(x′,y) − φ(x′,y′)], or by columns. ∎
+- **(iii) Birkhoff averaging.** Suppose B(x,y) = ∫u(x,z)M(z,y)dz and B′(x,y) = ∫u′(x,z)M(z,y)dz, with u, u′, M > 0 (one end perturbed). Then
+
+  osc_y φ(x,·) ≤ tanh(Δ(M)/4) · osc_z log(u′/u)(x,·).
+
+  *Proof:* osc_y log(Tu′/Tu) is the Hilbert distance of Tu′ and Tu, where T has kernel M acting in z. The Birkhoff–Hopf theorem (Birkhoff 1957; Bushell 1973; literature) gives contraction by tanh(Δ(T)/4), and Δ(T) = Δ(M). ∎
+- **(iv) Sharpness.** For every E ∈ (0,1) there are B, B′ with |B′/B − 1| ≤ E and Δ(B′) − Δ(B) = 2 log((1+E)/(1−E)).
+  *Proof:* take B ≡ 1 on 2×2 and B′ = [[1+E, 1−E], [1−E, 1+E]]. ∎
+- hilbert_check.py (numeric) confirms (i) to machine zero and (ii) on random 7×7 instances.
+  - At E = 0.19073 the shift is 0.088 ≤ Ω = 0.661 ≤ 2 osc_y = 0.730 ≤ 0.772.
+  - In the separable + coupled test (|E| ≤ 0.19, coupled part 0.062), Ω = 0.385 and the shift is 0, against the trivial 0.769.
+
+**Effect on the A17 tail.**
+- **Rigorous: none.** A17 has only the two-sided bound |B^{(p,4)}/B − 1| ≤ E_{p,4} = 0.190732 (Lemma R / block_comb_mixed). By (iv), 0.772384 = 2 log((1+E)/(1−E)) is the best Δ shift from that input.
+- **What is missing** for a rigorous gain:
+  - (a) A decomposition φ = φ_L + φ_R + φ_rest, by telescoping p into the x-end steps, then the y-end steps, then k_4 in the interior. Lemma R allows any assignment of p_σ, so the per-stage E's are computable with block_comb_mixed.
+  - (b) A one-sided oscillation form of the end constants: sup_x osc_y φ_L, not sup|φ_L|. The end-2 and vertex constants are integrated (radial-reduction) certificates, while (iii) needs osc_z of a pointwise ratio. With ε_p alone, (iii) gives osc_z log(u′/u) ≤ 4 log((1+ε_p)/(1−ε_p)) ≈ 1.59 per end, which is worse than the trivial bound.
+  - (c) A rigorous bound on Δ(M_sub) for the subchain left after removing one end block, to make t = tanh(Δ_sub/4) < 1. It could be bootstrapped from the model certificate itself.
+  - Convexity alone (splitting E across stages) gains at most about 4E − f(E), i.e. ≤ 0.01. Not pursued.
+- **Conjectural estimate.** If the first-order end part (0.154 of the 0.1907) contracts by t: E_eff = 0.1907 − (1−t)·0.154. That gives tail 0.720 at t = 0.918 (Δ_sub ≤ 6.3) and 0.557 at t = 0.66 (Δ_sub ≈ 3.2, sampled). Conjectural.
+
+### D. Cover counts with ψ-uniform windows (cover_A18.py; rigorous arithmetic given the window length; windows at S_e = 3 open)
+- Each twist centre carries ⌈(π/2)/ℓ⌉ ψ-uniform certificates at level c_k itself, with no ψ margin (Lemma C16 with c = c_k).
+- ρ_Δ(c) = (6.30 − 4 artanh c − tail)/(28 · 2.61) on the A14 diamond lattice.
+- **The window lengths ℓ are S = 2 results at c = 0.9149, extrapolated to S_e = 3 at c_k ≈ 0.70.** At the lower level the margins are smaller, so the S_e = 3 windows may be shorter. Extrapolated.
+
+| tail | c_k | ρ_twist | orbits | N (full line) | **N (ℓ = 0.45)** | N (ℓ = 0.30) | N (ℓ = 0.06) | A17 D slices |
+|---|---|---|---|---|---|---|---|---|
+| 0.772384 (rigorous) | 0.65 | 0.033202 | 36 | 36 | **144** | 216 | 972 | 5,412 |
+| 0.772384 (rigorous) | 0.70 | 0.028166 | 55 | 55 | **220** | 330 | 1,485 | 10,374 |
+| 0.772384 (rigorous) | 0.715 | 0.026522 | 55 | 55 | **220** | 330 | 1,485 | 13,020 |
+| 0.72 (conjectural, C) | 0.70 | 0.028883 | 45 | 45 | 180 | 270 | 1,215 | – |
+| 0.56 (conjectural, C) | 0.70 | 0.031072 | 45 | 45 | 180 | 270 | 1,215 | – |
+
+**Cost (estimate, conjectural).**
+- An S_e = 3 window problem with J ≈ 11 samples is about 11 × (4 blocks × ~6,750) per ADMM iteration, i.e. 6.5–13 min per iteration on the Mac (A17 E scaling). At 70–300 iterations that is 8–65 h per window.
+- 220 windows ≈ 1,800–14,000 h serial, against 3,000–20,000 h for 10,374 slices.
+- So the count drops 47×, but the per-certificate cost rises about 11× (J samples) and the iteration count is uncertain. The net gain is roughly 1.5–4× in serial time (estimate).
+- The real gain is fewer, larger, independent jobs. Memory per window is about 11 × 3 GiB in dense ADMM, which is above the Mac budget unless the Y/U states are stored per block on disk or J is reduced.
+
+### E. Next mathematical step (suggested)
+1. **One S_e = 3 window pilot** on a single Z2×Z2 block (on the Mac, under the memory rules) at c_k = 0.70, on [0, 0.1] first. This tests whether the S = 2 window length survives the lower level and the larger model, which is the critical extrapolation in D.
+2. **arb version of verify18** (interval LDLᵀ at the walk points) for j45_D0, to upgrade the S = 2 window from rigorous* to rigorous.
+3. **Lemma X route (b)/(c):** an oscillation version of the end-2 certificate. Bound sup_{y,y′}|J/I(μ_y) − J/I(μ_{y′})| by tanh(d_H(μ_y, μ_{y′})/4) times a pointwise ratio range that the radial certificate already controls. Then bootstrap Δ_sub from A16's sup h_e ≥ tanh(Δ/4) relation.
+4. D = 2 full line: block-wise P_V to allow J ≥ 15, and more iterations. Low priority while windows of 0.45 at D = 0 suffice.
+
+### Status table (Addendum 18)
+| item | status | U(1) |
+|---|---|---|
+| S = 2 ex model, ψ-line, Z2×Z2 blocks 702/674/684/684, G(ψ) trig degree 4 (recon 2.3e-15) | numeric (float setup) | U(1)-false (SU(2) symmetry) |
+| ψ-uniform certificate logic (P_V feature identity + Weyl–Lipschitz walk), verify18.py | proved (logic); sound on review | U(1)-true |
+| j06/j30/j45 D = 0: h ≤ 0.9149 on [0, 0.06] / [0, 0.30] / **[0, 0.45]** | **rigorous*** (float, no directed rounding) | SU(2) |
+| j45 recheck: verify18 bit-identical; verify18b (Λ+1e-6, eig_err×10, leakage δ = 5.0e-10, step 1.5r) certifies [0, 0.45] | rigorous* | SU(2) |
+| D = 0 on [0, 0.60] (−1.44e-6 at ψ = 0) and on [0, π/2] (−5.4e-5) | numeric (negative) | – |
+| D = 2 on [0, π/2]: J = 15 over memory; J = 11 fits (835 MiB), stalls at −2.1e-6 | numeric (negative within budget) | – |
+| Lemma X (i)–(iii): diagonal invariance, mixed-oscillation bound, Birkhoff averaging | proved (iii: Birkhoff–Hopf, literature) | U(1)-true |
+| Lemma X (iv): 2 log((1+E)/(1−E)) sharp given E alone ⇒ A17 tail 0.772384 unchanged | proved | U(1)-true |
+| tail 0.72 / 0.56 via contraction of the end part | conjectural | – |
+| N = 220 (c_k = 0.70) / 144 (0.65) ψ-uniform certificates with ℓ = 0.45 (vs 10,374 slices) | rigorous arithmetic; **ℓ extrapolated from S = 2** | U(1)-false constants |
+| net serial gain ≈ 1.5–4×; per-window 8–65 h on Mac | estimate (conjectural) | – |
+| Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
+
