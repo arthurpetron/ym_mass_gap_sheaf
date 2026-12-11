@@ -4396,3 +4396,92 @@ Scope: S = 2, c0 = 0.715, t1 = 0, ψ = π/2 (all ψ ∈ [0, π/2] by Thm J), K-r
 1. **Build and certify the 3 midpoints 11π/16, 13π/16, 15π/16.** Same pipeline as A42; warm start from the neighbour average. Then re-run `schur43.py` on the 6 π/16 intervals of [5π/8, π]. If they pass, the whole t1 = 0 edge [0, π] × {0} is covered, conditional only on the D2 stand-ins.
 2. **Certify sup_I‖P G'' P‖, ‖P G'' Q‖, ‖Q G'' Q‖ on the smooth family.** This needs a third-difference / a-posteriori bound on G'_smooth. There is now about 5× slack in E_PP on [0, 5π/8].
 3. **Start the t1 ≠ 0 interior** with the simplex Schur version (r_Δ²/2), reusing the π/16 edge nodes as triangle vertices.
+
+## Addendum 44 (2026-12-11): the 3 remaining midpoints 11π/16, 13π/16, 15π/16 are built and certified (m_j = 3.091/3.327/5.080e-6, rigorous* float). The h = π/16 ‖G''‖ profile is now complete for j = 1..15. All 6 Schur chord intervals I_10..I_15 on [5π/8, π] pass (min surplus +8.68e-7 at I_12), so **all 16 π/16 intervals covering [0, π] × {0} (all ψ ∈ [0, π/2] by Thm J) pass**, conditional only on the numeric D2 stand-ins [Schur theorem U(1)-true; application U(1)-false]
+
+Scripts: `chain44a.sh` (texb22 → build25 → mkG40, as in A42), `chain44b.sh` + `node44.py` (a copy of node42.py: scratch `/tmp/ym35/node44`, node table extended to k = 0..8), `prep44.py`, `schur44.py` (a copy of schur43.py restricted to I_10..I_15, reading `prep44.json`). JSON: `build25_g16j{11,13,15}.json`, `node44_j{11,13,15}.json`, `prep44.json`, `schur44_g16.json`. Scratch matrices are in /tmp/ym35/{grid16,node44,a44}; none are committed.
+
+### 1. Builds G'(jπ/16, 0), j = 11, 13, 15 (S = 2, c0 = 0.715, t1 = 0; U(1)-false; numeric diagnostics)
+
+| j | t0 | kept modes | K-leak max (Fro) | K-leak rel | off-grid recon rel | asym max |
+|---|---|---|---|---|---|---|
+| 11 | 11π/16 | 154 | 9.97e-18 | 1.33e-15 | 1.94e-15 | 1.17e-19 |
+| 13 | 13π/16 | 159 | 1.14e-17 | 1.32e-15 | 1.45e-15 | 1.22e-19 |
+| 15 | 15π/16 | 172 | 1.31e-17 | 1.31e-15 | 1.29e-15 | 2.34e-19 |
+
+The kept-mode count keeps climbing toward π: 152 (9π/16) → 154 → 159 → 172. That makes the A43 smooth-vs-cut check at the new jumps a to-do (see Next step).
+
+### 2. Independent midpoint certificates (`node44.py`, 210 s budget, K = 48; **rigorous* (float)**, all ψ ∈ [0, π/2] by Thm J; U(1)-false)
+
+Each warm start is the average of the A41 neighbour witnesses. Every value was re-checked from disk with full eigvalsh (n = 2744).
+
+| j | neighbours (m_a, m_b) | warm-start λ_min | accepted steps | **m_j = λ_min(G'_j + L_j)** | ‖P_V L_j‖_F | ‖L_j‖_op | sym |
+|---|---|---|---|---|---|---|---|
+| 11 | k5, k6 (3.489, 2.467e-6) | 2.057e-6 | 11 | **+3.0906e-6** | 1.89e-18 | 6.395e-3 | 0 |
+| 13 | k6, k7 (2.467, 3.699e-6) | 1.776e-6 | 12 | **+3.3268e-6** | 1.79e-18 | 6.401e-3 | 0 |
+| 15 | k7, k8 (3.699, 5.731e-6) | 3.175e-6 | 11 | **+5.0796e-6** | 1.73e-18 | 6.403e-3 | 0 |
+
+- On [5π/8, π] the warm starts fall 0.9–1.3e-6 below the neighbour average, against ≤ 1.1% on [0, 5π/8] (A42). That fits the larger G'' here.
+- The ascent recovers all of it.
+- Every m_j ends above the binding neighbour k6 = 2.467e-6.
+
+### 3. Complete h = π/16 ‖D²G'‖_op profile (central second difference; **numeric** stand-in; U(1)-false)
+
+| j | 1–9 (A43) | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|
+| ‖D2_j‖_op | 5.82–6.12e-4 | 6.733e-4 | 8.247e-4 | 1.1715e-3 | 1.8633e-3 | 2.8398e-3 | 3.2858e-3 |
+
+‖G''‖ grows 5.6× from 5π/8 to 15π/16. This matches the π/8 profile (A40: 2.63e-3 at 7π/8).
+
+### 4. Schur-complement chord verification on I_10..I_15 (`schur44.py`; theorem **proved**; endpoint LMIs G' + L ⪰ mP + ΛQ re-verified by full eigvalsh in the original basis, **rigorous* (float)**; surplus conditional on the numeric D2 stand-ins; U(1)-false)
+
+The best cutoff is L_c = 5e-5 for every interval. No top-up was needed (k = 6 was left at 2.467e-6).
+
+| I | [a, b] | m_a, m_b (e-6) | rank P | m | Λ | E_PP | E_PQ | E_QQ | E_Schur | E_Weyl | shrink | **surplus** | LMI verify min λ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | [10,11]π/16 | 3.489, 3.091 | 1931 | 3.029e-6 | 4.289e-5 | 1.169e-6 | 1.280e-6 | 3.847e-6 | 1.215e-6 | 3.974e-6 | 3.27 | **+1.814e-6** | +2.31e-8 |
+| 11 | [11,12]π/16 | 3.091, 2.467 | 1825 | 2.418e-6 | 4.274e-5 | 1.351e-6 | 1.699e-6 | 5.506e-6 | 1.434e-6 | 5.646e-6 | 3.94 | **+9.840e-7** | +2.16e-8 |
+| 12 | [12,13]π/16 | 2.467, 3.327 | 1705 | 2.418e-6 | 3.749e-5 | 1.370e-6 | 2.176e-6 | 8.822e-6 | 1.550e-6 | 8.979e-6 | 5.79 | **+8.675e-7** | +2.09e-10 |
+| 13 | [13,14]π/16 | 3.327, 3.699 | 1571 | 3.260e-6 | 3.330e-5 | 1.262e-6 | 2.326e-6 | 1.351e-5 | 1.589e-6 | 1.369e-5 | 8.61 | **+1.671e-6** | +3.83e-10 |
+| 14 | [14,15]π/16 | 3.699, 5.080 | 1444 | 3.514e-6 | 3.185e-5 | 1.070e-6 | 2.093e-6 | 1.568e-5 | 1.416e-6 | 1.583e-5 | 11.18 | **+2.098e-6** | +7.02e-10 |
+| 15 | [15,16]π/16 | 5.080, 5.731 | 1323 | 4.826e-6 | 3.552e-5 | 9.94e-7 | 2.196e-6 | 1.566e-5 | 1.315e-6 | 1.583e-5 | 12.04 | **+3.511e-6** | +8.47e-10 |
+
+- **All 6 pass.** Weyl alone fails every one of them (surplus −8.8e-7 to −1.21e-5).
+- The Schur shrink grows with ‖G''‖, from 3.3× to 12.0×. Almost all of the large G'' sits in the Q block, where it is absorbed by Λ − m ≈ 3–4e-5.
+- Model counts n_Schur = 1 on all six (n_Weyl = 2, 2, 2, 3, 3, 2).
+- The LMI verify margins on I_12..I_15 are small but positive (2e-10..8e-10). They come from the (1 − 1e-3) Λ backoff, so they sit at float level (rigorous* float, not arb).
+
+### 5. Status of the whole t1 = 0 edge [0, π] × {0} (all ψ ∈ [0, π/2] by Thm J; U(1)-false)
+
+- **17 nodes jπ/16, j = 0..16:** all certified positive, min m = 2.467e-6 at 3π/4 (**rigorous* (float)**: A41/A42/A44 witnesses, full eigvalsh, ‖P_V L‖_F ≤ 1.93e-18).
+- **32 endpoint LMIs** (2 per interval): all re-verified ≥ 0 in the original basis (**rigorous* (float)**).
+- **Schur-Complement Decoupled Chord Theorem:** **proved** (A43).
+- **Interval surpluses:** all 16 are positive.
+  - I_0..I_9 (A43): +2.28..+2.80e-6.
+  - I_10..I_15 (A44): +8.68e-7..+3.51e-6.
+  - Overall min **+8.68e-7 at I_12 = [3π/4, 13π/16]**.
+- **The surpluses are CONDITIONAL on the numeric stand-in** sup_{s∈I}‖X G''(s) Y‖ ≤ max over the interval's endpoint D2 (h = π/16).
+- Hence λ_min(G'(t0, 0) + L(t0)) > 0 for all t0 ∈ [0, π] holds conditionally: **conjectural** as a sup statement, and **rigorous* (float)** at all 17 nodes and 32 LMIs.
+
+### 6. Resources and hygiene
+
+- Strictly serial. Each job is gated by `pgrep -f venv2/bin/python3`.
+- One wait-gate bug: the gating bash's own command line contained the pattern, so it waited on itself. It was killed, and prep44/schur44 were then run by hand with no job running. This caused no overlap.
+- All jobs used run18.sh: `ulimit -v 1048576`, 1 thread, nice 19, python -P, venv2.
+
+| job | peak RSS | min MemAvailable |
+|---|---|---|
+| texb44 ×3 | 520–573 MiB | 10.6 GiB |
+| build44 ×3 | 566–608 MiB | ≥ 11.2 GiB |
+| node44 ×3 | 657 MiB | ≥ 11.2 GiB |
+| prep44 | 203 MiB | 11.7 GiB |
+| schur44 g16 (6 intervals) | 596 MiB | 11.2 GiB |
+
+- Disk: /workspace 3.0 GB free; /tmp 76 GB free (/tmp/ym35/a44 = 518 MB).
+- Nothing binary was committed.
+
+### Next step
+
+1. **Replace the D2 stand-ins with a certified sup bound** for P G'' P, P G'' Q and Q G'' Q on each I_j, using a third-difference / a-posteriori bound on G'_smooth. The tightest case is I_12, which has 1.56× slack in E_Schur.
+2. **Run the smooth-vs-cut check at the new mode jumps** (j = 11, 13, 15; 154 → 172 modes).
+3. **Start the t1 ≠ 0 interior** with the simplex Schur version (r_Δ²/2), using the 17 edge nodes as triangle vertices.
