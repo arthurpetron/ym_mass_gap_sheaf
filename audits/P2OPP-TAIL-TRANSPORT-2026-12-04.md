@@ -4233,3 +4233,166 @@ All rechecks give L_sym = G_sym = 0 exactly and n_eigs = 2744.
    - an a-posteriori third-difference bound, or the analytic cP_0 − R route (κ_all = 0.128);
    - handle the cut + τ mode-count changes (144/145/152).
 3. **Extend the h = π/16 grid to [5π/8, π],** where A41's π/8 profile rises 4.5×, so finer sub-nodes (π/32 near 3π/4–π) will be needed. Then start the t1 ≠ 0 interior with the barycentric simplex theorem.
+
+
+## Addendum 43 (2026-12-11): Schur-Complement Decoupled Chord Theorem (proved). On the already-built grids it shrinks the chord remainder 2.0–6.2× versus Weyl. All 10 h = π/16 intervals on [0, 5π/8] pass with surplus ≥ +2.28e-6 (up from +4.26e-8, a 54× gain). On the plain 9-node h = π/8 grid, the 4 intervals covering [0, π/2] already pass (min +2.55e-7), while the 4 on [π/2, π] fail. The model refinement count on [5π/8, π] is 2 sub-intervals per π/8 cell (3 new midpoints, versus 10 under Weyl). The smooth uncut family G'_smooth differs from the certified cut family by 1.149–1.159e-8 in op norm at the mode-count jumps (j = 1, 3, 9) [abstract theorem U(1)-true; application U(1)-false]
+
+Scope: S = 2, c0 = 0.715, t1 = 0, ψ = π/2 (all ψ ∈ [0, π/2] by Thm J), K-real basis n = 2744.
+- Scripts in `computations/p2opp_tail_s4_2026_12_10/a18/`: `prep43.py`, `schur43.py`, `smooth43.py`, `chain43.sh`.
+- JSON outputs: `prep43.json`, `schur43_g8.json`, `schur43_g16.json`, `schur43_g8_fine.json`, `smooth43.json`.
+- Binaries (node matrices A, D2 matrices) live only in `/tmp/ym35/a43` (1.7 GB) and are not committed.
+- No new G' builds and no new ascents: everything reuses the A40–A42 matrices and the certified A41/A42 witnesses.
+
+### 1. Schur-Complement Decoupled Chord Theorem (**proved**; abstract statement U(1)-true)
+
+**Setting.**
+- G'(t) is a C² real-symmetric family on [a, b].
+- V_⊥ is a fixed linear subspace of symmetric matrices.
+- P is ANY fixed orthogonal projector, and Q = I − P.
+- L_a, L_b ∈ V_⊥ and numbers m < Λ satisfy the two endpoint LMIs:
+  - G'(a) + L_a ⪰ mP + ΛQ,
+  - G'(b) + L_b ⪰ mP + ΛQ.
+- These are checked at the endpoints alone, via λ_min(G'(x) + L_x − mP − ΛQ) ≥ 0 for x = a, b.
+- Put t = (1−θ)a + θb, L(t) = (1−θ)L_a + θL_b ∈ V_⊥, and Δ(θ) = G'(t) − (1−θ)G'(a) − θG'(b).
+- For X, Y ∈ {P, Q}, let E_XY = ((b−a)²/8) sup_{s∈[a,b]} ‖X G''(s) Y‖_op.
+
+**Claim.** If Λ − m > E_QQ, then for every t ∈ [a, b]:
+
+  λ_min(G'(t) + L(t)) ≥ m − E_PP − E_PQ² / (Λ − m − E_QQ).
+
+**Proof.**
+1. *Exact splitting.* G'(t) + L(t) = A_0(θ) + Δ(θ), where A_0(θ) = (1−θ)(G'(a) + L_a) + θ(G'(b) + L_b). The L-terms are linear in θ, so they cancel from Δ (as in A41).
+2. *Convex combination.* A_0(θ) is a convex combination of the two endpoint matrices, so A_0(θ) ⪰ mP + ΛQ. Hence λ_min(G'(t) + L(t)) ≥ λ_min(mP + ΛQ + Δ(θ)).
+3. *Peano kernel.* The linear-interpolation remainder is Δ(θ) = −∫_a^b K_t(s) G''(s) ds, with K_t ≥ 0 and ∫K_t = ½(t−a)(b−t) = ½θ(1−θ)(b−a)² ≤ (b−a)²/8. Because P and Q are fixed, ‖X Δ(θ) Y‖ ≤ ∫K_t ‖X G''(s) Y‖ ds ≤ E_XY for X, Y ∈ {P, Q}.
+4. *Block quadratic form.* Write x = Px + Qx with α = ‖Px‖ and β = ‖Qx‖. Then for any μ:
+   xᵀ(mP + ΛQ + Δ − μI)x ≥ (m − μ − E_PP)α² − 2E_PQ αβ + (Λ − μ − E_QQ)β².
+   This is ≥ 0 for all α, β whenever both diagonal entries are ≥ 0 and (m − μ − E_PP)(Λ − μ − E_QQ) ≥ E_PQ².
+5. *Choice of μ.* Take μ = m − E_PP − E_PQ²/(Λ − m − E_QQ).
+   - μ ≤ m, so Λ − μ − E_QQ ≥ Λ − m − E_QQ > 0.
+   - m − μ − E_PP = E_PQ²/(Λ − m − E_QQ) ≥ 0.
+   - Hence (m − μ − E_PP)(Λ − μ − E_QQ) = [E_PQ²/(Λ − m − E_QQ)]·(Λ − μ − E_QQ) ≥ E_PQ². The sign is correct: the second factor is ≥ the denominator.
+6. So mP + ΛQ + Δ ⪰ μI, which gives the claim. ∎
+
+**Remarks.**
+- With P = I (Q = 0) the theorem reduces to A41 (E_PP = E_Weyl).
+- The gain comes from G'' acting mostly on Q, i.e. away from the bottom cluster, where the endpoint margin Λ is much larger than m. A42's warm-start observation predicted exactly this.
+
+**Simplex version (proved, same proof).** On a triangle Δ = conv(p_1, p_2, p_3) with barycentric L and fixed P:
+- E_XY = (r_Δ²/2) sup_{s∈Δ, |u|=1} ‖X D²G'(s)[u, u] Y‖_op, where r_Δ is the smallest-enclosing-ball radius (A41).
+- The three vertex LMIs G'(p_i) + L_i ⪰ mP + ΛQ then give the same bound.
+
+**Exact endpoint Λ (proved, linear algebra).** Write A − mI = [[B, C], [Cᵀ, D]] in a P ⊕ Q basis, with B ≻ 0. Then:
+- A ⪰ mP + ΛQ ⟺ A − mI ⪰ (Λ − m)Q ⟺ Λ − m ≤ λ_min(D − CᵀB⁻¹C).
+- So the largest admissible Λ costs one Cholesky solve plus one extreme eigenvalue.
+
+### 2. Test on the already-built grids (`schur43.py`; application U(1)-false)
+
+**Method.**
+1. Node matrices A_x = G'_x + L_x come from `prep43.py`:
+   - nodes 0 and π/8 use the A42 top-ups (2.8925e-6 / 2.9031e-6);
+   - the other π/8 nodes use the A41 witnesses;
+   - the odd π/16 nodes use the A42 witnesses.
+   - Full-eigvalsh re-checks reproduce every certified m to all printed digits.
+2. Per interval, take the full eigh of A_mid = ½(A_a + A_b) and set P = span{eigenvectors with eigenvalue < Lc}, for Lc ∈ {5e-5, 2e-4, 1e-3, 5e-3, 2e-2}. At Lc = 2e-2 the rank is 2744 = n, so that cutoff is vacuous and skipped.
+3. For m = f·min(m_a, m_b), with f ∈ {0.5, 0.8, 0.9, 0.95, 0.98}:
+   - compute the exact Schur Λ_x(m) at both endpoints;
+   - set Λ = m + (1 − 1e-3)·min_x(Λ_x − m);
+   - re-verify λ_min(A_x − mP − ΛQ) ≥ 0 by full eigvalsh in the original basis. The verification passed for every candidate (all values between +1.2e-9 and +3.5e-6).
+4. ‖X D2 Y‖ for X, Y ∈ {P, Q} uses the finite-difference D2 matrices of `prep43.py` (h-grid, endpoint stand-ins), with the same local convention as A41/A42 (endpoint 0 → node 1, last → previous node).
+   - D2 at h = π/8: 5.80 / 5.77 / 5.73 / 5.82 / 6.81 / 12.31 / 26.29 (×1e-4).
+   - D2 at h = π/16: 5.91–6.12e-4. Both reproduce A40/A42.
+
+**2a. Eight π/8 intervals on the whole [0, π] × {0} edge** (best candidate per interval).
+
+| k | I | min(m_a,m_b) | rank P (Lc) | m | Λ | E_Weyl | E_PP | E_PQ²/(Λ−m−E_QQ) | E_QQ | **E_Schur** | **E_Weyl/E_Schur** | **Schur surplus m − E_Schur** | Weyl surplus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | [0, π/8] | 2.8925e-6 | 2216 (5e-5) | 2.8346e-6 | 3.533e-5 | 1.1187e-5 | 2.2439e-6 | 3.353e-7 | 1.0637e-5 | 2.5792e-6 | 4.34 | **+2.554e-7 ✓** | −8.29e-6 |
+| 1 | [π/8, π/4] | 2.9031e-6 | 2205 (5e-5) | 2.8450e-6 | 4.026e-5 | 1.1187e-5 | 1.8947e-6 | 2.603e-7 | 1.0665e-5 | 2.1550e-6 | 5.19 | **+6.900e-7 ✓** | −8.28e-6 |
+| 2 | [π/4, 3π/8] | 2.9306e-6 | 2168 (5e-5) | 2.8720e-6 | 4.043e-5 | 1.1114e-5 | 1.8804e-6 | 2.529e-7 | 1.0622e-5 | 2.1333e-6 | 5.21 | **+7.387e-7 ✓** | −8.18e-6 |
+| 3 | [3π/8, π/2] | 3.2055e-6 | 2111 (5e-5) | 3.1414e-6 | 3.810e-5 | 1.1222e-5 | 2.5642e-6 | 3.004e-7 | 1.0724e-5 | 2.8646e-6 | 3.92 | **+2.768e-7 ✓** | −8.02e-6 |
+| 4 | [π/2, 5π/8] | 3.4886e-6 | 2030 (5e-5) | 3.3141e-6 | 3.156e-5 | 1.3133e-5 | 4.7075e-6 | 9.044e-7 | 1.2619e-5 | 5.6119e-6 | 2.34 | −2.298e-6 ✗ | −9.64e-6 |
+| 5 | [5π/8, 3π/4] | 2.4672e-6 | 1871 (5e-5) | 1.9737e-6 | 3.437e-5 | 2.3723e-5 | 6.0939e-6 | 5.680e-6 | 2.3150e-5 | 1.1773e-5 | 2.01 | −9.800e-6 ✗ | −2.13e-5 |
+| 6 | [3π/4, 7π/8] | 2.4672e-6 | 2405 (2e-4) | 1.2336e-6 | 1.194e-4 | 5.0688e-5 | 1.3631e-5 | 2.720e-6 | 4.9746e-5 | 1.6352e-5 | 3.10 | −1.512e-5 ✗ | −4.82e-5 |
+| 7 | [7π/8, π] | 3.6991e-6 | 2283 (2e-4) | 2.9592e-6 | 9.787e-5 | 5.0688e-5 | 6.2491e-6 | 2.090e-6 | 4.9456e-5 | 8.3391e-6 | 6.08 | −5.380e-6 ✗ | −4.70e-5 |
+
+- **Answer to "do some kπ/8 intervals already pass on just the 9 nodes?": YES, the 4 intervals covering [0, π/2] × {0} pass.** The minimum Schur surplus is +2.55e-7 (k = 0). Weyl fails all 8, by −8.0e-6 to −4.8e-5.
+- Rank and cutoff: on intervals 0–5 the best cutoff is Lc = 5e-5 (rank P ≈ 1870–2220 of 2744). Larger cutoffs (2e-4, 1e-3, 5e-3) lose because ‖P D2 P‖ grows faster than the PQ term shrinks. At Lc = 5e-3 (rank 2743), E_Schur ≈ E_PP ≈ E_Weyl.
+- Note: "bottom cluster" here means most of the spectrum. The certified G' + L has about 2100 eigenvalues below 5e-5, while its top eigenvalue is 6.45–6.65e-3. The part G'' leaves alone is the low block P, not a handful of modes.
+- **Fine scan** (`schur43_g8_fine.json`; Lc ∈ {1.5e-5, 2e-5, 3e-5, 7e-5, 1e-4}, f ∈ {0.3, 0.5, 0.7, 0.9, 0.98}, intervals 4–7): no pass. The best surpluses are −2.63e-6 / −8.21e-6 / −1.51e-5 / −7.79e-6, so the failures are robust to the cutoff choice.
+- **Tags.**
+  - Endpoint LMIs: **rigorous* (float)** (full-eigvalsh verified).
+  - Theorem: **proved**.
+  - Passing surplus: **conditional on sup_I‖X G'' Y‖ ≤ the finite-difference stand-ins (numeric)**.
+
+**2b. Ten π/16 intervals on [0, 5π/8]** (every best candidate is at Lc = 5e-5, f = 0.98).
+
+| j | I | rank P | m | Λ | E_Weyl | E_PP | E_PQ²/(Λ−m−E_QQ) | E_QQ | E_Schur | **E_Weyl/E_Schur** | **Schur surplus** | A42 Weyl surplus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | [0, π/16] | 2216 | 2.8338e-6 | 4.789e-5 | 2.8490e-6 | 5.410e-7 | 1.10e-8 | 2.710e-6 | 5.521e-7 | 5.16 | **+2.282e-6** | +4.26e-8 |
+| 1 | [π/16, π/8] | 2217 | 2.8338e-6 | 4.837e-5 | 2.8490e-6 | 5.159e-7 | 1.07e-8 | 2.712e-6 | 5.266e-7 | 5.41 | **+2.307e-6** | +4.26e-8 |
+| 2 | [π/8, 3π/16] | 2212 | 2.8450e-6 | 4.741e-5 | 2.8441e-6 | 4.672e-7 | 1.07e-8 | 2.711e-6 | 4.779e-7 | 5.95 | **+2.367e-6** | +5.90e-8 |
+| 3 | [3π/16, π/4] | 2199 | 2.8720e-6 | 4.681e-5 | 2.8362e-6 | 4.445e-7 | 1.06e-8 | 2.707e-6 | 4.552e-7 | 6.23 | **+2.417e-6** | +9.44e-8 |
+| 4 | [π/4, 5π/16] | 2182 | 2.8720e-6 | 4.678e-5 | 2.8258e-6 | 4.430e-7 | 1.05e-8 | 2.700e-6 | 4.535e-7 | 6.23 | **+2.419e-6** | +1.05e-7 |
+| 5 | [5π/16, 3π/8] | 2157 | 3.0953e-6 | 4.686e-5 | 2.8143e-6 | 4.528e-7 | 1.06e-8 | 2.690e-6 | 4.634e-7 | 6.07 | **+2.632e-6** | +3.44e-7 |
+| 6 | [3π/8, 7π/16] | 2129 | 3.1414e-6 | 4.636e-5 | 2.8070e-6 | 4.905e-7 | 1.09e-8 | 2.682e-6 | 5.014e-7 | 5.60 | **+2.640e-6** | +3.98e-7 |
+| 7 | [7π/16, π/2] | 2097 | 3.4058e-6 | 4.602e-5 | 2.8393e-6 | 5.967e-7 | 1.15e-8 | 2.715e-6 | 6.082e-7 | 4.67 | **+2.798e-6** | +6.36e-7 |
+| 8 | [π/2, 9π/16] | 2061 | 3.5613e-6 | 4.107e-5 | 2.9489e-6 | 8.050e-7 | 1.47e-8 | 2.823e-6 | 8.197e-7 | 3.60 | **+2.742e-6** | +6.85e-7 |
+| 9 | [9π/16, 5π/8] | 2005 | 3.4188e-6 | 4.382e-5 | 2.9489e-6 | 6.485e-7 | 1.33e-8 | 2.828e-6 | 6.619e-7 | 4.46 | **+2.757e-6** | +5.40e-7 |
+
+- **All 10 pass, min surplus +2.282e-6 (I_0), up from A42's +4.26e-8 (53.5×).**
+- The surplus is now 79–80% of m on every interval, so the m/2 version passes everywhere too.
+- The PQ term is negligible (≈ 1e-8). Λ − m − E_QQ ≈ 4.1–4.5e-5 is large compared with E_PQ ≈ 6.6–7.1e-7.
+- E_Schur is therefore essentially E_PP = (h²/8)‖P D2 P‖ with ‖P D2 P‖ ≈ 1.15–2.1e-4, versus ‖D2‖ ≈ 5.9e-4.
+- **Robustness:** the condition on the certified sup is far more forgiving than in A42. A certified sup_I‖P G'' P‖ may exceed its stand-in by about 5× (E_PP can grow from ~5.4e-7 to ~2.8e-6) before I_0 fails, versus 1.5% slack in A42.
+- **Tags.** Endpoint LMIs: rigorous* (float). Theorem: proved. Surplus: conditional on numeric stand-ins (U(1)-false).
+
+**2c. Refinement count on [5π/8, π]** (*conjectural model*).
+- Model: n_k = least n such that m − E_PP/n² − (E_PQ/n²)²/(Λ − m − E_QQ/n²) > 0, assuming sub-node witnesses keep the interval's (m, Λ, P). The E_XY all scale as h².
+- Results:
+  - k = 5 [5π/8, 3π/4]: **n = 2** (Weyl model 4).
+  - k = 6 [3π/4, 7π/8]: **n = 2** (Weyl 5).
+  - k = 7 [7π/8, π]: **n = 2** (Weyl 4).
+  - k = 4 [π/2, 5π/8] would need n = 2 as well, but is already covered by the π/16 intervals 8 and 9.
+- **New nodes needed: 3 midpoints, {11π/16, 13π/16, 15π/16},** versus A41's 13 cells / 10 new nodes under Weyl.
+- The plain-node test in 2a already passes [0, π/2] without the π/16 nodes. With them, [0, 5π/8] has a robust margin.
+
+### 3. Smooth-vs-cut check at the mode-count jumps (`smooth43.py`; **numeric** (float), U(1)-false)
+
+- G'_smooth = kreal(P_V Φ D (cP_0 − R) D Φ*), with no 1e-7 mode cut and no τ shift (A39 sec. 2b), built from the already-built `/tmp/ym35/grid16/t<j>` T-blocks.
+- It is compared with the certified cut family `/tmp/ym35/grid16/G<j>.bin`.
+
+| j | t0 | kept modes (cut) | ‖G'_smooth − G'_cut‖_op | ‖·‖_F | max non-Perron \|λ\|/λ0 | λ_min(G'_smooth + L_j) | λ_min(G'_cut + L_j) |
+|---|---|---|---|---|---|---|---|
+| 1 | π/16 | 144 | **1.1490e-8** | 5.977e-7 | 0.7572 | 2.9030e-6 | 2.8916e-6 |
+| 3 | 3π/16 | 145 | **1.1511e-8** | 5.982e-7 | 0.7565 | 2.9443e-6 | 2.9329e-6 |
+| 9 | 9π/16 | 152 | **1.1588e-8** | 5.954e-7 | 0.7471 | 3.7849e-6 | 3.7734e-6 |
+
+- A39 at π/4 gave 1.1509e-8. So across 144 → 145 → 152 kept modes the smooth-vs-cut gap is constant at 1.15–1.16e-8 (spread 0.85%), with no jump.
+- With the certified witnesses, λ_min of the smooth family is *higher* by +1.145e-8 at all three points.
+- Consequence (numeric, with the theorem proved): running the chord theorem on the C^∞ family G'_smooth, which is what the Peano step actually needs, costs at most about 1.2e-8 of node margin by Weyl. That is ≈ 0.5% of the π/16 surplus (+2.28e-6), so the C² requirement is met at negligible cost.
+- Caveat: this is checked at 4 points (π/16, 3π/16, π/4, 9π/16), not as a sup.
+
+### 4. Resources and hygiene
+
+- Strictly serial with zero overlap.
+  - `prep43` ran alone after `pgrep` confirmed no venv2 job.
+  - `chain43.sh` gates each job on `pgrep -f venv2/bin/python3`.
+  - The fine scan ran after the chain exited.
+- All jobs used run18.sh: `ulimit -v 1048576`, 1 thread, nice 19, python -P, venv2. VmRSS was sampled every 2 s.
+
+| job | wall | peak RSS | min MemAvailable |
+|---|---|---|---|
+| prep43 | 78 s | 203 MiB | 11.4 GiB |
+| schur43 g8 | 413 s | 606 MiB | 9.8 GiB |
+| schur43 g16 | 560 s | 604 MiB | 10.2 GiB |
+| smooth43 (j = 1, 3, 9) | 138 s | 579 MiB | 11.4 GiB |
+| schur43 g8 fine (I_4–I_7) | 222 s | 557 MiB | 11.0 GiB |
+
+- Disk: /workspace 3.0 GB free; /tmp 83 GB free (`/tmp/ym35/a43` = 1.7 GB).
+- Nothing binary was committed.
+
+### Next step
+
+1. **Build and certify the 3 midpoints 11π/16, 13π/16, 15π/16.** Same pipeline as A42; warm start from the neighbour average. Then re-run `schur43.py` on the 6 π/16 intervals of [5π/8, π]. If they pass, the whole t1 = 0 edge [0, π] × {0} is covered, conditional only on the D2 stand-ins.
+2. **Certify sup_I‖P G'' P‖, ‖P G'' Q‖, ‖Q G'' Q‖ on the smooth family.** This needs a third-difference / a-posteriori bound on G'_smooth. There is now about 5× slack in E_PP on [0, 5π/8].
+3. **Start the t1 ≠ 0 interior** with the simplex Schur version (r_Δ²/2), reusing the π/16 edge nodes as triangle vertices.
