@@ -4807,3 +4807,38 @@ Record I_11, I_12 from the rerun. Then I_13..I_15 by 2 sub-discs per interval (c
 
 ### 6. Resources
 Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2). pb49 ~5.5 min (N=40) / ~7 min (N=48), peak RSS 517 / 566 / 579 MiB at I_8 / I_9 / I_10; pc49 ~1 min, peak RSS 665–687 MiB. Failed N=64 attempt peaked at 708 MiB. MemAvailable 10.9–12.0 GiB throughout; /tmp >= 70 GB free; Z*.bin deleted after every pc49 (and after the failed run).
+
+## Addendum 52 (2026-12-11, ~2:50 PM PT): I_11, I_12 UNCONDITIONAL (incl. the tightest interval I_12) => [0, 13 pi/16] x {0} unconditional (13/16); fresh sub-centre disc data and sub-disc plan for I_13..I_15 [U(1)-false]
+
+### 1. I_11, I_12 from the A51 rerun (pb49 row-chunk 40 for N = 64) [rigorous* (float), U(1)-false]
+Both reran cleanly (chain51.sh, strictly serial, CHAIN51_DONE 14:40:53 PT). Same pc49.py as A51 (Schur pair, nodes, m, Lam from schur44_g16.json / prep44.json; eta_j from a48_psd.json; c8 = h^2/8).
+
+| I_j | N | R | M_R | Alias | Tail | NL | E_PP / E_PQ / E_QQ | 2 eta_j | E_Schur | Dop_00(R) / (g/2) | Perron res / dist | **surplus (unconditional)** | A44 conditional |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| I_11 | 64 | 0.170 | 452.95 | 5.177e-9 | 2.569e-7 | 10 | 1.345e-6 / 1.708e-6 / 5.786e-6 | 1.630e-9 | 1.430e-6 | 0.4822 / 0.4982 | 3.6e-14 / 0.086 | **+9.862e-7** (PASS) | 9.840e-7 |
+| I_12 | 64 | 0.160 | 526.29 | 4.298e-7 | 1.592e-5 | 11 | 1.502e-6 / 2.317e-6 / 9.326e-6 | 2.975e-9 | 1.711e-6 | 0.4506 / 0.4624 | 4.2e-14 / 0.076 | **+7.041e-7** (PASS) | 8.675e-7 |
+
+Exact midpoint second derivative 2 c_2 / r^2 vs the A44 FD stand-in (PP / PQ / QQ): I_11 2.195e-4 / 2.731e-4 / 9.226e-4 vs 2.803e-4 / 3.525e-4 / 1.143e-3; I_12 2.383e-4 / 3.625e-4 / 1.411e-3 vs 2.843e-4 / 4.515e-4 / 1.831e-3 (exact is 16–23% below FD at the midpoint; the unconditional sup bound over I_j is still larger than FD on I_12 because Alias + Tail = 1.635e-5 sup units (c8 x = 7.9e-8) at x = d/R = 0.614). I_12 is the tightest interval on the edge: unconditional surplus 7.041e-7 = 81% of the conditional 8.675e-7, = 29% of m. Checks (both): Pi1 symmetric exactly, Pi1 idempotency 1.1e-16, Q orthogonality 3.1e-15, max anti-Hermitian term ||W||^2 ||Zh_n - Zh_n^*||_F / 2 <= 2.5e-15, Dop_00(R) < g/2 (margins 0.016 / 0.012), tail closed form = direct sum. Z*.bin for c11 and c12 deleted (only pb.json left).
+
+### 2. Status of the t1 = 0 edge [U(1)-false]
+Unconditional (rigorous* (float), zero numeric D2G' stand-ins): I_0..I_12 = [0, 13 pi/16] x {0}, 13 of 16 intervals, and all psi in [0, pi/2] there by Theorem J (proved). I_13..I_15 = [13 pi/16, pi] x {0} remain conditional on the A44 D2G' stand-ins.
+
+### 3. Half-interval sub-disc lemma for I_13..I_15 [proved, U(1)-true]
+I_j = I_{j,-} u I_{j,+}, I_{j,+-} = [s_j +- pi/64 - pi/64, s_j +- pi/64 + pi/64]. For any operators X, Y: sup_{I_j} ||X G''_poly Y|| = max(sup_{I_{j,-}}, sup_{I_{j,+}}), and each half-sup is bounded by the A49 Complex-Linear Cauchy-FFT theorem on its own disc |z - (s_j +- pi/64)| <= R_{j,+-} with d = pi/64. The Schur-Complement Decoupled Chord Theorem on I_j uses only these sups (with c8 = h^2/8, h = pi/16) and the unchanged endpoint LMIs / Schur pair, so surplus_j = m - 2 eta_j - E_PP - E_PQ^2/(Lam - m - E_QQ) with E_XY = c8 max(total_-, total_+). Implemented in pc53_sub.py (reads pc49_c<j>m.json / pc49_c<j>p.json; asserts same interval, d = pi/64, sub-centres exact, same m / Lam / eta_j, D00 < g/2, Perron dist < g/2).
+
+### 4. Fresh st1_49 disc data at the 6 sub-centres; plan (r = 1.05 d, d = pi/64) [rigorous* (float), U(1)-false]
+R_max solves Dop_00(R) = g/2 (bisection); R minimises Alias + Tail on a 0.0025 grid below 0.995 R_max (gen52.py -> plan52.json).
+
+| sub-centre | s | l0 | l1 | g/2 | R_max | N=32: R | M_R | Alias | Tail | c8(Alias+Tail) | N=40: c8(Alias+Tail) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| c13m | 2.60163 | 1.6040 | 0.7239 | 0.4400 | 0.1566 | 0.1540 | 646.7 | 1.06e-10 | 5.19e-8 | 2.5e-10 | 4.2e-14 |
+| c13p | 2.69981 | 1.5484 | 0.6929 | 0.4278 | 0.1527 | 0.1490 | 530.8 | 2.80e-10 | 1.25e-7 | 6.0e-10 | 1.3e-13 |
+| c14m | 2.79798 | 1.5017 | 0.6660 | 0.4178 | 0.1495 | 0.1465 | 600.9 | 5.78e-10 | 2.45e-7 | 1.2e-9 | 2.9e-13 |
+| c14p | 2.89616 | 1.4650 | 0.6442 | 0.4104 | 0.1471 | 0.1440 | 592.7 | 1.05e-9 | 4.23e-7 | 2.0e-9 | 5.8e-13 |
+| c15m | 2.99433 | 1.4397 | 0.6285 | 0.4056 | 0.1455 | 0.1415 | 516.8 | 1.71e-9 | 6.53e-7 | 3.2e-9 | 9.2e-13 |
+| c15p | 3.09251 | 1.4267 | 0.6203 | 0.4032 | 0.1447 | 0.1415 | 582.3 | 1.93e-9 | 7.35e-7 | 3.6e-9 | 1.2e-12 |
+
+With x = d/R = 0.32–0.35 and rho = r/R = 0.33–0.36, N = 32 already gives Alias + Tail <= 7.4e-7 sup units, i.e. an E-budget <= 3.6e-9 (<= 0.5% of the smallest conditional surplus on I_13..I_15 scale ~1e-6), versus 7.9e-8 for the single disc on I_12; the A50 rtable sub-disc column (2.3e-4..4.0e-3) was an artefact of evaluating M_R from the interval centre on R + d. Plan for A53: N = 32, NL = 16, r = 0.051542, R as in the table, 6 pb49 + pc49 runs, then pc53_sub.py j for j = 13, 14, 15 (chain53.sh, strictly serial, Z*.bin deleted after each pc49). Expected result (numeric): all three pass, completing [0, pi] x {0}.
+
+### 5. Resources
+Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P). pb49 N = 64: ~9.5 min, peak RSS 692 / 691 MiB (I_11 / I_12); pc49 ~1 min, peak RSS 670 MiB; st1_49 at sub-centres ~15 s each, peak RSS 357–411 MiB. MemAvailable 11.3–12.2 GiB throughout; /tmp 68–70 GB free.
