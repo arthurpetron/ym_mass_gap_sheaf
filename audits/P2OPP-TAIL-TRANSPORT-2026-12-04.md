@@ -4517,3 +4517,69 @@ The best cutoff is L_c = 5e-5 for every interval. No top-up was needed (k = 6 wa
 
 Telemetry: smooth45.py ran 17 nodes strictly serially (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19). CPU 540 s, peak RSS 580 MiB, MemAvailable 10.4–11.7 GiB, about 40 s per node, 11:41–11:53 PT. No scratch written.
 
+
+
+## Addendum 46 (2026-12-11, 12:00–12:20 PT): the 13 harmonic blocks A_q of T_ex(t0, 0) are built; a uniform Perron gap is certified on all 16 intervals I_0..I_15 (min 0.0209 at I_13); T(t_m) is positive definite at all 16 midpoints (numeric lead: |T|^7 = T^7 would make G'_smooth real-analytic); the exact-midpoint G''(t_m) and the certified Taylor remainder were NOT done in this round, so the edge stays conditional [U(1)-false unless noted]
+
+**Status in one line.** Items 1–2 of the A46 plan are done. Item 3 (exact G''(t_m) through 𝓛 plus a certified remainder) is **not done**, so **no interval passes unconditionally yet**. The [0, π] × {0} edge remains conditional on the A44 numeric D2 stand-ins, exactly as in A45.
+
+Scripts: fit46.py → fit46.json and wnorm46.py → wnorm46.json, both in computations/p2opp_tail_s4_2026_12_10/a18/. Scratch: /tmp/ym35/a46/Aq.bin (q = 0..6 rows, texb block offsets, 3.2 GB). It is **not committed**.
+
+### 1. The harmonic blocks A_q (fit46.py) [U(1)-false]
+- **Method.** For each charge block b (145 blocks, max size 1468), T_ex(jπ/16, 0)^b at the 17 certified nodes j = 0..16 is fit by real least squares in the basis {1, cos qt, sin qt}, q = 1..6. That is 13 unknowns from 17 samples, so the fit has 4 spare degrees of freedom per entry. Then A_0 = a_0 and A_q = (b_q − i c_q)/2, with A_{−q} = A_q^*. By A45 (1a) (proved), T_ex(·, 0) is exactly a degree-6 trig polynomial, so the fit recovers the exact A_q up to round-off.
+- **Reconstruction check (rigorous* float; the Frobenius norm bounds the op norm).** max_b ‖T_ex(jπ/16) − Σ_q A_q e^{iqjπ/16}‖_F lies between 3.5e-13 and 8.5e-13 at the 17 nodes, with a maximum of **8.52e-13** at j = 8. **This is above the 1e-14 target.** The likely cause is the design-matrix condition number cond(X) = 2.80e4: all samples lie on the half period [0, π], so the ~1e-16–1e-17 data round-off is amplified about 3e4× (numeric diagnosis). Because the residual is 1e-12 and not 1e-9, the degree-6 structure is confirmed. Building texb on the full period (13 equispaced points on [0, 2π)) would make the fit well-conditioned. That is a to-do.
+- **Certified op norms (rigorous* float; ‖A_q‖ = max_b ‖A_q^b‖_op since A_q is block-diagonal, svdvals per block):**
+
+| q | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| ‖A_q‖_op | 1.9986 | 0.88805 | 0.16603 | 1.3312e-2 | 4.450e-4 | 4.61e-6 | 1.01e-8 |
+
+  The ‖A_6‖ value of 1.0e-8 sits at the fit-noise level times cond(X), so it should be read as an upper-bound-type value. It does not prove that the true A_6 is nonzero.
+- **Global derivative bounds (proved from (1a), constants rigorous* float):** ‖T^{(k)}(t)‖ ≤ 2 Σ_{q≥1} q^k ‖A_q‖ = **2.524, 3.358, 5.210, 9.479** for k = 1, 2, 3, 4, uniformly in t ∈ ℝ.
+- **Interval perturbation (proved):** sup_{t∈I_j} ‖T(t) − T(t_m)‖ ≤ Σ_{q≥1} 4 sin(q h/4) ‖A_q‖ = **0.24756**, with h = π/16. This is the radius used for every block. The per-block Δ^b is ≤ this value.
+
+### 2. Uniform Perron gap on every interval (rigorous* float; Weyl's inequality per charge block, proved) [U(1)-false]
+At each midpoint t_m = (j + ½)π/16, the full spectrum of every block of T(t_m) = Σ A_q e^{iq t_m} was computed with eigvalsh. Since A_q preserves the charge blocks, Weyl gives λ_0(t) ≥ λ_0(t_m) − Δ^{b00} and max_{non-Perron} |λ(t)| ≤ max_b (max |λ^b(t_m)| + Δ^b), plus a float margin of 1e-12.
+
+| I_j | λ_0(t_m) | max\|λ_{≥1}\|(t_m) | λ_0 lower | \|λ_{≥1}\| upper | **gap g_j ≥** | **ρ_j ≤** |
+|---|---|---|---|---|---|---|
+| 0 | 3.39206 | 2.56869 | 3.14450 | 2.75909 | 0.38541 | 0.8774 |
+| 1 | 3.35717 | 2.54171 | 3.10961 | 2.73211 | 0.37751 | 0.8786 |
+| 2 | 3.28873 | 2.48875 | 3.04117 | 2.67915 | 0.36202 | 0.8810 |
+| 3 | 3.18933 | 2.41179 | 2.94177 | 2.60219 | 0.33958 | 0.8846 |
+| 4 | 3.06267 | 2.31365 | 2.81511 | 2.50405 | 0.31106 | 0.8895 |
+| 5 | 2.91333 | 2.19779 | 2.66577 | 2.38819 | 0.27758 | 0.8959 |
+| 6 | 2.74657 | 2.06817 | 2.49901 | 2.25857 | 0.24044 | 0.9038 |
+| 7 | 2.56801 | 1.92898 | 2.32045 | 2.11938 | 0.20107 | 0.9133 |
+| 8 | 2.38348 | 1.78449 | 2.13592 | 1.97489 | 0.16103 | 0.9246 |
+| 9 | 2.19878 | 1.63884 | 1.95122 | 1.82924 | 0.12198 | 0.9375 |
+| 10 | 2.01965 | 1.49589 | 1.77209 | 1.68629 | 0.08580 | 0.9516 |
+| 11 | 1.85182 | 1.35916 | 1.60426 | 1.54956 | 0.05470 | 0.9659 |
+| 12 | 1.70135 | 1.23174 | 1.45379 | 1.42214 | 0.03165 | 0.9782 |
+| 13 | 1.57521 | 1.11632 | 1.32765 | 1.30672 | **0.02093** | **0.9842** |
+| 14 | 1.48199 | 1.01522 | 1.23443 | 1.20562 | 0.02881 | 0.9767 |
+| 15 | 1.43157 | 0.93040 | 1.18401 | 1.12080 | 0.06322 | 0.9466 |
+
+- **The Perron eigenvalue stays simple and isolated on every I_0..I_15. The uniform gap is ≥ 0.0209 and ρ ≤ 0.9842 (rigorous* float).** So G'_smooth is C^6 on all of [0, π] (A45 (1b), now unconditional on the gap).
+- **The certified gaps are thin on [5π/8, π].** The plain Weyl radius 0.2476 is about 50% of the midpoint gap at I_0 and about 95% at I_13. Any Cauchy-contour bound for P_0^{(k)} has to use a contour radius below g_j/2 ≈ 0.010 there. That makes contour constants for the Perron part about 1/0.01^k large on I_11..I_14, unless the first-order term δ‖T'(t_m)‖ replaces the uniform radius. That is a to-do: ‖T'(t_m)‖ per block has not been computed yet.
+- The midpoint ratios max|λ_{≥1}|/λ_0 = 0.757 → 0.650 match the A45 node values (0.7573 at 0, 0.6277 at π), which cross-checks the fit.
+
+### 3. 𝓛-norm constants [proved / rigorous* float, partial]
+- **W = ΦD (wnorm46.py).** W W^* is **diagonal** on ℂ^{14³}, because W e_I = ph[I_{S0}] kh[I] e_{rest(I)} (proved). So **‖W‖_op² = max_r Σ_s |ph_s kh_{(r,s)}|² = 4.1114** exactly (rigorous* float). The largest single-charge-block contribution is 1.4068.
+- kreal is a unitary rotation when the K-leak is zero (leak ≤ 1.3e-17, A45), so it preserves op and Frobenius norms (proved up to the leak).
+- **P_V = Π1^{⊗3} is a Frobenius-orthogonal projection** (as Π1 is an orthogonal projector; idempotence/symmetry of Π1 not re-checked this round). It is **not proved to be op→op contractive.** The certified chain therefore currently runs only through Frobenius: ‖X 𝓛(Z) Y‖_op ≤ ‖𝓛(Z)‖_F ≤ ‖W Z W^*‖_F ≤ 4.111 ‖Z‖_F. This is the plain bound that A45 showed is about 1640× loose on ∂G'.
+- **The idea of a small-rank P_j does not apply.** The A43/A44 P_j has rank 1323–1931 out of 2744, so P_j Φ D is not a tiny matrix. ‖P_j Φ D‖_op was not computed.
+- **No power-iteration κ is used anywhere in A46.** The certified upper bounds that capture the 10⁴× P_V cancellation (κ_P, κ_R) are still **not available**.
+
+### 4. Exact-midpoint G''(t_m) and certified remainder: NOT DONE [honest status]
+- The Daleckii–Krein second derivative through 𝓛 has not been computed. It costs an O(Σ m_b³) = 2.8e10 elementwise divided-difference loop per midpoint (about 5 min each, about 80 min for 16). There is also no certified bound yet on (h/2) sup ‖X G''' Y‖ or (h²/8) sup ‖X G'''' Y‖. **Result: 0 / 16 intervals pass unconditionally. All 16 still pass conditionally on the A44 stand-ins (min surplus +8.68e-7 at I_12).**
+- **Structural lead (numeric, U(1)-false).** λ_min(T(t_m)^b) ≥ +2.08e-5 > 0 over all 145 blocks and all 16 midpoints. So T(t_m) ≻ 0 and |T|^7 = T^7 there. If T(t0, 0) ⪰ 0 holds for all t0 (to be proved, e.g. from the K^{1/2}(…)K^{1/2} structure or a positivity certificate), then M(T) = (c + 1)P_0(T) − T^7/λ_0^7 is **real-analytic**: T^7 is a polynomial, and P_0 and λ_0 are analytic while the gap of section 2 is open. In that case G'_smooth(z) = 𝓛(M(T(z))) extends to a complex strip, because T(z) = Σ A_q e^{iqz} is entire with ‖T(t_m + w) − T(t_m)‖ ≤ Σ ‖A_q‖(e^{|q||w|} − 1). Cauchy estimates would then bound every Taylor remainder geometrically, as (δ/r)^K, instead of through the C^6 obstruction of |x|^7. That is the cleanest route to beat the 72–1640× 𝓛-norm loss with a high-order Taylor model. The positivity margin is thin, though (2.1e-5 against the Weyl radius 0.25), so it has to be proved structurally, not by Weyl.
+
+### 5. Resources
+fit46: strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P). CPU 254 s, peak RSS 608 MiB, MemAvailable 11.3–11.9 GiB, 12:00–12:04 PT. wnorm46: under 10 s, with MemAvailable 11.9 GiB. Disk: /tmp/ym35/a46 = 3.2 GB (76 GB free before), and /workspace is unchanged. Nothing binary was committed.
+
+### Next step
+1. **Prove T_ex(t0, 0) ⪰ 0** (structure or certificate). If it holds, **switch to the analytic Cauchy/Taylor model**: exact G'', G''', G'''' at t_m through 𝓛 (T^7 is a polynomial, so the derivatives are matrix products, not divided differences), plus a geometric Cauchy remainder on a complex disc inside the certified gap.
+2. Refit A_q from 13 full-period texb builds, to bring cond(X) to about 1 and the residual to ≤ 1e-14.
+3. Use first-order per-block perturbation (δ‖T'(t_m)‖ + ½δ² · 3.358) in place of the uniform 0.2476, to widen the certified gaps on I_11..I_14.
+
