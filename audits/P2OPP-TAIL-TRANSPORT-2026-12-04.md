@@ -2973,3 +2973,85 @@ The ascent started from L = 0, since λ_min(G') = −3.015e-5 is 5× closer than
 1. Run a long warm-started dual at (0, 0): save U and resume from Y29_c00_M1.bin, run several hundred iterations, and possibly add an accelerated or low-rank-face variant. Stop when b0 changes sign or the primal and dual values meet.
 2. Run a matching longer primal ascent with smaller T, to tell a stall from the true optimum.
 3. At (π/2, 3π/2), try a ψ-window/D = 2 multiplier, or a larger primal step budget.
+
+
+## Addendum 30 (2026-12-11, 04:03–04:30 PT): a primal-dual ADMM with M = 0 brackets f(0.715) to about 1e-5 at (0, 0) and at (π/2, 3π/2); the A27–A29 ascent plateaus were not optima, S = 2, c0 = 0.715 [U(1)-false]
+
+Setting is A25–A29 (K-real basis, n = 2744, ex model, c0 = 0.715, ψ = π/2). New scripts: computations/p2opp_tail_s4_2026_12_10/a18/admm30.py and sanity30.py (commands in run30.sh). JSON: admm30_c00_M0.json, admm30_cq_M0.json, sanity30.json. Raw witnesses (Y30_*.bin, L30_*.bin) stay uncommitted in data27/kc00 and data28/kcq.
+
+### 1. What changed from A29
+
+- **M = 0.** A29 used Gpen = G' + 1.0·B with ‖B‖_op = 0.437, while ‖G'‖_F = 5.88e-3 at (0, 0) and 2.95e-3 at (π/2, 3π/2). The penalty swamped the objective and forced ρ = 0.102. A30 drops it (M = 0).
+- **Over-relaxation.** α = 1.7: Y ← Π_aff(Z − U − G'/ρ), Ŷ = αY + (1 − α)Z, Z ← Π_PSD(Ŷ + U), U ← U + Ŷ − Z.
+- **Starting ρ and balancing.** ρ0 = 0.3‖G'‖_F = 1.76e-3 at (0, 0), and ρ0 = 2.8e-2 at (π/2, 3π/2), set by hand from the (0, 0) trajectory. Boyd residual balancing (μ = 10, τ = 2) runs every 5 iterations, with U rescaled so that ρU is unchanged.
+- **Primal certificate from the same run.** After every Z-step, U = W − Π_PSD(W) ⪯ 0. The multiplier L_k = −(I − P_V)(G' + ρU_k) lies in V⊥ by construction, and G' + L_k = P_V(G' + ρU_k) − ρU_k. For every feasible Y (Y ⪰ 0, Tr Y = 1, Y ∈ V) and every L ∈ V⊥, Tr(YL) = 0. Weak duality therefore gives
+  **λ_min(G' + L_k) ≤ f(0.715) ≤ Tr(Y_f G') = b0**, with Y_f = (Y + δI)/Tr as in A29 (**proved**; the evaluation is rigorous* (float)).
+- **Sign-convention check (sanity30.json, numeric, toy).** On a toy problem (n = 12, dim V = 21, I ∈ V, ‖G‖ ~ 1e-3):
+  - weak duality holds at iterations 1, 10, 100 and 3000;
+  - ‖P_V L_k‖ ≤ 4e-18 and λ_max(U) ≤ 4e-15 (that is, U ⪯ 0);
+  - the duality gap falls 1.55e-3 → 1.7e-9, so the sign of L_k is the correct one.
+
+### 2. Untwisted corner t = (0, 0), ψ = π/2 (admm30_c00_M0.json) [U(1)-false]
+
+Warm start: U0 from Lc00_pi2 (λ_min(G' + L) = −8.656e-5), Z0 from Y29_c00_M1. The run did 62 iterations in 650 s.
+
+| it | 1 | 10 | 20 | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|---|---|---|
+| primal λ_min(G' + L_k) | −8.72e-5 | −7.22e-5 | −3.02e-5 | **−5.07e-6** | −5.27e-6 | −7.21e-6 | −6.16e-6 |
+| dual b0 = Tr(Y_f G') | +2.82e-5 | +5.12e-5 | +4.25e-5 | +2.20e-5 | +1.39e-5 | +1.13e-5 | **+8.73e-6** |
+| b_B = x0* Y_f x0 | 6.9e-5 | 1.5e-4 | 1.2e-4 | 5.1e-5 | 2.9e-5 | 2.3e-5 | 1.59e-5 |
+| ρ | 1.8e-3 | 3.5e-3 | 1.4e-2 | 5.6e-2 | 0.113 | 0.113 | 0.113 |
+
+The best witnesses were re-checked from disk (rigorous* (float)):
+- **Primal (it 30):** L_k with ‖P_V(L_k)‖_F = 1.24e-18 and exact symmetry; full eigvalsh gives λ_min(G' + L_k) = **−5.0724e-6**.
+- **Dual (it 60):** Y_f with ‖(I − P_V)Y_f‖_F = 4.9e-17, λ_min(Y_f) = +9.7e-13, Tr Y_f = 1; this gives b0 = **+8.7313e-6**.
+
+**Bracket (rigorous* (float), U(1)-false):** **−5.072e-6 ≤ f(0.715) ≤ +8.731e-6** at (0, 0).
+
+- This is 7.5× narrower than A29's [−8.656e-5, +1.790e-5].
+- By Theorem J (A28), U(ψ) maps both witnesses to every ψ. The same bracket therefore holds for all ψ along t1 ≡ 0 (mod π).
+- The sign of f(0.715) is **not yet determined**.
+- **Correction to A27–A29:** the ascent plateau at −8.66e-5 was not the optimum. The true value is within 5.1e-6 of 0 from below. The A28 conjecture "c*(0, 0) = ∞, with (0, 0) clearly infeasible" is withdrawn. (0, 0) is now near-critical at c = 0.715.
+- No rigorous* lower bound on c* was obtained, because b0 > 0. The M > 0 second pass was not run, since it was gated on b0 < 0.
+
+### 3. Fourth corner t = (π/2, 3π/2), ψ = π/2 (admm30_cq_M0.json) [U(1)-false]
+
+Warm start: U0 from Lcq_pi2 (λ_min = −1.5707e-5, the A29 plateau), Z0 from the soft-min of the bottom eigenvectors. The run did 50 iterations in 522 s.
+
+| it | 1 | 10 | 20 | 30 | 40 | 50 |
+|---|---|---|---|---|---|---|
+| primal λ_min(G' + L_k) | −3.04e-5 | −4.15e-6 | −4.96e-6 | −4.14e-6 | −3.31e-6 | **−2.651e-6** |
+| dual b0 | +3.05e-5 | +1.79e-5 | +1.05e-5 | +8.41e-6 | +9.11e-6 | **+6.458e-6** |
+
+The final re-checks are rigorous* (float):
+- **Primal:** ‖P_V(L_k)‖_F = 5.1e-19 and λ_min(G' + L_k) = **−2.6515e-6**.
+- **Dual:** ‖(I − P_V)Y_f‖_F = 7.1e-17, λ_min(Y_f) = +9.8e-13, b0 = **+6.4580e-6** (b_B = 1.36e-5).
+
+**Bracket (rigorous* (float), U(1)-false):** **−2.651e-6 ≤ f(0.715) ≤ +6.458e-6** at (π/2, 3π/2).
+
+- Both ends were still moving when the run stopped, so the sign is not yet determined.
+- The A29 plateau (−1.571e-5) is beaten by 5.9×.
+- t1 = 3π/2 ≢ 0 (mod π), so this bracket is for the single ψ = π/2 only.
+
+### 4. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| Weak-duality pair from one ADMM run, L_k = −(I − P_V)(G' + ρU_k) | proved (sign checked on a toy, sanity30) | U(1)-false |
+| (0, 0): −5.072e-6 ≤ f(0.715) ≤ +8.731e-6, all ψ via Theorem J | rigorous* (float) | U(1)-false |
+| (π/2, 3π/2), ψ = π/2: −2.651e-6 ≤ f(0.715) ≤ +6.458e-6 | rigorous* (float) | U(1)-false |
+| A28 conjecture c*(0, 0) = ∞ / (0, 0) clearly infeasible | **withdrawn** (the plateau was not the optimum) | — |
+| Sign of f(0.715) at (0, 0) and at (π/2, 3π/2); rigorous* c* bound or feasibility certificate | open (neither stop test fired) | conjectural |
+| (π/2, 0) ADMM; S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.**
+- One heavy job at a time, with ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1 and python −P (venv2).
+- Peak RSS was 711 MiB in-process (VmRSS sampled 728 MiB) for each run. This is slightly above the 700 MiB target and below the 1 GiB cap.
+- MemAvailable was ≥ 10.17 GiB in every sample, and load was ≤ 2.7.
+- Each iteration took about 10 s (one full eigh plus two P_V passes).
+
+**Next step.**
+1. Resume both runs from the saved (Z, U) state, about 150–300 more iterations, until a stop test fires (b0 < −1e-6 or λ_min > +1e-6).
+2. At iteration 30–60 the (0, 0) primal oscillated, which suggests ρ = 0.113 was too large. Cap ρ, or take the primal certificate from a ρ-averaged U.
+3. Run the same ADMM at (π/2, 0).
+
