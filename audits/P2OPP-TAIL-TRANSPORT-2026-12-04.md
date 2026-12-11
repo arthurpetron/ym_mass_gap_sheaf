@@ -2484,3 +2484,87 @@ So **a fresh off-centre multiplier exists at the single point (ρ, ρ, π/2)**. 
 | Single-ψ re-solve at (4ρ, π/2) | numeric, inconclusive (−1.25e-5) | U(1) |
 
 Next step, revised: run re-solves per window at a = ρ in the K-real basis (ADMM with J = 1, then windows, then verify), starting with the a3 window [1.33, π/2]. A ρ-lattice of twist centres, each with its own 3 windows, would keep N at the orbits × 3 scale. In that case N stays at 165 and 108, provided every orbit centre re-solves.
+
+
+---
+
+## Addendum 25 (2026-12-11, 00:02–02:00 PT): the mirror symmetry proved on the whole twist plane; first rigorous* certified off-centre slice, [0, π/2] at (π/2+ρ, π/2+ρ), S = 2, c = 0.715 [U(1)-false]
+
+Setup: ex model, ρ = 0.028166, twist (t0, t1) = (π/2 + a1, π/2 + a2). Scripts are in computations/p2opp_tail_s4_2026_12_10/a18/. Large data (data24/, data25/) is not committed. All walks are float (no directed rounding), hence rigorous* where stated.
+
+### 1. Mirror symmetry K = g1 ∘ conj
+
+**Theorem M (proved, modulo two exact finite identities that were checked numerically; U(1)-false: SU(2)-specific).** For every twist (t0, t1) ∈ ℝ²:
+  (a) conj T_ex(t0, t1) = T_ex(π − t0, π − t1);
+  (b) g1 T_ex(t0, t1) g1⁻¹ = T_ex(−t0, −t1) = T_ex(π − t0, π − t1) = conj T_ex(t0, t1);
+  (c) hence K = g1 ∘ conj commutes with T_ex(t0, t1), with the free-link Gram G(ψ) = c X0 X0* − Σ_{k≥1} X_k X_k* − (τ/n) I, and with P_V;
+  (d) in particular G_{−a1,−a2} = conj G_{a1,a2} = g1 G_{a1,a2} g1⁻¹.
+
+Proof.
+- *Ingredients.* In the rotor basis the matrices Y^t_{ab} (S = 2, t ≤ 4) and the coefficients c_t = (t+1) w^{t(t+2)} are real. The intermediate truncation Π is real. K_h = w^{diagK/2} is real and diagonal. The base plaquette operators are P_e = Σ_t c_t Σ_{ab} Y_{ab} ⊗ Yᵀ_{ab}, which are real. The only complex factor of M_ex = sym(P f01 Π f12 Π f23 Π f_tw P) is the twisted pair f_tw, which carries the phase ph = e^{i t1 (2b−t)} e^{i t0 (2a−t)}.
+- *(a).* conj(ph(t0, t1)) = e^{−i t1(2b−t)} e^{−i t0(2a−t)}. Since e^{iπ(2b−t)} e^{iπ(2a−t)} = e^{iπ(2a+2b−2t)} = 1, this equals ph(π−t0, π−t1). All other factors are real, and sym(conj M) = conj(sym M). This gives (a). It also shows that the twist identification (t0, t1) ~ (t0+π, t1+π) holds in this sector.
+- *(b).* Let g1 be z ↦ j z j⁻¹ on every link. It acts on the rotor basis by the signed permutation R1, with R1 Y^t_{ab} R1ᵀ = ε Y^t_{t−a,t−b}, ε = ±1. A base plaquette depends on z_i z_j⁻¹ through a class function (a character series), and z_i z_j⁻¹ ↦ j z_i z_j⁻¹ j⁻¹. Hence every base P_e, every Π and K_h commute with g1. The twist element h = diag(e^{it0}, e^{it1}) lies in the torus, and j inverts the torus, j h j⁻¹ = h⁻¹. So g1 f_tw(t0, t1) g1⁻¹ = f_tw(−t0, −t1), which is the complex conjugate of f_tw(t0, t1) because the Y are real. The angles (−t0, −t1) and (π−t0, π−t1) give the same operator by the identity in (a).
+- *(c).* From (a) and (b), K T K⁻¹ = g1 conj(T) g1⁻¹ = g1 T(π−t) g1⁻¹ = T(−(π−t)) = T(t − π) = T(t). So K commutes with T. All spectral projectors of T are K-invariant, including the Perron projector and the cut-off |s| ≥ cut·s0. The link-0 evaluation is at q(ψ) = sin ψ + j cos ψ, which j fixes, and Φ(q(ψ)) is real. Therefore the Gram matrix G, a function of the spectral data and Φ, satisfies K G K⁻¹ = G. P_V = Π1^{⊗3} is real, and Π1 is g1-invariant because g1 permutes the Y with signs, so K commutes with P_V. (d) follows from (a), (b) and the real evaluation. ∎
+
+Numerical checks of the two finite identities and of the theorem. All distances are relative Frobenius, and the Gram floor is ≈ 4e-8.
+- Y^t_{ab} real: max imaginary part 0. Φ(q(ψ)) real: 0.
+- R1 Y R1ᵀ − εY_flipped: 1.3e-15. [Π1, g1]: 1.1e-15 (Π1 has rank 55).
+- Block level, off-diagonal: ‖T_ex(ρ, 3ρ) − conj T_ex(−ρ, −3ρ)‖_max = 1.1e-16, while the imaginary part of T_ex(ρ, 3ρ) reaches 2.4e-2.
+- G level, off-diagonal (ρ, 3ρ) at ψ = 0, 0.8, π/2: the K-defect is 0, 0, 4.3e-8, while the separate defects are g1 0.043–0.072, conj 0.043–0.072, g2 0.035–0.065, g1g2 0.025–0.031 and g2∘conj 0.025–0.031 (sym25.json). The mirror relations odm vs conj(od) and odm vs g1(od) are ≤ 3.7e-8.
+- K-real reduction at (ρ, ρ): the K-odd leakage of P_V G is 4.4e-18 Frobenius (relative 1.3e-15). The asymmetry of the real form is 1.1e-19. Fourier coefficients for m = 5..8 are ≤ 5.7e-18. The off-grid reconstruction error is 1.4e-15 relative.
+
+**Off-diagonal answer.** K survives for every (a1, a2), including off-diagonal ones, so the "real 2744" reduction is available on the whole twist plane. Z2×Z2 and the separate g1 / conj / g2 do not survive. The identification (t0, t1) ~ (t0+π, t1+π) is an extra symmetry of the twist plane.
+
+### 2. The K-real certified slice at (ρ, ρ)
+
+In the K-real basis U = Q diag(1_{n+}, i 1_{n−}) with n+ = 1376, every K-commuting Hermitian matrix becomes real symmetric 2744×2744 (60 MiB per matrix). build25.py builds the nine degree-4 Fourier coefficient matrices C_k. verify25.py is the strict analogue of verify18b:
+- Λ = Σ m(‖A_m‖ + ‖C_m‖) × (1+1e-6) × LAMF.
+- eig_err × 10.
+- rv = 1.001 ‖P_V(U L' U*)‖_F. For the multipliers used, rv ≤ 2.3e-18.
+- δ_K = 18 max_j(K-odd Frobenius leakage) + n·asym = 3.8e-16.
+- recon = max(1e-14 Σ‖C_k‖, n·offgrid) = 4.8e-16.
+- Walk: step 1.5 r, contiguous cover required, exact window endpoints, stop at r ≤ RMIN = 1e-6 for reach probes.
+
+**Reuse of centre multipliers at (ρ, ρ) (reach probes, rigorous* intervals).**
+- w715_75, from ψ = 0 upward: certified on [0, 0.80947]. It stops at r ≈ 1e-10, a Zeno crawl at its boundary. n_eval = 525, λ_min,min = 5.7e-13.
+- cb3_81_1335 from ψ = 1.0: downward to 0.811709, with 298 evaluations. Upward it reaches 1.320814 (log logs/v25cb3_up.out; the walk was stopped by hand at r ≈ 2e-15, so this endpoint is a probe number, not a stored JSON).
+- So the centre multipliers transport at a = ρ over [0, 0.8095] and [0.8117, 1.3208]. This is consistent with A24 (deficit only at π/2). There is a gap [0.8095, 0.8117] and the end [1.3208, π/2] is uncovered.
+
+**Gap closure.** The convex-combination lemma (min over ψ of λ_min is concave in t) was scanned over t ∈ {0, …, 1} on 23 ψ values (combo25_gap_r1.json). t = 0.985 gives Lgap = 0.985 w715_75 + 0.015 cb3_81_1335, grid minimum +1.35e-7 at ψ = 0 and +2.2e-7 at 0.8135. No new solve was needed.
+
+**End window.** solve25.py (K-real smoothed projected spectral ascent, multi-ψ, from a3_14865) maximised min_ψ λ_min over ψ ∈ {1.315, 1.37, 1.425, 1.48, 1.53, π/2}. After 40 iterations the worst grid value is +2.164e-6 (per ψ: 2.17e-6, 2.34e-6, 2.41e-6, 2.40e-6, 2.32e-6, 2.16e-6), at 1055 CPU-s and 541 MiB (solve25_end_r1.json). This is a numeric search; its certification is the walk below.
+
+**Certified tiling (verify25_W*_r1_L*.json; all up_complete = True).**
+
+| Window | Multiplier | Interval | Λ (×1.0) | evals, min λ_min, min r | Λ ×1.05: evals, min λ_min, min r |
+|---|---|---|---|---|---|
+| W1 | Lgap = 0.985 w715_75 + 0.015 cb3_81_1335 | [0, 0.8135] | 7.1141e-4 | 361, 1.352e-7, 1.90e-4 | 379, 1.352e-7, 1.81e-4 |
+| W2 | cb3_81_1335 (centre, unchanged) | [0.8125, 1.3175] | 7.1141e-4 | 351, 2.70e-8, 3.79e-5 | 368, 2.70e-8, 3.61e-5 |
+| W3 | Lend_r1 (K-real solve) | [1.317, π/2] | 7.1141e-4 | 52, 2.179e-6, 3.06e-3 | 55, 2.163e-6, 2.90e-3 |
+
+- At Λ × 1.05, Λ = 7.4698e-4. Overlaps are [0.8125, 0.8135] and [1.317, 1.3175].
+- Totals: 764 evaluations at base Λ and 802 at Λ × 1.05.
+- Allowances common to all three windows: rv ≤ 2.3e-18, δ_K = 3.8e-16, recon = 4.8e-16.
+- Peak RSS 741 MiB (≤ 1 GiB cap). CPU per window: 78–555 s.
+
+**Statement.** At S = 2, c = 0.715 and twist (π/2+ρ, π/2+ρ), the constant-multiplier (D = 0) certificate covers the whole slice ψ ∈ [0, π/2] with 3 windows, with the K-real verifier at base Λ and at Λ × 1.05. Status: **rigorous\*** (float, no directed rounding; K-odd and reconstruction parts carried as allowances although they vanish exactly by Theorem M). **U(1)-false** (SU(2) quaternionic structure). It is not a rigorous (arb) result.
+
+Still, this is one twist centre. W2 reuses the centre multiplier unchanged and W1 is a 1.5% blend of two centre multipliers; only W3 is a genuinely new multiplier. The margins of W2 (2.7e-8) are thinner than at the centre (1.2e-7), which hints at the cell size to expect.
+
+### 3. Counts and open items
+
+| Item | Status | Tag |
+|---|---|---|
+| Theorem M: K = g1∘conj commutes with T_ex, G(ψ), P_V for every (t0, t1); G_{−a} = conj G_a = g1 G_a g1⁻¹ | proved (finite identities checked to 1e-15) | U(1)-false |
+| Off-diagonal (ρ, 3ρ) mirror and K checks | numeric (≤ 1.1e-16 block, ≤ 4.3e-8 Gram floor) | U(1)-false |
+| K-real reduction (real 2744, leakage 4.4e-18) | proved + numeric check | U(1)-false |
+| 3-window [0, π/2] certificate at (ρ, ρ), base Λ and Λ×1.05 | rigorous* (float) | U(1)-false |
+| End-window K-real primal solve, worst +2.16e-6 | numeric | U(1)-false |
+| Centre multipliers reused at (ρ, ρ) | rigorous* on [0, 0.8095] and [0.8117, 1.3208] | U(1)-false |
+| Counts N = 165 (c_k = 0.70), 108 (0.65) | centre twist only; a ρ-slice now certified | U(1) |
+| Other slices (ρ, 3ρ), (2ρ, 2ρ), (4ρ, 4ρ); cell covering of the 2D twist torus | open | conjectural |
+| S_e = 3 transfer; Δ(B_4^ex) ≤ 6.2274, Δ(B_{p,4}^ex) ≤ 5.5276, P2opp Δ ≤ 6.30 | open | conjectural |
+
+**Resources.** One heavy job at a time, ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1. Peak RSS 741 MiB (verify25), build25 598 MiB, solve25 541 MiB. MemAvailable ≥ 9.9 GiB, load ≤ 2.8.
+
+**Next step.** Move the same K-real pipeline to (2ρ, 2ρ) and (ρ, 3ρ), starting with the end window near π/2 (where Lemma P says degenerate pairs split linearly). Record how the W2 margin shrinks with a, to find the twist-cell size that lets one multiplier set serve a whole cell. The orbit count then depends on that cell size, not on the centre-twist 165.
