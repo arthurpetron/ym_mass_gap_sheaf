@@ -3368,3 +3368,98 @@ Together with A32 (ψ = π/2), the off-Thm-J point (π/2, 3π/2) is feasible at 
 1. Run a joint multi-twist SDP for L(t0) = L_0 + Σ_{m≤2} (a_m cos m·t0 + b_m sin m·t0) on the t1 = 0 edge, with grid t0 ∈ {0, π/4, π/2, 3π/4, π} and one shared ADMM over the stacked blocks. Then cover the edge with the family Weyl bound.
 2. Do the same with a D = 2 ψ-family at (π/2, 3π/2).
 3. Do an arb re-check of the A31–A34 witnesses.
+
+## Addendum 35 (2026-12-11): joint multi-twist ADMM on the t1 = 0 edge at t0 ∈ {0, π/4, π/2, π}: p = 1 and p = 2 brackets, sign still open [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are joint35core.py (store-agnostic joint ADMM), joint35.py (driver), sanity35.py/.json (20×20 toys), chain35.sh, chain35b.sh and mon35.sh. Results are in joint35_p1.json, joint35_p2a_lsinit.json and joint35_p2w.json, with logs joint35_*.log and mon35*.log. Scratch (G'_j, Z_j, U_j, witnesses) lived in /tmp/ym35 on the separate root disk. No new twist datasets were built; only the four existing t1 = 0 builds were used (kc00, kq40, kch0, kcp0). No binaries are committed.
+
+Setting: S = 2, c0 = 0.715, ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744, α = 1.7, ρ ∈ [5e-4, 0.025].
+
+### 0. Problem and certificates
+Family: L(t0) = Σ_{m<p} L_m cos(m t0), with L_m ∈ V^⊥. By A34(1a), P_V is twist-independent, so L(t0) ∈ V^⊥ for every t0 ∈ [0, π].
+
+- **Primal:** f_p = max_{L_m ∈ V^⊥} min_j λ_min(G'_j + L(t_j)).
+- **Dual:** min Σ_j Tr(Y_j G'_j) over Y_j ⪰ 0 with Σ_j Tr Y_j = 1 and (I − P_V)(Σ_j cos(m t_j) Y_j) = 0 for every m < p.
+- **Weak duality (proved):** for L_m ∈ V^⊥ and feasible Y, min_j λ_min(G'_j + L(t_j)) ≤ Σ_j Tr(Y_j(G'_j + L(t_j))) = Σ_j Tr(Y_j G'_j), because Σ_j cos(m t_j) Y_j ∈ V. Since I ∈ V, a common δI shift keeps the dual feasible.
+
+**ADMM.** Split Y = Z, with Z_j ⪰ 0 and scaled multipliers U_j.
+- The Y-step is the affine projection: R_m = Σ_j Φ_jm W_j and X = (ΦᵀΦ)⁻¹(I − P_V)R. This takes **p calls to P_V per iteration**, not 4p.
+- The update is Y_j = W_j − Σ_m Φ_jm X_m − τI, with τ = (Σ Tr W_j − 1)/(4n).
+- Primal multipliers come from least squares: L = −(ΦᵀΦ)⁻¹Φᵀ[(I − P_V)(G'_j + ρU_j)]_j. For p = J = 1 this is exactly the A30 formula (sanity35: max difference 0.0). Any L_m ∈ V^⊥ gives a valid lower bound.
+
+### 1. Sanity on toys (sanity35.json; proved-by-test of the code path, numeric)
+- Setup: 20×20 matrices, V = span(I + 59 random symmetric), J = 4 twists, p = 1, 2, 3, 400 iterations.
+- Weak duality primal ≤ dual held at every check (max primal − dual = −2.0e-3, −4.0e-3, −2.6e-3, all ≤ 1e-15).
+- Yf residual ‖(I − P_V)Σ_j Φ_jm Yf_j‖_F ≤ 2.4e-15, and ‖P_V L_m‖_F ≤ 2e-15.
+- The optimum improves monotonically in p (−1.037, −0.583, −0.563).
+
+### 2. p = 1: one constant L_0 for all four twists (joint35_p1.json; 13 it, 455 s)
+- Initialization was the least-squares fit (mean) of the per-twist witnesses. The midpoint used ½(L31_c00 + L33_ch0), the A34 best. Initial λ_min(G'_j + L_fit) = (−5.90e-5, −4.78e-5, −4.01e-5, −4.44e-5).
+
+| it | 1 | 4 | 8 | **12** |
+|---|---|---|---|---|
+| primal min_j λ_min | −1.407e-4 | −5.820e-5 | −4.216e-5 | **−3.145e-5** |
+| dual b0 | +7.303e-5 | +7.303e-5 | +7.208e-5 | **+7.109e-5** |
+
+**Re-checked from disk (rigorous* (float), U(1)-false):**
+- ‖P_V L_0‖_F = 1.60e-18, with exact symmetry.
+- Full eigvalsh per twist: (0: −3.145e-5, π/4: −2.907e-5, π/2: −2.877e-5, π: −3.101e-5).
+- Yf: λ_min = 2.7e-13, Tr = 1, ‖(I − P_V)ΣYf_j‖_F = 5.6e-17.
+- ‖L_0‖_op = 6.409e-3 and ‖L_0‖_F = 9.84e-3.
+
+**⇒ −3.145e-5 ≤ f_{p=1}(0.715; {0, π/4, π/2, π}) ≤ +7.109e-5.** The sign is OPEN: neither a feasibility theorem nor a no-go yet. The primal was still climbing by about +1e-5 per 4 iterations when the time cap hit.
+
+### 3. p = 2: L(t0) = L_0 + L_1 cos t0
+**(a) Least-squares warm start from the witnesses stalls (joint35_p2a_lsinit.json; 12 it, 559 s; numeric diagnosis).**
+- The cos-fit extrapolates badly at t0 = 0: initial λ_min = −6.16e-4.
+- After the first steps, Z_j collapsed to 0 (rd = 0.0 at it 8). With Z = 0, the U-increment αY satisfies the affine constraint, so the extracted L is frozen. This is an ADMM stall, not a property of f_2.
+- Best certified bracket is still valid: −1.292e-4 ≤ f_2 ≤ +7.134e-5 (rigorous* float; ‖P_V L_m‖_F ≤ 1.2e-17, Yf λ_min = 9.2e-14).
+
+**(b) Warm start from the p = 1 state (Z_j, U_j, ρ = 0.025) (joint35_p2w.json; 9 it, 388 s).**
+
+| it | 0 (p=1 state, p=2 LS extraction) | 1 | 4 | **8** |
+|---|---|---|---|---|
+| primal min_j λ_min | −2.705e-5 | −2.439e-5 | −1.615e-5 | **−1.026e-5** |
+| dual b0 | — | +7.114e-5 | +6.792e-5 | **+6.062e-5** |
+
+**Re-checked from disk (rigorous* (float), U(1)-false):**
+- ‖P_V L_0‖_F = 9.6e-19 and ‖P_V L_1‖_F = 2.7e-19, with exact symmetry.
+- Full eigvalsh per twist: (0: −8.264e-6, π/4: −5.679e-6, π/2: −8.415e-6, π: −1.026e-5).
+- Yf: λ_min = 3.5e-13, Tr = 1, Q-residuals 5.2e-17 and 2.4e-17.
+- **‖L_0‖_op = 6.401e-3 and ‖L_1‖_op = 8.762e-5** (‖L_1‖_F = 5.39e-4).
+
+**⇒ −1.026e-5 ≤ f_{p=2}(0.715; {0, π/4, π/2, π}) ≤ +6.062e-5.** The sign is OPEN. The primal gained about +1.5e-6 per iteration with no plateau. A naive extrapolation would cross 0 after about 7 more iterations; that is conjectural, not observed.
+
+p = 3 was not run because of the wall-clock budget.
+
+### 4. What this says about the edge covering (numeric / conjectural)
+- **The joint solve is what A34 asked for.** Every twist is now within 1.03e-5 of 0 under ONE smooth family. A34's best pointwise stitching left the midpoint at −1.25e-5 and the off-diagonal entries at ≤ −7.5e-5. Both p = 1 and p = 2 balance the four twists to within a factor of 1.8 of each other.
+- **The family is nearly constant.** ‖L_1‖_op = 8.8e-5 is about 7× smaller than the secant Lipschitz constant of G' along the edge (≥ 6.0e-4/rad, A34). The derivative bound is ‖L'(t0)‖_op = ‖L_1 sin t0‖_op ≤ 8.8e-5, so the family adds only about 15% to the Weyl Lipschitz constant: Lip ≲ Lip_G' + 8.8e-5.
+- **Implied covering count (conditional on reaching a positive margin m).** Constant-family Weyl covering of [0, π] needs about π·Lip/(2m) cells:
+  - about 1.1e3 cells at m = 1e-6 (secant Lip, so a lower estimate);
+  - about 1.1e2 cells at m = 1e-5.
+- **Each cell is now only an eigvalsh of G'(t) + L(t), not an ADMM solve.** The joint family removes the per-cell SDP. The remaining cost is building G'(t) at each cell, which is GB-scale per twist and not viable on this disk. The covering therefore needs an analytic bound on ‖∂_t G'‖ (or the trig structure of G' in t0) instead of more builds.
+- No covering count is claimed yet, because no family is certified positive.
+
+### Status
+
+| claim | status | U(1) |
+|---|---|---|
+| Joint-ADMM weak duality min_j λ_min(G'_j + L(t_j)) ≤ f_p ≤ Σ_j Tr(Y_j G'_j) for L_m ∈ V^⊥ and feasible Y | proved (+ toy test to ≤ 1e-15) | U(1)-true |
+| p = 1, {0, π/4, π/2, π}: −3.145e-5 ≤ f_1 ≤ +7.109e-5 | rigorous* (float) | U(1)-false |
+| p = 2, same twists: −1.026e-5 ≤ f_2 ≤ +6.062e-5 (best); LS-init run stalled at Z = 0 | rigorous* (float) | U(1)-false |
+| ‖L_0‖_op = 6.40e-3, ‖L_1‖_op = 8.76e-5 ⇒ the family adds ≲ 15% to the edge Lipschitz constant | rigorous* (float) | U(1)-false |
+| Sign of f_1 and f_2 (feasible family vs no-go) | open; f_2 primal still rising ~1.5e-6/it | conjectural |
+| Edge covering by Weyl from a certified family | open; needs m > 0 plus an analytic ∂_t G' bound | conjectural |
+
+**Resources.**
+- One heavy job at a time, with ulimit −v 1 GiB, nice 19, OMP_NUM_THREADS = 1 and python −P (venv2).
+- In-process peak RSS was 543.7 MiB (p = 1), 544.0 MiB (p = 2 LS) and 542.9 MiB (p = 2 warm). The sampled VmRSS peak was 544 MiB.
+- MemAvailable was ≥ 10169 MiB (9.93 GiB) in every sample, and load was ≤ 2.64.
+- /workspace free disk stayed at 3.0 GB, because the 2.9 GB of scratch went to /tmp on the separate root disk.
+- Compute ran 06:08–06:35 PST (~27 min wall).
+
+**Next step.**
+1. Resume p = 2 from /tmp/ym35/p2 (the Z_j, U_j and ρ = 0.025 state is kept) for about 10–15 iterations, aiming for min_j λ_min > 0. Alternatively lower ρ to about 0.015, which is the A33 sweet spot.
+2. If that stalls, try p = 3 warm-started from p = 2.
+3. Derive an analytic bound on ‖∂_{t0} G'(t0)‖_op from the build25 trig structure, so the edge can be covered with eigvalsh-only cells and no new dataset builds.
