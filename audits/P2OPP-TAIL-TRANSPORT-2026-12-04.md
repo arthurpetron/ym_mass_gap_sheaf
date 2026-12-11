@@ -4712,3 +4712,62 @@ Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2)
 
 ### Next step
 Run the same pipeline (chain49.sh, J = next intervals) on the remaining edge intervals: ~7 min each, so I_3..I_15 is ~1.5 h serial. I_12..I_15 have smaller conditional slack (A44: 1.56x at I_12) and larger D2G' (3.3e-3 at 15pi/16); there R is limited by the b00 gap at the centre and may need R < 0.25 or two sub-discs per interval (N = 32 suffices as long as x = d/R <= 0.4). Then apply the same Cauchy-FFT bound to the t1 != 0 simplices (r_Delta^2/2 Schur version).
+
+## Addendum 50 (2026-12-11, 13:19–14:00 PT): b00-gap / safe-radius diagnostics at all 16 edge centres; the A49 pipeline with per-centre (N, R) certifies further edge intervals UNCONDITIONALLY [U(1)-false unless noted]
+
+Scripts: a18/chain50.sh (st1 at centres j = 3..15), a18/chain50b.sh (pb49 -> pc49 per interval with per-centre (N, R); Z<n>.bin scratch deleted after each verified pc49_c<j>.json); results a18/st1_49_c<j>.json (j = 3..15), a18/pb49_c<j>.json, a18/pc49_c<j>.json. The theorem and scripts are those of A49, unchanged; only the arguments (N, R) change. Scratch (NOT committed): /tmp/ym35/a49/c<j>.
+
+### 1. Correction to the A49 plan: R = 0.25 is NOT admissible for j >= 6 [rigorous* (float), U(1)-false]
+The A49 crude disc bound needs Dop_00(R) = sum_q 2(e^{qR}-1)||A_{q,b00}||_op < g/2 (b00-internal Perron gap at the real centre s_j). Dop_00 does not depend on s, Dop_00(0.25) = 0.7512, while g/2 falls monotonically from 0.884 (j = 0) to 0.404 (j = 15). So R = 0.25 is admissible only for j <= 5 (pc49 asserts it), and R_max(j) := sup{R : Dop_00(R) < g/2} drops from 0.286 to 0.145. Since Tail ~ x^(N-2) with x = d/R, a smaller R is paid for with a larger N (pb49 cost ~ N/2 + 1 circle points). The per-centre choice below takes the smallest N whose certified budget c8 (Tail + Alias) (c8 = h^2/8) is <= 2e-7 with R < R_max, from the A49 sec. 1(d) M_R formula evaluated on the st1 data (the M_R values are rigorous* (float); the (N, R) choice is a design decision).
+
+The '2 sub-discs' column conservatively reuses the CENTRE data (a disc of radius R + pi/64 around s_j contains each sub-disc of radius R around s_j +- pi/64), which is too lossy for I_11..I_15. A fresh st1 at each sub-centre s_j +- pi/64 is what Addendum 51 should use [plan, numeric].
+| centre j | s_j | l0 | l1 | g/2 | Dop_00(0.25) | R=0.25 ok? | R_max (Dop_00(R)=g/2) | best 1-disc (N, R): E-budget c8(Tail+Alias) | 2 sub-discs (d=pi/64, N=32): E-budget |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.0982 | 3.3921 | 1.6240 | 0.8840 | 0.7512 | yes | 0.2864 | N=32, R=0.280: 1.0e-09 | R=0.230: 3.9e-16 |
+| 1 | 0.2945 | 3.3572 | 1.6068 | 0.8752 | 0.7512 | yes | 0.2841 | N=32, R=0.280: 1.4e-09 | R=0.230: 4.9e-16 |
+| 2 | 0.4909 | 3.2887 | 1.5731 | 0.8578 | 0.7512 | yes | 0.2794 | N=32, R=0.275: 2.3e-09 | R=0.225: 9.4e-16 |
+| 3 | 0.6872 | 3.1893 | 1.5240 | 0.8327 | 0.7512 | yes | 0.2726 | N=32, R=0.265: 5.5e-09 | R=0.220: 2.5e-15 |
+| 4 | 0.8836 | 3.0627 | 1.4615 | 0.8006 | 0.7512 | yes | 0.2638 | N=32, R=0.260: 1.5e-08 | R=0.210: 9.2e-15 |
+| 5 | 1.0799 | 2.9133 | 1.3876 | 0.7628 | 0.7512 | yes | 0.2533 | N=32, R=0.250: 6.0e-08 | R=0.200: 4.7e-14 |
+| 6 | 1.2763 | 2.7466 | 1.3051 | 0.7208 | 0.7512 | NO | 0.2414 | N=40, R=0.235: 4.2e-10 | R=0.190: 3.6e-13 |
+| 7 | 1.4726 | 2.5680 | 1.2164 | 0.6758 | 0.7512 | NO | 0.2285 | N=40, R=0.225: 3.5e-09 | R=0.175: 3.3e-12 |
+| 8 | 1.6690 | 2.3835 | 1.1245 | 0.6295 | 0.7512 | NO | 0.2149 | N=40, R=0.210: 4.7e-08 | R=0.160: 5.0e-11 |
+| 9 | 1.8653 | 2.1988 | 1.0319 | 0.5834 | 0.7512 | NO | 0.2012 | N=48, R=0.200: 4.4e-09 | R=0.150: 7.6e-10 |
+| 10 | 2.0617 | 2.0196 | 0.9414 | 0.5391 | 0.7512 | NO | 0.1877 | N=48, R=0.185: 1.1e-07 | R=0.135: 1.6e-08 |
+| 11 | 2.2580 | 1.8518 | 0.8554 | 0.4982 | 0.7512 | NO | 0.1750 | N=64, R=0.170: 1.3e-09 | R=0.125: 5.0e-07 |
+| 12 | 2.4544 | 1.7014 | 0.7765 | 0.4624 | 0.7512 | NO | 0.1638 | N=64, R=0.160: 7.9e-08 | R=0.110: 1.1e-05 |
+| 13 | 2.6507 | 1.5752 | 0.7080 | 0.4336 | 0.7512 | NO | 0.1546 | none <= 2e-7 at N<=64 | R=0.100: 2.3e-04 |
+| 14 | 2.8471 | 1.4820 | 0.6544 | 0.4138 | 0.7512 | NO | 0.1482 | none <= 2e-7 at N<=64 | R=0.095: 1.5e-03 |
+| 15 | 3.0434 | 1.4316 | 0.6234 | 0.4041 | 0.7512 | NO | 0.1450 | none <= 2e-7 at N<=64 | R=0.095: 4.0e-03 |
+
+### 2. Newly certified intervals I_3..I_7 [rigorous* (float), U(1)-false; zero numeric D2G' stand-ins]
+Same pipeline and checks as A49 sec. 2 (Perron pair by inverse iteration with right and left vectors at every complex point; Pi1 symmetric/idempotent to 1.1e-16, Q orthogonal to 3.1e-15; anti-Hermitian DFT term <= 1.4e-14; Schur pair and endpoint LMIs of A43, transferred to G'_poly at cost 2 eta_j by A45/A48). I_3..I_5 use N = 32, R = 0.25; I_6, I_7 use N = 40 with R = 0.235, 0.225 (R = 0.25 inadmissible there, sec. 1). Honest caveat: max Perron residual is 2.3e-13 / 3.0e-13 / 3.8e-15 / 2.3e-13 / 2.6e-13 at I_3..I_7 (l0 ~ 2.6–3.2, so ~1e-13 relative), above the 1e-13 target used informally in A49 but far below every other term of the bound; all Perron points sit at distance <= 0.097 from l0, inside g/2 >= 0.676.
+
+| I_j | N | R | M_R | Alias | Tail | NL | sup PP / PQ / QQ | E_PP / E_PQ / E_QQ | 2 eta_j | E_Schur | perron res / dist (g/2) | **surplus (unconditional)** | A43 conditional surplus |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| I_3 | 32 | 0.250 | 233.99 | 1.630e-08 | 4.230e-06 | 9 | 1.022e-04 / 1.614e-04 / 6.312e-04 | 4.924e-07 / 7.778e-07 / 3.042e-06 | 3.032e-11 | 5.071e-07 | 2.3e-13 / 0.063 (0.833) | **2.365e-06** (PASS) | 2.417e-06 |
+| I_4 | 32 | 0.250 | 301.52 | 2.100e-08 | 5.451e-06 | 9 | 1.037e-04 / 1.609e-04 / 6.313e-04 | 5.000e-07 / 7.753e-07 / 3.042e-06 | 4.128e-11 | 5.147e-07 | 3.0e-13 / 0.076 (0.801) | **2.357e-06** (PASS) | 2.419e-06 |
+| I_5 | 32 | 0.250 | 685.08 | 4.771e-08 | 1.238e-05 | 9 | 1.140e-04 / 1.675e-04 / 6.370e-04 | 5.493e-07 / 8.074e-07 / 3.070e-06 | 6.007e-11 | 5.653e-07 | 3.8e-15 / 0.086 (0.763) | **2.530e-06** (PASS) | 2.632e-06 |
+| I_6 | 40 | 0.235 | 441.20 | 3.918e-10 | 8.748e-08 | 9 | 1.105e-04 / 1.556e-04 / 6.254e-04 | 5.327e-07 / 7.498e-07 / 3.014e-06 | 9.308e-11 | 5.467e-07 | 2.3e-13 / 0.093 (0.721) | **2.595e-06** (PASS) | 2.640e-06 |
+| I_7 | 40 | 0.225 | 625.70 | 3.804e-09 | 7.318e-07 | 9 | 1.292e-04 / 1.585e-04 / 6.323e-04 | 6.228e-07 / 7.639e-07 / 3.047e-06 | 1.527e-10 | 6.376e-07 | 2.6e-13 / 0.097 (0.676) | **2.768e-06** (PASS) | 2.798e-06 |
+
+| I_j | PP exact / FD | PQ exact / FD | QQ exact / FD | ||G2(t_m)||_op |
+|---|---|---|---|---|
+| I_3 | 8.852e-05 / 9.224e-05 | 1.378e-04 / 1.375e-04 | 5.639e-04 / 5.618e-04 | 5.908e-04 |
+| I_4 | 8.862e-05 / 9.192e-05 | 1.368e-04 / 1.365e-04 | 5.620e-04 / 5.602e-04 | 5.885e-04 |
+| I_5 | 9.054e-05 / 9.397e-05 | 1.369e-04 / 1.368e-04 | 5.599e-04 / 5.581e-04 | 5.862e-04 |
+| I_6 | 9.610e-05 / 1.018e-04 | 1.375e-04 / 1.380e-04 | 5.590e-04 / 5.565e-04 | 5.850e-04 |
+| I_7 | 1.073e-04 / 1.238e-04 | 1.390e-04 / 1.406e-04 | 5.617e-04 / 5.634e-04 | 5.874e-04 |
+
+Exact surplus vs A43 conditional surplus: the unconditional surpluses are within a few percent of the conditional ones (the FD stand-ins were accurate), and every interval passes with surplus ~0.8–0.9 m.
+
+### 3. Status of the t1 = 0 edge [U(1)-false]
+Unconditional (rigorous* (float), zero numeric D2G' stand-ins): I_0..I_7 = [0, pi/2] x {0}: 8 of 16 intervals, i.e. 100% of [0, pi/2] x {0}, and all psi in [0, pi/2] there by Theorem J (proved). I_8 (N = 40, R = 0.210) and I_9 (N = 48, R = 0.200) were still running serially on my computer when this addendum was written (chain50b.sh); their results land in a18/pc49_c8.json, pc49_c9.json and go into Addendum 51. I_10..I_15 remain conditional on the A44 D2G' stand-ins.
+
+### 4. Plan for I_8..I_15 (Addendum 51) [plan; budgets rigorous* (float) M_R evaluations, choices are design]
+- I_8, I_9: finish chain50b (N = 40 / 48).
+- I_10: one disc, N = 48, R = 0.185 (budget 1.1e-7). I_11, I_12: one disc, N = 64, R = 0.170 / 0.160 (budgets 1.3e-9 / 7.9e-8; ~2x the pb49 cost).
+- I_13..I_15: no single disc with N <= 64 reaches 2e-7 (R_max = 0.155 / 0.148 / 0.145, x = d/R >= 0.63). Use 2 sub-discs per interval (d = pi/64, centres s_j +- pi/64) with fresh st1 at the sub-centres, so x ~ 0.049/0.14 ~ 0.35 and N = 32 suffices; the A43 Schur chord bound only needs sup over I_j, i.e. the max of the two sub-disc sups.
+
+### 5. Resources
+Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2). st1 ~20 s per centre (peak RSS 461 MiB); pb49 ~4.5 min (N = 32) / ~5.5 min (N = 40), peak RSS 537 MiB; pc49 ~1 min, peak RSS 648 MiB (664 MiB under run18). MemAvailable 11.4–12.0 GiB throughout. /tmp scratch Z*.bin (~6 GB per centre) deleted after each verified pc49; c0..c2 scratch deleted first; /tmp stayed >= 69 GB free. /workspace unchanged except small JSON/sh.
