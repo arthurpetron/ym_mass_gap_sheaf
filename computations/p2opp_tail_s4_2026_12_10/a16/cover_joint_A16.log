@@ -1,0 +1,22 @@
+A15 E rule (invalid): {'0.7': {'orbits': 28, 'slices': 31, 'product': 868}, '0.715': {'orbits': 36, 'slices': 34, 'product': 1224}}
+A c_k=0.6 best {'c': 0.75, 'rho_twist': 0.031959, 'orbits': 36, 'centres': 144, 'r_psi': 0.021556, 'slices': 37, 'product': 1332}
+A c_k=0.65 best {'c': 0.7775, 'rho_twist': 0.028343, 'orbits': 45, 'centres': 180, 'r_psi': 0.017397, 'slices': 46, 'product': 2070}
+A c_k=0.7 best {'c': 0.7775, 'rho_twist': 0.028343, 'orbits': 45, 'centres': 180, 'r_psi': 0.010231, 'slices': 78, 'product': 3510}
+A c_k=0.715 best {'c': 0.795, 'rho_twist': 0.025833, 'orbits': 55, 'centres': 220, 'r_psi': 0.01035, 'slices': 77, 'product': 4235}
+A c_k=0.72 best {'c': 0.795, 'rho_twist': 0.025833, 'orbits': 55, 'centres': 220, 'r_psi': 0.009673, 'slices': 82, 'product': 4510}
+A c_k=0.75 best {'c': 0.8225, 'rho_twist': 0.021475, 'orbits': 78, 'centres': 312, 'r_psi': 0.009029, 'slices': 88, 'product': 6864}
+B c_k=0.65 pointwise 3.5*3.3010 (proved, A13 C6) {'rho': 0.004835, 'orbits': 1431, 'r_psi': 0.011351, 'slices': 70, 'product': 100170}
+B c_k=0.65 hypothetical 3.5*2.4335 {'rho': 0.006559, 'orbits': 780, 'r_psi': 0.011349, 'slices': 70, 'product': 54600}
+B c_k=0.65 hypothetical 3.5*1.0 {'rho': 0.015962, 'orbits': 136, 'r_psi': 0.011348, 'slices': 70, 'product': 9520}
+B c_k=0.7 pointwise 3.5*3.3010 (proved, A13 C6) {'rho': 0.003682, 'orbits': 2485, 'r_psi': 0.009437, 'slices': 84, 'product': 208740}
+B c_k=0.7 hypothetical 3.5*2.4335 {'rho': 0.005151, 'orbits': 1275, 'r_psi': 0.008912, 'slices': 89, 'product': 113475}
+B c_k=0.7 hypothetical 3.5*1.0 {'rho': 0.012155, 'orbits': 231, 'r_psi': 0.009436, 'slices': 84, 'product': 19404}
+B c_k=0.715 pointwise 3.5*3.3010 (proved, A13 C6) {'rho': 0.003499, 'orbits': 2701, 'r_psi': 0.008212, 'slices': 97, 'product': 261997}
+B c_k=0.715 hypothetical 3.5*2.4335 {'rho': 0.004746, 'orbits': 1485, 'r_psi': 0.008213, 'slices': 97, 'product': 144045}
+B c_k=0.715 hypothetical 3.5*1.0 {'rho': 0.0112, 'orbits': 276, 'r_psi': 0.008695, 'slices': 91, 'product': 25116}
+B' volume lower bound c_k=0.65 {'pointwise': 42755, '3.5*2.4335': 23236, '3.5*1.0': 3923}
+B' volume lower bound c_k=0.7 {'pointwise': 88281, '3.5*2.4335': 47977, '3.5*1.0': 8101}
+B' volume lower bound c_k=0.715 {'pointwise': 112840, '3.5*2.4335': 61324, '3.5*1.0': 10355}
+break-even Ltw (volume bound) c_k=0.65: 2.5421  (= 3.5 x 0.7263)
+break-even Ltw (volume bound) c_k=0.7: 2.3037  (= 3.5 x 0.6582)
+break-even Ltw (volume bound) c_k=0.715: 2.2382  (= 3.5 x 0.6395)

@@ -1568,3 +1568,119 @@ The earlier "−0.0176 at L = 2.6" rejection was therefore verifier resolution, 
 | L_eff,dir ≤ 2.61 (twist) unchanged; quotient version not run | proved (A14); improvement not attempted | U(1)-false |
 | combined S = 4 cover 868–1224 slice certificates | estimate (conjectural) | – |
 | Δ(B_4^ex) ≤ 6.2274; twist-centre and slice certificates | **open** | – |
+
+
+## ADDENDUM 16 (10 Dec, 18:22–19:00 PT): the combined S = 4 cover recounted. The A14 F / A15 E count (868–1224) used the margin twice; the correct count is 3510 at c_k = 0.70 and 4235 at c_k = 0.715. A joint (twist, ψ) h-level cover loses by 25× or more. The S = 4 Gram-slice route is quantified as infeasible. Δ(B_4^ex) ≤ 6.2274 is still open.
+
+Branch tail-s4-2026-12-10, on c4418391. Files: computations/p2opp_tail_s4_2026_12_10/a16/{cover_joint_A16.py, cover_joint_A16.json, cover_joint_A16.log, sens_A16.py, sens_A16.json, sens_A16.log, run16.sh, res16.log}.
+
+Every job ran under ulimit -v 1 GiB, nice 19, one CPU (taskset), OMP/OPENBLAS threads 1, python3 -P (venv2, python-flint). The two runs took 217 s and 3 s wall. The first attempt of cover_joint_A16.py was stopped by the 1 GiB cap: a 373 MiB lattice array was refused at ρ ≈ 1e-4. It was rerun with the twist-radius scan starting at 0.1·ρ_max. Box available memory was ≥ 11.56 GiB and load ≤ 1.22 throughout (res16.log, every 30 s). No certificate and no ADMM were run.
+
+### Summary
+- **Correction (proved, logic; U(1)-true).** A14 F and A15 E multiplied two quantities: twist-centre orbits at centre level c (Δ-transport radius ρ(c) needs **sup over all x** of h_e at the centre ≤ c), and ψ-slices counted for transport from c_k to the final target **c_t = 0.91491**, with c_k = c. That uses the margin c → c_t twice. If the ψ-transport takes h up to c_t on the centre's ψ-line, the centre is certified only at c_t, and the Δ-radius ρ(c_t) is 0 (A10 B). **The "868 / 1224" counts are not covers. They are withdrawn.**
+- **Correct composition (Lemma C16; proved; U(1)-true framework, constants U(1)-false).** Slices at level c_k on the ψ-line of each twist centre, Lemma P′ with L_Q from c_k up to c, then Lemma T-dir Δ-transport in twist from c to the target:
+  **N_A(c_k) = min over c ∈ (c_k, c_t) of orbits(ρ_Δ(c)) × slices(c_k → c).**
+  - Rigorous arithmetic on proved constants (L_Q = 2.536, L_D = 2.61, tail 0.072575): **N_A = 2070 (c_k = 0.65), 3510 (0.70; best c = 0.7775: 45 orbits × 78 slices), 4235 (0.715; c = 0.795: 55 × 77), 6864 (0.75).** The 0.70 figure is 4.0× the withdrawn 868; the 0.715 figure is 3.5× the withdrawn 1224.
+- **The transport constants cannot repair this (numeric, hypothetical rows).** Every constant at its known floor or conjectured value (L_Q = 2.1467, the conjectural configuration sup; L_D = 2.45) still gives ≥ 2970 at c_k = 0.70 and ≥ 3575 at 0.715. That is a gain of 15% at most. The brief's guidance not to squeeze sd_μ(a) or L_eff stands.
+- **Joint (twist, ψ) h-level covers (candidate 1) lose by 25–60×.**
+  - Product of twist cells × ψ-slices with h-level twist transport (A13 C6, proved pointwise constant 3.5 × 3.3010): ≥ 1.0e5 cells (rigorous arithmetic).
+  - Volume lower bound for **any** cover by joint Lemma-P′ cells {L_Q|Δψ| + L_tw|Δθ|_1 ≤ R} (proved, elementary): ≥ 88,281 orbits at c_k = 0.70.
+  - Break-even: the joint route can beat N_A only if the total h-level twist constant satisfies L_tw ≤ 2.30 at c_k = 0.70 (2.24 at 0.715), i.e. ≤ 0.66 per twisted factor. The proved constant is 11.55, so this needs a 5× gain. Conjectural that it is unreachable; see B.
+- **What the slice level can be (direction 3; proved inequality, numeric inputs).** For every admissible e, Δ(B) ≤ 4 artanh(sup h_e), so **sup h_e ≥ tanh(Δ(B)/4)**. The figure "expected sup h ≈ 0.66" (A8, tanh(3.2/4)) is therefore a **lower bound** on any certifiable level, not an estimate of it. The S = 2 free-vector optimum is 0.7101 (A12, numeric), so c_k ≈ 0.70–0.72 is the realistic S = 4 range (conjectural). N_A is nondecreasing in c_k (proved), so **any c_k ≥ 0.65 needs ≥ 2070 slice certificates** on proved constants (≥ 1755 even with the conjectural constants).
+- **Cost (direction 4; estimate, conjectural).**
+  - One S = 4 ψ > 0 slice certificate is an ADMM on 4 Z2×Z2 blocks of about 41.6k. Each ADMM iteration needs 4 eigendecompositions, about 1.2e15 flop each, or 35–65 min each (A8 sizing). That is **2.3–4.3 h per iteration** at a 52 GiB peak.
+  - At S = 2 a fresh slice needed about 1.25e4 iterations (A9), and a warm ψ-step of 36 iterations was not enough (A10). So 30–100 iterations per slice is optimistic. That is **3–18 days per slice**, and **≥ 2070 × 3 days ≈ 17 years serial** on the 64 GiB Mac.
+  - A9 E's "1–2 days per fresh dual" corresponds to about 10 iterations and is optimistic.
+  - **The S = 4 Gram-slice route is infeasible by 2–3 orders of magnitude**, whichever transport constants are used.
+- **Δ(B_4^ex) ≤ 6.2274 (h ≤ 0.91491): open. The S = 4 target did not move.** No certificate was computed. The S = 4 route must change the certificate type, not the cover (see D).
+
+### A. Lemma C16 — composing the ψ-cover with Δ-transport in twist (proved; U(1)-true framework)
+**Statement.** Let c_k < c < c_t = 0.91491. Suppose there are twist centres θ_j whose diamonds of L1 radius ρ_Δ(c) = (6.30 − 4 artanh c − 0.072575)/(28 L_D) cover the twist box [π/2 ± 0.255]², up to the L3 symmetries. Suppose also that for each j there is one admissible G-invariant e_j and certificates h_{e_j} ≤ c_k on the slices link 0 = q(ψ_{j,k}), with ψ-spacing 2r and r = (atan√c − atan√c_k)/L_Q. Then Δ(B_θ) ≤ 6.30 for every θ in the box.
+
+*Proof.*
+1. Lemma P′ with L_Q (A15) gives h_{e_j} ≤ c on all of ψ ∈ [0, π/2] at θ_j. The bound is uniform over the other links, and the reduction lemma (§8.2) uses e_j G-invariant (A12 C1). So sup_x h_{e_j} ≤ c.
+2. The free-vector lemma (A10 C) gives Δ(B_4^ex,θ_j) ≤ 4 artanh c.
+3. A8 gives Δ(B_θ_j) ≤ 4 artanh c + 0.072575.
+4. Lemma T-dir (A14 D) gives Δ(B_θ) ≤ Δ(B_θ_j) + 28 L_D |θ − θ_j|_1 ≤ 6.30. ∎
+
+Each centre needs uniform level c over x, which only the ψ-transport from c_k supplies. So c_k < c is forced, and the ψ-margin is atan√c − atan√c_k, not atan√c_t − atan√c_k. This is what the A14 F / A15 E rule got wrong.
+
+**Counts (cover_joint_A16.py; rigorous arithmetic).**
+- r and ρ are arb lower bounds floored at 1e-6, and N = 1 + ⌈upper((π/2 − r)/(2r))⌉, as in A14 C.
+- Twist geometry is the A14 diamond lattice. Its diamonds tile the plane exactly, a centre is kept iff its diamond meets the closed box, and orbits are taken under the L3 group of order 4. This reproduces A14's 28 orbits (c = 0.70) and 36 (0.715).
+- The c-scan steps by 0.0025.
+
+| c_k | best c | ρ_Δ(c) | orbits | r_ψ | slices | **N_A** | withdrawn A15 E rule |
+|---|---|---|---|---|---|---|---|
+| 0.60 | 0.75 | 0.031959 | 36 | 0.021556 | 37 | 1332 | – |
+| 0.65 | 0.7775 | 0.028343 | 45 | 0.017397 | 46 | **2070** | – |
+| 0.70 | 0.7775 | 0.028343 | 45 | 0.010231 | 78 | **3510** | 868 (28 × 31) |
+| 0.715 | 0.795 | 0.025833 | 55 | 0.01035 | 77 | **4235** | 1224 (36 × 34) |
+| 0.72 | 0.795 | 0.025833 | 55 | 0.009673 | 82 | 4510 | – |
+| 0.75 | 0.8225 | 0.021475 | 78 | 0.009029 | 88 | 6864 | – |
+
+The full c-tables are in cover_joint_A16.json. At c_k = 0.715, for example: c = 0.75 gives 36 × 170 = 6120, c = 0.80 gives 66 × 73 = 4818, and c = 0.84 gives 105 × 51 = 5355. The minimum is flat over c ≈ 0.77–0.82.
+
+**Sensitivity to the constants (sens_A16.py).** Only the first row uses proved constants; the other rows are hypothetical (numeric).
+
+| L_D (twist) / L_Q (ψ) | N_A(0.65) | N_A(0.70) | N_A(0.715) |
+|---|---|---|---|
+| 2.61 / 2.536 (proved) | 2070 | 3510 | 4235 |
+| 2.61 / 2.4335 (quotient floor) | 1980 | 3375 | 4070 |
+| 2.5915 / 2.536 (twist float) | 2070 | 3465 | 4125 |
+| 2.45 / 2.536 | 1836 | 3105 | 3780 |
+| 2.45 / 2.4335 | 1764 | 3015 | 3630 |
+| 2.61 / 2.1467 (L2*, conjectural) | 1755 | 2970 | 3575 |
+
+### B. Joint (twist, ψ) covers at h-level (candidate 1)
+1. **Structured product (rigorous arithmetic; U(1)-true framework).** Twist cells of L1 radius ρ, each with its own e_j, times ψ-slices at the cell centre with radius (R − L_tw ρ)/L_Q, where R = atan√c_t − atan√c_k. Here L_tw is the h-level twist constant of A13 C6: |a| ≤ 3.5 L |θ̇|_1, which is proved with L = 3.3010 (arb), so L_tw = 11.5535. Optimised over ρ:
+
+| c_k | L_tw = 11.55 (proved) | 3.5 × 2.4335 (hyp.) | 3.5 × 1.0 (hyp.) |
+|---|---|---|---|
+| 0.65 | 100,170 | 54,600 | 9,520 |
+| 0.70 | 208,740 | 113,475 | 19,404 |
+| 0.715 | 261,997 | 144,045 | 25,116 |
+
+2. **Volume lower bound for any joint cover (proved, elementary; rigorous arithmetic).**
+   - The cell {L_Q|Δψ| + L_tw|Δθ|_1 ≤ R} is a cross-polytope of volume 4ab²/3, with a = R/L_Q and b = R/L_tw.
+   - Folding at ψ = 0 and π/2 (h is even there) never increases a cell's volume inside the fundamental domain [0, π/2] × box. So the number of cells is at least (π/2)(0.51)²/vol, and the number of orbits is at least that divided by 4.
+   - This holds even with one global e for all cells, which is the only way a non-product joint cover is consistent with the free-vector lemma at each θ.
+   - Lower bounds on orbits: **42,755 / 88,281 / 112,840** at c_k = 0.65 / 0.70 / 0.715 (L_tw proved). With L_tw = 3.5 × 2.4335 (hypothetical): 23,236 / 47,977 / 61,324.
+3. **Break-even (rigorous arithmetic).** The volume bound falls below N_A only if L_tw ≤ 2.542 / 2.304 / 2.238, i.e. ≤ 0.726 / 0.658 / 0.640 per twisted factor.
+   - Why: Δ-level transport, seen at h-level, has effective constant 28 L_D (1 − h)/(8√h) ≈ 2.1 at h ≈ 0.795. That is the (1 − h) factor of dΔ/dh = 4/(1 − h²) against d atan√h/dh. The h-level twist constant must beat it.
+   - Per factor, 0.64–0.73 is below the Haar-weight directional value 1.035 of A13 (the value with no concentration at all). Even a correlation-free sum √3.25 instead of 3.5 (Minkowski) would need a per-factor constant ≤ 1.24.
+   - Status: **conjectural no-go** (no lower bound on h-level twist constants is proved). U(1)-false (directional constants).
+4. **Birkhoff-insertion twist transport (considered, not used; conjectural inputs).** The twist enters as a multiplication operator D_i = m_θ/m_θc at each slice. A diagonal is a Hilbert isometry, so inserting D_i moves rows by at most osc(log D_i) ≤ 2L|Δθ|_1, contracted by τ_i = tanh(Δ(subchain)/4) on the shorter side. That beats 4 L_D per slice only if τ_i < L_D/L = 0.79, i.e. Δ(subchain) < 4.3. The half-chains have Δ ≈ 6.2–6.9 (A10 E2 heuristic), so τ ≈ 0.92 and the route loses. It would also need the open subchain Δ's rigorously.
+
+### C. Direction 2 (cheap uniform bound on sup h_e at S = 4): status
+- **Lower bound (proved; U(1)-true).** sup h_e ≥ tanh(Δ(B)/4) for every admissible e. So the "large gap 0.66 vs 0.9149" is a gap between a **lower bound** on the certifiable level and the target, and it is the margin already used by c_t. At S = 2 the best certifiable level is 0.7101 (A12, numeric).
+- **Gram-free closed form (proved; U(1)-true; not a bound by itself).** With e = F1/‖F1‖ (constant function pushed through F; Fe > 0 since F > 0 at S = 4):
+  1 + h_e(x) = B(x,x)·⟨1, B1⟩/(B1)(x)².
+  This uses only chain integrals. Any rigorous enclosure of sup_x of this ratio is a 7-slice integral over SU(2)^{28}. The pointwise route B(x,x) ≤ sup_y[B(x,y)/(B1)(x)]·(B1)(x) loses e^{Δ/2} (A11 item 2b). **Not viable as is.** The quality of this e against Perron was not measured.
+- The A11 branch-and-bound at S = 4 (≈ 3e23 flop) and the A10 E Gram-free routes are unchanged. **No cheap uniform bound was found.**
+
+### D. Consequence and next step
+- The S = 4 route "Gram/ADMM slice certificates + transport" needs ≥ 2070 certificates (proved constants, any c_k ≥ 0.65) at 3–18 days each (conjectural). **It cannot close on any realistic hardware.** Transport work (A13–A15) is finished in the sense that the floors change N_A by ≤ 15%.
+- What could still change the verdict (all conjectural):
+  1. A certificate that is **uniform in ψ by construction**, so there are no slices. For example, a Gram certificate in which link 0 stays a free variable (cost ×(features of link 0) ≈ 55 in dimension). Or a symmetry that makes h_e independent of ψ to leading order.
+  2. A **Δ-level ψ-transport**. Δ is a sup over x, so this would need a statement about the projective diameter of a family {B(x,·): x_0 ∈ arc}, not a pointwise one.
+  3. Abandoning S = 4: a model with a cheaper tail. A10 D shows mixed S = 3/4 fails with current constants (ε_3 > 1). So this needs a new tail lemma for k_3 (non-positive) or a different truncation (for example a positivity-preserving heat-kernel truncation instead of the spin cut).
+- **Suggested next mathematical step:** item 3. Look for a positivity-preserving truncation with ε < 1 at S = 3, so that the rule tail converges. For example, take k_S^+ = k_S + δ·(constant) to restore positivity, at the cost of an explicit ε shift. That would cut the Gram from 166,375 to 27,000 features (A10 D) and make one slice certificate an hours-scale job on the Mac. Even then N_A × (per-slice cost) must be re-sized with Lemma C16, not with the A15 E rule.
+
+### Status table (Addendum 16)
+| item | status | U(1) |
+|---|---|---|
+| A14 F / A15 E combined count (868–1224) | **withdrawn** (uses the margin c → c_t twice) | – |
+| Lemma C16 (composition: ψ to level c at centres, then Δ-transport in twist) | proved | U(1)-true framework |
+| N_A = 2070 / 3510 / 4235 / 6864 at c_k = 0.65 / 0.70 / 0.715 / 0.75 | rigorous arithmetic on proved constants; certificates open | U(1)-false (constants) |
+| N_A nondecreasing in c_k | proved | – |
+| N_A with all transport floors ≥ 2970 (0.70), ≥ 3575 (0.715) | numeric (hypothetical constants) | U(1)-false |
+| joint product with h-level twist (proved L_tw = 11.55): ≥ 1.0e5 | rigorous arithmetic | U(1)-true |
+| volume lower bound for any joint Lemma-P′-cell cover: ≥ 88,281 orbits (c_k = 0.70) | proved (elementary) + rigorous arithmetic | U(1)-true |
+| break-even L_tw ≤ 2.30 (0.70), 2.24 (0.715), i.e. ≤ 0.66 per twisted factor | rigorous arithmetic | – |
+| joint h-level route cannot reach break-even | conjectural | U(1)-false |
+| sup h_e ≥ tanh(Δ(B)/4); "0.66" is a lower bound on any certifiable level | proved | U(1)-true |
+| Gram-free identity 1 + h_{F1} = B(x,x)⟨1,B1⟩/(B1)(x)² | proved (not a bound) | U(1)-true |
+| one S = 4 slice: 2.3–4.3 h per ADMM iteration, 3–18 days per slice; ≥ 17 years serial | estimate (conjectural) | – |
+| Birkhoff-insertion twist transport loses (τ ≈ 0.92 > 0.79) | conjectural (heuristic Δ inputs) | U(1)-true |
+| Δ(B_4^ex) ≤ 6.2274; twist-centre and slice certificates | **open** | – |

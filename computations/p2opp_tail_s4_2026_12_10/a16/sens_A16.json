@@ -1,0 +1,152 @@
+[
+ {
+  "label": "proved: L_D 2.61 (A14), L_Q 2.536 (A15)",
+  "LD": 2.61,
+  "LQ": 2.536,
+  "best": {
+   "0.65": {
+    "product": 2070,
+    "c": 0.7775,
+    "orbits": 45,
+    "slices": 46
+   },
+   "0.7": {
+    "product": 3510,
+    "c": 0.7775,
+    "orbits": 45,
+    "slices": 78
+   },
+   "0.715": {
+    "product": 4235,
+    "c": 0.795,
+    "orbits": 55,
+    "slices": 77
+   }
+  }
+ },
+ {
+  "label": "L_Q quotient floor 2.4335 (numeric)",
+  "LD": 2.61,
+  "LQ": 2.4335,
+  "best": {
+   "0.65": {
+    "product": 1980,
+    "c": 0.75,
+    "orbits": 36,
+    "slices": 55
+   },
+   "0.7": {
+    "product": 3375,
+    "c": 0.7775,
+    "orbits": 45,
+    "slices": 75
+   },
+   "0.715": {
+    "product": 4070,
+    "c": 0.795,
+    "orbits": 55,
+    "slices": 74
+   }
+  }
+ },
+ {
+  "label": "L_D float b=0 2.5915 (numeric)",
+  "LD": 2.5915,
+  "LQ": 2.536,
+  "best": {
+   "0.65": {
+    "product": 2070,
+    "c": 0.7775,
+    "orbits": 45,
+    "slices": 46
+   },
+   "0.7": {
+    "product": 3465,
+    "c": 0.7975,
+    "orbits": 55,
+    "slices": 63
+   },
+   "0.715": {
+    "product": 4125,
+    "c": 0.7975,
+    "orbits": 55,
+    "slices": 75
+   }
+  }
+ },
+ {
+  "label": "L_D 2.45 (hypothetical, -6%)",
+  "LD": 2.45,
+  "LQ": 2.536,
+  "best": {
+   "0.65": {
+    "product": 1836,
+    "c": 0.765,
+    "orbits": 36,
+    "slices": 51
+   },
+   "0.7": {
+    "product": 3105,
+    "c": 0.7875,
+    "orbits": 45,
+    "slices": 69
+   },
+   "0.715": {
+    "product": 3780,
+    "c": 0.7875,
+    "orbits": 45,
+    "slices": 84
+   }
+  }
+ },
+ {
+  "label": "both floors-ish 2.45 / 2.4335 (hypothetical)",
+  "LD": 2.45,
+  "LQ": 2.4335,
+  "best": {
+   "0.65": {
+    "product": 1764,
+    "c": 0.765,
+    "orbits": 36,
+    "slices": 49
+   },
+   "0.7": {
+    "product": 3015,
+    "c": 0.7875,
+    "orbits": 45,
+    "slices": 67
+   },
+   "0.715": {
+    "product": 3630,
+    "c": 0.805,
+    "orbits": 55,
+    "slices": 66
+   }
+  }
+ },
+ {
+  "label": "L_Q = L2* 2.1467 (conjectural config sup)",
+  "LD": 2.61,
+  "LQ": 2.1467,
+  "best": {
+   "0.65": {
+    "product": 1755,
+    "c": 0.7775,
+    "orbits": 45,
+    "slices": 39
+   },
+   "0.7": {
+    "product": 2970,
+    "c": 0.7775,
+    "orbits": 45,
+    "slices": 66
+   },
+   "0.715": {
+    "product": 3575,
+    "c": 0.795,
+    "orbits": 55,
+    "slices": 65
+   }
+  }
+ }
+]
