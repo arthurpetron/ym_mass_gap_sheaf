@@ -2154,3 +2154,91 @@ Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2), on
 | N = 330 (c_k = 0.70) / 216 (0.65) from the certified tiling; 220/144 or 165/108 if the end closes in 2 or 1 windows | rigorous arithmetic; windows S = 2, level-shifted (conjectural for S_e = 3) | U(1)-false constants |
 | A19 "3 windows per centre" | **not established** (open) | – |
 | Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
+
+
+## ADDENDUM 21 (10 Dec, 22:18–22:40 PT): the π/2 end is closed with 2 windows. The A3 duals survive in a read-only copy (/workspace/backchain_wt, A3 commit 5b6198c8). Converted to the A18 Z2×Z2 representation, all four A3 end windows recheck with verify18b. Two of the constant multipliers reach much further than A3 used: ψ_k = 1.2364 covers [1.0960, 1.3700], and ψ_k = 1.4865 covers [1.3280, π/2]. **Certified tiling of [0, π/2] at S = 2, c = 0.715: 4 D = 0 windows per centre** (rigorous*; every window passes the Λ × 1.05 stress). That gives N = 220 at c_k = 0.70 and 144 at 0.65, down from 330 / 216. Δ(B_{p,4}^ex) ≤ 5.5276 is still open.
+
+Branch tail-s4-2026-12-10, on 5288a0ff. New files in computations/p2opp_tail_s4_2026_12_10/a18/: {conv21.py, reach21.py, reach21_a3_{14865,13638,12364,11142}_L1.0.json, verify18b_a3_{14865,13638,12364,11142}.json, verify18b_stress_a3_{14865,12364}.json}.
+- The source duals are read only, from /workspace/backchain_wt/computations/p2opp_slice_tail_2026_12_02/results/k3/{ex_c715/psi_admm_1.4865.npz, c68/psi_admm_{1.3638,1.2364,1.1142}.npz}. That worktree is untouched, and the push_wt copies were deleted in A3.
+- The converted data18/a3_*.npz files are not committed.
+
+Every job ran under ulimit -v 1 GiB, one thread, nice 19, python3 -P (venv2), one at a time. Peak RSS was 380 MiB. Box MemAvailable was ≥ 10.3 GiB and load ≤ 1.6. About 10 CPU-min in total. No ADMM was needed. Item 1 of the brief (a fresh solve at ψ = π/2) was superseded by item 2 and not run. No numerics ran on the Mac.
+
+### A. Conversion (conv21.py; numeric conversion, the certificate is verify18b)
+- The A3 duals are full 2744² complex64 (Y, U) in the original rotor basis. G(ψ) is real in this basis (A18 build), so Re of a certificate is again a certificate (average it with its complex conjugate).
+- The Z2×Z2 twirl (the diagonal isotypic blocks) is again a certificate, by invariance of G and of P_V.
+- The constant multiplier is L0 = P_⊥(S) with S = −ρ·sym(U), i.e. S-fixed transport exactly as in psi_cover2 / scurve18: F(ψ) = P_V G_c(ψ) + L0.
+- λ_min at ψ_k after conversion:
+
+| ψ_k | source | λ_min at ψ_k |
+|---|---|---|
+| 1.4865 | ex model, c = 0.715 | 3.67e-7 (A3: 3.62e-7) |
+| 1.3638 | code-model c68 dual | 4.38e-7 (A3, at c = 0.715 ex: 3.86e-7) |
+| 1.2364 | code-model c68 dual | 6.00e-7 |
+| 1.1142 | code-model c68 dual | 6.42e-7 |
+
+  The small gains come from the Re/twirl step.
+
+### B. Rechecks of the A3 end windows (verify18b: Λ × (1 + 1e-6), eig_err × 10, Z2×Z2 leakage δ = 4.7e-10, step 1.5r; Λ = 7.04e-4)
+| dual ψ_k | A3 window | verify18b | min λ_min | status |
+|---|---|---|---|---|
+| 1.1142 | [1.1083, 1.2498] | certified, 129 evaluations | 3.2e-7 | rigorous* |
+| 1.2364 | [1.2498, 1.3670] | certified, 116 evaluations | – | rigorous* |
+| 1.3638 | [1.3670, 1.4705] | certified, 156 evaluations | 1.7e-7 | rigorous* |
+| 1.4865 | [1.4705, π/2] | certified, 159 evaluations | – | rigorous* |
+
+The A20 6-window tiling is therefore now independently rechecked with the A18 allowances. This removes the A20 caveat on mixed provenance.
+
+### C. Reach of each constant multiplier (reach21.py: a two-sided walk from ψ_k with the verify18b allowances; rigorous*)
+| ψ_k | certified reach | length |
+|---|---|---|
+| 1.4865 | [1.3280, π/2] (upper end complete) | 0.243 |
+| 1.3638 | [1.2049, 1.4720] | 0.267 |
+| 1.2364 | [1.0960, 1.3700] | 0.274 |
+| 1.1142 | [0.9866, 1.2544] | 0.268 |
+
+- The walks stop where the next ball would not touch the covered set. A3 used only about half of each reach, because its march switched duals early.
+- The 1.3638 multiplier misses [0.75, 1.20] ∪ … by 0.005 at the bottom (1.2049 vs 1.20). So the end needs 2 windows, not 1, with these duals.
+
+### D. The 4-window tiling (final; all rigorous*, S = 2 ex model, centre twist, c = 0.715, D = 0)
+| window | multiplier | verify18b | Λ × 1.05 stress |
+|---|---|---|---|
+| [0, 0.75] | w715_75 (A19, joint ADMM) | certified, 284 evaluations | passes (298; × 1.20: 341) |
+| [0.75, 1.20] | e715_75_120 (A20, joint ADMM) | certified, 309 evaluations | passes (325) |
+| **[1.10, 1.365]** | A3 dual ψ_k = 1.2364, S-fixed | **certified, 234 evaluations, min λ 2.2e-7, min radius 3.1e-4** | **passes (246)** |
+| **[1.33, π/2]** | A3 dual ψ_k = 1.4865, S-fixed | **certified, 336 evaluations, min λ 1.27e-7, min radius 1.8e-4** | **passes (353)** |
+
+The windows overlap (1.10 < 1.20, 1.33 < 1.365) and cover [0, π/2]. h is even about π/2 (A18 cover rule), so this covers the full ψ range at the centre twist.
+
+**Counts (cover_A19.py geometry; rigorous arithmetic given the windows; certificates at S_e = 3 open).**
+
+| tiling per centre | status | N at c_k = 0.70 (55 orbits) | N at c_k = 0.65 (36 orbits) |
+|---|---|---|---|
+| **4 (this addendum)** | **certified at S = 2, c = 0.715 (rigorous*, stressed)** | **220** | **144** |
+| 6 (A20) | superseded; now fully rechecked | 330 | 216 |
+| 3 | open (needs one window across [0.75, 1.33], length ≈ 0.58) | 165 | 108 |
+| A17 D slices | proved constants | 10,374 | 5,412 |
+
+- **Level caveat (unchanged from A19/A20).** These windows are S = 2 at c = 0.715. Their use for the S_e = 3 p-model at c_k = 0.70, and at twist centres other than the centre twist, is **conjectural**.
+- **Cost (estimate, conjectural).** The S-fixed end windows need only a single-point ADMM solve each (19 iterations in A3 from a neighbouring warm start). Per centre that is 2 joint windows (J ≈ 9–11) plus 2 single-point solves. On the Mac at S_e = 3 this is about 2 × (11–65 h) + 2 × (1–4 h) ≈ 24–140 h per centre, and 220 certificates ≈ 1,300–7,700 h serial. That is 2–3× less than the A17 slices (3,000–20,000 h) and 55 independent per-centre jobs.
+
+### E. Remarks
+- **The π/2-end failures in A20 were solver-side, as A20 B argued.** A converged single-point dual from a consistent neighbour (A3's march) gives D = 0 windows of length 0.24–0.27 near π/2. The joint ADMM restarts of A20 were the problem: mismatched nearest-ψ warm states and the restart transient.
+- **Pattern.** Single-point duals transported S-fixed reach about 0.27 at c = 0.715 near π/2. Joint optimisation reached 0.75 at ψ = 0 and 0.45 in [0.75, 1.20]. The joint advantage is largest near ψ = 0.
+
+### F. Next mathematical step (suggested)
+1. **3-window attempt.** Joint D = 0 ADMM on [0.75, 1.35] at J ≈ 11, warm-started from a consistent multi-point file built from e715_75_120 (ψ ≤ 1.20) and the converted a3_12364 state (ψ > 1.20). If it certifies, N drops to 165 / 108.
+2. **Transfer test to other twist centres.** At one off-centre twist orbit, check whether the 4-window tiling (the same ψ breakpoints) still certifies at S = 2, c = 0.715. This needs that centre's G(ψ) data (a build18 rerun at offset twist, ≈ 760 MiB, about 2 CPU-min).
+3. S_e = 3 on the Mac (A19 E): one window at c_k = 0.70.
+
+### Status table (Addendum 21)
+| item | status | U(1) |
+|---|---|---|
+| A3 duals recovered read-only from backchain_wt (commit 5b6198c8) and converted (Re + Z2×Z2 twirl + P_⊥) | numeric conversion; logic of Re/twirl proved | U(1)-true |
+| A3 end windows [1.1083, 1.2498], [1.2498, 1.3670], [1.3670, 1.4705], [1.4705, π/2] rechecked with verify18b | **rigorous*** | SU(2) |
+| reach: 1.4865 → [1.3280, π/2]; 1.3638 → [1.2049, 1.4720]; 1.2364 → [1.0960, 1.3700]; 1.1142 → [0.9866, 1.2544] | rigorous* (two-sided walk, verify18b allowances) | SU(2) |
+| [1.10, 1.365] (ψ_k = 1.2364) and [1.33, π/2] (ψ_k = 1.4865): certified; Λ × 1.05 passes | **rigorous*** | SU(2) |
+| **certified tiling of [0, π/2]: 4 D = 0 windows per centre at S = 2, c = 0.715** | **rigorous*** (all windows verify18b + stress) | SU(2) |
+| N = 220 (c_k = 0.70) / 144 (0.65); 3-window tiling 165 / 108 open | rigorous arithmetic; windows S = 2, level-shifted (conjectural for S_e = 3) | U(1)-false constants |
+| 220 certificates ≈ 1,300–7,700 h serial (Mac, S_e = 3) | estimate (conjectural) | – |
+| Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
