@@ -3852,3 +3852,145 @@ The model handles degenerate bottom clusters exactly, which is first-order degen
 1. **Cover the whole edge (ψ-free by Thm J):** evaluate λ_min(G'(t_k) + L(t_k)) and ‖G''(t_k)‖ (with ±δ builds) on a 38-point grid t_k = kπ/38. This takes about 1.5–2 h, strictly serially. If the joint family dips anywhere, add those nodes to the joint ascent. All four nodes already have ≥ 2.1e-6 of slack.
 2. Keep the primal ascent going for 2–3 more budgets. It was still gaining about 1e-7 per step, and m enters N_2 as m^{−1/2}.
 3. Find a κ_R-type P_V-aware constant for ∂R. The worst block is (1, −1) with ‖R‖ = 0.756⁷. This would make the ∂G' (and then ∂²G') bound analytic instead of pointwise.
+
+## Addendum 40 (2026-12-11): the A39 joint p = 3 witness fails out of sample on the uniform 9-node t1 = 0 grid (min λ_min = −1.67e-5 at t0 = 3π/4); 9-node primal ascent recovers part of it but stays negative: −1.00e-5 (p = 3) / −5.91e-6 (p = 4); node second differences show ‖G''‖ rising to 2.63e-3 near t0 = π (4.5× the π/4 value); P_V-aware κ_R = 0.128 cuts the ∂R bound 40× to 0.0232 [U(1)-false]
+
+Code is in computations/p2opp_tail_s4_2026_12_10/a18. The new files are:
+- mkG40.py: certified G'(kπ/8, 0) = sym(Gp(ψ = π/2)) from a build25 K-real build (cut + τ), written to /tmp/ym35/grid8.
+- eval40.py: full eigvalsh of a cos-family witness at all 9 nodes, plus node first/second differences of G'.
+- joint40.py: joint39.py primal worst-twist ascent on the 9-node grid, with the disk re-check at the end.
+- deriv40.py: P_V-aware constants κ_B for ∂R, block by block and global, by power iteration.
+- chain40a.sh, chain40b.sh, chain40c.sh: strictly serial drivers. Every job ran through run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python3 -P (venv2), with peak RSS and MemAvailable logged.
+
+Results are in build25_g8k{1,3,5,6,7}.json, eval40_a39p3.json, joint40_p3.json, joint40_p4.json and deriv40.json. Logs (logs/*40*, chain40{a,b,c}.out) are not committed. Scratch is in /tmp/ym35: grid8/ (G{1,3,5,6,7}.bin and build dirs), a40p3/ and a40p4/ (Lbest*.bin, B*.bin), and dR40_*.npy. No binaries are committed.
+
+Setting: S = 2, c0 = 0.715, t1 = 0, t0 ∈ {kπ/8 : k = 0..8}, ψ = π/2 (ψ-independent on t1 = 0 by Thm J), K-real n = 2744.
+
+**Serial execution.** The jobs ran strictly one after another with no overlap: chain40a builds (08:15:45–08:31:29 PT), eval40_a39p3 (08:31:30–08:32:26), joint40 p = 3 (08:32:26–08:42:46), joint40 p = 4 (08:44:44–09:00:46), deriv40 (09:00:46–09:02:48). All exit codes were 0.
+
+### 0. Disk
+- /workspace: 3.0 GB free of 125 GB (98% used), unchanged since A39. /tmp: 98 GB free. /tmp/ym35 holds 25 GB of scratch.
+- Nothing outside /tmp was deleted.
+
+### 1. New certified nodes k = 1, 3, 5, 6, 7 (build25_g8k*.json)
+
+| k | t0 | λ_0 | m_modes | K leakage (fro, max) | asym max | offgrid recon rel |
+|---|---|---|---|---|---|---|
+| 1 | π/8 | 4512.12 | 145 | 7.98e-18 | 1.29e-19 | 8.1e-16 |
+| 3 | 3π/8 | 1460.22 | 145 | 8.35e-18 | 1.22e-19 | 6.4e-16 |
+| 5 | 5π/8 | 185.07 | 152 | 9.47e-18 | 1.15e-19 | 1.4e-15 |
+| 6 | 3π/4 | 55.30 | 163 | 1.06e-17 | 1.46e-19 | 9.8e-16 |
+| 7 | 7π/8 | 19.08 | 170 | 1.23e-17 | 2.13e-19 | 1.5e-15 |
+
+- The builds have the same quality as the existing A35 nodes k = 0, 2, 4, 8 (rigorous* (float), U(1)-false).
+- λ_min(G'(t_k, 0)) alone (no witness) is −1.195e-4, −1.196e-4, −1.198e-4, −1.203e-4, −1.210e-4, −1.220e-4, −1.229e-4, −1.203e-4, −1.108e-4 for k = 0..8 (numeric).
+
+### 2. Out-of-sample test of the A39 p = 3 witness (eval40_a39p3.json)
+
+Full eigvalsh of G'_k + L_A39(t_k), k = 0..8 (rigorous* (float), U(1)-false):
+
+| k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| t0 | 0 | π/8 | π/4 | 3π/8 | π/2 | 5π/8 | 3π/4 | 7π/8 | π |
+| λ_min | +2.169e-6 | +1.840e-6 | +2.128e-6 | **−1.180e-7** | +3.282e-6 | **−6.649e-6** | **−1.666e-5** | **−1.047e-5** | +3.908e-6 |
+
+- The four in-sample nodes k = 0, 2, 4, 8 reproduce A39 (+2.169e-6, +2.128e-6, +3.282e-6, +3.908e-6).
+- **Out of sample the witness fails at 4 of the 5 new nodes.** The worst is t0 = 3π/4 with **−1.6655e-5**, which is 7.8× the A39 in-sample margin.
+- **Consequence:** A39's claim "all four t1 = 0 twists positive" remains correct as a statement about those 4 nodes. It does **not** extend to the edge. No joint family is yet known to be positive at all 9 nodes.
+- The dip is on the right half of the edge, where G' varies fastest (see §4).
+
+### 3. 9-node primal worst-twist ascent (joint40)
+
+**3a. p = 3, warm start from the A39 p = 3 witness, 600 s budget, R0 = 8e-6.**
+
+| trial | r | model | exact min | k = 6 (3π/4) | |
+|---|---|---|---|---|---|
+| start (A39 p3) | | | −1.6655e-5 | −1.6655e-5 | |
+| 1 | 8e-6 | −1.200e-5 | −1.202e-5 | −1.202e-5 | acc |
+| 2 | 1.6e-5 | −1.089e-5 | −1.127e-5 | −1.127e-5 | acc |
+| 3 | 3.2e-5 | −9.659e-6 | **−1.002e-5** | −1.002e-5 | acc |
+| 4 | 6.4e-5 | −8.750e-6 | −2.308e-5 | | rej |
+
+**Disk re-check in joint40_p3.json (full eigvalsh at all 9 nodes; rigorous* (float), U(1)-false):**
+- λ_min = +1.697e-6, +1.040e-6, +1.474e-6, −7.078e-7, −8.084e-7, −3.563e-6, **−1.002e-5**, −5.661e-6, −6.829e-6.
+- **min = −1.0015e-5** at t0 = 3π/4. Only 3 of 9 nodes are positive.
+- ‖P_V L_m‖_F = 1.33e-18, 3.39e-19, 3.55e-19. The L_m are exactly symmetric.
+- ‖L_m‖_op = 6.3661e-3, 2.8538e-4, 9.0201e-5. Proved trig bounds: max‖L'‖_op ≤ **4.658e-4** and max‖L''‖_op ≤ **6.462e-4**.
+
+**3b. p = 4, warm start from the A40 p = 3 best (L_3 = 0), 900 s budget.**
+- 10 trials, 7 accepted. The exact min went −1.0015e-5 → −9.008e-6 → −8.614e-6 → −8.055e-6 → −7.739e-6 → −6.780e-6 → −6.548e-6 → **−5.908e-6**. Steps with r = 3.2e-5 were rejected three times, so the ascent cycled r between 8e-6, 1.6e-5 and 3.2e-5.
+
+**Disk re-check in joint40_p4.json (rigorous* (float), U(1)-false):**
+- λ_min = +1.000e-6, +1.904e-6, +1.468e-6, +8.061e-7, −1.722e-8, −2.578e-6, **−5.908e-6**, −2.999e-6, +1.444e-7.
+- **min = −5.9076e-6** at t0 = 3π/4. 5 of 9 nodes are positive.
+- ‖P_V L_m‖_F ≤ 1.73e-18. The L_m are exactly symmetric.
+- ‖L_m‖_op = 6.3661e-3, 2.8536e-4, 9.0207e-5, **‖L_3‖_op = 5.922e-6**. Proved trig bounds: max‖L'‖_op ≤ **4.835e-4** and max‖L''‖_op ≤ **6.995e-4**.
+
+**Reading (conjectural in part):**
+- The worst node stayed at t0 = 3π/4 throughout, and each step bought only about 0.5–1e-6 there.
+- The p = 4 gain over p = 3 is 4.1e-6, and ‖L_3‖ grew to 5.9e-6. Unlike A39's 4-node case, cos 3t0 is now doing real work, because 9 nodes constrain the cos family more strongly.
+- **No bracket is claimed for the 9-node optimum.** Both runs were still improving when their budgets ran out, and no dual was computed for the 9-node problem.
+
+### 4. Edge profile of ‖G''‖ and the implied chord grid N_2
+
+**Node second differences (eval40_a39p3.json, numeric):** ‖G'_{k+1} − 2G'_k + G'_{k−1}‖_op / h², h = π/8. This is the hat-kernel average of G'' on [t_{k−1}, t_{k+1}], not a sup. Cut + τ jitter is ~7e-8.
+
+| k | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| ‖D²_k G'‖ | 5.803e-4 | 5.765e-4 | 5.726e-4 | 5.821e-4 | 6.813e-4 | 1.231e-3 | **2.629e-3** |
+
+- Node first differences ‖G'_{k+1} − G'_k‖/h: 5.403e-4, 5.572e-4, 5.771e-4, 6.014e-4, 6.290e-4, 6.446e-4, 7.580e-4, **1.336e-3**.
+- For k ≤ 4 the profile agrees with the A39 point value ‖G''(π/4, 0)‖ = 5.897e-4. Near t0 = π it is **4.46× larger** (2.629e-3), so A39's use of the π/4 value as a stand-in for sup_{[0,π]}‖G''‖ was not conservative.
+- These are certified (cut + τ) G', not the smooth G'_full of A39 §2b. The two differ by 1.15e-8 at π/4.
+
+**N_2 (proved chord bound from A39 §2b; numeric inputs):**
+- **With the new 9-node minimum m < 0 (−1.0015e-5 for p = 3, −5.9076e-6 for p = 4), h_2 = √(8m/L_2) is undefined and no chord covering certifies the edge.** N_2 is not determined until a family with m > 0 at all 9 nodes exists.
+- For scale only: if the A39 4-node margin m = 2.128e-6 (p = 3) / 2.241e-6 (p = 4) held at all 9 nodes, using max_k‖D²_k G'‖ = 2.629e-3 as ‖G''‖ would give:
+  - p = 3: L_2 = 3.276e-3, h_2 = 0.0721, **N_2 = 44** (62 to keep m/2).
+  - p = 4: L_2 = 3.284e-3, h_2 = 0.0739, **N_2 = 43** (61 to keep m/2).
+  - A39 quoted 27 (38) using ‖G''‖ at π/4.
+- The 9-node spacing h = π/8 = 0.393 is itself ~5× coarser than that h_2.
+
+### 5. P_V-aware constant for ∂R at (π/4, 0) (deriv40.json)
+
+- Setup: Ψ_B(Y) = P_V(Σ_{b∈B} X_b Y_b X_b*), with κ_B = ‖Ψ_B‖_{F→F}. Then ‖P_V∂H_{R,B}‖_op ≤ κ_B‖∂R_B‖_F (proved inequality, U(1)-false).
+- κ_B is estimated by power iteration on Ψ_BΨ_B* (numeric). The Rayleigh quotients increase, so each iterate is a **lower** estimate of κ_B. The resulting "bounds" are therefore numeric, not certified upper bounds.
+
+| B | κ_B | iters | rel. last step |
+|---|---|---|---|
+| (1, −1) | 0.03836 | 12 | 2.3e-3 |
+| (−1, 1) | 0.03830 | 12 | 3.4e-3 |
+| (1, −1) + (−1, 1) | 0.05284 | 6 | 3.1e-2 |
+| all blocks | **0.12773** | 8 | 6.5e-3 |
+
+- For comparison, the unprojected constant for (1, −1) is 0.4727, so P_V gains ~12× on that block.
+
+**Truth (numeric):**
+- ‖P_V∂H_R‖_op = 1.359e-3, as in A39.
+- The (1, −1) + (−1, 1) part alone is only 2.641e-4. The remaining blocks give 1.307e-3.
+- So although ‖R‖ and ‖∂R‖ are dominated by the (±1, ∓1) blocks (‖∂R‖_op = 0.0667 there, ≤ 3.07e-3 elsewhere), **after P_V the rest of the blocks dominate ∂R**. Block-local sharpening of (1, −1) alone does not help.
+
+**Bounds (numeric):**
+- ‖∂R‖_F (all blocks) = 0.1819. The global bound is κ_all‖∂R‖_F = **0.02323**, versus the A39 crude bound 0.9332: **40.2× sharper**, and 17.1× above the truth 1.359e-3.
+- The split bound κ_pm‖∂R_pm‖_F + 14‖∂R_rest‖_op = 0.00678 + 0.9332 = 0.940 is worse, because the rest is still crude.
+- Total: cP_0 part 0.01814 + R part 0.02323 = **0.04137**, versus A39's 0.9514 (23.0× sharper). It is still **72.6×** above ‖∂G'‖_op = 5.700e-4, because of the c∂P_0 − ∂R cancellation after P_V (A39: 5.65×).
+
+### 6. Resources (run18.sh logs, VmRSS sampled every 2 s)
+
+| job | wall | peak RSS | min MemAvailable |
+|---|---|---|---|
+| texb40 k = 1, 3, 5, 6, 7 | 54–64 s each | 573 MiB | 11.0 GiB |
+| build40 k = 1, 3, 5, 6, 7 | 110–150 s each | 614 MiB | 10.3 GiB |
+| mkG40 (5 runs, 2–4 s each) | 2–4 s | 189 MiB (k = 3) | 11.6 GiB |
+| eval40_a39p3 | 56 s | 233 MiB | 12.2 GiB |
+| joint40 p = 3 | 620 s | 658 MiB | 11.2 GiB |
+| joint40 p = 4 | 962 s | 714 MiB | 8.7 GiB (one sample at 08:47:22; otherwise ≥ 10.9 GiB) |
+| deriv40 | 122 s | 684 MiB | 10.0 GiB |
+
+- Peak RSS over the round was 714 MiB, under the 1 GiB cap.
+
+### Next step
+1. **Make the 9 nodes non-negative first.** Continue the 9-node p = 4 ascent (warm start from /tmp/ym35/a40p4), and try p = 5. The worst node is t0 = 3π/4. Only after min_k λ_min > 0 does a chord grid N_2 make sense.
+2. Use an edge-wide ‖G''‖ profile, with the near-π value 2.63e-3, and ideally per-cell values, instead of the π/4 value.
+3. Compute a 9-node dual to bracket the 9-node optimum.
+4. For ∂R, the global κ_all = 0.128 is the useful constant. Turn the power-iteration estimate into a certified upper bound, e.g. with a residual or norm estimate.
