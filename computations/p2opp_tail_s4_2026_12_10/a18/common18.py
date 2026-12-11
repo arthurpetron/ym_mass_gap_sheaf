@@ -1,7 +1,7 @@
 """A18 shared helpers: real Z2xZ2 block data (build18.py output), blockwise P_V, P_V G_c(psi) evaluation, multiplier basis f_r(psi).
 NUMERIC helpers; the rigorous* step is verify18.py."""
 import numpy as np, os, json, resource, time
-HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, 'data18'); n = 14 ** 3
+HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.environ.get('A18DATA', os.path.join(HERE, 'data18')); n = 14 ** 3  # A22: DATA env override (off-centre twist data)
 def res(tag):
     mem = int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1]) / 2 ** 20
     print(f'  [{tag}] cpu {time.process_time():.0f}s rss {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024:.0f}MiB MemAvail {mem:.1f}GiB load {open("/proc/loadavg").read().split()[0]}', flush=True)

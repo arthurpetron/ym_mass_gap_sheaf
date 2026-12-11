@@ -2299,3 +2299,64 @@ w715_75 (the joint ADMM on [0, 0.75]) used as a constant multiplier reaches **[0
 | N = 165 (c_k = 0.70) / 108 (0.65) | rigorous arithmetic; windows S = 2, centre twist, level-shifted (conjectural for S_e = 3 and other centres) | U(1)-false constants |
 | 55 centres ≈ 800–4,400 h serial (Mac, S_e = 3) | estimate (conjectural) | – |
 | Δ(B_{p,4}^ex) ≤ 5.5276; Δ(B_4^ex) ≤ 6.2274; P2opp Δ ≤ 6.30 | **open** | – |
+
+
+---
+
+## Addendum 23 (2026-12-10): off-centre twist test of the A22 tiling (S = 2, c = 0.715) [U(1)]
+
+**Twist chosen.** Diagonal lattice centre (a, b) = (0.112664, 0.112664) = 4ρ (ρ = 0.028166, the A14 diamond lattice at c_k = 0.70). This is about 44% of the way from the centre twist (π/2, π/2) to the box corner (0.255). We chose the diagonal so that the t0/t1 order does not matter.
+
+**Data rebuild.** The ex model asserts centre-twist only, so we bypassed it:
+- texb22.py regenerates the T_ex blocks at (π/2+a, π/2+b). Output is texb_SP4.bin, 911 MB in data22tw/; it is not committed.
+  - rel_dlam = 0.00920; λ0_t = 2.630827, λ0_ex = 2.655033.
+  - Error against dense: 2.8e-14.
+  - Cost: 44 CPU-s, 573 MiB.
+- build22.py rebuilds the free-link Gram G_c(ψ) at the twist by patching KM.ex_block. Peak 740 MiB.
+
+**Main structural finding.** Off-centre, G_c(ψ) is **complex Hermitian and not Z2×Z2-invariant**:
+- build22 on the real 4-block layout: imag_rel_max = 0.0348 and offblock_max = 0.00715. The block-diagonal real part is therefore not a valid surrogate.
+- probe23 on the full complex 2744 matrices: imag_rel = 0.099 at ψ = 0, rising to 0.148 at ψ = π/2.
+- So the A18–A22 real 702/674/684/684 block pipeline (ADMM, verify18b) **does not apply** off-centre. The block files in data22tw/ are diagnostics only.
+
+**S-fixed transport probe (probe23.py).** We computed λ_min(P_V G_tw(ψ) + L) on full complex 2744×2744 matrices, using the centre-twist multipliers L unchanged:
+
+| ψ | imag_rel | λ_min(P_V G), no L | w715_75 | cb3_81_1335 | a3_14865 |
+|---|---|---|---|---|---|
+| 0.0 | 0.099 | −3.11e-5 | −3.65e-6 | −3.21e-5 | −6.74e-5 |
+| 0.4 | 0.108 | −3.38e-5 | **+1.13e-6** | −1.68e-5 | −5.72e-5 |
+| 0.8 | 0.127 | −3.68e-5 | −7.22e-6 | −3.29e-6 | −4.03e-5 |
+| 1.0 | 0.136 | −3.72e-5 | −2.20e-5 | −1.37e-6 | −2.94e-5 |
+| 1.2 | 0.143 | −3.66e-5 | −4.09e-5 | −6.14e-6 | −1.87e-5 |
+| 1.4 | 0.147 | −3.56e-5 | −6.21e-5 | −1.86e-5 | −1.84e-5 |
+| π/2 | 0.148 | −3.51e-5 | −8.13e-5 | −3.43e-5 | −3.26e-5 |
+
+What the probe shows:
+- On its own window, each centre multiplier is negative at the twist at every sampled point except w715_75 at ψ = 0.4, which is +1.1e-6.
+  - w715_75 on [0, 0.815]: −3.6e-6 at ψ = 0.
+  - cb3 on [0.81, 1.335]: −3.3e-6 to −6.1e-6.
+  - a3_14865 on [1.33, π/2]: −1.8e-5 to −3.3e-5.
+- Each multiplier still improves λ_min over the no-L value near its own window, but not enough to clear zero.
+- The **A22 four-window breakpoints do NOT certify at this twist with transported (S-fixed) multipliers.** This matches the A14 code-model offset result (−8.5e-5 at offset 0.02).
+
+**Feasibility of a proper off-centre re-solve.** A re-solve needs a complex Hermitian full-2744 pipeline with no block splitting:
+- One complex128 matrix takes 115 MiB.
+- One ADMM iterate with J = 1 needs about 0.7–0.9 GiB. That is borderline under the 1 GiB cap.
+- Multi-window solves plus the verify walk do not fit without streaming or out-of-core eigensolves. They were not attempted this round.
+
+**Counts.** No change:
+- N = 165 at c_k = 0.70 and 108 at c_k = 0.65 (orbits × 3 windows), **still valid only at the centre twist**.
+- Transfer to off-centre twist orbits remains **conjectural**. The cheapest transfer route (re-using the same multipliers) is refuted at 4ρ.
+
+| Item | Status | Tag |
+|---|---|---|
+| 3-window tiling at centre twist (A22) | rigorous* (float), verify18b plus Λ×1.05 | U(1)-centre |
+| Off-centre data rebuild at (4ρ, 4ρ) | done (texb22, build22) | U(1)-twist |
+| Z2×Z2 / reality at off-centre twist | **broken** (imag 3.5–15%, offblock 0.7%) | U(1)-twist |
+| S-fixed transport of centre multipliers | **fails** (λ_min < 0 at 6 of 7 sampled ψ) | U(1)-twist, no-go (numerical) |
+| Off-centre re-solve (complex full-matrix) | open; borderline at 1 GiB | U(1)-twist, open |
+| Counts 165 / 108 | centre twist only; transfer conjectural | U(1) |
+
+**Resources.** Peak RSS 781 MiB (probe23, 160 CPU-s); box MemAvailable 11.1–11.7 GiB; one job at a time with nice 19 and OMP_NUM_THREADS = 1.
+
+**Next mathematical step.** Write a complex-Hermitian, ψ-local solver that handles one window at a time: a single-ψ dual first, then a window. The memory plan is to keep only P_V-compressed blocks (m_modes = 130 for the V-part) and to stream the V⊥ part. An alternative, possibly better, is to prove a **twist-perturbation lemma**: a bound on ‖G_tw − G_centre‖ against the centre margin, which would decide whether shrinking the twist cell, rather than re-solving, closes the transfer.
