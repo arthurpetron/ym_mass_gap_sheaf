@@ -1,0 +1,65 @@
+{
+ "label": "rigorous* (float)",
+ "U1": "U(1)-false",
+ "point": "I1=(pi/2,pi/4)",
+ "c": 0.715,
+ "nodes": [
+  {
+   "psi_over_pi": 0.0,
+   "solved_in": "a77",
+   "LB": 1.36e-06
+  },
+  {
+   "psi_over_pi": 0.0625,
+   "solved_in": "a79",
+   "LB": 2.2010238253023807e-06,
+   "UB": 3.335501903787267e-05,
+   "LB_it": 3,
+   "peak_rss_MiB": 765
+  },
+  {
+   "psi_over_pi": 0.125,
+   "solved_in": "a79",
+   "LB": 2.652611705512832e-06,
+   "UB": 3.115467834204682e-05,
+   "LB_it": 3,
+   "peak_rss_MiB": 741
+  },
+  {
+   "psi_over_pi": 0.1875,
+   "solved_in": "a79",
+   "LB": 2.8105236196914625e-06,
+   "UB": 3.360101917004723e-05,
+   "LB_it": 3,
+   "peak_rss_MiB": 729
+  },
+  {
+   "psi_over_pi": 0.25,
+   "solved_in": "a79",
+   "LB": 1.533017562706177e-06,
+   "UB": 1.3960695112878138e-05,
+   "LB_it": 11,
+   "peak_rss_MiB": 815
+  },
+  {
+   "psi_over_pi": 0.375,
+   "solved_in": "a79",
+   "LB": 2.006148758794465e-06,
+   "UB": 1.7633186037626993e-05,
+   "LB_it": 11,
+   "peak_rss_MiB": 796
+  },
+  {
+   "psi_over_pi": 0.5,
+   "solved_in": "a76",
+   "LB": 2.171e-06
+  }
+ ],
+ "R": 16,
+ "fiber_LB": 1.2739061047903632e-06,
+ "ncells_pos": 64,
+ "ncells": 64,
+ "chord_pl": 8.612380826727331e-08,
+ "sup_d2_G_bound": 0.001143756055304718,
+ "fail_cells": []
+}

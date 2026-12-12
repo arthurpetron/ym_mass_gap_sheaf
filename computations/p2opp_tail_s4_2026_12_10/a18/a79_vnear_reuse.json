@@ -1,0 +1,46 @@
+{
+ "label": "rigorous* (float) per fiber",
+ "U1": "U(1)-false",
+ "tests": [
+  {
+   "tag": "Vn04",
+   "t": [
+    3.101592653589793,
+    0.02
+   ],
+   "dist_from_Vpi0": 0.04472135954999583,
+   "witnesses": "V_pi0 7 nodes (A77/A78), zero ADMM iterations",
+   "R": 16,
+   "fiber_LB": -2.769617033751269e-07,
+   "ncells_pos": 59,
+   "ncells": 64,
+   "chord_pl": 9.548062893690379e-08,
+   "sup_d2_G_bound": 0.0012680180975274478,
+   "fail_cells": [
+    23,
+    24,
+    31,
+    32,
+    33
+   ],
+   "wall_s": 135.35761880874634
+  },
+  {
+   "tag": "Vn02",
+   "t": [
+    3.121592653589793,
+    0.01
+   ],
+   "dist_from_Vpi0": 0.022360679774997914,
+   "witnesses": "V_pi0 7 nodes (A77/A78), zero ADMM iterations",
+   "R": 16,
+   "fiber_LB": 1.145686573678826e-06,
+   "ncells_pos": 64,
+   "ncells": 64,
+   "chord_pl": 9.404353605666332e-08,
+   "sup_d2_G_bound": 0.0012489329720914081,
+   "fail_cells": [],
+   "wall_s": 173.6986207962036
+  }
+ ]
+}

@@ -6264,3 +6264,49 @@ Everything here is float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat
 
 ### Next (A79)
 (a) Make the Kato step rigorous: exact σ_min(ζ − T(z)) on a certified contour (dense SVD at contour points plus a Lipschitz bound in ζ), so r_cert becomes rigorous* (float). (b) Pilot the η = 0.2 global Fourier + sharp2 certification on one Δ_2D sub-cell next to V_π0 to measure true per-centre cost against the ~25 h model. (c) A 2D Cauchy/Taylor neighbourhood around V_π0 using the new fiber (like the A71/A74 cubes), and fibers at 1–2 more A75 survey points (E0(3π/4, 0), Ea(3π/4, π/4)).
+
+## Addendum 79 (2026-12-12): rigorous* contour-resolvent Kato radius (Weyl Lipschitz lemma), true M_strip, full R = 16 fiber at I1, witness-reuse reach test at V_π0  [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a79_rigorous_cert.py, a79_rigorous_cert.json, a79_post.py, a79_i1_fiber.json, a79_vnear_reuse.json, chain79a.sh, chain79b.sh}; scratch /tmp/ym35/a79 (not committed).
+Resources: strictly serial under run18.sh (1 GiB AS cap, 1 thread, nice 19). Peak RSS 835 MiB (ADMM nodes), 359 MiB (fibers), 587 MiB (k-builds), 404 MiB (a79_rigorous_cert). MemAvailable 4.2–12.0 GiB (dips to 4.2–5.4 GiB were other box load).
+
+### (1) Weyl Contour Lemma (proved, U(1)-false) and rigorous* Kato radius
+σ_min(ζ − T) is 1-Lipschitz in ζ (Weyl). With M_ζ equispaced samples on Γ = {λ0 + ρe^{iθ}}, every ζ ∈ Γ is within chord 2ρ sin(π/(2M_ζ)) of a sample (note: this, not ρ sin(π/M_ζ), is the correct chord; the two differ by cos(π/2M_ζ)), so inf_Γ σ_min ≥ s_rig := min_k σ_min(ζ_k − T(z)) − 2ρ sin(π/(2M_ζ)) − 10 m ε(‖T‖_F + |λ0| + ρ). σ_min by dense LAPACK SVD at every sample (rigorous* float); derivative norms by dense Gram eigh (upper bounds, rigorous* float); Δ_2 = A78 Local-Taylor lemma. Eigenvalue count inside Γ checked by full dense eigvals at V_π0, η = 0.2: exactly 1 (stable, since σ_min ≫ ε‖T‖ on Γ). ρ = gap_c/2 as in A78, M_ζ = 16.
+| V_π0, ray (1,1), η | 0 | 0.1 | 0.2 | 0.3 |
+|---|---|---|---|---|
+| min_k σ_min (16 samples) | 0.4029 | 0.3109 | 0.2209 | 0.1380 |
+| A78 1/sup_res (4 pts, inverse power) | 0.4029 | 0.3116 | 0.2209 | 0.1380 |
+| s_rig (after Lipschitz loss) | 0.3239 | 0.2332 | 0.1469 | 0.0707 |
+| r_sharp2_rig (rigorous*) | **0.1505** | **0.1156** | **0.0745** | **0.0343** |
+| A78 r_sharp2 (numeric) | 0.1751 | 0.1440 | 0.1049 | 0.0636 |
+So A78's sampled resolvent estimate was accurate at the sample points (the minimum sits at a sampled angle), but the sup over the whole circle is not sampled: the Lipschitz loss 2ρ sin(π/32) ≈ 0.196ρ ≈ 0.074 is large relative to σ_min at η ≥ 0.2, so the rigorous radius is 0.71× (η = 0.2) and 0.54× (η = 0.3) of A78's. Measured cost per centre under run18.sh: build (T + 5 derivatives) 9–24 s, λ0 0.2–0.9 s, 5 dense norms ~5 s, 16 SVDs 25–38 s (1.6–2.4 s each), so 40–67 s per centre (median 45.1 s; A78 assumed 24.2 s). Only V_π0 was benchmarked: the wall cap stopped the run before V_pp/dm/I1/V_00. In A78 V_π0 was binding at every η by ≥ 1.5×, so the sizing below uses V_π0 only. That is a sampled inf, not a proved inf over the tube.
+
+### (2) True M_strip (numeric for the all-block part; b00 exact float)
+M00 = ‖W‖²‖Z00‖_F, exact dense powers, at V_π0 (1,1): 2.94 / 3.03 / 3.35 / 4.10 at η = 0 / 0.1 / 0.2 / 0.3. All blocks at V_π0, η = 0.2 (Hutchinson, 8 probes, for the other blocks): M_all = 3.40, all/b00 = 1.014. **So the true M_strip(0.2) is ≈ 3.4 at the binding point, about 270× below the A75 polydisc bound 927** (which came from the crude Kato P-bound ≈ 18 and the crude F7 bound). The model uses M_true = max sampled M00 × 1.014 × 1.25 safety = 3.84 / 4.25 / 5.19 (η = 0.1 / 0.2 / 0.3). Caveat: the max over x is sampled at one point here (A77 had the real M00 max ≈ 3.1 over its 5 points).
+
+### (3) Updated budget (numeric model: a77 four_N, tail 2e-4, 16-fold symmetry, SEC_PT 12.3 s; cert = A78 ncent with r_sharp2_rig and the measured 45.1 s/centre)
+| η | N/dim (M_true) | N/dim (M = 927 model) | Fourier h | cert centres | cert h | **total** |
+|---|---|---|---|---|---|---|
+| 0.1 | 560 | 688 | 66.9 | 85 | 1.1 | **68.0 h** |
+| 0.2 | 256 | 320 | 14.0 | 1 964 | 24.6 | **38.6 h** |
+| 0.3 | 160 | 208 | 5.5 | 97 976 | 1 228 | 1 233 h |
+The log dependence on M is weak (N drops only ~20%), so the 270× smaller M saves ~1.6× on Fourier hours. The rigorous radius plus the measured centre cost raise cert hours at η = 0.2 from 3.4 h to 24.6 h. **Net best: ~39 h at η = 0.2** (A78's numeric model said 25 h). η = 0.15/0.25 were not run (wall cap). Cheap wins: larger M_ζ (32 halves the loss for 2× SVDs), or an arc-adaptive Lipschitz refinement only near the minimising angle.
+
+### (4) Full R = 16 fiber at I1 = (π/2, π/4): CERTIFIED (rigorous* (float), U(1)-false)
+Adaptive-ρ ADMM (ADAPT=1, STOPLB 2.2e-6, warm continuation from the nearest I1 node):
+| ψ/π | 0 (A77) | 1/16 | 1/8 | 3/16 | 1/4 | 3/8 | 1/2 (A76) |
+|---|---|---|---|---|---|---|---|
+| LB | 1.360e-6 | 2.201e-6 | 2.653e-6 | 2.811e-6 | 1.533e-6 | 2.006e-6 | 2.171e-6 |
+| iters | – | 3 | 3 | 3 | 11 (270 s cap) | 11 (270 s cap) | – |
+R = 16 piecewise-linear fiber: **fiber_LB = +1.2739e-6, 64/64 cells positive**, chord_pl = 8.61e-8.
+
+### (5) Witness-reuse reach test at V_π0 (rigorous* (float), U(1)-false; V_π0's 7 A77/A78 nodes, ZERO ADMM iterations)
+- V_near = (π − 0.04, 0.02) (distance 0.0447): fiber_LB = **−2.770e-7**, 59/64 cells positive (fails at cells 23, 24, 31–33, around ψ ≈ 3π/16 and π/4).
+- V_near = (π − 0.02, 0.01) (distance 0.0224): fiber_LB = **+1.1457e-6, 64/64 positive** (chord 9.40e-8).
+So pure witness reuse at the hardest vertex reaches between 0.022 and 0.045 in t. The measured cost of a reuse corner is k-build ≈ 3.6 min + fiber ≈ 2.3 min, about 6 min per corner, with no ADMM.
+
+### Caveats
+Float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. r_sharp2_rig is rigorous* at the sampled centres only. M_true and the budgets are numeric (sampled points; Hutchinson for the non-b00 blocks). Fibers are at single 2D points.
+
+### Next (A80)
+(a) Arc-adaptive contour (M_ζ 32–48 near the minimising angle) to recover ~1.3× in r at η = 0.2, and the remaining 4 points plus η = 0.15/0.25 to locate the true optimum. (b) Reuse-reach bisection at V_π0 (δ ≈ 0.03) and a 1-node touch-up at (π − 0.04, 0.02) (fail cells near ψ = π/4) to set the corner spacing. (c) Pilot one η = 0.2 Fourier sub-cell next to V_π0.
