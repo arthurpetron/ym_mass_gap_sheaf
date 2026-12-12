@@ -1,0 +1,471 @@
+{
+ "label": "Lemma A (tube cover) + Lemma B (ellipse in tube): proved; Chebyshev/Fourier tail: standard theorem; sizing/budget: numeric model",
+ "U1": "U(1)-false",
+ "lemmaB_check_max_dist_over_b": 1.0,
+ "survey_tube": [
+  {
+   "name": "V(0,0)",
+   "Rloc": 0.09800058126825574,
+   "R95": 0.09310055220484295,
+   "M95": 308.39114337971876,
+   "eta_max_s002": 0.07310055220484295,
+   "eta_max_s001": 0.08310055220484296
+  },
+  {
+   "name": "V(pi,0)",
+   "Rloc": 0.04778003795088119,
+   "R95": 0.04539103605333713,
+   "M95": 382.24542829421483,
+   "eta_max_s002": 0.02539103605333713,
+   "eta_max_s001": 0.03539103605333713
+  },
+  {
+   "name": "V(pi/2,pi/2)",
+   "Rloc": 0.10387290378536213,
+   "R95": 0.09867925859609401,
+   "M95": 927.2103533479528,
+   "eta_max_s002": 0.07867925859609401,
+   "eta_max_s001": 0.08867925859609402
+  },
+  {
+   "name": "E0(pi/4,0)",
+   "Rloc": 0.0913449053168979,
+   "R95": 0.086777660051053,
+   "M95": 311.341119670933,
+   "eta_max_s002": 0.066777660051053,
+   "eta_max_s001": 0.076777660051053
+  },
+  {
+   "name": "E0(pi/2,0)",
+   "Rloc": 0.07464018103465578,
+   "R95": 0.07090817198292299,
+   "M95": 320.9712379145063,
+   "eta_max_s002": 0.05090817198292298,
+   "eta_max_s001": 0.06090817198292298
+  },
+  {
+   "name": "E0(3pi/4,0)",
+   "Rloc": 0.05622965623773904,
+   "R95": 0.05341817342585208,
+   "M95": 343.25023766503006,
+   "eta_max_s002": 0.033418173425852085,
+   "eta_max_s001": 0.04341817342585208
+  },
+  {
+   "name": "Ed(pi/8,pi/8)",
+   "Rloc": 0.09501475160098811,
+   "R95": 0.0902640140209387,
+   "M95": 311.9455769345792,
+   "eta_max_s002": 0.0702640140209387,
+   "eta_max_s001": 0.0802640140209387
+  },
+  {
+   "name": "Ed(pi/4,pi/4)=p1",
+   "Rloc": 0.09098902802807197,
+   "R95": 0.08643957662666837,
+   "M95": 348.64052056052356,
+   "eta_max_s002": 0.06643957662666837,
+   "eta_max_s001": 0.07643957662666838
+  },
+  {
+   "name": "Ed(3pi/8,3pi/8)",
+   "Rloc": 0.09401956554713317,
+   "R95": 0.08931858726977651,
+   "M95": 508.54921550732877,
+   "eta_max_s002": 0.06931858726977651,
+   "eta_max_s001": 0.07931858726977652
+  },
+  {
+   "name": "Ea(3pi/4,pi/4)",
+   "Rloc": 0.07737301193235578,
+   "R95": 0.07350436133573798,
+   "M95": 657.6593425330213,
+   "eta_max_s002": 0.05350436133573798,
+   "eta_max_s001": 0.06350436133573799
+  },
+  {
+   "name": "Ea(5pi/8,3pi/8)",
+   "Rloc": 0.09633313434282628,
+   "R95": 0.09151647762568496,
+   "M95": 851.1172639597405,
+   "eta_max_s002": 0.07151647762568496,
+   "eta_max_s001": 0.08151647762568497
+  },
+  {
+   "name": "I(pi/2,pi/4)",
+   "Rloc": 0.08698924132265086,
+   "R95": 0.08263977925651832,
+   "M95": 468.79740695145097,
+   "eta_max_s002": 0.06263977925651831,
+   "eta_max_s001": 0.07263977925651832
+  },
+  {
+   "name": "I(pi/2,pi/8)",
+   "Rloc": 0.07828800858086687,
+   "R95": 0.07437360815182353,
+   "M95": 355.96319843872936,
+   "eta_max_s002": 0.05437360815182353,
+   "eta_max_s001": 0.06437360815182354
+  },
+  {
+   "name": "I(3pi/8,pi/8)",
+   "Rloc": 0.08555914829328597,
+   "R95": 0.08128119087862166,
+   "M95": 335.0124557188828,
+   "eta_max_s002": 0.06128119087862166,
+   "eta_max_s001": 0.07128119087862167
+  },
+  {
+   "name": "I(5pi/8,pi/8)",
+   "Rloc": 0.07032578794294943,
+   "R95": 0.06680949854580195,
+   "M95": 384.19467127585494,
+   "eta_max_s002": 0.04680949854580195,
+   "eta_max_s001": 0.05680949854580195
+  }
+ ],
+ "cheb_rows": [
+  {
+   "scenario": "interior (dm-like: R95 = 0.0864, M = 353)",
+   "eta": 0.06,
+   "s": 0.02,
+   "M": 353.0,
+   "h": 0.04,
+   "d": 0.02,
+   "rho": 6.162277660168379,
+   "N": 20,
+   "points_per_tile": 441,
+   "tiles": 1638,
+   "points_total": 722358,
+   "density_per_unit_area": 275625.0,
+   "sample_hours": 2820.9102163366333,
+   "S_core_model": 0.0014158943364026087
+  },
+  {
+   "scenario": "interior (dm-like: R95 = 0.0864, M = 353)",
+   "eta": 0.06,
+   "s": 0.02,
+   "M": 353.0,
+   "h": 0.08,
+   "d": 0.04,
+   "rho": 3.3027756377319943,
+   "N": 30,
+   "points_per_tile": 961,
+   "tiles": 434,
+   "points_total": 417074,
+   "density_per_unit_area": 150156.25,
+   "sample_hours": 1517.8546864136415,
+   "S_core_model": 0.003522639008108591
+  },
+  {
+   "scenario": "interior (dm-like: R95 = 0.0864, M = 353)",
+   "eta": 0.06,
+   "s": 0.02,
+   "M": 353.0,
+   "h": 0.16,
+   "d": 0.08,
+   "rho": 2.0,
+   "N": 54,
+   "points_per_tile": 3025,
+   "tiles": 122,
+   "points_total": 369050,
+   "density_per_unit_area": 118164.0625,
+   "sample_hours": 1286.3087279977997,
+   "S_core_model": 0.020896318641086598
+  },
+  {
+   "scenario": "interior (dm-like: R95 = 0.0864, M = 353)",
+   "eta": 0.06,
+   "s": 0.02,
+   "M": 353.0,
+   "h": 0.24,
+   "d": 0.12,
+   "rho": 1.618033988749895,
+   "N": 82,
+   "points_per_tile": 6889,
+   "tiles": 60,
+   "points_total": 413340,
+   "density_per_unit_area": 119600.69444444445,
+   "sample_hours": 1424.0740973597358,
+   "S_core_model": 0.07179033763557821
+  },
+  {
+   "scenario": "interior (dm-like: R95 = 0.0864, M = 353)",
+   "eta": 0.06,
+   "s": 0.02,
+   "M": 353.0,
+   "h": 0.4,
+   "d": 0.2,
+   "rho": 1.344030650891055,
+   "N": 140,
+   "points_per_tile": 19881,
+   "tiles": 26,
+   "points_total": 516906,
+   "density_per_unit_area": 124256.24999999997,
+   "sample_hours": 1770.264550660066,
+   "S_core_model": 0.3790088612767794
+  },
+  {
+   "scenario": "typical (eta = 0.05, M = 650)",
+   "eta": 0.05,
+   "s": 0.02,
+   "M": 650.0,
+   "h": 0.04,
+   "d": 0.02,
+   "rho": 5.192582403567252,
+   "N": 22,
+   "points_per_tile": 529,
+   "tiles": 1638,
+   "points_total": 866502,
+   "density_per_unit_area": 330625.0,
+   "sample_hours": 3312.993887623762,
+   "S_core_model": 0.0014158943364026087
+  },
+  {
+   "scenario": "typical (eta = 0.05, M = 650)",
+   "eta": 0.05,
+   "s": 0.02,
+   "M": 650.0,
+   "h": 0.08,
+   "d": 0.04,
+   "rho": 2.850781059358212,
+   "N": 36,
+   "points_per_tile": 1369,
+   "tiles": 434,
+   "points_total": 594146,
+   "density_per_unit_area": 213906.25,
+   "sample_hours": 2122.3490798129815,
+   "S_core_model": 0.003522639008108591
+  },
+  {
+   "scenario": "typical (eta = 0.05, M = 650)",
+   "eta": 0.05,
+   "s": 0.02,
+   "M": 650.0,
+   "h": 0.16,
+   "d": 0.08,
+   "rho": 1.8042476415070756,
+   "N": 66,
+   "points_per_tile": 4489,
+   "tiles": 122,
+   "points_total": 547658,
+   "density_per_unit_area": 175351.5625,
+   "sample_hours": 1896.0467702420242,
+   "S_core_model": 0.020896318641086598
+  },
+  {
+   "scenario": "typical (eta = 0.05, M = 650)",
+   "eta": 0.05,
+   "s": 0.02,
+   "M": 650.0,
+   "h": 0.24,
+   "d": 0.12,
+   "rho": 1.5,
+   "N": 102,
+   "points_per_tile": 10609,
+   "tiles": 60,
+   "points_total": 636540,
+   "density_per_unit_area": 184184.02777777778,
+   "sample_hours": 2186.041820132013,
+   "S_core_model": 0.07179033763557821
+  },
+  {
+   "scenario": "typical (eta = 0.05, M = 650)",
+   "eta": 0.05,
+   "s": 0.02,
+   "M": 650.0,
+   "h": 0.4,
+   "d": 0.2,
+   "rho": 1.2807764064044151,
+   "N": 174,
+   "points_per_tile": 30625,
+   "tiles": 26,
+   "points_total": 796250,
+   "density_per_unit_area": 191406.24999999997,
+   "sample_hours": 2723.898562981298,
+   "S_core_model": 0.3790088612767794
+  },
+  {
+   "scenario": "uniform worst (R95(pi,0) = 0.0454 with M_max = 927)",
+   "eta": 0.035,
+   "s": 0.01,
+   "M": 927.0,
+   "h": 0.04,
+   "d": 0.02,
+   "rho": 3.7655644370746377,
+   "N": 28,
+   "points_per_tile": 841,
+   "tiles": 1638,
+   "points_total": 1377558,
+   "density_per_unit_area": 525625.0,
+   "sample_hours": 5057.6541767326735,
+   "S_core_model": 0.0014158943364026087
+  },
+  {
+   "scenario": "uniform worst (R95(pi,0) = 0.0454 with M_max = 927)",
+   "eta": 0.035,
+   "s": 0.01,
+   "M": 927.0,
+   "h": 0.08,
+   "d": 0.04,
+   "rho": 2.2037682265918312,
+   "N": 50,
+   "points_per_tile": 2601,
+   "tiles": 434,
+   "points_total": 1128834,
+   "density_per_unit_area": 406406.25,
+   "sample_hours": 3947.6850912541254,
+   "S_core_model": 0.003522639008108591
+  },
+  {
+   "scenario": "uniform worst (R95(pi,0) = 0.0454 with M_max = 927)",
+   "eta": 0.035,
+   "s": 0.01,
+   "M": 927.0,
+   "h": 0.16,
+   "d": 0.08,
+   "rho": 1.5290155747858114,
+   "N": 98,
+   "points_per_tile": 9801,
+   "tiles": 122,
+   "points_total": 1195722,
+   "density_per_unit_area": 382851.5625,
+   "sample_hours": 4108.429612046205,
+   "S_core_model": 0.020896318641086598
+  },
+  {
+   "scenario": "uniform worst (R95(pi,0) = 0.0454 with M_max = 927)",
+   "eta": 0.035,
+   "s": 0.01,
+   "M": 927.0,
+   "h": 0.24,
+   "d": 0.12,
+   "rho": 1.3333333333333335,
+   "N": 152,
+   "points_per_tile": 23409,
+   "tiles": 60,
+   "points_total": 1404540,
+   "density_per_unit_area": 406406.25,
+   "sample_hours": 4807.866242574257,
+   "S_core_model": 0.07179033763557821
+  },
+  {
+   "scenario": "uniform worst (R95(pi,0) = 0.0454 with M_max = 927)",
+   "eta": 0.035,
+   "s": 0.01,
+   "M": 927.0,
+   "h": 0.4,
+   "d": 0.2,
+   "rho": 1.1901970252123477,
+   "N": 262,
+   "points_per_tile": 69169,
+   "tiles": 26,
+   "points_total": 1798394,
+   "density_per_unit_area": 432306.24999999994,
+   "sample_hours": 6145.051706215621,
+   "S_core_model": 0.3790088612767794
+  }
+ ],
+ "fourier_global": [
+  {
+   "scenario": "interior (dm-like: R95 = 0.0864, M = 353)",
+   "eta": 0.06,
+   "M": 353.0,
+   "N_per_dim": 1168,
+   "points_torus": 1364224,
+   "points_Delta_sym16": 85264.0,
+   "hours_Delta_sym16": 291.0771322332233
+  },
+  {
+   "scenario": "typical (eta = 0.05, M = 650)",
+   "eta": 0.05,
+   "M": 650.0,
+   "N_per_dim": 1456,
+   "points_torus": 2119936,
+   "points_Delta_sym16": 132496.0,
+   "hours_Delta_sym16": 452.31933421342137
+  },
+  {
+   "scenario": "uniform worst (R95(pi,0) = 0.0454 with M_max = 927)",
+   "eta": 0.035,
+   "M": 927.0,
+   "N_per_dim": 2192,
+   "points_torus": 4804864,
+   "points_Delta_sym16": 300304.0,
+   "hours_Delta_sym16": 1025.1879705170516
+  }
+ ],
+ "fourier_eta_scan_M927": [
+  {
+   "eta": 0.06,
+   "N": 1200,
+   "hours_Delta_sym16": 307.2450495049505
+  },
+  {
+   "eta": 0.1,
+   "N": 688,
+   "hours_Delta_sym16": 100.99486160616061
+  },
+  {
+   "eta": 0.2,
+   "N": 320,
+   "hours_Delta_sym16": 21.848536853685367
+  },
+  {
+   "eta": 0.3,
+   "N": 208,
+   "hours_Delta_sym16": 9.231006820682069
+  },
+  {
+   "eta": 0.5,
+   "N": 112,
+   "hours_Delta_sym16": 2.6764457645764574
+  }
+ ],
+ "tube_cover": [
+  {
+   "s": 0.01,
+   "points": 6360,
+   "sec_per_point": 21.1867183893919,
+   "hours": 37.42986915459235
+  },
+  {
+   "s": 0.02,
+   "points": 1638,
+   "sec_per_point": 21.1867183893919,
+   "hours": 9.639956867173314
+  }
+ ],
+ "corner_model": [
+  {
+   "S": 0.001531,
+   "h_sub": 0.032327520514659557,
+   "corners": 2480,
+   "hours_full_resolve_7nodes": 872.8222222222222,
+   "hours_reuse_witness": 197.7111111111111,
+   "hours_reuse_2nodes": 489.1111111111111
+  },
+  {
+   "S": 0.003,
+   "h_sub": 0.02309401076758503,
+   "corners": 4792,
+   "hours_full_resolve_7nodes": 1686.5177777777778,
+   "hours_reuse_witness": 382.0288888888889,
+   "hours_reuse_2nodes": 945.0888888888888
+  }
+ ],
+ "measured_s": {
+  "texb76_I1": 42.0,
+  "build76_I1": 102.0,
+  "fiber76_I1_ew": 143.0,
+  "admm76_I1_q4": 140.0,
+  "admm76_I1_q0": 132.0,
+  "texb76_V": 43.0,
+  "build76_V": 114.0,
+  "fiber76_V_ew": 156.0,
+  "admm76_V_q4": 132.0,
+  "admm76_V_q0": 137.0
+ },
+ "A75_best_hours": 2929.0,
+ "scaling_note": "N ~ (d/eta) log(M/(eta^2 tail)) so points per unit area ~ (N/2d)^2 ~ (log/(2 eta))^2 is INDEPENDENT of the tile size: the strip removes d < R but not the sample density; only a larger eta (a sharper analyticity radius) or a smaller log factor cuts it."
+}

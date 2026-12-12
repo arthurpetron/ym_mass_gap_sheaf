@@ -6131,3 +6131,35 @@ Worst case (pessimistic combination min R_loc = 0.0478 with max M_R = 927): only
 **Macro-cube [π/4, π/4+0.04]² × [0, π/2]:** corners p1 1.6557e-6, e = e' 1.4894e-6, de 1.4429e-6 (now binding); the A74 S = 1.5309e-3 gives chord 6.124e-7, 2η_2D = 3.53e-9, EIG = 4e-15. **Certified λ_min ≥ +8.270e-7** (was +4.212e-7, ×1.96).
 
 Caveats: the A64 ‖W‖² = 4.1114 caveat applies throughout; (i) is pointwise at 15 samples (a Δ-wide inf/sup still needs Lipschitz control of g00 between samples, or a denser grid); the (ii) budget is a model (the core coefficients are taken from dm, and fiber LBs ~1e-6 are assumed at all corners, which is unverified away from the p1 region, especially near (π,0) and the anti-diagonal edge).
+
+
+## Addendum 76 (2026-12-12, YM Bot): distant Δ_2D probes I1 = (π/2, π/4) and V_π0 = (π, 0) (witness transfer fails, ADMM margins); tube/strip/Bernstein-ellipse lemma vs A75 polydisc covering  [U(1)-false]
+
+Scripts/JSON: computations/p2opp_tail_s4_2026_12_10/a18/{chain76.sh, a76_strip_bound.py, a76_strip_bound.json, a76_probe.json}. Scratch /tmp/ym35/a76 (k-data, ADMM witnesses, fibers; NOT committed). All jobs strictly serial via run18.sh (1 GiB AS, 1 thread, nice 19). Peak RSS: texb 0.55 GiB, build25 0.61 GiB, ADMM 0.83 GiB, fiber 0.36 GiB. MemAvailable 10.4-12.2 GiB throughout.
+
+**(i) Distant corners (rigorous* (float) for every stated LB, U(1)-false).** The k-data were built exactly as A67/A68 k_de: texb22.py (t0 = π/2 + TA, t1 = π/2 + TB) followed by build25.py with c = 0.715. I1: TA = 0, TB = −π/4. V_π0: TA = π/2, TB = −π/2. Measured cost: texb 42-43 s, build 102-114 s, R = 16 fiber 121-156 s, ADMM node 132-140 s.
+- Witness transfer (e's A75 7-node witnesses, unchanged, R = 16, 64 cells): **I1 fiber LB = −4.159e-5** (0/64 cells positive; node λ_min −4.15e-5 … −3.65e-5). **V_π0 fiber LB = −8.514e-5** (0/64; node λ_min −8.50e-5 … −6.88e-5). A fixed witness from the p1 region does not transfer to either point; the transfer reach stays ~0.02-0.04 (A68/A73).
+- Warm-start ADMM (CHK=4 ADAPT=0 K0=900 STOPLB=2e-6, 110 s budget, 15 iterations, stopped by budget):
+  I1, ψ = π/2 (warm from p1_4): **LB = +2.171e-6**, UB = 4.204e-5 (positive node certificate). I1, ψ = 0 (warm from e's ψ=0): **LB = −1.224e-6**, UB = 3.621e-5 (not yet positive; still rising, rd ~ d = 4.2e-4).
+  V_π0, ψ = π/2: **LB = −9.645e-6**, UB = 9.679e-5. V_π0, ψ = 0: **LB = −1.720e-5**, UB = 9.293e-5. Neither is positive within budget. The duality gap is ~1e-4 (2-3x I1's) and the residual d is ~1.5e-3 (3-4x).
+- Refibers with the re-solved ψ = 0 and π/2 nodes (other 5 nodes still e's): I1 −4.10e-5 (1/64 cells; node values −1.22e-6 at ψ = 0, +2.17e-6 at π/2). V_π0 −8.51e-5 (0/64). Neither is certified.
+Honest reading: UB is far above zero at both points (λ_min* ∈ [LB, UB], i.e. I1 ψ=π/2 ∈ [2.17e-6, 4.2e-5]; V_π0 ∈ [−9.6e-6, 9.7e-5] at ψ=π/2), so positivity is NOT refuted anywhere. I1 behaves like the p1 region (positive at π/2 after one warm solve). At V_π0 (R_loc smallest, g00 = 0.806) the warm start from p1 data is poor and 110 s is insufficient. A long ADMM / adaptive-ρ cold solve is needed before any margin claim. The "~1e-6 everywhere" assumption of the A75 budget is unverified at V_π0.
+
+**(ii) Lemma A (tube cover; proved).** The A75 perturbation bound ‖T(x+w) − T(x)‖ ≤ D2op(|w|_∞) = Σ_q expm1(|q|_1 |w|_∞)‖A_q‖ holds for every real base point x and complex w. If a real grid x_j of sup-spacing 2s covers a real box B, then tube(B, η) = {x + w : x ∈ B, |w|_∞ ≤ η} ⊂ ∪_j polydisc(x_j, s + η). Hence G'_poly is analytic on the tube with ‖G'_poly‖ ≤ max_j M_R95(x_j) whenever s + η ≤ 0.95 R_loc_2D(x_j). The real half-width d of a tile is therefore NOT limited by R_loc: the A75 constraint d < R is an artefact of one centred polydisc. ∎
+**Lemma B (Bernstein ellipse in the tube; proved).** The ellipse with foci ±d and semi-minor axis b lies within distance b of [−d, d]. Off the segment, the distance to the endpoint is (a − d c) ≤ b²/a < b, using a² = d² + b². Numeric check: max dist/b = 1.000. So E_η × E_η ⊂ tube(B, η), with ρ = (η + √(d²+η²))/d. ∎
+Standard estimates (Trefethen ATAP 8.1/8.2, Banach-valued): |a_jk| ≤ 4Mρ^{−j−k}; interpolation error ≤ 2 × truncation; max|T_j''| = j²(j²−1)/3. Periodic analogue: |c_k| ≤ M e^{−|k|_1 η}.
+
+**(iii) Sizing (numeric model, a76_strip_bound.json; tail target 2e-4, 12.3 s/point, +13 min L_ψ per tile).** 2D Chebyshev-strip tiles, total sampling hours for Δ_2D:
+
+| scenario (η, s, M) | h=0.04 | 0.08 | 0.16 | 0.24 | 0.40 |
+|---|---|---|---|---|---|
+| interior (0.06, 0.02, 353) | 2821 (N=20) | 1518 (N=30) | **1286 (N=54)** | 1424 (N=82) | 1770 (N=140) |
+| typical (0.05, 0.02, 650) | 3313 | 2122 | 1896 | 2186 | 2724 |
+| worst (0.035, 0.01, 927) | 5058 | 3948 | 4108 | 4808 | 6145 |
+
+Key finding (honest): N ≈ (d/η)·log(M/(η²·tail)), so the point density per unit area (~1.2e5-4.3e5) is essentially INDEPENDENT of the tile size. The strip removes d < R, but only the log factor and η set the cost. The gain over A75's 2929 h polydisc budget is at most ~2.3x (interior η), and there is none in the worst case.
+Global trigonometric interpolation on the torus (strip η, using the 16-fold Δ symmetry, which is assumed and not verified for the sampling grid): interior 291 h (N = 1168/dim), typical 452 h, worst (η = 0.035) 1025 h. This is the cheapest option, but it needs g00 > 0 and the tube bound on the WHOLE torus (only 15 samples so far). η scan (M = 927): η = 0.1 → 101 h, 0.2 → 22 h, 0.3 → 9 h, 0.5 → 2.7 h. A larger certified analyticity strip is therefore the dominant lever. The A74 Taylor data (|c_k| ~ 2-3 flat to k = 9) suggest a true radius ≫ R_loc (conjectural).
+Tube-cover data (real survey grid, 21.2 s/point measured A75): s = 0.02: 1638 points, 9.6 h; s = 0.01: 6360 points, 37 h (cheap).
+What still scales with h: the model curvature core S_core(d) grows fast (1.4e-3 at d = 0.02, 3.5e-3 at 0.04, 2.1e-2 at 0.08, 0.38 at 0.2; model extrapolated from the dm Taylor data). Corner spacing is set by chord_sub = h_sub² S/4 ≤ 4e-7, so h_sub ≈ 0.032 (S = 1.53e-3) to 0.023 (S = 3e-3), i.e. 2480-4792 corners, independent of the FFT/Chebyshev choice. Corner hours with the measured A76 costs: full 7-node re-solve 873-1687 h; witness reuse (k-build + fiber only) 198-382 h; reuse + 2 re-solved nodes 489-945 h. Witness reuse requires a reach ≥ h_sub, but measured reach is only ~0.02-0.04 near p1 and 0 at I1/V_π0 from p1 witnesses, so reuse must be local (piecewise-constant per ~0.03 patch).
+Caveats: float only (rigorous*), not arb; the A64 ‖W‖² = 4.1114 caveat applies; the budgets are models (M from 15 samples; S_core extrapolated); ADMM LBs at V_π0 are budget-limited, not converged.
+Next (A77): long/cold adaptive-ρ ADMM at V_π0 (ψ = 0, π/2) and the I1 ψ = 0 node to get converged margins; a dense real survey grid (s = 0.02, ~10 h) to certify g00 > 0 / R_loc on all of Δ_2D (the tube lemma input); and an attempt at a sharper analyticity strip η (resolvent check at complex sample points) to cut the global-Fourier cost toward ≤ 100 h.
