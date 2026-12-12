@@ -5880,3 +5880,73 @@ Builds are the A67 build25_a67m0.04 / a67e0.04 builds. The fiber check is a60_fi
 | Slab [p1 + 0.02 e0, p1 + 0.04 e0] × [0, π/2] | open | U(1)-false |
 
 **Resources.** Strictly serial. Peak RSS: a68_cauchy_dir 618 MiB (run18 632,700 KiB), a60_admm ≤ 788 MiB, build25 ≤ 617 MiB, a60_fiber 359 MiB. MemAvailable stayed at 10.8–12.2 GiB. Settings: 1 GiB cap, nice 19, 1 thread, python −P.
+
+
+---
+
+## Addendum 69 (2026-12-11, 10:55 PM PT): e = p1 + 0.04 e0 fiber closed, R = 16 refined fibers at p1 / m / e / dm, full-ψ slab [p1, p1 + 0.04 e0] × [0, π/2] certified, dm corner fiber certified  [U(1)-false]
+
+Scripts: `a18/chain69.sh` (strictly serial), `a18/a69_post.py` (pure arithmetic). Results: `a69_post.json`, `a69_fiber_{e_R8,e_R16,p1_R16,m_R16,dm_R16_mwit}.json`. Scratch is in /tmp/ym35/a69 and is not committed. Coordinates: t_i = π/2 + T_i, p1 = (π/4, π/4), m = p1 + 0.02 e0, e = p1 + 0.04 e0, dm = p1 + 0.02(1, 1).
+
+### 1. e = p1 + 0.04 e0: three ψ-nodes re-solved  [rigorous* (float), U(1)-false]
+- Method: fixed-ρ ADMM (ρ = 3e-4), warm-started (L and dual Z) from the A60/A59 p1 witnesses on the A67 build25_a67e0.04. Each node was then rechecked independently via the old P_V route plus a fresh eigvalsh.
+- ψ = π/8: 4 iterations, 68 s, **λ_min = +2.0318e-6**, ‖P_V L‖_F = 1.04e-18.
+- ψ = 3π/16: 4 iterations, 64 s, **+2.3236e-6**, ‖P_V L‖_F = 1.05e-18.
+- ψ = π/4: 4 iterations, 62 s, **+2.3179e-6**, ‖P_V L‖_F = 1.06e-18.
+- eigvalsh allowance ≤ 3.98e-15.
+
+### 2. Full-ψ fibers (a60_fiber.py, 7-node piecewise-linear L(ψ), chord lemma, full eigvalsh at every grid point)  [rigorous* (float), U(1)-false]
+Node set: ψ/π ∈ {0, 1/16, 1/8, 3/16, 1/4, 3/8, 1/2}.
+
+| point | R | cells | fiber λ_min ≥ | ψ-chord |
+|---|---|---|---|---|
+| e (A68 q0, qm1 nodes + the 3 new nodes + A59 p1_3, p1_4) | 8 | 32/32 | **+6.701e-7** | 4.89e-7 |
+| e | 16 | 64/64 | **+1.0370e-6** | 1.22e-7 |
+| p1 (A60 witnesses, unchanged) | 16 | 64/64 | **+6.845e-7** (A60 R = 8: +3.122e-7) | 1.24e-7 |
+| m (A68 witnesses, unchanged) | 16 | 64/64 | **+9.991e-7** (A68 R = 8: +6.295e-7) | 1.23e-7 |
+| dm = p1 + 0.02(1,1) (A68 build k_dm; **m's 7-node witnesses unchanged, no ADMM needed**) | 16 | 64/64 | **+2.195e-7** | 1.22e-7 |
+
+sup‖∂_ψ² G'‖ is recomputed at each point. The dm witnesses are m's witnesses, which lie in V^⊥ by construction (P_V is t-independent), so no new solve or recheck was required. The dm R = 8 fiber was not run.
+
+### 3. Slab [p1, p1 + 0.04 e0] × [0, π/2] (all ψ)  [rigorous* (float), U(1)-false]
+For each ψ, L(t0, ψ) is the linear t0-interpolation of the certified fiber families. It stays in V^⊥ because P_V is t-independent. The chord is (h²/8)·S2_e0, with the A66 disc sups about p1: S2(0.02) = 1.156e-3 and S2(0.04) = 1.492e-3.
+- **R = 8, split at m:**
+  - [p1, m]: ≥ +2.509e-7.
+  - [m, e]: ≥ min(6.295e-7, 6.701e-7) − 4e-15 − 7.46e-8 − 3.5e-9 = +5.514e-7.
+  - **Slab ≥ +2.509e-7, certified.**
+- **R = 16, split at m:**
+  - [p1, m]: ≥ +6.231e-7.
+  - [m, e]: ≥ +9.210e-7.
+  - **Slab ≥ +6.231e-7, certified.**
+- **R = 16, single h = 0.04 step [p1, e]:** chord 2.984e-7, giving **≥ min(6.845e-7, 1.0370e-6) − 2.984e-7 − 3.5e-9 = +3.825e-7, certified without the m split.** At R = 8 the single step gives only +1.03e-8.
+- **p1 2D neighbourhood with the R = 16 p1 fiber (spare 6.81e-7, same arithmetic as A68 §2):**
+  - ℓ∞ box: **6.83e-5** (A68: 5.00e-5).
+  - ℓ1 ball: **1.099e-4** (A68: 8.13e-5).
+
+### 4. Square Q = [π/4, π/4 + 0.02]² and cube Q × [0, π/2]: NOT certified in this addendum  [open, U(1)-false]
+- **Corner fibers.** Certified full-ψ fibers now exist at p1, m and dm.
+- **The m' corner is not yet certified.** m' = (π/4, π/4 + 0.02) is the t0 ↔ t1 image of m. Its certification needs the W_X conjugation verified at the G' (K-real, n = 2744) level, including W P_V = P_V W. That check was **not done**: A56 verified X only at the T_ex block level. Until it is done, m' has no certified fiber.
+- **The 2D sup is not yet bounded.** The interior bound sup_Q ‖∂_0² G'_poly‖ needs a 2D Cauchy-FFT, and a69_cauchy2d.py was **not written or run**.
+- **The isotropic N = 12 grid is not enough.** Sizing for the planned 2D Cauchy-FFT at p_c = (π/4 + 0.01, π/4 + 0.01) uses the crude M_R^2D ≈ 241 and R2 ≈ 0.082, so x = δ/R2 ≈ 0.12. Under those values the Cauchy tail Σ_{a≥N} a(a−1) x^(a−2) M/R2² is about 5e-3 for N = 12. That swamps the true S2 ≈ 1.5e-3.
+- **The planned grid is larger and needs more time.** An anisotropic N0 ≥ 14, N1 ≥ 10 grid with r ≈ 0.011 is needed, about 72 conjugation-distinct points. Exact L_ψ is also needed for all (a, b) with a ≥ 2 and a + b ≤ 5. The estimated run is about 40 min, which did not fit this run's budget.
+- **The required precision is within reach.** chord_2D = (h²/4)·sup_Q‖∂_0²G'‖ = 1e-4·S, so S ≲ 2e-3 would suffice against min(p1, m, dm) = 2.195e-7.
+- **Conjugation symmetry is unverified.** The relation T_b(p_c + z̄) = T_b(p_c + z)^† was **not numerically verified** here.
+
+**Caveats.**
+- The A64 η_2D carries the ψ-independent ‖W‖² = 4.1114 caveat.
+- The −τ/n disk shift is assumed t-independent.
+- The S_k values are float-assembled (rigorous* (float), not arb).
+- Fiber minima use eigvalsh at grid points with an n·eps·‖·‖ allowance of ≤ 4e-15.
+- The slab chord uses the A66 1D disc sups along the e0 line through p1, which is exactly the slab's t0-line at t1 = π/4.
+
+| Item | Status | Tag |
+|---|---|---|
+| e nodes ψ = π/8, 3π/16, π/4: +2.03e-6, +2.32e-6, +2.32e-6 (‖P_V L‖ ≤ 1.06e-18) | rigorous* (float) | U(1)-false |
+| Fiber e: R=8 32/32 ≥ +6.70e-7; R=16 64/64 ≥ +1.037e-6 | rigorous* (float) | U(1)-false |
+| Fiber p1 R=16 64/64 ≥ +6.845e-7; m R=16 64/64 ≥ +9.99e-7 | rigorous* (float) | U(1)-false |
+| Fiber dm = p1+0.02(1,1) R=16 64/64 ≥ +2.195e-7 (m witnesses) | rigorous* (float) | U(1)-false |
+| Slab [p1, p1+0.04 e0] × [0, π/2]: ≥ +6.23e-7 (R=16, split), ≥ +3.83e-7 (single step), ≥ +2.51e-7 (R=8) | rigorous* (float) | U(1)-false |
+| p1 neighbourhood: ℓ∞ 6.83e-5, ℓ1 1.10e-4 (all ψ) | rigorous* (float) | U(1)-false |
+| m' fiber via W_X; 2D Cauchy-FFT sup_Q‖∂_0²G'‖; square Q; cube Q × [0, π/2] | open | U(1)-false |
+
+**Resources.** Strictly serial. Peak RSS: a60_admm ≤ 772 MiB, a59_recheck ≤ 430 MiB, a60_fiber ≤ 359 MiB. MemAvailable was 11.6–12.2 GiB, except one dip to 6.3 GiB from another process on my computer during the p1 R = 16 fiber. Settings: 1 GiB cap, nice 19, 1 thread, python −P.
