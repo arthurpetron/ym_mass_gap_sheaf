@@ -5179,3 +5179,48 @@ Profiling result: **the P_V projection Qp costs about 5 s per seed, while a K = 
 1. Extract the **16** independent A_{q0,q1} (the cost drops 43 → 16, roughly 2.7×) and fill in the rest via W_R and W_X. Check the reconstruction residual against /tmp/ym35/a54/p{1,2,4,9,10} and a56/p11.
 2. Interior multipliers. Cut the Qp cost first: precompute Pi1 = R Rᵀ (low rank, if it is) and project low-rank seeds V S Vᵀ in compressed form, so a round costs about 1 eig instead of about 5 s per seed. Then run ≥ 15 min per ψ at p1 and p2 with multi-ψ windows.
    - If p1 or p2 at ψ = π/2 still plateaus below 0, construct a **dual certificate** (X ⪰ 0, tr X = 1, X ∈ V, ⟨G′, X⟩ < 0). That would prove a single-ψ no-go at c = 0.715, and the next move would be a larger c or a refined cut.
+
+
+## Addendum 57 (2026-12-11, ~4:55 PM PT): structure of P_V, compressed-P_V spectral bundle, interior p1/p2 at ψ = π/2 (still negative; dual not decisive)
+
+### 1. Structure of P_V (a57_qptest.py, data a55p1)
+- Pi1 (196×196) is an orthogonal projector of **rank 55** (idempotency 1.3e-15), fixes vec(I_14) (2.2e-16). So P_V = Pi1^{⊗3} has rank 55³ = 166375 out of n² = 7.53e6, and it is **unital and trace preserving**. *proved (exact algebra) + numeric check; U(1)-false.*
+- P_V is **not positivity preserving**: P_V(uu*) for a random unit u has λ_min = −1.87e-2 and negative mass 2.95. So "X = P_V(Y), Y ⪰ 0" is not automatically a dual-feasible point. *numeric; U(1)-false.*
+- **G′ ∈ V exactly:** ‖(I − P_V)G′(π/2)‖_F = 5.6e-18 vs ‖G′‖_F = 5.5e-3. Hence ⟨G′, P_V X⟩ = ⟨G′, X⟩, and the dual is min{⟨G′, X⟩ : X ⪰ 0, tr X = 1, X ∈ V}. tr G′ = 0.1441 (p1), 0.1380 (p2). *numeric; U(1)-false.*
+- **Dual certificate recipe (proved, U(1)-true abstractly):** take any X ⪰ 0 with tr X = 1 and set d ≥ max(0, −λ_min(P_V X)). Then X_V = (P_V X + d I)/(1 + n d) is in V, is PSD, and has trace 1 (P_V unital and trace preserving, I ∈ V). So p* ≤ (⟨G′, X⟩ + d·tr G′)/(1 + n d). Also d ≤ ‖(I − P_V)X‖_F.
+
+### 2. Qp acceleration
+- **Old Qp** (rotor_parts → PVfull ×2 → kreal) costs 4.67 s per seed. About 75% of that is the four dense 2744³ Q-conjugations, not P_V itself.
+- **Route 1:** apply P_V to rank-1 seeds in the original basis (u = Q diag(1, i) v, which is O(n²)). This costs 1.71 s, a 2.7× speedup, and agrees with the old route to 6.5e-19. kreal (1.9 s) is needed only once per step, not once per seed.
+- **Route 2 (compressed P_V):** c(ab*) = (Wᵀ)^{⊗3}(a ⊗ b̄) is a 55³ coefficient tensor built by four tensordots. Because ⟨P_V M, M′⟩ = Re⟨c(M), c(M′)⟩, the **exact** bundle Hessian ‖(I − P_V)(V S Vᵀ)‖_F² = sᵀ(D − Γ)s comes from a Gram matrix of compressed pair tensors. For K = 14 (105 pairs) that takes 5.6 s on p1 (11.6 s on p2), about 0.05 s per projected direction versus 4.67 s before (**~85×**). P_V(V S Vᵀ) is rebuilt from c by three mode products. Exactness: the final ‖P_V L‖_F is 2.2e-18 (p1) and 1.9e-18 (p2).
+- A first test run had a stray index transpose in comp(); that produced ‖P_V L‖_F = 8.8e-7. I caught it and fixed it before the production runs, and that test L was discarded.
+
+### 3. Proximal spectral bundle at ψ = π/2 (a57_sb.py, chain57.sh; KN = 10 new eigenvectors + KP = 4 kept + aggregate; ~420 s each)
+| Point | A56 warm | A57 final λ_min (full eigvalsh) | iters (serious) | ‖P_V L‖_F | Status | Tag |
+|---|---|---|---|---|---|---|
+| p1 (π/4, π/4) | −4.070e-6 | **−3.630e-6** | 26 (19) | 2.2e-18 | rigorous* (float) value of a non-witness; still climbing ~1.5e-8/iter | U(1)-false |
+| p2 (π/2, π/4) | −8.569e-6 | **−8.037e-6** | 17 (13) | 1.9e-18 | same; still climbing | U(1)-false |
+- At both points the bottom of the spectrum is a **flat cluster**: the 5 lowest eigenvalues lie within 2.3e-9 (p1) and 5.9e-9 (p2). So the active face is high-dimensional, and a 14-vector bundle captures it poorly. This explains the slow, steady ascent. *numeric.*
+- **Dual side: not decisive.** The best bundle dual estimate is +5.2e-5 (p1) and +5.0e-5 (p2). For S restricted to span(V_bundle), ‖(I − P_V)VSVᵀ‖_F ≥ 0.20 to 0.25, so the identity-shift penalty d·tr G′ ≈ 3e-2 overwhelms ⟨G′, X⟩. **No no-go certificate at c = 0.715, and no positive witness.** Both questions stay open. *numeric; U(1)-false.*
+- ⟨∂G′/∂c, X⟩ was not computed. build25 bakes c into C_k, so the c-coefficient part is not on disk separately.
+
+### 4. 16-block A_{q0,q1} extraction: not started
+Target 1 used the whole serial budget, so no 2D A_q binaries were produced and nothing was verified.
+
+### 5. Resources
+- Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P).
+- Peak RSS 800 MiB (sb, dominated by the 105 × 55³ complex pair tensors, 280 MB), 533 MiB (qptest).
+- MemAvailable 10.5–11.9 GiB.
+- Scratch lives in /tmp/ym35/a57 (L.bin, not committed).
+
+| Item | Status | Tag |
+|---|---|---|
+| Pi1 rank 55, P_V unital + trace preserving, not positive; G′ ∈ V | proved/numeric | U(1)-false |
+| Identity-shift dual certificate lemma | proved | U(1)-true |
+| Compressed P_V Gram (exact bundle Hessian), ~85× per direction | numeric (exactness 2e-18) | — |
+| p1 ψ=π/2: −3.630e-6; p2 ψ=π/2: −8.037e-6 | rigorous* (float) values of non-witnesses | U(1)-false |
+| Interior positivity / no-go at c = 0.715 | open | — |
+
+### Next step (Addendum 58)
+1. **Wide bundle, streamed from disk.** Use K ≈ 48–64 (1.2k–2k compressed pairs), with the Gram matrix accumulated blockwise from /tmp so it stays under the 1 GiB cap, to match the flat cluster. Run at least 15 min per point. Alternatively, solve the dual directly in V coordinates, using X = Σ c_abc W_a⊗W_b⊗W_c restricted to the bottom ~200 eigenvectors.
+2. After that, extract the 16 A_{q0,q1} with a chain script.
