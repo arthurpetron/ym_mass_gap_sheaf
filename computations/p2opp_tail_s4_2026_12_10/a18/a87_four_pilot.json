@@ -1,0 +1,52 @@
+{
+ "label": "runner timings numeric; truncation lemma proved, bounds rigorous* (float); U(1)-false; ||W||^2=4.1114 (A64)",
+ "U1": "U(1)-false",
+ "N": 304,
+ "summary": {
+  "n_points_Delta": 5929,
+  "done": 96,
+  "mean_s_per_pt": 1.1127698048949242,
+  "max_tailF_bound": 2.1512389596122968e-09,
+  "max_lowest_kept_ratio": 0.007424777952306082,
+  "min_l0": 3.3419895708348704,
+  "rank": 128,
+  "bytes_per_pt": 3008512,
+  "hours_all": 1.8326700481172238,
+  "storage_GB_all": 17.837467648,
+  "note_bytes": "corrected: (m+1) x RANK complex128 per point (A87 runner wrote w row + V_r)"
+ },
+ "drift": [
+  {
+   "jk": [
+    0,
+    0
+   ],
+   "dense_vs_lowrank_F": 2.800246235435423e-15,
+   "ZF": 0.7150232678169208,
+   "tail_bound": 1.997099975770421e-09,
+   "l0_diff": 7.993605777301127e-15
+  },
+  {
+   "jk": [
+    9,
+    3
+   ],
+   "dense_vs_lowrank_F": 2.8802740610944264e-15,
+   "ZF": 0.7150232118814684,
+   "tail_bound": 2.0448251422526876e-09,
+   "l0_diff": 8.881784197001252e-15
+  },
+  {
+   "jk": [
+    13,
+    4
+   ],
+   "dense_vs_lowrank_F": 2.9337750364748613e-15,
+   "ZF": 0.7150231429419619,
+   "tail_bound": 2.096752883916447e-09,
+   "l0_diff": 7.549516567451064e-15
+  }
+ ],
+ "maxrss_MiB": 774.015625,
+ "wall_s": 115.36607575416565
+}
