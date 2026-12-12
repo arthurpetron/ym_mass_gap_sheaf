@@ -6366,3 +6366,42 @@ Float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. r_sharp2_
 
 ### Next (A81)
 (a) Cut the per-centre build (now the dominant fixed cost, 8–36 s) by caching harmonic images or using a shared-exponent recursion, and replace the dense derivative norms with certified upper bounds (Cholesky of ‖D‖²I − D^H D). (b) Pilot one η = 0.20 Fourier sub-cell next to V_π0, end to end. (c) Set the corner spacing from the measured reach (pure 0.034, 2-node touch-up 0.045) and test reach at a second hard point (A75 E0(3π/4, 0)).
+
+## Addendum 81 (2026-12-12): Cholesky-verified derivative norms + single-pass staged build; FIRST actual 4D complex-tube cover at η = 0.20 next to V_π0 (100% verified, two boxes); E0 = (3π/4, 0) anchor: 3 of 7 ψ-nodes positive  [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a81_tube_pilot.py, a80_chol_cert_lib.py (import-only copy of the A80 helpers), a81_tube_pilot.json, a81_tube_pilot_big.json, a81_post.py, a81_e0_fiber.json, chain81a.sh, chain81b.sh, chain81c.sh}; scratch /tmp/ym35/a81 (not committed; Astack.bin staged and deleted per run).
+Resources: strictly serial under run18.sh (1 GiB AS cap, 1 thread, nice 19). Peak RSS (MiB): texb81_E0 540, build81_E0 569, a81_tube 439, a81_tube_big 439, admm81_E0_q0 806, admm81_E0_q4 753, admm81_E0_q1 735. MemAvailable 10.2–12.3 GiB.
+
+### (1) Lemmas (proved; U(1)-false)
+**Cholesky upper-bound lemma (proved; rigorous* (float) in use).** For D (m × m) and c > 0: fl(G) = D^H D + E1 with |E1| ≤ γ|D^H||D|. Set H = c²I − fl(G); the shift error is E3. If H has a float Cholesky factor U, then U^H U = fl(H) + E2 with ‖E2‖_F ≤ γ‖U‖_F² (Higham Thm 10.3). So c²I − D^H D ⪰ −δI, with δ = γ(‖D‖_F² + ‖U‖_F²) + ε(‖D‖_F² + √m c²) and γ = 2γ_{m+2}. Hence **‖D‖₂ ≤ √(c² + δ)**. In use, c = √(Lanczos est)·(1 + 10⁻⁶), with τ × 10 after a failed factorisation; none failed. The float build error of D is added on top: ‖fl(D) − D‖₂ ≤ 4(n_q + 4)ε Σ_q |w_q| ‖A_q‖_F, with n_q = 85 and ‖A_q‖_F computed at staging. The same bound enters the s_rig float term. Every norm in r_sharp2_chol is now certified: σ_min on the contour (A80 Cholesky lower bound + arc-adaptive Weyl) and all 5 derivative norms.
+**Anisotropic Local-Taylor lemma (proved; A78 Δ₂ with per-coordinate complex radii).** If |w₀| ≤ r₀ and |w₁| ≤ r₁, then ‖T(z+w) − T(z)‖ ≤ r₀n₀ + r₁n₁ + ½(r₀²n₀₀ + 2r₀r₁n₀₁ + r₁²n₁₁) + Σ_q ‖A_q‖e^{−q·y}(e^k − 1 − k − k²/2), with k = |q₀|r₀ + |q₁|r₁. The proof is the same power-series argument as A78. A real 4D box with half-widths (a₀, a₁, b₀, b₁) lies in the polydisc r_j = hypot(a_j, b_j). **Correction of a convention:** an L_∞ ball of radius r in (x₀, x₁, y₀, y₁) needs polydisc radius r√2, so the isotropic L_∞ radius that r_sharp2 certifies is r_sharp2/√2, not r_sharp2. The A78–A80 ncent model already used s = 0.95 r/√2.
+**Kato (A78).** If Δ(box) < s_rig, then for every z′ in the box Γ encloses exactly one eigenvalue, and ‖P(z′)‖₂ ≤ ρ/(s_rig − Δ).
+
+### (2) Speedups (rigorous* (float); V_π0, y = (0.2, 0.2))
+- **Build:** the 85 harmonic images are staged once into /tmp in chunk-major layout (10.2 s, 2.9 GB). All 6 matrices (T and its 5 derivatives) then come from one (6 × 85) ZGEMM per chunk: **16.7 s → 2.6 s (6.4×)**. The result matches the A80 build to max |Δ| = 2.8e-17.
+- **Derivative norms:** dense Gram-eigh took 4.81 s; Lanczos + Cholesky certificate takes **1.77 s (2.7×)**. Certified upper bound minus dense value is +8.8e-7 to +1.0e-6, which is the deliberate τ = 10⁻⁶ back-off; build error is ~5e-13.
+- **Measured cost per centre:** build 2.0–2.9 + eig0 0.3 + norms 1.8–2.2 + contour 9–10.7 (≤ 24 nodes) + Z00 1.1 = **15.2–16.3 s/centre**. A80 was 26.4 s.
+
+### (3) 4D complex-tube covers at η = 0.20 (rigorous* (float) on the covered box; U(1)-false)
+The algorithm is recursive grid subdivision. A leaf is accepted iff the anisotropic lemma holds at its own centre with Cholesky-certified s_rig and norms. An exact verifier then re-walks the tree: child endpoints partition each parent exactly, the child boxes equal the grid cells, and every leaf is re-tested.
+| box | 4D volume | centres evaluated | leaves | cover verified | wall (tree) | min r_sharp2_chol | min s_rig | min ρ | max M00 (centres) | max ‖P‖ bound (leaves) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A: [π−0.08, π] × [0, 0.08] × [0, 0.2] × [−0.2, 0.2] | 5.12e-4 | 3 | 2 | **100% (exact)** | 48 s | 0.1358 | 0.2932 | 0.3977 | 3.031 | 5.25 |
+| B: [π−0.32, π] × [0, 0.32] × [0, 0.2] × [−0.2, 0.2] | 8.19e-3 | 13 | 12 | **100% (exact)** | 199 s | 0.1279 | 0.2800 | 0.3972 | 3.066 | 12.23 |
+Box B's grid is 2 × 2 × 1 × 3 after one root evaluation. Its leaves have half-widths (0.08, 0.08, 0.1, 0.067), which are larger than the isotropic L_∞ radius (≈ 0.09). This works because the anisotropic polydisc test spends the radius budget per coordinate. Centre eigenvalues: Re λ₀ ∈ [1.415, 1.495], Im λ₀ ∈ [−0.072, 0.031]. **Empirical global extrapolation** (numeric; volume scaling to the 1/32 tube Δ_2D × [0, 0.2] × [−0.2, 0.2], volume 0.1974, counting all evaluated centres including split parents): from box A, 1157 centres / **5.2 h**; from box B (a 4.2% sample of the tube, next to the binding vertex), 313 centres / **1.3 h**. With A80's 14.0 h Fourier, the best measured total at η = 0.2 is about **15.3 h** (A80 model: 18.1 h; cert 4.1 h → 1.3 h).
+
+### (4) E0 = (3π/4, 0) second boundary anchor (rigorous* (float) single-node LBs, U(1)-false)
+Built with texb22 + build25 (c = 0.715). Adaptive-ρ ADMM (ADAPT = 1, STOPLB 2.2e-6):
+| ψ/π | warm start | LB | UB | iters | wall |
+|---|---|---|---|---|---|
+| 0 | A77 V_π0 ψ = 0 node | **+1.010e-6** | 1.36e-5 | 44 | 570 s |
+| 1/2 | A77 V_π0 ψ = π/2 node | **+2.542e-6** | 5.95e-5 | 12 | 122 s |
+| 1/16 | E0 ψ = 0 node | **+3.317e-6** | 7.12e-5 | 4 | 59 s |
+**Not done this addendum (wall cap):** the other 4 ψ-nodes (1/8, 3/16, 1/4, 3/8), the R = 16 fiber at E0, and the E0_near = (3π/4, 0.03) pure-reuse test. The E0 R = 16 fiber is therefore **not certified**.
+
+### Caveats
+Float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. The 4D covers certify that the isolated Perron eigenvalue and Riesz projector persist (rank 1 inside Γ) on the covered boxes, with ‖P‖ bounds. **Branch identity across adjacent leaves is checked only numerically** (|Δλ₀| ≪ ρ) and is not certified. M00 is exact float at the centres only; it is not a certified supremum over the box. The global hours are a volume extrapolation from two boxes near V_π0, the binding point in A78/A80. Elsewhere the radii were larger, so the extrapolation is expected to be conservative, but this is not proved. Boxes A and B extend past t₀ + t₁ = π (the torus), which is harmless.
+
+### Next (A82)
+(a) Cover the full 1/32 tube at η = 0.20 with the anisotropic tree (estimated ~1–5 h serial, in resumable chunks), and add certified branch gluing on leaf faces (a disc-containment or pseudospectral check). (b) Finish E0: 4 ψ-nodes + R = 16 fiber + E0_near reuse (about 15–25 min). (c) Re-run the η sweep (0.15/0.25) with the new per-centre cost to see whether the optimum moves.
+
