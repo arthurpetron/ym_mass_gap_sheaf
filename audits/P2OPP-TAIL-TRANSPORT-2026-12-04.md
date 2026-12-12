@@ -6631,3 +6631,20 @@ Scripts (a18/): a90_leafsplit.py, a90_four_run.py. Results: a90_leafsplit.json, 
 - Disk: factors 1.85 GB (directory 1.8 GB), plus 1.48 GB staging. Projected total is 4.99 GB. /tmp has 23 GB free. **Remaining: 4625 points, about 1.37 h** (numeric).
 
 **Next (A91).** (a) Finish the Fourier pass (1.37 h; about 6 batches of 11 min, or fewer longer ones), then the chunked fft2 from the rank-r factors and L_psi on the in-band coefficients. (b) Start the checkpointed 72-orbit sweep over the remaining 262 leaves (about 4.5 h; 2 main reps plus 70 small orbit reps per leaf). Use recursive block-only refinement for any leaf that fails. (c) arb re-run of the binding box of leaf 212 (margin 0.0038), and of leaf 268.
+
+## Addendum 91 (2026-12-12): N = 304 real-axis b00 Fourier pass, 1304 -> 2656 / 5929 [U(1)-false]
+
+Setting unchanged from A87-A90: Lemma S (proved) adaptive-rank truncation with absolute tolerance 1e-9, fl-Cholesky certificate lambda_min(T) > -1e-3 w_0 (rigorous* (float)), float64, A64 ||W||^2 = 4.1114 caveat still applies. Script a18/a91_four_run.py (A90 script with output a91_four_run.json), run via run18.sh (1 GiB AS, 1 thread, nice 19), wall cap 1500 s. Resumed in place from /tmp/ym35/a87/four/ckpt.jsonl.
+
+**1. Progress (numeric timings, rigorous* (float) bounds).**
+- **1352 new points: 1304 -> 2656 / 5929 (44.8%)** in 1506.5 s, mean 1.108 s/pt (last point (72,27)).
+- Cholesky tau certificate passed at all 1352 new points. Top-128 fallbacks: 0.
+- Rank: min 28, max 30, **mean 28.93**. **Max tail bound 9.99988e-10 <= 1e-9.** Storage 0.680 MB/pt.
+- Safety re-check at V(pi,0) and dm (full spectrum): both Cholesky-certified, dm rank 29 (bound 8.7e-10, exact dropped mass 2.8e-10, minimal exact rank 25).
+
+**2. Drift check (3 new points: (50,29), (62,27), (72,27)).** Stored factors vs dense eigh cut at the same rank: ||diff||_F = 1.16e-15, 7.2e-16, 3.6e-16 (all <= 1e-14), |dl0| <= 7.5e-15. Dense full Z00 vs rank-r factors: 2.9e-10, 3.1e-10, 3.5e-10, below per-point bounds 8.8e-10, 8.7e-10, 8.6e-10 (intended truncation, not drift).
+
+**3. Resources.** Factors 2.77 GB (directory 2.6 GB with du), staging 1.48 GB, projected total 4.99 GB; /tmp 22 GB free (83% used). **Remaining: 3273 points, about 1.01 h** (numeric). Peak RSS 775 MiB (793,820 KiB by run18 monitor); MemAvailable min 7.1 GiB during the run, 10.5-11.9 GiB typical.
+
+**Next (A92).** Finish the Fourier pass (~1.0 h, ~3 batches of 25 min), then chunked fft2 from the rank-r factors and L_psi on in-band coefficients; start the checkpointed 72-orbit sweep over the remaining 262 leaves (~4.5 h); arb re-run of the binding boxes of leaves 212 and 268.
+
