@@ -6611,3 +6611,23 @@ Float realisation (rigorous* (float)): tau = 1e-3 w0 is certified at every point
 - Disk: factors 1.43 GB, plus 1.48 GB staging. **Projected total 4.81 GB (was 17.84 GB at rank 128).** **Remaining: 5241 points, about 1.61 h.**
 
 **Next (A90).** (a) Leaf 212: a depth-3 split of [(0,1),(1,0)] and [(0,1),(1,1)], and a depth-2 split of kid (1,1), to reach 15/15. (b) Finish the Fourier pass (1.61 h, about 5 batches), then the chunked fft2 from the rank-r factors and L_psi on the in-band coefficients. (c) Start the 72-orbit sweep over the 277 leaves (4.5 h, checkpointed per leaf). (d) arb re-run of the binding boxes.
+
+
+## Addendum 90 (2026-12-12): leaf 212 closed (28 boxes, exact tiling, max ub/mu 0.9962), so 15/15 worst V_pi0 leaves are certified for all four (+-1,+-1) blocks; N = 304 b00 Fourier pass at 1304/5929 (22.0%), 1.37 h remaining  [U(1)-false]
+
+Scripts (a18/): a90_leafsplit.py, a90_four_run.py. Results: a90_leafsplit.json, a90_four_run.json. Scratch: /tmp/ym35/a90 (leafsplit staging; Astack.bin removed), /tmp/ym35/a87/four (factors, resumed in place), /tmp/ym35/a88/B00.tmp (staging, reused). Compute was strictly serial via run18.sh (1 GiB AS cap, 1 thread, nice 19). Peak RSS: leafsplit 441 MiB, four 767 MiB. MemAvailable stayed at or above 10.3 GiB. All numbers are float64 (rigorous* at most), not arb. The A64 ||W||^2 = 4.1114 caveat applies.
+
+**1. Leaf 212 (6_0.11) CERTIFIED (nested L4 + plain-Weyl + C-T pairing, all proved; numbers rigorous* (float); U(1)-false).** The machinery is unchanged: a90_leafsplit.py runs a89_leafsplit.py verbatim up to its driver. The 10 A89-certified boxes are reused from a89_leafsplit.json, which is valid because that code is deterministic. The 3 open boxes were re-evaluated and bisected by the A86 rule, with DMAX = 5. 23 new box evaluations were needed.
+- [(0,1),(1,0)] (A89 1.0119, re-evaluated identically) -> 4/4 depth-3 boxes certified, max 0.9469. [(0,1),(1,1)] (1.0082) -> 4/4, max 0.9433.
+- Kid (1,1) (1.1400): its depth-2 boxes (0,0) and (0,1) are certified at 0.9906 and 0.9872. Boxes (1,0) at 1.0070 and (1,1) at 1.0036 -> 8/8 depth-3 boxes certified, max 0.9432.
+- **28 certified boxes in total** (12 at depth 2, 16 at depth 3). **Exact tiling was checked in rational arithmetic** (Fraction of the float endpoints): all boxes lie inside B, there are 0 interior overlaps, and the volume sum equals vol(B) exactly (fraction 1.0). NESTED L4 branch identity holds in every box.
+- Max ub/mu by block: (1,-1) 0.9962 (A89 box [(0,1),(0,0)]; min margin 0.0038), and (1,1) 0.8572. Min mu is 1.392 (parent A86 mu 1.213). Max r_in is 0.190.
+- **Worst-15 status: 15/15 worst V_pi0 leaves certified for all four (+-1,+-1) blocks** (rigorous* (float)). Blocks (-1,+-1) are covered by the A88 C-T pairing lemma.
+
+**2. N = 304 b00 Fourier pass (Lemma S unchanged; bounds rigorous* (float); timings numeric; U(1)-false).** Wall cap was 660 s.
+- **616 new points: 688 -> 1304 / 5929 (22.0%)** in 664 s, at 1.065 s/pt. The Cholesky tau certificate succeeded at all 616 points. There were 0 top-128 fallbacks.
+- Rank: min 27, max 29, **mean 28.93**. Max tail bound is 9.99999e-10 <= 1e-9. Storage is 0.680 MB/pt.
+- Drift at 3 new points ((36,22), (44,6), (50,28)): stored factors vs dense eigh at the same rank give ||diff||_F <= 9.4e-16, and |dl0| <= 8.0e-15. Dense full Z00 vs the rank-r factors is 2.9e-10 to 3.2e-10, below the per-point bounds of 8.9e-10 to 9.7e-10. That is the intended truncation, not drift.
+- Disk: factors 1.85 GB (directory 1.8 GB), plus 1.48 GB staging. Projected total is 4.99 GB. /tmp has 23 GB free. **Remaining: 4625 points, about 1.37 h** (numeric).
+
+**Next (A91).** (a) Finish the Fourier pass (1.37 h; about 6 batches of 11 min, or fewer longer ones), then the chunked fft2 from the rank-r factors and L_psi on the in-band coefficients. (b) Start the checkpointed 72-orbit sweep over the remaining 262 leaves (about 4.5 h; 2 main reps plus 70 small orbit reps per leaf). Use recursive block-only refinement for any leaf that fails. (c) arb re-run of the binding box of leaf 212 (margin 0.0038), and of leaf 268.
