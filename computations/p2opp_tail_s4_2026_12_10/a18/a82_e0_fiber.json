@@ -1,0 +1,80 @@
+{
+ "label": "A82 Thrust 1: E0=(3pi/4,0) full R=16 psi-fiber (a60_fiber.py, chord lemma proved A59) and E0_near=(3pi/4,0.03) pure zero-ADMM reuse; rigorous* (float); U(1)-false; ||W||^2=4.1114 caveat (A64)",
+ "U1": "U(1)-false",
+ "nodes": [
+  {
+   "psi_over_pi": 0,
+   "LB": 0.00000101,
+   "src": "A81"
+  },
+  {
+   "psi_over_pi": 0.0625,
+   "LB": 0.000003316762125546502,
+   "src": "A81"
+  },
+  {
+   "psi_over_pi": 0.125,
+   "LB": 0.000003055299950147171,
+   "UB": 0.00007151272366723325,
+   "iters": 3,
+   "warm": "E0 pi/16",
+   "src": "A82",
+   "peakRSS_KiB": 729336
+  },
+  {
+   "psi_over_pi": 0.1875,
+   "LB": 0.000002940650148449686,
+   "UB": 0.000060507542653466435,
+   "iters": 7,
+   "warm": "E0 pi/8",
+   "src": "A82",
+   "peakRSS_KiB": 787128
+  },
+  {
+   "psi_over_pi": 0.25,
+   "LB": 0.0000025110572602981217,
+   "UB": 0.000060877986483192287,
+   "iters": 11,
+   "warm": "E0 3pi/8",
+   "src": "A82",
+   "peakRSS_KiB": 770284
+  },
+  {
+   "psi_over_pi": 0.375,
+   "LB": 0.0000027703036499246398,
+   "UB": 0.00006415433491020906,
+   "iters": 7,
+   "warm": "E0 pi/2",
+   "src": "A82",
+   "peakRSS_KiB": 729572
+  },
+  {
+   "psi_over_pi": 0.5,
+   "LB": 0.0000025421419886183925,
+   "UB": 0.00005948221965923182,
+   "src": "A81"
+  }
+ ],
+ "fiber_E0": {
+  "fiber_LB": 8.725442038014638e-7,
+  "ncells_pos": 64,
+  "ncells": 64,
+  "chord_pl": 1.3779505127247123e-7,
+  "peakRSS_KiB": 359076
+ },
+ "fiber_E0_near_pure_reuse": {
+  "point": "(3pi/4, 0.03) [TA=pi/4, TB=-pi/2+0.03 as A81 chain81a]",
+  "dist": 0.03,
+  "admm": 0,
+  "fiber_LB": 9.491650622991463e-7,
+  "ncells_pos": 64,
+  "ncells": 64,
+  "chord_pl": 1.3772806694710812e-7,
+  "peakRSS_KiB": 359012
+ },
+ "witnesses_kept": "/tmp/ym35/a82/w_E0/q*/L.bin (not committed)",
+ "memavail_MiB_range": [
+  10720,
+  12272
+ ]
+}

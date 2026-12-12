@@ -6405,3 +6405,29 @@ Float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. The 4D co
 ### Next (A82)
 (a) Cover the full 1/32 tube at η = 0.20 with the anisotropic tree (estimated ~1–5 h serial, in resumable chunks), and add certified branch gluing on leaf faces (a disc-containment or pseudospectral check). (b) Finish E0: 4 ψ-nodes + R = 16 fiber + E0_near reuse (about 15–25 min). (c) Re-run the η sweep (0.15/0.25) with the new per-centre cost to see whether the optimum moves.
 
+
+## Addendum 82 (2026-12-12): E0 = (3pi/4, 0) full R=16 fiber + pure reuse; first RESUMABLE global eta=0.20 complex-tube cover (37.5% of Delta_2D); branch-continuity and leaf-wide M00 lemmas proved but NOT yet effective [U(1)-false]
+
+All numerics float64 (rigorous* (float)), not arb; ||W||^2 = 4.1114 caveat from A64.  Strictly serial under run18.sh (1 GiB cap, 1 thread, nice 19); peak RSS 787 MiB (ADMM), 449 MiB (tube); MemAvailable 6.8-12.3 GiB.
+Files: a18/chain82a.sh, chain82b.sh, a82_global_tube.py, a82_tube_verify.py, a82_e0_fiber.json, a82_global_tube.json.  Scratch /tmp/ym35/a82 (tube_ckpt.json, vecs/, w_E0/; not committed).
+
+1. E0 = (3pi/4, 0) (rigorous* (float), U(1)-false).  Remaining 4 interior psi-nodes, adaptive-rho ADMM warm-started from adjacent E0 nodes (3-11 iters, ~1-2 min each):
+   psi = pi/8 +3.055e-6, 3pi/16 +2.941e-6, pi/4 +2.511e-6, 3pi/8 +2.770e-6 (A81: 0 +1.010e-6, pi/16 +3.317e-6, pi/2 +2.542e-6).
+   Full R = 16 fiber (A59 chord lemma, proved): fiber_LB = +8.725e-7, 64/64 cells positive, chord_pl = 1.378e-7.
+   E0_near = (3pi/4, 0.03) (dist 0.03), ZERO ADMM, E0's 7 witnesses: fiber_LB = +9.492e-7, 64/64 cells positive.
+2. New lemmas (proved; statements in a82_global_tube.py docstring): (K1) Kato projection perturbation ||P(z)-P(z_i)|| <= eps_P = rho Delta/(s(s-Delta));
+   (K2) eigenvalue enclosure |lam(z)-lam_i| <= rho eps_P; (BC) branch continuity across intersecting leaves via ||P_i(z_i)-P_j(z_j)|| + eps_P(i) + eps_P(j) < 1
+   (distinct rank-1 spectral projections of one operator have ||P_i - P_j|| >= 1) or eigenvalue-disc nesting; (M) leaf-wide M00 bound via Frobenius Local-Taylor + K1/K2.
+3. Global tube cover of Delta_2D x [0,0.2] x [-0.2,0.2] (A81 leaf acceptance unchanged), tiles pi/8 x pi/8 (20 tiles meet Delta_2D), checkpointed per tile, far-from-V_pi0 first.
+   In the 1247 s wall cap: 8/20 tiles completed (0_0,1_0,1_1,2_0,2_1,2_2,3_2,3_3), 72 centres / 64 leaves, 1191 s, ~16.5 s/centre, every tile 9 evals/8 leaves.
+   Verifier (rigorous* (float)): every leaf re-accepted, leaves interior-disjoint, leaf volumes sum to tile volume -> 100% cover of completed tiles = 37.5% of area(Delta_2D)
+   (0.9253 of pi^2/4, exact polygon clipping); min s_rig 0.607, min rho 0.763.  Real-axis anchor: leaf 0 contains real points, top eigenvalue 3.3877 of the Hermitian T at
+   (0.098, 0.098) lies inside its Gamma (dist 0.0092 < rho 0.885; second eigenvalue 1.622).
+   HONEST NEGATIVE: with A81-size leaves (Delta ~ 0.6-0.85 s) eps_P = 3.8 median (max 6.1), so (BC-a) certifies 0/376 adjacent pairs even though the measured
+   max ||P_i(z_i)-P_j(z_j)|| is only 0.198; (BC-b) also 0/376 (dlam = rho eps_P > rho).  Components = 64 (no continuity certified).  Leaf-wide M00 bound is vacuous
+   (Infinity: mu = |lam_i| - dlam <= 0; the Frobenius X^7 term is also ~1e6-1e8 where finite).  Centre values max M00 = 2.978 (numeric at centres only).
+   So A82 certifies: one simple eigenvalue inside each leaf's Gamma on 37.5% of the tube (A81 sense), anchored to Perron on one leaf; NOT yet one global analytic branch, NOT a leaf-wide M00.
+4. A83 fixes (conjectural sizing): continuity needs eps_P < ~0.4, i.e. Delta <= ~0.25 s at the centre; instead of shrinking leaves, add a second small contour (radius rho/3)
+   per centre to enclose lam(z) within rho/3 whenever Delta < s_small (disc nesting then trivially holds), and bound M00 through the 2-norm resolvent split Z00 = c P - X^7(I-P)
+   on an outer contour rather than Frobenius telescoping; resume tube_ckpt.json for the remaining 12 tiles (~33 min at the observed rate, more near V_pi0).
+
