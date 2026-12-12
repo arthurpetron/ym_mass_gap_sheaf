@@ -5712,3 +5712,37 @@ Strictly serial runs under run18.sh (1 GiB ulimit -v, 1 thread, nice 19, python 
 1. Re-polish p4 at 3π/8 (or add 5π/16 and 7π/16) to lift the apex margin from 9.4e-8 to about 3e-7.
 2. Polarized Cauchy-FFT u = (1, 0) at p1 (bilinear cell lemma needs only ∂_0² and ∂_1²; these are equal at p1 by t_0 ↔ t_1).
 3. Joint ψ-smooth witness SDP (see §2) as the route to fewer ψ-nodes per 2D vertex.
+
+
+## ADDENDUM 66 (11 Dec, 20:45–21:25 PT): first interior Cauchy-FFT at p1 = (π/4, π/4) along u = (1, 0); first certified neighbourhoods of p1; apex p4 run not completed
+
+Script a66_cauchy1d.py (A49 Complex-Linear Cauchy-FFT Tail & Aliasing Theorem, interior version). It builds T(t* + z e0) from the 85 A61 2D harmonics (A56 D4 images), forms Z = (1+c)P_0 − Σ_b T_b^7/λ0^7 (c = 0.715), takes the Cauchy-DFT on |z| = r (N = 24, conjugate symmetry), and applies the exact maps L_ψ for n = 1..4. L_ψ(Y) is a degree-4 trig polynomial in ψ: 9 samples give the exact harmonics (off-grid check at ψ = 0.4321 matches to ≤ 2.5e-21 abs). sup_ψ‖L_ψ(Y)‖ ≤ ‖C_0‖ + Σ_m ‖[C_m C_{4+m}]‖ (A60). Terms n ≥ 5 use ‖W‖²‖Ẑ_n‖_F, plus aliasing and tail with M_R = ‖W‖² M_Z (A49 §1(d), 1D e0 version). The ‖W‖² = 4.1114 ψ-uniformity caveat of A48/A64 applies. By t_0 ↔ t_1 (A56 W_X, p1 on the diagonal), every ∂_0 bound is also a ∂_1 bound on the e1-line through p1.
+
+### 1. p1 = (π/4, π/4), u = (1, 0) (rigorous* (float), U(1)-false); a66_cauchy_p1.json
+- b00 at p1: λ0 = 2.97862, λ1 = 1.35096, internal gap 1.6277. **R_loc(p1, e0) = 0.2821** (2 D00 < g, 1D |q0| radius; 7.1× the global A63 ℓ∞ strip 0.0397). Local 2D ℓ∞ radius 0.0910. Used R = 0.85 R_loc = 0.2398, r = 0.35 R = 0.0839, ρ^N = 1.1e-11. M_Z = 45.92, M_R = 188.8 (D00 = 0.6706 < g/2). Perron inverse iteration: residual ≤ 1.1e-13, dist to λ0 ≤ 0.033 < g/2.
+- Exact sup_ψ‖L_ψ(Ẑ_n)‖: n = 1: 7.440e-5, 2: 3.741e-6, 3: 2.608e-7, 4: 9.395e-9 (K-leak ≤ 3.2e-19, anti-Hermitian term ≤ 1.5e-14).
+- **Certified at p1, uniform in ψ:** ‖∂_0 G'_poly‖ ≤ 8.865e-4, ‖∂_0² G'_poly‖ ≤ 1.062e-3, ‖∂_0³‖ ≤ 2.648e-3, ‖∂_0⁴‖ ≤ 4.561e-3 (= the ∂_1 values).
+- Disk sups (|z| ≤ δ on the e0-line, all ψ): ∂_0: δ = 0.01: 8.972e-4, 0.02: 9.085e-4, 0.03: 9.206e-4. ∂_0²: 1.094e-3 / 1.156e-3 / 1.278e-3. ∂_0⁴: 0.300 / 0.604 / 0.917. The ∂⁴ disk sups are dominated by the Frobenius terms n ≥ 5, which are about 4000× loose; exact L for n ≤ 8 would remove this.
+- Sanity vs the A55 disk build kp1 at z = 0 (ψ = 0, π/3, π/2): ‖L_ψ(Z(p1)) − G'_disk(p1, ψ)‖_op = 1.153e-8–1.156e-8, max-abs 1.14e-8. This equals τ/n = 3.1431e-5/2744 = 1.1455e-8, the t-independent −τ/n diagonal shift of the disk build. It does not affect any t-derivative. The goal of < 1e-13 is therefore not met literally; the offset is explained (numeric).
+- Peak RSS 670–700 MiB (run18 1 GiB cap), MemAvailable 10.6–11.9 GiB, wall 675 s.
+
+### 2. First certified neighbourhoods of p1 (rigorous* (float), U(1)-false); a66_nbhd.json
+Spare = fiber min 3.122e-7 (A60/A62) − 2η_2D 3.53e-9 (A64) = 3.087e-7. Inequality: λ_min(G'_smooth(t,ψ) + L_{p1}(ψ)) ≥ spare − ‖G'_poly(t) − G'_poly(p1)‖ for all ψ ∈ [0, π/2]. This is inherited A64 bookkeeping, with G'_disk(p1) = G'_smooth(p1) up to the constant τ shift, which cancels in differences.
+- **Axis lines through p1** (t0 or t1 varying): δ_* = **3.48e-4** (δ·S_1(δ) < spare).
+- **Full 2D ℓ∞ box:** δ_* = **2.9e-6**; **ℓ1 ball:** δ_* = **5.8e-6**. Path p1 → p1 + s1 e1 → p1 + s. The off-line leg uses a crude 2-variable Cauchy mixed bound M_R^2D/(R2 − δ)² ≈ 3.6e4 (M_R^2D = 241.1, R2 = 0.9·0.0910). This crude term dominates. With a true interior mixed-derivative bound the first-order radius would be 1.74e-4.
+
+### 3. Δ tiling sizing with interior derivatives at p1 (numeric/conjectural: line sups at p1 stand in for box sups over Δ)
+Bilinear (h²/4)M_2 with M_2 = 1.094e-3 (δ = 0.01 line sup): spare 9.43e-8 → h = 0.0186, about 7,160 cells; 3.12e-7 → h = 0.0338, about 2,160; 1e-6 → h = 0.0605, about 675. Tensor cubic (h⁴/192)M_4: with the loose disk M_4 = 0.300, about 318 / 175 / 98 cells. With the centre value M_4 = 4.56e-3, about 39 / 22 / 12 cells (stand-in only; the A65 overshoot caveat for interpolated witnesses applies). Area(Δ) = π²/4.
+
+### 4. Not done
+- The p4 = (π/2, π/2) run was not completed. The first run hit an mmap/1 GiB virtual-memory cap; the second p1 run lost its result to an underflow in the tail sum (R^n → 0, fixed). There was no time left for a p4 run, which takes about 11 min.
+- Exact L for n = 5..8 (tightens the ∂⁴ disk sups) and a true 2D mixed derivative (polarized diagonal FFT or 2D Cauchy grid) to lift the 2D δ_* toward about 1.7e-4.
+
+| Item | Status | Tag |
+|---|---|---|
+| R_loc(p1, e0) = 0.282; ‖∂_0^k G'_poly(p1)‖ ≤ 8.87e-4, 1.06e-3, 2.65e-3, 4.56e-3 (k = 1..4), uniform in ψ | rigorous* (float) | U(1)-false |
+| t_0 ↔ t_1 transfer to ∂_1 on the diagonal | proved (A56 signed permutation) | U(1)-false |
+| Axis-line neighbourhood δ_* = 3.48e-4; 2D ℓ∞ δ_* = 2.9e-6; ℓ1 δ_* = 5.8e-6 at p1 | rigorous* (float) | U(1)-false |
+| Δ tiling counts | numeric/conjectural | U(1)-false |
+| p4 Cauchy-FFT | not run | — |
+
