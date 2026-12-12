@@ -6491,3 +6491,38 @@ Because the tail decays like e^{-eta N/2}, the 100x looseness of the certified s
 
 ### Next (A85)
 (a) Finish 6_0 and 7_0 (expect ~15-30 min each; consider splitting each into 4 sub-tiles with their own checkpoints) and re-run verify + certify for 20/20. (b) Tighten sup M00 uniformly (re-accept leaves at d <= s/2 or use a bulk contour bound), since it is not outlier-driven. (c) Start the certified eta = 0.2 b00 Fourier pass (N = 304, ~20 h serial, checkpointed). (d) Extend leaf-wide certification to the sub-leading blocks from the inventory.
+
+## Addendum 85 (2026-12-12): global eta = 0.20 tube cover COMPLETE 20/20 tiles (100.000% of Delta_2D); 1839/1843 continuity pairs, 1 component(s); certified sup M00 = 3062.7 -> certified b00 Fourier N = 320 (21.8 h) [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a85_global_tube.py (A84 copy + 2x2 checkpointed sub-tiles of 6_0, 7_0), a85_tube_verify.py (A84 copy + tile-level partition check), a85_tube_certify.py, a85_fourier.py (path-only copies), a85_blocks.py, a85_audit_gen.py, chain85.sh} and compact JSON {a85_global_tube_verify.json, a85_tube_certify.json, a85_fourier.json, a85_blocks.json}; scratch /tmp/ym35/a85 (resumed from a copy of /tmp/ym35/a84/tube_ckpt.json; not committed). All U(1)-false; float64, not arb (rigorous* (float)); ||W||^2 = 4.1114 caveat (A64).
+
+**1. Tube cover (rigorous* (float); lemmas K1/K2/BC/M proved in a82_global_tube.py).** Tiles 6_0 and 7_0 were split 2x2 in (x0, x1); the sub-tile 7_0.11 meets Delta_2D only in the point (15pi/16, pi/16) (area 0) and is dropped, so 7 sub-tiles carry the remaining 9.375%. New sub-tiles (centres / leaves / wall s): 6_0.00 6/4/111; 6_0.01 4/3/82; 6_0.10 20/17/338; 6_0.11 4/3/81; 7_0.00 20/17/334; 7_0.01 4/3/77; 7_0.10 20/17/350. Verifier: 25 checkpoint entries (18 tiles + 7 sub-tiles), every leaf re-accepted, exact non-overlapping leaf cover in every entry (cover_ok_all = True); tile-level partition: pairwise interior overlaps = 0, y-tube [0, 0.2] x [-0.2, 0.2] in every entry = True, certified area 2.467401100272339 vs pi^2/4 = 2.467401100272339 (relative error 0.0e+00) => **full_cover_Delta = True: 100.000% of Delta_2D x [0, 0.2] x [-0.2, 0.2]**, hence by the proved 32-fold complex-tube symmetry 100.000% of T^2 x [-0.2, 0.2]^2. Totals: 250 leaves / 282 evaluations, cumulative tile wall 4977 s (A82-A85).
+
+**2. Branch continuity + leaf-wide sup M00 (L1-L4, M-prime proved in a83_tube_certify.py docstring; numbers rigorous* (float)).** Over all entries: leaves 250, adjacent pairs 1843, certified 1839, uncertified 4, **components = 1 (sizes [250]), Perron-anchored on leaf 0 (lam_top = 3.3877, anchor ok = True)**; min / median edge margin -0.01825 / 0.298; max r_in/rho 0.997; min mu/lam 0.718; max ||P|| 405.54; max float error 1.51e-04. **Certified leaf-wide sup M00 = 3062.7**, median 113.9, max M00 at centres 3.130 (numeric). Top 5 leaves: #192 (6_0.00) 3062.7, #213 (7_0.01) 502.0, #215 (7_0.01) 458.0, #193 (6_0.11) 456.7, #195 (6_0.11) 412.8. Max over the new 6_0/7_0 leaves: 3062.7 (above the A84 value 306.3; the new sup is set by the V_pi0 sub-tiles).
+
+**2b. Honest gap (U(1)-false, conjectural for these edges).** 4 adjacent pairs are NOT certified (tile 6_1 leaves #175, #181 against sub-tile 6_0.11 leaves #193, #195 and 7_0.01 leaves #213, #215, adjacent to V_pi0; margins [-0.0162, -0.0182, -0.0048, -0.0106]; |dlam| 0.19-0.22 between the centres). The leaf graph is still ONE connected component through certified edges, so the Perron branch is certified-continued to every leaf along certified chains; but agreement across these 4 uncertified overlaps (i.e. ruling out monodromy between two chains) is not certified here. Fix in A86: split the 6 leaves involved (#175, #181, #193, #195, #213, #215) once and re-certify.
+
+**3. Certified eta = 0.20 b00 Fourier grid (tail formula proved = a76-a80 four_N; runtime numeric, SEC_PT = 12.29 s/point, 16-fold reduction N^2/16).**
+
+| M00 used | tail | N0 = N1 | points in Delta_2D | hours |
+|---|---|---|---|---|
+| cert_sup_M00 = 3.06e+03 | 2e-04 | 320 | 6400 | 21.8 |
+| cert_sup_M00 = 3.06e+03 | 1e-04 | 336 | 7056 | 24.1 |
+| median_leafwide_cert = 114 | 2e-04 | 288 | 5184 | 17.7 |
+| median_leafwide_cert = 114 | 1e-04 | 304 | 5776 | 19.7 |
+| max_centres = 3.13 | 2e-04 | 256 | 4096 | 14.0 |
+| max_centres = 3.13 | 1e-04 | 256 | 4096 | 14.0 |
+| M3.4 = 3.4 | 2e-04 | 256 | 4096 | 14.0 |
+| M3.4 = 3.4 | 1e-04 | 256 | 4096 | 14.0 |
+| M50 = 50 | 2e-04 | 288 | 5184 | 17.7 |
+| M50 = 50 | 1e-04 | 288 | 5184 | 17.7 |
+
+**4. Bonus: dominant non-b00 blocks (+-1, +-1), m = 1260, at worst-margin 6_0/7_0 leaf centres (ARPACK at centres only: numeric; U(1)-false).** all dominated (rho/|lam0| < 1) = True, max ratio 0.6792.
+- 7_0.10 z = [3.0925, 0.0491, 0.15, -0.1333]: s = 0.2558, |lam0| = 1.4010, max rho/|lam0| = 0.6596 ((-1, -1) 0.634, (-1, 1) 0.660, (1, -1) 0.660, (1, 1) 0.634)
+- 7_0.10 z = [3.0925, 0.0491, 0.15, 0.1333]: s = 0.2559, |lam0| = 1.4008, max rho/|lam0| = 0.6582 ((-1, -1) 0.635, (-1, 1) 0.658, (1, -1) 0.658, (1, 1) 0.635)
+- 7_0.10 z = [3.0925, 0.1473, 0.15, 0.1333]: s = 0.2615, |lam0| = 1.4144, max rho/|lam0| = 0.6792 ((-1, -1) 0.656, (-1, 1) 0.679, (1, -1) 0.679, (1, 1) 0.656)
+
+**Not yet / caveats.** Float64, not arb; ||W||^2 = 4.1114 caveat (A64); U(1)-false throughout; the certified sup M00 is a uniformly loose (not outlier-driven) leaf-wide bound; the Fourier pass itself has not been run; non-b00 blocks are not leaf-wide certified.
+
+### Next (A86)
+(a) Start the certified eta = 0.2 b00 Fourier pass at the N in row 1 (serial, checkpointed per point). (b) Tighten sup M00 uniformly (re-accept leaves at d <= s/2 or a bulk contour bound). (c) Leaf-wide certification of the (+-1, +-1) blocks on the same tube cover (same K1/K2/M machinery per block). (d) arb re-run of the binding leaves.
