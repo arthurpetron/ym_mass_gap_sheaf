@@ -5746,3 +5746,66 @@ Bilinear (h²/4)M_2 with M_2 = 1.094e-3 (δ = 0.01 line sup): spare 9.43e-8 → 
 | Δ tiling counts | numeric/conjectural | U(1)-false |
 | p4 Cauchy-FFT | not run | — |
 
+
+## Addendum 67 (2026-12-11, 21:25–21:55 PT): apex p4 interior Cauchy-FFT along e0 and certified p4 neighbourhoods; first certified macroscopic interior t-segments [p1, p1 + h e0], h = 0.04 and 0.08, at ψ = π/2 [U(1)-false]
+
+Setting is A55–A66 (K-real basis, n = 2744, ex model, c = 0.715). Scripts in computations/p2opp_tail_s4_2026_12_10/a18: a66_cauchy1d.py (unchanged, run at p4), a67_nbhd.py (a66_nbhd.py arithmetic, falling factorial computed as a product: the A66 factorial quotient up to n = 4000 made the 100-step bisections very slow, so the A66 p4 pass was never reached), a67_lmid.py, a67_segment.py, chain67.sh (texb22 + build25 at the new t points; fixed-ρ ADMM; rechecks). Outputs: a66_cauchy_p4.json, a67_nbhd.json, a67_segment.json, build25_a67{e0.04,m0.04,e0.08,m0.08}.json. Scratch in /tmp/ym35/a67 (C_k, L.bin, Zs.bin; **not committed**).
+
+### 1. Apex p4 = (π/2, π/2): 1D Cauchy-FFT along e0 (rigorous* (float), U(1)-false); a66_cauchy_p4.json, a67_nbhd.json
+- Run: N = 24, NL = 5, R = 0.85·R_loc, r = 0.35·R; data /tmp/ym35/a55/kp4 (BTAG a55p4). Wall 674 s, peak RSS 689 MiB, MemAvailable 10.6–11.7 GiB.
+- Perron block (0,0) at p4: λ_0 = 2.6478, λ_1 = 0.7560, internal gap 1.8918. **R_loc(p4, e0) = 0.3579**; **R_loc^2D(p4, ℓ∞) = 0.1039**. Both are wider than at p1 (0.282 / 0.0910). R = 0.3043, r = 0.1065, M_R(1D) = 545.3, M_R^2D = 648.1 (R2 = 0.0935).
+- **Centre bounds at p4, uniform in ψ ∈ [0, π/2]:** ‖∂_0 G'_poly‖ ≤ 4.885e-4, ‖∂_0²‖ ≤ 1.936e-3, ‖∂_0³‖ ≤ 2.674e-3, ‖∂_0⁴‖ ≤ 8.534e-3. The same bounds hold for ∂_1 by t_0 ↔ t_1 (A56 W_X; p4 is on the diagonal; proved).
+- The first-derivative bound is not 0, even though p4 is a fixed point of t ↦ (π, π) − t. This is a sup bound with truncation and aliasing terms, not a value. Exact vanishing of ∂_0 G'(p4) has not been checked.
+- Disk sups on the e0-line, |z| ≤ δ, all ψ: ∂_0: 5.080e-4 / 5.279e-4 / 5.488e-4 at δ = 0.01 / 0.02 / 0.03. ∂_0²: 1.968e-3 / 2.030e-3 / 2.152e-3. ∂_0³: 4.21e-3 / 8.70e-3 / 1.62e-2. ∂_0⁴: 0.300 / 0.599 / 0.905. The ∂⁴ sups are Frobenius-tail dominated, as at p1.
+- z = 0 sanity vs the A55 disk build kp4 (ψ = 0, π/3, π/2): ‖L_ψ(Z(p4)) − G'_disk(p4, ψ)‖_op = 1.156e-8–1.159e-8. This is the same t-independent −τ/n diagonal shift as A66 (1.1455e-8). K-leak ≤ 4.4e-18.
+- **Certified p4 neighbourhoods.** Spare = A65 fiber min 9.43e-8 − 2η_2D 3.53e-9 = 9.077e-8, so λ_min(G'_smooth(t, ψ) + L_{p4}(ψ)) > 0 for all ψ ∈ [0, π/2] on:
+  - **axis lines through p4: δ_* = 1.857e-4**;
+  - **2D ℓ∞ box: δ_* = 1.10e-6**;
+  - **ℓ1 ball: δ_* = 2.20e-6**.
+  As at p1, the crude 2-variable Cauchy mixed term (M_R^2D/(R2 − δ)² ≈ 7.4e4) dominates the 2D radii. The p4 radii are smaller than p1's only because the p4 fiber minimum (+9.43e-8, thin spot at 21π/64 beside the unpolished 3π/8 node) is 3.3× smaller.
+- p1 is unchanged from A66 (re-derived in a67_nbhd.json). It adds S_k(0.04): ∂_0² ≤ 1.492e-3, and S_k(0.08): ∂_0² ≤ 4.015e-3.
+
+### 2. First certified macroscopic interior t-segments at ψ = π/2 (rigorous* (float), U(1)-false); a67_segment.json
+**Construction.** New K-real builds (texb22 + build25, c = 0.715) were made at p1 + h e0 and p1 + (h/2) e0, i.e. t = (π/4 + h, π/4) and (π/4 + h/2, π/4), for h = 0.04 and 0.08. All points lie in Δ.
+
+**Lemma (proved, given A64 η_2D and the A66 Cauchy sups).** Take the path t(s) = p1 + s h e0 and the multiplier L(s) = (1 − s) L_a + s L_b. P_V is t-independent (Pi1^{⊗3} in the fixed data18 K-real basis), so L(s) is admissible. Write
+G'_s(t) + L(s) = (1 − s)[G'_s(a) + L_a] + s[G'_s(b) + L_b] + chord.
+Split G'_s = f + e, with f = G'_poly plus the constant −τ/n shift and ‖e‖ ≤ η_2D. Then ‖chord‖ ≤ (h²/8) sup_{|z| ≤ h} ‖∂_0² f(p1 + z e0)‖ + 2η_2D.
+
+The sup must be taken over |z| ≤ h around p1, where the A66 disk is centred. That gives S_2(h), not S_2(h/2), so the chord at h = 0.04 is 2.98e-7, not 2.56e-7.
+
+**Endpoint witnesses** (independent recheck: old A57 P_V route + LAPACK eigvalsh; float allowance n·eps·‖·‖ ≈ 4.0e-15):
+- **a = p1:** A59 witness, λ_min = +3.6613e-6, ‖P_V L‖_F = 1.11e-18.
+- **b = p1 + 0.04 e0:** fixed-ρ = 3e-4 ADMM (α = 1.6, CHK = 4), warm-started from A59 p1_4 L.bin + Zs.bin. It stopped at the first check (it 3, STOPLB = 2e-6) with λ_min = **+3.6300e-6**, ‖P_V L‖_F = 1.08e-18 on recheck. ADMM wall 51 s (52 s including run18 setup), 4 iterations. ‖L_b − L_a‖_F/‖L_a‖_F = 5.80e-4.
+  - The unchanged A59 witness L(p1) already gives **+3.6396e-6** at b, so at this step size the multiplier hardly needs to move.
+- **b = p1 + 0.08 e0:** L(p1) alone gives +2.3221e-6. ADMM (same settings) brings this to **+3.6173e-6** in 46 s (48 s with setup), 4 iterations, ‖P_V L‖_F = 1.10e-18 on recheck. Relative ‖ΔL‖_F = 1.24e-3.
+
+**Midpoint checks (pointwise, rigorous* (float)):**
+- At p1 + 0.02 e0, L_mid = (L_a + L_b)/2 gives +3.6499e-6 (L(p1) gives +3.6585e-6).
+- At p1 + 0.04 e0 (the h = 0.08 midpoint), L_mid gives +3.6517e-6 (L(p1) gives +3.6396e-6). This reproduces the independent h = 0.04 endpoint build to all printed digits.
+- All midpoint ‖P_V L‖_F ≤ 1.14e-18.
+
+**Certified segment lower bounds** (min endpoint λ_min − float allowance − chord − 2η_2D):
+- **[p1, p1 + 0.04 e0], ψ = π/2:** min λ_min ≥ 3.6300e-6 − 2.984e-7 − 3.5e-9 = **+3.328e-6 > 0**, certified. That is 115× the p1 axis neighbourhood (3.48e-4).
+- **[p1, p1 + 0.08 e0], ψ = π/2:** S_2(0.08) = 4.015e-3, chord 3.212e-6, giving min ≥ 3.6173e-6 − 3.212e-6 − 3.5e-9 = **+4.01e-7 > 0**, certified. This is a length-0.08 interior segment, 230× the axis neighbourhood. Here the chord uses most of the margin, because S_2(δ) grows quickly past δ ≈ 0.04 (Frobenius-tail terms).
+
+**Caveats.**
+- This is one fiber value only (ψ = π/2). The full ψ ∈ [0, π/2] fiber at the new points has not been done.
+- The η_2D caveat (ψ-independent ‖W‖² = 4.1114, A48/A64) is inherited.
+- The −τ/n disk shift is taken to be t-independent (A66). The new builds agree with the A66 identity only through the reproducibility check above; the shift was not re-measured at the new points.
+
+### 3. Tiling implication (numeric/conjectural)
+At ψ = π/2 near p1, a neighbour warm start costs about 50 s per node, and the multiplier moves only about 1e-3 relative per 0.08 step. With the best-polished interior margins (about 3.6e-6), the certified chord allows h ≈ 0.08 along e0. The 2D box/ψ version still needs (i) full ψ-fibers at the new nodes (min about 1e-7–3e-7 rather than 3.6e-6, so h shrinks to about 0.02–0.03 unless the thin ψ ∈ [0, π/8] region is polished), and (ii) a sharper mixed ∂_0∂_1 bound.
+
+| Item | Status | Tag |
+|---|---|---|
+| R_loc(p4, e0) = 0.358, R_loc^2D(p4, ℓ∞) = 0.104; ‖∂_0^k G'_poly(p4)‖ ≤ 4.88e-4, 1.94e-3, 2.67e-3, 8.53e-3 (k = 1..4), uniform in ψ; disk sups δ = 0.01–0.03 | rigorous* (float) | U(1)-false |
+| ∂_1 bounds at p4 via t_0 ↔ t_1 | proved (A56) | U(1)-false |
+| p4 neighbourhoods (all ψ): axis 1.857e-4, 2D ℓ∞ 1.10e-6, ℓ1 2.20e-6 | rigorous* (float) | U(1)-false |
+| Chord/segment lemma for interpolated multipliers | proved (given A64, A66 inputs) | U(1)-false |
+| Endpoint witnesses p1 + 0.04 e0 (+3.630e-6), p1 + 0.08 e0 (+3.617e-6); midpoints +3.650e-6, +3.652e-6 | rigorous* (float) | U(1)-false |
+| Segment [p1, p1 + 0.04 e0] at ψ = π/2: λ_min ≥ +3.328e-6 | rigorous* (float) | U(1)-false |
+| Segment [p1, p1 + 0.08 e0] at ψ = π/2: λ_min ≥ +4.01e-7 | rigorous* (float) | U(1)-false |
+| Tiling sizing | numeric/conjectural | U(1)-false |
+
+**Resources.** Strictly serial: p4 Cauchy-FFT 674 s, then chain67. Peak RSS: a66_cauchy1d 689 MiB, a60_admm 751 MiB, build25 617 MiB, texb22 553 MiB. MemAvailable 10.6–11.9 GiB. run18 settings: 1 GiB cap, nice 19, 1 thread, python −P.
