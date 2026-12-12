@@ -1,0 +1,157 @@
+{
+ "label": "rigorous* (float) per fiber; budget model numeric",
+ "U1": "U(1)-false",
+ "tests": [
+  {
+   "tag": "Vn04",
+   "t": [
+    3.101592653589793,
+    0.02
+   ],
+   "dist_from_Vpi0": 0.044721359549995794,
+   "A79_pure_reuse": {
+    "fiber_LB": -2.769617033751269e-07,
+    "ncells_pos": 59,
+    "fail_cells": [
+     23,
+     24,
+     31,
+     32,
+     33
+    ]
+   },
+   "kbuild": {
+    "texb": {
+     "peak_rss_MiB": 512,
+     "wall_s": 50.0
+    },
+    "build": {
+     "peak_rss_MiB": 570,
+     "wall_s": 106.0
+    }
+   },
+   "touchup_psi_pi4": {
+    "admm": {
+     "LB": 3.902334168941067e-06,
+     "UB": 9.876894416762397e-05,
+     "LB_it": 3,
+     "PVL": 4.1971641195751727e-19,
+     "UB_it": 3,
+     "Zperp": 1.160332393789967e-16,
+     "d": 0.001402174368757522
+    },
+    "run": {
+     "peak_rss_MiB": 735,
+     "wall_s": 63.0
+    },
+    "fiber": {
+     "R": 16,
+     "fiber_LB": -6.852807303301728e-08,
+     "ncells_pos": 62,
+     "ncells": 64,
+     "chord_pl": 9.548062893690379e-08,
+     "sup_d2_G_bound": 0.0012680180975274478,
+     "fail_cells": [
+      23,
+      24
+     ]
+    },
+    "fiber_run": {
+     "peak_rss_MiB": 350,
+     "wall_s": 146.0
+    }
+   },
+   "touchup_psi_3pi16": {
+    "admm": {
+     "LB": 4.075253206708762e-06,
+     "UB": 9.369829352469692e-05,
+     "LB_it": 3,
+     "PVL": 4.601704938696932e-19,
+     "UB_it": 3,
+     "Zperp": 1.1804267214192739e-16,
+     "d": 0.0011528915765481498
+    },
+    "run": {
+     "peak_rss_MiB": 713,
+     "wall_s": 60.0
+    },
+    "fiber": {
+     "R": 16,
+     "fiber_LB": 8.696109033886019e-07,
+     "ncells_pos": 64,
+     "ncells": 64,
+     "chord_pl": 9.548062893690379e-08,
+     "sup_d2_G_bound": 0.0012680180975274478,
+     "fail_cells": []
+    },
+    "fiber_run": {
+     "peak_rss_MiB": 350,
+     "wall_s": 138.0
+    }
+   }
+  },
+  {
+   "tag": "Vn03",
+   "t": [
+    3.1115926535897933,
+    0.015
+   ],
+   "dist_from_Vpi0": 0.03354101966249685,
+   "witnesses": "V_pi0 7 nodes (A77/A78), zero ADMM",
+   "fiber": {
+    "R": 16,
+    "fiber_LB": 6.157056723208403e-07,
+    "ncells_pos": 64,
+    "ncells": 64,
+    "chord_pl": 9.46674213370132e-08,
+    "sup_d2_G_bound": 0.0012572183995657852,
+    "fail_cells": []
+   },
+   "fiber_run": {
+    "peak_rss_MiB": 350,
+    "wall_s": 126.0
+   },
+   "kbuild": {
+    "texb": {
+     "peak_rss_MiB": 539,
+     "wall_s": 44.0
+    },
+    "build": {
+     "peak_rss_MiB": 552,
+     "wall_s": 118.0
+    }
+   }
+  }
+ ],
+ "corner_budget_model": [
+  {
+   "rule": "pure reuse, reach 0.0224 (A79 certified)",
+   "reach": 0.0224,
+   "n_points": 1229.3731566248503,
+   "sec_per_point": 282.0,
+   "hours": 96.3008972689466
+  },
+  {
+   "rule": "pure reuse, reach 0.0335 (if Vn03 positive)",
+   "reach": 0.0335,
+   "n_points": 549.6549566211493,
+   "sec_per_point": 282.0,
+   "hours": 43.05630493532336
+  },
+  {
+   "rule": "1-node touch-up, reach 0.0447",
+   "reach": 0.0447,
+   "n_points": 308.7199651007137,
+   "sec_per_point": 345.0,
+   "hours": 29.585663322151728
+  },
+  {
+   "rule": "2-node touch-up, reach 0.0447",
+   "reach": 0.0447,
+   "n_points": 308.7199651007137,
+   "sec_per_point": 408.0,
+   "hours": 34.988262711414215
+  }
+ ],
+ "model_note": "one fiber point per (2 reach)^2 square of Delta_2D (area pi^2/4); each point costs k-build + R=16 fiber (+ touch-up ADMM nodes); the witnesses it reuses must come from a solved anchor within reach (anchor cost not included, anchors are ~1 per 4-9 points); reach measured only at V_pi0 (hardest A75 vertex), so this is a model, not a cover."
+}

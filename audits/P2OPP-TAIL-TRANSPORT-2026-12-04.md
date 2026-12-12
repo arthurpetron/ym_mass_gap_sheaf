@@ -6310,3 +6310,59 @@ Float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. r_sharp2_
 
 ### Next (A80)
 (a) Arc-adaptive contour (M_ζ 32–48 near the minimising angle) to recover ~1.3× in r at η = 0.2, and the remaining 4 points plus η = 0.15/0.25 to locate the true optimum. (b) Reuse-reach bisection at V_π0 (δ ≈ 0.03) and a 1-node touch-up at (π − 0.04, 0.02) (fail cells near ψ = π/4) to set the corner spacing. (c) Pilot one η = 0.2 Fourier sub-cell next to V_π0.
+
+## Addendum 80 (2026-12-12): Cholesky-verified σ_min + arc-adaptive Weyl contour (sharp2 Kato radius at 5 points, η ∈ [0, 0.3]); V_π0 witness reuse: 2-node touch-up at d = 0.045, pure reuse at d = 0.034  [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a80_chol_cert.py, a80_chol_cert.json, a80_post.py, a80_reuse.json, a80_audit_gen.py, chain80.sh}; scratch /tmp/ym35/a80 (not committed).
+Resources: strictly serial under run18.sh (1 GiB AS cap, 1 thread, nice 19). Peak RSS (MiB): a80_chol 538, admm80_Vn04_q3 713, admm80_Vn04_q5 735, build80_Vn03 552, build80_Vn04 570, fiber80_Vn03 350, fiber80_Vn04_t1 350, fiber80_Vn04_t2 350, p80 3, texb80_Vn03 539, texb80_Vn04 512. MemAvailable 6.5–12.2 GiB during the run (dips were other box load).
+
+### (1) Two proved lemmas (U(1)-false)
+**Cholesky lower-bound lemma (proved; rigorous* (float) in use).** For A = ζI − T(z) and c > 0: if fl(A^H A) − c²I has a float Cholesky factor U, then by the standard backward-error bounds (Higham Thm 10.3 for Cholesky, γ-bound for the Gram product, plus the diagonal-shift rounding) A^H A − c²I ⪰ −δ I with δ = γ(‖A‖_F² + ‖U‖_F²) + ε(‖A‖_F² + √m c²), γ = 2γ_{m+2} (generous complex constant), so σ_min(A) ≥ √(c² − δ). c is set just below an inverse-iteration estimate, c = est·(1 − τ) with τ = 1e-5 (τ × 10 after a failed factorisation). The cost per node is one zherk, two zpotrf and 12 triangular solves.
+**Arc-adaptive Weyl contour lemma (proved).** σ(ζ) = σ_min(ζ − T) is 1-Lipschitz. On an arc of angular width D from ζ_k to ζ_{k+1} of Γ = {λ0 + ρe^{iθ}}, the point at angle φ is at chord 2ρ sin(φ/2) from ζ_k and 2ρ sin((D − φ)/2) from ζ_{k+1}. So σ ≥ max(g1, g2), with g1 = s_k − 2ρ sin(φ/2) decreasing and g2 = s_{k+1} − 2ρ sin((D − φ)/2) increasing, and for any bisection bracket lo ≤ hi of g1 − g2, inf_arc σ ≥ min(g1(hi), g2(lo)). This dominates the one-sided bound min(s_k, s_{k+1}) − 2ρ sin(D/4). The midpoint geometry was checked: at the arc midpoint the chord to the nearer endpoint is 2ρ sin(D/4), which for uniform M gives 2ρ sin(π/(2M)), the A79 formula. Greedy refinement bisects the worst arc, starting from 8 uniform nodes, up to 40 nodes. s_rig then also subtracts the A79 float term 10mε(‖T‖_F + |λ0| + ρ). Sanity test on a random 60×60 matrix: s_arc = 0.01447 ≤ the true min 0.01817 over 4000 dense SVD samples.
+
+### (2) Benchmark at V_π0, (1,1), η = 0.2, 16 uniform nodes (rigorous* (float))
+Dense SVD 1.52 s/node vs Cholesky certificate 0.51 s/node (**3.0× faster**). The estimate matches LAPACK σ_min to 4.8e-12. The certified lower bound sits 2.2e-06–3.5e-06 below σ_svd: this is the deliberate τ = 1e-5 back-off, while δ itself is ~1e-11 a priori (the a posteriori residual is smaller still). So it is not a 1e-12 match, but it is a strictly valid lower bound and negligible against the chord losses (~1e-2). The build of T plus 5 derivatives (8–36 s) is now the dominant fixed cost.
+
+### (3) r_sharp2_chol (rigorous* (float) at the sampled centres; greedy 40-node contour)
+| point | ray | η | ρ | min node σ (cert) | s_rig | **r_sharp2_chol** | r (no Lipschitz loss) | A79 r_rig | A78 r (numeric) | M00 | fixed s | s/node |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V_pi0 | (1,1) | 0.00 | 0.4029 | 0.3695 | 0.3633 | **0.1632** | 0.1651 | 0.1505 | 0.1751 | 2.940 | 13.3 | 0.40 |
+| V_pi0 | (1,1) | 0.10 | 0.3966 | 0.3109 | 0.3041 | **0.1415** | 0.1438 | 0.1156 | 0.1440 | 3.032 | 12.8 | 0.39 |
+| V_pi0 | (1,1) | 0.15 | 0.3886 | 0.2653 | 0.2609 | **0.1235** | 0.1250 | – | – | 3.157 | 13.0 | 0.38 |
+| V_pi0 | (1,1) | 0.20 | 0.3772 | 0.2208 | 0.2165 | **0.1032** | 0.1049 | 0.0745 | 0.1049 | 3.354 | 13.0 | 0.74 |
+| V_pi0 | (1,1) | 0.25 | 0.3621 | 0.1781 | 0.1739 | **0.0824** | 0.0841 | – | – | 3.650 | 41.1 | 0.72 |
+| V_pi0 | (1,1) | 0.30 | 0.3430 | 0.1379 | 0.1339 | **0.0619** | 0.0636 | 0.0343 | 0.0636 | 4.097 | 23.1 | 0.65 |
+| dm | (1,1) | 0.20 | 0.8021 | 0.6463 | 0.6270 | **0.1564** | 0.1600 | – | – | 3.049 | 17.3 | 1.05 |
+| dm | (1,1) | 0.25 | 0.7955 | 0.5992 | 0.5863 | **0.1409** | 0.1432 | – | – | 3.118 | 16.1 | 0.37 |
+| I1 | (1,-1) | 0.20 | 0.7898 | 0.6561 | 0.6198 | **0.1549** | 0.1616 | – | – | 3.090 | 14.2 | 0.40 |
+| I1 | (1,-1) | 0.25 | 0.7991 | 0.6159 | 0.5964 | **0.1392** | 0.1427 | – | – | 3.181 | 14.3 | 0.37 |
+| V_pp | (1,-1) | 0.20 | 0.9674 | 0.7388 | 0.7204 | **0.1746** | 0.1777 | – | – | 3.098 | 14.5 | 0.36 |
+| V_pp | (1,-1) | 0.25 | 0.9798 | 0.6843 | 0.6708 | **0.1520** | 0.1542 | – | – | 3.193 | 14.6 | 0.37 |
+| V_00 | (1,1) | 0.20 | 0.8947 | 0.7651 | 0.7501 | **0.1689** | 0.1713 | – | – | 3.033 | 14.9 | 2.08 |
+| V_00 | (1,1) | 0.25 | 0.9005 | 0.7905 | 0.7421 | **0.1547** | 0.1621 | – | – | 3.091 | 13.2 | 0.39 |
+| V_pi0 | (1,0) | 0.20 | 0.3835 | 0.2711 | 0.2665 | **0.1264** | 0.1280 | – | – | 3.132 | 15.2 | 0.35 |
+| V_pi0 | (1,0) | 0.25 | 0.3721 | 0.2381 | 0.2338 | **0.1122** | 0.1138 | – | – | 3.256 | 14.4 | 0.38 |
+
+The arc-adaptive contour recovers almost the whole Lipschitz loss: r_sharp2_chol is within ~2–3% of the no-loss radius and essentially matches A78's numeric radius, which is now rigorous*. The minimum sits at θ = π (toward the nearest other eigenvalue) at every η > 0 at V_π0. Measured 5-point M_strip (b00 exact float, sampled on the boundary ray): max M00 = 2.94 (η=0.00), 3.03 (η=0.10), 3.16 (η=0.15), 3.35 (η=0.20), 3.65 (η=0.25), 4.10 (η=0.30).
+
+### (4) Updated budget (numeric model: A79 four_N with M_true = max sampled M00 × 1.014 × 1.25; A78 ncent with the binding r; the measured s/centre = fixed + nodes × s/node; best node cap per η)
+| η | centres sampled | binding | node cap | r_min | s/centre | N/dim | Fourier h | cert centres | cert h | **total h** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.10 | 2 | V_pi0 | 24 | 0.1374 | 22.8 | 560 | 66.9 | 42 | 0.3 | **67.2** |
+| 0.15 | 3 | V_pi0 | 24 | 0.1184 | 22.2 | 352 | 26.4 | 174 | 1.1 | **27.5** |
+| 0.20 | 9 | V_pi0 | 32 | 0.1017 | 26.4 | 256 | 14.0 | 566 | 4.1 | **18.1** |
+| 0.25 | 15 | V_pi0 | 32 | 0.0814 | 26.4 | 208 | 9.2 | 2155 | 15.8 | **25.0** |
+| 0.30 | 16 | V_pi0 | 24 | 0.0597 | 23.6 | 160 | 5.5 | 10740 | 70.4 | **75.9** |
+
+**Optimal: η = 0.20, ~18.1 h total** (A79: 38.6 h at η = 0.2). Caveat: at η = 0.1/0.15/0.3 only V_π0 was sampled (binding at every η in A78/A80 where tested). All 16 planned centres ran (no WALLCAP skips).
+
+### (5) V_π0 witness reuse (rigorous* (float) per fiber, U(1)-false)
+- (π − 0.04, 0.02), d = 0.0447. A79 pure reuse gave LB −2.77e-7 (59/64). **1 node** (ψ = π/4, adaptive-ρ warm start from the V_π0 node; 3 iterations, 63 s): node LB 3.902e-06, fiber LB **-6.853e-08, 62/64** (fails [23, 24]). **2 nodes** (+ ψ = 3π/16; 3 iterations, 60 s): node LB 4.075e-06, fiber LB **+8.6961e-07, 64/64 positive**. So 2 nodes are needed and suffice, not 1.
+- (π − 0.03, 0.015), d = 0.0335, pure reuse (V_π0's 7 witnesses, zero ADMM): fiber LB **+6.1571e-07, 64/64 positive**. So the pure-reuse reach at the hardest vertex is ≥ 0.0335 (and < 0.0447).
+- Corner-fiber model (numeric; one point per (2·reach)² square of Δ_2D; anchors not counted): pure reuse, reach 0.0224 (A79 certified): 1229 points, 282 s each, 96 h; pure reuse, reach 0.0335 (certified here): 550 points, 282 s each, 43 h; 1-node touch-up, reach 0.0447: 309 points, 345 s each, 30 h; 2-node touch-up, reach 0.0447: 309 points, 408 s each, 35 h. The reach was measured only at V_π0, so this is a model, not a cover.
+
+### Caveats
+Float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. r_sharp2_chol is rigorous* at the sampled centres only (not a proved inf over the tube). The dense derivative norms are float Gram-eigh values, not certified upper bounds. M_strip is sampled on boundary rays, with the all-block ratio 1.014 measured at one point (A79). Budgets are numeric models. Fibers are at single 2D points.
+
+### Next (A81)
+(a) Cut the per-centre build (now the dominant fixed cost, 8–36 s) by caching harmonic images or using a shared-exponent recursion, and replace the dense derivative norms with certified upper bounds (Cholesky of ‖D‖²I − D^H D). (b) Pilot one η = 0.20 Fourier sub-cell next to V_π0, end to end. (c) Set the corner spacing from the measured reach (pure 0.034, 2-node touch-up 0.045) and test reach at a second hard point (A75 E0(3π/4, 0)).
