@@ -5289,3 +5289,65 @@ Goal 1 was settled first, within the time cap, so no A_q binaries were produced.
 2. Get witnesses at the A55 ψ-grid and at the other interior points p4, p9, p10, p11. Then build ψ-cells with a trig-degree-1/2 L(ψ) and certify cells via sup‖∂²_ψ‖.
 3. Run the 16 A_{q0,q1} extraction.
 
+
+
+## Addendum 59 (2026-12-11, 17:20–17:50 PT): fixed-ρ ADMM doubles the p1 margin at ψ = π/2 (+3.661e-6); 5-node ψ-sweep at p1 = (π/4, π/4); first interior ψ-fiber certificate: ψ ∈ [7π/32, π/2] at p1 certified (56% of the fiber) [U(1)-false]
+
+Scripts (computations/p2opp_tail_s4_2026_12_10/a18): a59_admm.py (= a58_admm.py with ψ from env PSI; run with ADAPT=0, fixed ρ = 3e-4, α = 1.6, CHK = 4, 36 iters, 230 s budget per node), a59_recheck.py (A58 recheck at env ψ, old A57 P_V route), a59_fiber.py, chain59.sh. Outputs: a59_admm_p1_psi{0..4}.json, a59_recheck_p1_psi{0..4}.json, a59_fiber_p1.json (ψ_k = kπ/8). Scratch: /tmp/ym35/a59 (L.bin, Lam*.bin; **not committed**). Data: K-real build25 at p1 (/tmp/ym35/a55/kp1, BTAG a55p1), c = 0.715.
+
+### 1. Fixed-ρ widening and ψ-sweep at p1 = (π/4, π/4) [rigorous* (float), U(1)-false]
+Each witness L_k is cleaned (L − P_V L), then λ_min(G'(p1, ψ_k) + L_k) is taken from a full LAPACK eigvalsh. The independent recheck uses the old A57 P_V route. The eigensolver error allowance is n·eps·‖G'+L‖₂ ≈ 4.0e-15. The ψ = π/2 run was warm-started from A58 p1; every other node was warm-started from the adjacent ψ.
+
+| ψ | primal LB λ_min(G'+L) | shifted-dual UB | ‖P_V L‖_F (old-route recheck) | status |
+|---|---|---|---|---|
+| π/2 | **+3.661e-6** (A58: +1.523e-6, so ×2.4) | +1.674e-5 | 1.1e-18 | **certified**, still climbing at stop (+3.4e-8 / 4 it) |
+| 3π/8 | **+3.100e-6** | +2.918e-5 | 1.1e-18 | **certified** |
+| π/4 | **+2.058e-6** | +3.602e-5 | 1.1e-18 | **certified** |
+| π/8 | −2.972e-7 | +3.747e-5 | 1.1e-18 | not yet; climbing ~+6e-7 / 4 it when the budget ran out (−8.8e-6 → −2.97e-7) |
+| 0 | −2.838e-6 | +3.850e-5 | 1.0e-18 | not yet; still climbing |
+
+- The dual UBs come from the A57 identity-shift lemma. They stay positive at every node, so **no node is dual-infeasible at c = 0.715**. The [LB, UB] brackets are still wide (1–4e-5). Fixed ρ = 3e-4 gives monotone LB growth with no auto-ρ overshoot, unlike A58.
+- G4 equivalence: p1 at ψ = 0 is equivalent to p10 = (π/4, −π/4) at ψ = π/2 (gauge-level, A54). That makes **p10 at ψ = π/2 open** at −2.84e-6.
+
+### 2. ψ-fiber certificate at p1 (a59_fiber.py) [chord lemma proved; values rigorous* (float); U(1)-false]
+- **Chord lemma (proved).** On [a, b] with h = b − a: λ_min S(ψ) ≥ min(λ_min S(a), λ_min S(b)) − (h²/8)·sup‖S''‖_op. This follows from the Taylor integral remainder with operator norm, Weyl, and concavity of λ_min along the linear interpolant.
+- **S'' bound.** Since G' is an exact degree-4 trig polynomial in ψ, sup‖S''‖ ≤ Σ_m m²‖[A_m B_m]‖, where ‖[A B]‖ = √λmax(A² + B²).
+- **Interpolants**, both identically in V⊥ because V⊥ is linear:
+  - (a) trig: L(ψ) ∈ span{1, cos 2ψ, sin 2ψ, cos 4ψ, sin 4ψ} through the 5 nodes (cond 14.6);
+  - (b) piecewise-linear L between nodes, so S'' = G'' on each coarse interval.
+- **Bounds:**
+  - sup‖∂²_ψ G'(p1)‖ ≤ **1.648e-3**. Per m: m=1 5.97e-4, m=2 1.81e-4·4, m=3 3.17e-5·9, m=4 2.6e-6·16.
+  - Trig interpolant: sup‖∂²_ψ(G' + L)‖ ≤ **2.055e-3**. L lives only on m = 2, 4 and adds to those harmonics; the dominant m = 1 harmonic of G' cannot be cancelled by any π/2-periodic L.
+  - **Answer to "does L(ψ) cancel ∂²G'?": no.** The obstruction is the m = 1 term (ψ-period 2π). A cancelling L would need cos ψ / sin ψ terms, i.e. at least 9 nodes for a full degree-4 L.
+- **Dense grid.** ψ_i = iπ/64 (33 points, full eigvalsh), h = π/64. Chord penalties: trig 6.19e-7, p.l. 4.96e-7. Per cell, the better of (a)/(b) is taken.
+  - λ_min(trig) runs from −3.20e-6 (ψ ≈ π/32) through 0 near ψ ≈ 0.54 up to +3.66e-6 at π/2.
+- **Result: cells 14–31 certified, i.e. ψ ∈ [7π/32, π/2] at (π/4, π/4) is certified for c = 0.715 (18/32 cells, 56% of the fiber), rigorous* (float).** The minimum certified cell LB is > 0. The cells on [0, 7π/32] fail only because the ψ = 0 and π/8 node witnesses are not yet positive.
+- **Requirement to close the fiber:** positive witnesses at ψ = 0 and π/8 with margin ≳ 6e-7 + the interpolation dip. Equivalently, refine nodes to π/16 there with a margin of about 1.5e-7 per p.l. cell at h = π/64.
+
+### 3. Other interior points: reduced by symmetry; p2 / p4 deferred (not run this addendum)
+- **Reductions:**
+  - p11 = (π/4, π/2) is the G3 image (t0 ↔ t1, proved, same ψ) of p2 = (π/2, π/4), so p11 at ψ = π/2 inherits the A58 p2 witness, conjugated by S12: **+1.380e-6** (rigorous* (float) via A58, U(1)-false).
+  - p9 = (π/2, −π/4) at ψ = π/2 is the G4 image of p2 at ψ = 0. p10 at π/2 is equivalent to p1 at ψ = 0 (§1, open).
+  - p4 = (π/2, π/2) is the apex, certified at all 5 ψ in A55.
+  - p6 lies on the t1 = π edge, certified by A54.
+- **Deferred:** p2 widening at ψ = π/2, p2 at ψ = 0 (= p9), and the rest of the p2 sweep. They were queued in chain59.sh but stopped to keep this addendum within its time window.
+- **16-block A_{q0,q1} extraction (Goal 2): not started; deferred to A60.**
+
+### 4. Resources
+- Strictly serial, 1 GiB AS cap, 1 thread.
+- Peak RSS: 829 MiB for ADMM, 415 MiB for recheck, 361 MiB for fiber.
+- MemAvailable stayed at 11.8–12.0 GiB throughout. ADMM 230 s per node; fiber 140 s CPU.
+
+### 5. Next
+1. Push ψ = 0 and π/8 at p1 positive. They are still climbing linearly at ρ = 3e-4; try 2–3× the iterations or ρ = 5e-4 warm from /tmp/ym35/a59/p1_{0,1}/L.bin. Then re-run a59_fiber.py to close the whole p1 fiber.
+2. Run the p2 sweep and fiber (which also covers p9 and p11).
+3. 16-block A_q extraction.
+
+| item | label | U(1) |
+|---|---|---|
+| p1 ψ = π/2, 3π/8, π/4 witnesses +3.661e-6 / +3.100e-6 / +2.058e-6 | rigorous* (float) | U(1)-false |
+| p1 ψ = π/8, 0 LB −2.97e-7 / −2.84e-6 (open; dual UB > 0) | numeric | U(1)-false |
+| chord lemma with exact trig sup‖S''‖ bound | proved | U(1)-true |
+| p1 fiber ψ ∈ [7π/32, π/2] certified | rigorous* (float) | U(1)-false |
+| m = 1 harmonic of G' not cancellable by π/2-periodic L | proved (elementary) | U(1)-false |
+| p11 ≅ p2 (G3), p9 ≅ p2@ψ=0, p10 ≅ p1@ψ=0 (G4) | proved / gauge-level (A54) | U(1)-false |
