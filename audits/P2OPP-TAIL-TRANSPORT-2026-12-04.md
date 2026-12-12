@@ -6431,3 +6431,29 @@ Files: a18/chain82a.sh, chain82b.sh, a82_global_tube.py, a82_tube_verify.py, a82
    per centre to enclose lam(z) within rho/3 whenever Delta < s_small (disc nesting then trivially holds), and bound M00 through the 2-norm resolvent split Z00 = c P - X^7(I-P)
    on an outer contour rather than Frobenius telescoping; resume tube_ckpt.json for the remaining 12 tiles (~33 min at the observed rate, more near V_pi0).
 
+
+
+## Addendum 83 (2026-12-12): global eta=0.20 complex-tube cover 16/20 tiles = 81.25% of Delta_2D (147 leaves, verified); branch continuity CERTIFIED (1006/1006 adjacent pairs, ONE component, Perron-anchored); first FINITE certified leaf-wide sup M00 = 306.3 [U(1)-false]
+
+All numerics float64 (rigorous* (float)), not arb; ||W||^2 = 4.1114 caveat from A64.  Strictly serial under run18.sh (1 GiB cap, 1 thread, nice 19); peak RSS 439 MiB (tube), 200 MiB (verify), 214 MiB (certify); MemAvailable 10.7-12.2 GiB.
+Files: a18/a83_global_tube.py (resume copy of a82_global_tube.py, identical leaf acceptance, additionally stores centre residual and ||T||_F), a83_tube_verify.py (path copy of a82 verifier), a83_tube_certify.py, chain83.sh, chain83b.sh, a83_global_tube_verify.json, a83_tube_certify.json.  Scratch /tmp/ym35/a83 (tube_ckpt.json, vecs/; A82 vecs in /tmp/ym35/a82/vecs; not committed).
+
+1. Cover (rigorous* (float), U(1)-false).  Resumed from the A82 checkpoint (8 tiles); in the 1680 s wall cap 8 more pi/8 tiles completed (4_3, 3_1, 3_0, 4_2, 4_1, 5_2, 4_0, 5_1; ~130 s/tile except 4_0: 28 evals/27 leaves/414 s); tile 5_0 was interrupted by the cap; 5_0 and the remaining 3 tiles nearest V_pi0 are NOT covered.
+   Verifier: every leaf re-accepted, leaves interior-disjoint, leaf volumes sum to tile volume on all 16 tiles -> 100% cover of the completed tiles = 81.25% of area(Delta_2D) (2.0048 of pi^2/4, exact polygon clipping); 163 centres / 147 leaves, 2528 s tile wall in total.
+   The A82 K1/K2/BC criteria still certify 0/1006 pairs (kept for comparison).
+2. New lemmas (proved; full statements in the a83_tube_certify.py docstring):
+   (L1) max-principle resolvent bound: h(zeta) = (zeta - lam_i) R_i(zeta) is analytic on the closed Gamma_i disc, so ||R_i(zeta)|| <= (rho_i + e_i)/(s_i |zeta - lam_i|), and any eigenvalue mu of T_i + E in the disc obeys |mu - lam_i| <= ||E|| (rho_i + e_i)/s_i;
+   (L2) centre error e_i <= res_i rho_i/(s_i - res_i) (the computed eigenvalue is exact for a rank-1 residual perturbation; res float-slacked);
+   (L3) inner disc: lam_i(z) lies in D(lt_i, d(z)(rho_i + e_i)/s_i + e_i) for every z in B_i;
+   (L4) point-bridge continuity: at one z_* in B_i cap B_j, |lt_i - lt_j| + r_j(z_*) < rho_i (or i<->j) forces lam_i = lam_j at z_*, and by open/closed connectedness on all of B_i cap B_j (the intersection is convex);
+   (M') finite leaf-wide M00: ||P(z)|| <= rho/(s - d) (contour + Neumann), |lam(z)| >= mu = |lt| - r_in > 0, ||X^7||_F <= min(((tau+d)/mu)^6 (||T_i||_F + dF)/mu, 7 (tau+d)^6 dF/mu^7 + X7F (|lt|/mu)^7).
+3. Branch continuity (rigorous* (float)): every one of the 1006 adjacent leaf pairs (closed boxes meeting, including across tiles) certified by L4 (z_* = best of the clipped centres/midpoint in the face); min margin 0.0057, median 0.392.
+   Components = 1 (all 147 leaves).  Anchor: leaf 0 contains real points; the top eigenvalue 3.3877 of the Hermitian T at (0.098, 0.098) (defect 5.6e-17) lies in its Gamma (dist 0.0092 < rho 0.885; second eigenvalue 1.622).
+   => on the covered 81.25% of the 1/32 tube there is ONE analytic eigenvalue branch, the continuation of the real-axis Perron eigenvalue, simple and isolated by a certified contour on every leaf.
+   Centre residuals max 1.2e-4 (eig0 accuracy is lower than expected; L2 absorbs it: max e = 1.5e-4).
+4. Leaf-wide M00 (rigorous* (float)): finite on 147/147 leaves; certified sup M00 = 306.3 (median 122.1), against max M00 = 3.007 at centres (numeric).  Inner radius r_in/rho median 0.74, max 0.91; min mu/|lam| = 0.729; max ||P|| bound 14.0.
+   The bound is loose (~100x) because the A81 leaves are accepted at d/s = 0.55-0.83, so rho/(s - d) and ((tau+d)/mu)^6 dominate.  It is finite and proved, and in the Fourier sampling count M enters only through log(M/eps), so moving from ~3 to ~306 costs about log(306/3)/log(1/eps) more nodes (conjectural sizing, not re-run here).
+5. Not yet: tiles 5_0 and the 3 tiles nearest V_pi0 (18.75% of Delta_2D); no arb; ||W||^2 caveat; the global Fourier step itself has not been run.
+
+### Next (A84)
+(a) Finish the last 4 tiles (5_0 and the tiles nearest V_pi0; 4_0 needed 27 leaves, so expect ~15-25 min) and re-run a83_tube_verify.py + a83_tube_certify.py for 20/20.  (b) Tighten sup M00 by re-certifying the worst leaves at d <= s/2 (split only the M00-binding leaves) or with a bulk contour |zeta| = R_b.  (c) Feed the certified M into the global Fourier sampling bound at eta = 0.20 and start the ~14 h Fourier run in resumable chunks.
