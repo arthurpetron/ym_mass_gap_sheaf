@@ -1,0 +1,60 @@
+{
+ "tag": "U(1)-false",
+ "label": "rigorous* (float)",
+ "h": 0.04,
+ "S": 0.0015308806765883766,
+ "chord_2D": 6.123522706353507e-07,
+ "two_eta_2D": 3.532956294490726e-09,
+ "eig_allowance": 4e-15,
+ "corners": {
+  "p1": 1.6556754850969162e-06,
+  "e": 1.0370375758455094e-06,
+  "e'": 1.0370375758455094e-06,
+  "de": 1.4429006192132043e-06
+ },
+ "min_corner": 1.0370375758455094e-06,
+ "S_threshold": 0.0025837615388775467,
+ "certified_LB": 4.2115234491566804e-07,
+ "certified": true,
+ "sym_check_max_op_rel": 8.654619084411133e-11,
+ "preflight1": {
+  "T_conj_relmax": 3.4523260025433208e-16,
+  "T_half_vs_full_relmax": 4.0675931219545833e-16,
+  "B0_herm": 0.0,
+  "center_herm": 5.551208756432405e-17,
+  "selfconj_point_herm": 1.3283209735102205e-15,
+  "worst_block": 22,
+  "Z_b00_conj_relmax": 1.0333935896406421e-14,
+  "lam_conj_absdiff": 2.890767196634288e-15,
+  "lam_test": [
+   2.962857814552295,
+   -0.003709570284987299
+  ]
+ },
+ "grid": [
+  20,
+  20,
+  0.02
+ ],
+ "R": 0.08638197884419145,
+ "R_frac": 0.95,
+ "Rloc_2D_dm": 0.09092839878335943,
+ "M_R": 352.67944441853814,
+ "bound": {
+  "total": 0.0015308806765883766,
+  "exact_part": 0.001138857036081155,
+  "frob_part": 0.00027711576599681977,
+  "alias_part": 1.0622838960220086e-07,
+  "tail": 0.0001148016461207994,
+  "kappa": 3.9190872769268026e-13
+ },
+ "square_psi_pi2": {
+  "certified_LB": 4.2115234491566804e-07,
+  "certified": true,
+  "note": "same corner fiber minima (conservative)"
+ },
+ "cube_all_psi": {
+  "certified_LB": 4.2115234491566804e-07,
+  "certified": true
+ }
+}

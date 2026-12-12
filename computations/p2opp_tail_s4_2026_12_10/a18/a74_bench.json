@@ -1,0 +1,101 @@
+{
+ "label": "numeric (float) timing + accuracy",
+ "U1": "U(1)-false",
+ "note": "old = A71 point loop (per-point file reads of all B_q + axpys incl. transposed B^dagger); new = A74 fast path. v1 = per-group streaming axpys (bit-identical to old, superseded); final = column-chunked zgemm streaming (m>=586) / in-RAM BLAS (m<=539). Grid 14x11 r=0.0105 at dm, 78 points, Z=-T^7/l0^7 with A71 center l0; all 154 Zhat_ab compared via chunked fft2.",
+ "streaming_v1_axpy": {
+  "b": 54,
+  "m": 942,
+  "inram": false,
+  "grid": [
+   14,
+   11
+  ],
+  "points": 78,
+  "old_points_s": 47.47,
+  "new_points_s": 41.99,
+  "max_absdiff_over_max_Zhat00": 0.0,
+  "max_Zhat00": 0.0001806665365137738,
+  "fft_s_each": 6.12,
+  "speedup_points": 1.13,
+  "coef_reldiff_F": {
+   "0,0": 0.0,
+   "0,1": 0.0,
+   "0,2": 0.0,
+   "1,0": 0.0,
+   "1,1": 0.0,
+   "1,2": 0.0,
+   "2,0": 0.0,
+   "2,1": 0.0,
+   "2,2": 0.0,
+   "3,0": 0.0,
+   "3,1": 0.0,
+   "4,0": 0.0
+  },
+  "rss_MiB": 486,
+  "memav_MiB": 11875
+ },
+ "inram_final": {
+  "b": 37,
+  "m": 476,
+  "inram": true,
+  "grid": [
+   14,
+   11
+  ],
+  "points": 78,
+  "old_points_s": 8.14,
+  "new_points_s": 3.69,
+  "max_absdiff_over_max_Zhat00": 3.41576706213717e-16,
+  "max_Zhat00": 3.6324811187514878e-09,
+  "fft_s_each": 0.86,
+  "speedup_points": 2.21,
+  "coef_reldiff_F": {
+   "0,0": 9.796416460432486e-17,
+   "0,1": 1.056662467662604e-15,
+   "0,2": 6.723241536847787e-14,
+   "1,0": 1.2689255967285144e-15,
+   "1,1": 3.120201913299041e-14,
+   "1,2": 2.8869308123651204e-12,
+   "2,0": 2.2232658109914906e-13,
+   "2,1": 3.5872738267913607e-12,
+   "2,2": 2.7004212401986334e-10,
+   "3,0": 2.0198716294189855e-11,
+   "3,1": 3.8472308146580097e-10,
+   "4,0": 2.881109504542157e-09
+  },
+  "rss_MiB": 508,
+  "memav_MiB": 11490
+ },
+ "streaming_final_gemm": {
+  "b": 54,
+  "m": 942,
+  "inram": false,
+  "grid": [
+   14,
+   11
+  ],
+  "points": 78,
+  "old_points_s": 48.3,
+  "new_points_s": 29.14,
+  "max_absdiff_over_max_Zhat00": 3.000561679563847e-16,
+  "max_Zhat00": 0.0001806665365137738,
+  "fft_s_each": 6.15,
+  "speedup_points": 1.66,
+  "coef_reldiff_F": {
+   "0,0": 1.2916135817830495e-16,
+   "0,1": 8.388089329541155e-16,
+   "0,2": 1.0076059015094202e-13,
+   "1,0": 1.4025786289869912e-15,
+   "1,1": 3.8526021954164844e-14,
+   "1,2": 2.7318179390162035e-12,
+   "2,0": 2.0722715901633452e-13,
+   "2,1": 2.8986946807262373e-12,
+   "2,2": 3.3256113049631773e-10,
+   "3,0": 2.138640707404526e-11,
+   "3,1": 3.4371938948733067e-10,
+   "4,0": 3.0557335758769724e-09
+  },
+  "rss_MiB": 498,
+  "memav_MiB": 11839
+ }
+}
