@@ -5112,3 +5112,70 @@ Multipliers tested at each ψ:
 2. Write S12 (and, if it exists, the t1 ↦ −t1 operator) on the T block space, then extract the 28 (or 16) independent A_{q0,q1}, with residuals checked against /tmp/ym35/a54/p{1,2,4,9,10}.
 3. Build the 3D Schur chord on Δ* × [0, π/2] with ψ-cells of about 0.1–0.2 rad.
 
+
+---
+
+## Addendum 56 (2026-12-11, 16:10–16:35 PT): explicit T_ex block-space operators for t1 ↦ −t1 and t0 ↔ t1, verified to 1.1e-16 on all 145 blocks, so the 2D harmonic set is 16 independent A_{q0,q1}, no longer conditional. Interior K-real re-solves are still negative; they improved to −4.07e-6 at p1 and −8.57e-6 at p2, at ψ = π/2 [U(1)-false unless noted]
+
+Scripts (computations/p2opp_tail_s4_2026_12_10/a18): a56_solve.py, chain56.sh, a56_sym.py, a56_symR.py, a56_symX.py, chain56b.sh. Outputs: a56_sym.json, a56_solve_test_p1_pi2.json, a56_solve_p1_pi2.json, a56_solve_p2_pi2.json. Scratch: /tmp/ym35/a56 (L.bin files and the p11 texb22 build; **not committed**).
+
+### 1. Block-space symmetry operators (derived; verified numeric, float)
+Single-link basis (s, a, b), d = 14, with charges qL = 2a − s and qR = 2b − s. The twist phase on tw(3,0) is exp(i t0 qL + i t1 qR). Each operator is the 4-fold tensor power, over all four links, of a signed single-link permutation w. It acts blockwise from sector (QL, QR) to the image sector, as T_tgt[k′] = W T_src[k] Wᵀ.
+
+- **R (t1 ↦ −t1):** w_R: (s, a, b) ↦ (s, a, s − b), sign (−1)^b. Derivation: uniform right multiplication of every link by the Weyl element. Every plaquette f(z_i z_j⁻¹) is invariant, and qR ↦ −qR. It acts on the pinned link as well, which is why on G′ it comes paired with ψ ↦ π/2 − ψ (A54).
+  - Residuals: T(p9) vs W_R T(p2) W_Rᵀ = **1.1e-16**, and T(p10) vs W_R T(p1) W_Rᵀ = **5.6e-17**, over all 145 blocks (max entry ≈ 1).
+  - Without the sign the residual is 7.7e-4, so the sign is essential.
+  - Of the 8 sign patterns × 16 per-link R/L choices, the first match is RRRR with (−1)^b.
+- **X (t0 ↔ t1):** w_X: (s, a, b) ↦ (s, b, a), no sign, linear. Derivation: the qL ↔ qR transpose.
+  - Residual on T(p11 = (π/4, π/2)) vs W_X T(p2 = (π/2, π/4)) W_Xᵀ: **1.1e-16** over all 145 blocks. This is a genuinely off-diagonal pair; p11 was built fresh by texb22.
+  - It also fixes the diagonal point p1 (1.1e-16).
+- **Byproducts at p10 = (π/4, −π/4)**, residuals ≤ 1.1e-16:
+  - inversion I: (s, a, b) ↦ (s, s − b, s − a) gives (t0, t1) ↦ (−t1, −t0);
+  - X∘K (antilinear) gives the same map.
+- **Consequence (proved given the operator identities, which are exact by derivation and verified numerically):** for the harmonics of T_ex(t0, t1) = Σ A_q e^{i(q0 t0 + q1 t1)},
+  - A_{q0, −q1} = W_R A_{q0, q1} W_Rᵀ;
+  - A_{q1, q0} = W_X A_{q0, q1} W_Xᵀ;
+  - together with Hermiticity and g1, the dihedral group of order 8 acts. So **16 independent blocks** (representatives 0 ≤ q1 ≤ q0 ≤ 6, q0 ≡ q1 mod 2) are now unconditional; the A55 "16 conditional" is resolved.
+  - Since W_R and W_X are signed permutations, the reconstruction costs only index maps.
+
+### 2. Interior K-real re-solves (numeric search; final L rechecked by full eigvalsh, rigorous* (float) pointwise)
+Solver changes in a56_solve.py:
+- Multi-ψ objective (min over ψ), with a K = 32 window.
+- Pooled pair and diagonal seeds.
+- A momentum probe after each accepted step.
+
+Profiling result: **the P_V projection Qp costs about 5 s per seed, while a K = 32 subset eig costs 1.3 s.** The rich pool (11 seeds per round, 55 s) was therefore slower per wall-second than a lean pool (Q = 1: 2 seeds per round). Model trust stays poor for r ≥ 8e-6, because the bottom cluster is very dense (low5 within 7e-8). Momentum was accepted rarely (≈ 1 in 4).
+
+| point, ψ | start | after A56 | wall (A56) | ‖P_V L‖_F | trials |
+|---|---|---|---|---|---|
+| p1 = (π/4, π/4), π/2 | −8.08e-6 (A55) | −6.70e-6 (rich pool, 280 s) → **−4.07e-6** (lean pool, 390 s) | 670 s | 2.0e-18 | 11 + 32 |
+| p2 = (π/2, π/4), π/2 | −1.54e-5 (A55) | **−8.57e-6** (lean pool) | 300 s | 2.0e-18 | 26 |
+
+- The ascent rate is about 8e-9 /s and slowly decreasing. Reaching +1e-6 at p1 needs at least about 650 s more if the rate holds; there is no evidence yet either way on whether the single-ψ optimum at c = 0.715 is positive at p2. **No positive interior witness so far** (numeric).
+- **Not done this round:**
+  - ψ = 0, π/8, π/4, 3π/8 re-solves at p1 and p2 (p2, ψ = 0 stays at A55's −1.71e-5);
+  - the multi-ψ (0.4-rad window) solve. a56_solve.py supports it via PSIS=ψ1,ψ2,…, but it was not run, because the single-ψ points are not yet positive.
+  - The G′_smooth − G′_cut check at the interior points was skipped: there is no positive L to transfer.
+
+| Item | Status | Tag |
+|---|---|---|
+| W_R: (s,a,b) ↦ (s,a,s−b)·(−1)^b realizes t1 ↦ −t1 on T_ex (resid 1.1e-16 / 5.6e-17, 145 blocks, 2 pairs) | derived + numeric | U(1)-false |
+| W_X: (s,a,b) ↦ (s,b,a) realizes t0 ↔ t1 on T_ex (resid 1.1e-16, off-diagonal pair p2 → p11) | derived + numeric | U(1)-false |
+| 85 → 16 independent A_{q0,q1} (given W_R, W_X, Hermiticity, g1) | proved (Burnside) modulo the operator identities | U(1)-false |
+| p1 (π/4, π/4), ψ = π/2: best λ_min(G′_cut + L) = −4.07e-6, ‖P_V L‖_F = 2.0e-18 | numeric (pointwise rigorous* value of a non-witness) | U(1)-false |
+| p2 (π/2, π/4), ψ = π/2: best −8.57e-6, ‖P_V L‖_F = 2.0e-18 | numeric | U(1)-false |
+| Interior positivity at p1, p2 | open | — |
+
+### 3. Resources
+- Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2).
+- Peak RSS:
+  - solves 613–673 MiB;
+  - texb22 at p11: 587 MiB;
+  - symmetry checks: 218 MiB.
+- MemAvailable 10.7–11.9 GiB.
+- /tmp/ym35/a56 is 1.1 GB.
+
+### Next step (Addendum 57)
+1. Extract the **16** independent A_{q0,q1} (the cost drops 43 → 16, roughly 2.7×) and fill in the rest via W_R and W_X. Check the reconstruction residual against /tmp/ym35/a54/p{1,2,4,9,10} and a56/p11.
+2. Interior multipliers. Cut the Qp cost first: precompute Pi1 = R Rᵀ (low rank, if it is) and project low-rank seeds V S Vᵀ in compressed form, so a round costs about 1 eig instead of about 5 s per seed. Then run ≥ 15 min per ψ at p1 and p2 with multi-ψ windows.
+   - If p1 or p2 at ψ = π/2 still plateaus below 0, construct a **dual certificate** (X ⪰ 0, tr X = 1, X ∈ V, ⟨G′, X⟩ < 0). That would prove a single-ψ no-go at c = 0.715, and the next move would be a larger c or a refined cut.
