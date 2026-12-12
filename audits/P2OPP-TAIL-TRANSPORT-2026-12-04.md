@@ -5809,3 +5809,74 @@ At ψ = π/2 near p1, a neighbour warm start costs about 50 s per node, and the 
 | Tiling sizing | numeric/conjectural | U(1)-false |
 
 **Resources.** Strictly serial: p4 Cauchy-FFT 674 s, then chain67. Peak RSS: a66_cauchy1d 689 MiB, a60_admm 751 MiB, build25 617 MiB, texb22 553 MiB. MemAvailable 10.6–11.9 GiB. run18 settings: 1 GiB cap, nice 19, 1 thread, python −P.
+
+
+---
+
+## Addendum 68 (2026-12-11, 10:30 PM PT): diagonal Cauchy-FFT at p1, first interior mixed-derivative bound, wider p1 neighbourhood, diagonal segment, first full-ψ interior slab [p1, p1 + 0.02 e0] × [0, π/2]  [U(1)-false]
+
+Scripts: `a18/a68_cauchy_dir.py` (a66_cauchy1d.py generalised to an integer direction u), `a18/a68_post.py` (pure arithmetic), `a18/chain68.sh`, `a18/chain68b.sh`. Results: `a68_cauchy_p1diag.json`, `a68_post.json`, `a68_fiber_{m,e}_7node.json`. Scratch is in /tmp/ym35/a68 and is not committed. Coordinates: t_i = π/2 + T_i (texb22), p1 = (π/4, π/4).
+
+### 1. Diagonal Cauchy-FFT at p1 along u = (1, 1)  [rigorous* (float), U(1)-false]
+- **Parametrisation.** t(z) = p1 + z(1, 1), so d/dz = D_+ = ∂_0 + ∂_1 and d²/dz² = ∂_0² + 2∂_0∂_1 + ∂_1². Harmonics regroup by s = q0 + q1 (|s| ≤ 12, against |q0| ≤ 6 along e0). The B_s slots are streamed from disk to stay under the 1 GiB cap.
+- **Settings.** Same pipeline as A66: N = 24, NL = 5, R = 0.85 R_loc, r = 0.35 R.
+- **Locality and Perron isolation.** **R_loc(p1, (1,1)) = 0.1707**, R = 0.1451, r = 0.0508, M_R = 168.9. The block-(0,0) gap is 1.628 and the max Perron drift is 0.0386, which is below g/2.
+- **Sanity at z = 0 against the kp1 disk build.** op-diff is 1.153e-8 to 1.156e-8 at ψ = 0, π/2, 1.0471. This equals the known t-independent −τ/n shift, identical to A66. K-leak ≤ 7.2e-18.
+- **Centre bounds, uniform in ψ.** ‖D_+^k G'_poly(p1)‖ ≤ **1.496e-3, 4.949e-3, 1.300e-2, 8.46e-2** for k = 1..4.
+- **Disc sups S2_diag(δ).** 5.18e-3, 6.03e-3, 8.15e-3, 1.222e-2, 1.944e-2, 5.87e-2 for δ = 0.01, 0.02, 0.03, 0.04, 0.05, 0.06.
+- **Run.** 708 s wall, peak RSS 619 MiB.
+
+### 2. Interior mixed derivative and wider certified 2D neighbourhood of p1 (all ψ)  [rigorous* (float), U(1)-false]
+- **Mixed derivative.** Polarisation gives ∂_0∂_1 = ½(D_+² − ∂_0² − ∂_1²). The bound then uses only the triangle inequality plus ‖∂_1² G'(p1)‖ = ‖∂_0² G'(p1)‖. The equality holds because t_0 ↔ t_1 (A56 W_X, a signed permutation) conjugates ∂_0² G'(p1) to ∂_1² G'(p1). They are equal in norm only, and **are not claimed equal as matrices**. Result: **‖∂_0∂_1 G'_poly(p1)‖ ≤ ½·4.949e-3 + 1.062e-3 = 3.537e-3**, uniform in ψ.
+- **Taylor bound.** Expand to second order at p1 with the centre bounds S1 = 8.865e-4, S2 = 1.062e-3, M11 = 3.537e-3. The third-order remainder uses Cauchy on the A66 ℓ∞ polydisc: R2 = 0.9 R_loc_2D = 0.0819, M_R^2D = 241.1 (crude A49 1(d) bound). Remainder forms:
+  - box: R3 ≤ M x³(4 − 3x)/(1 − x)²;
+  - ℓ1 ball: R3 ≤ M x³/(1 − x), with x = d/R2.
+- **Spare margin.** 3.1225e-7 − 2η_2D.
+- **New radii.**
+  - **2D ℓ∞ box: 5.00e-5**, against A66's 2.9e-6 (17×). Budget: first-order 8.87e-8, second-order 1.2e-11, R3 2.20e-7.
+  - **ℓ1 ball: 8.13e-5**, against 5.8e-6 (14×).
+  - The crude M_R^2D remainder is now the bottleneck.
+
+### 3. Diagonal segment [p1, p1 + 0.04(1,1)] at ψ = π/2  [rigorous* (float), U(1)-false]
+- **New builds.** Fresh texb22 + build25 (c = 0.715) at T_0 = T_1 = −π/4 + 0.04 (endpoint) and −π/4 + 0.02 (midpoint).
+- **A59 p1 witness, unchanged.** At the endpoint it gives λ_min = +2.223e-6; at the midpoint, +3.640e-6.
+- **Warm-started ADMM at the endpoint** (fixed ρ = 3e-4, warm L and Z from A59 p1_4): 4 iterations in 46 s, reaching **+3.6186e-6**. Independent recheck (old P_V route + eigvalsh): ‖P_V L‖_F = 1.09e-18.
+- **Chord lemma along z.** The chord term is (0.04²/8)·S2_diag(0.04) = 2.444e-6.
+  - Using L linear from L(p1) to L_admm: **λ_min ≥ min(3.6613e-6, 3.6186e-6) − 2.444e-6 − 3.5e-9 = +1.171e-6 > 0, certified.**
+  - Using the constant L(p1) only: −2.25e-7, which does not certify.
+  - The diagonal S2 is about 8× the e0 one (|s| ≤ 12).
+
+### 4. Full-ψ fibers at m = p1 + 0.02 e0 and e = p1 + 0.04 e0, and the interior slab  [rigorous* (float), U(1)-false]
+Builds are the A67 build25_a67m0.04 / a67e0.04 builds. The fiber check is a60_fiber.py with R = 8 (32 cells), using the A60 7-node set ψ/π ∈ {0, 1/16, 1/8, 3/16, 1/4, 3/8, 1/2}. sup‖∂_ψ² G'‖ is recomputed at each point: m 1.636e-3, e 1.624e-3.
+- **p1 witnesses unchanged.**
+  - m: fiber −6.22e-7 (cells 0–1 fail; grid λ_min at ψ = 0 is −1.30e-7).
+  - e: fiber −1.65e-6 (14 cells fail).
+- **Re-solve ψ = 0 and π/16 at m and e** (warm-started from the p1 witnesses, ~70 s each, ‖P_V L‖_F ≤ 1.04e-18 on recheck):
+  - m: ψ = 0 gives +1.220e-6, π/16 gives +2.140e-6.
+  - e: ψ = 0 gives +1.159e-6, π/16 gives +2.139e-6.
+- **Fiber results after the re-solve.**
+  - **m: 32/32 cells, fiber λ_min ≥ +6.295e-7** (larger than p1's +3.122e-7).
+  - **e: 25/32 cells**, fiber −4.04e-7. Cells 7–10 and 14–16 (near ψ/π = 1/8 and 1/4) still need re-solved nodes; not done in this addendum.
+- **Slab [p1, m] × [0, π/2], certified.** For each ψ, L(t_0, ψ) is the linear t_0-interpolation of the two certified fiber families; P_V is t-independent, so L stays in V^⊥ with leak ≤ 1.1e-18. The t_0-chord, uniform in ψ, is (0.02²/8)·S2_e0(0.02) = 5.78e-8. Result: **min over [π/4, π/4 + 0.02] × [0, π/2] of λ_min(G'_smooth + L) ≥ min(3.1225e-7, 6.295e-7) − 4e-15 − 5.78e-8 − 3.5e-9 = +2.509e-7 > 0.** This is the first full-ψ macroscopic interior 2D slab.
+- **Slab [m, e]** (chord 7.46e-8) and **single h = 0.04 [p1, e]** (chord 2.98e-7): **not certified**, because the e fiber is still negative. The single-segment chord alone would leave only 3.12e-7 − 2.98e-7 − 3.5e-9 ≈ 1e-8 even with a fully certified e fiber, so the m split is effectively needed.
+
+**Caveats.**
+- The A64 η_2D carries the ψ-independent ‖W‖² = 4.1114 caveat.
+- The −τ/n disk shift is assumed t-independent. It was re-confirmed only at p1, where the diagonal z = 0 sanity check matches A66 to 1e-17.
+- t_0 ↔ t_1 is used only for the norm equality at p1.
+- M_R^2D is a crude bound, so the 2D radius is remainder-limited.
+- The S_k values are float-assembled (rigorous* (float), not arb).
+- Fiber minima use eigvalsh at grid points with an n·eps·‖·‖ allowance of ≤ 4e-15.
+
+| Item | Status | Tag |
+|---|---|---|
+| R_loc(p1,(1,1)) = 0.1707; ‖D_+^k G'_poly(p1)‖ ≤ 1.50e-3, 4.95e-3, 1.30e-2, 8.46e-2 | rigorous* (float) | U(1)-false |
+| ‖∂_0∂_1 G'_poly(p1)‖ ≤ 3.537e-3 (polarisation + triangle inequality) | rigorous* (float) | U(1)-false |
+| p1 neighbourhood: ℓ∞ 5.00e-5, ℓ1 8.13e-5 (all ψ) | rigorous* (float) | U(1)-false |
+| Diagonal segment [p1, p1+0.04(1,1)] at ψ = π/2: ≥ +1.171e-6 | rigorous* (float) | U(1)-false |
+| Fiber at m = p1 + 0.02 e0: 32/32, ≥ +6.295e-7 | rigorous* (float) | U(1)-false |
+| Fiber at e = p1 + 0.04 e0: 25/32 (open) | numeric | U(1)-false |
+| Slab [p1, p1 + 0.02 e0] × [0, π/2]: ≥ +2.509e-7 | rigorous* (float) | U(1)-false |
+| Slab [p1 + 0.02 e0, p1 + 0.04 e0] × [0, π/2] | open | U(1)-false |
+
+**Resources.** Strictly serial. Peak RSS: a68_cauchy_dir 618 MiB (run18 632,700 KiB), a60_admm ≤ 788 MiB, build25 ≤ 617 MiB, a60_fiber 359 MiB. MemAvailable stayed at 10.8–12.2 GiB. Settings: 1 GiB cap, nice 19, 1 thread, python −P.
