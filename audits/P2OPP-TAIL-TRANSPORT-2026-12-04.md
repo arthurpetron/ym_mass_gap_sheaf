@@ -6664,3 +6664,31 @@ Setting unchanged from A87-A91: Lemma S (proved) adaptive-rank truncation with a
 **3. Resources.** Factors 3.99 GB, staging 1.48 GB, projected total 5.17 GB; /tmp 21 GB free (84% used). **Remaining: 1601 points, about 0.42 h** (numeric; one final batch). Peak RSS 775 MiB in-script (787,736 KiB by run18 monitor); MemAvailable min 10.3 GiB, max 11.5 GiB in 20 s samples.
 
 **Next (A93).** Finish the last 1601 points (~25 min), then chunked fft2 from the rank-r factors and L_psi on in-band coefficients; start the checkpointed 72-orbit sweep over the remaining 262 leaves (~4.5 h).
+
+
+## Addendum 93 (2026-12-12): N = 304 real-axis b00 Fourier grid COMPLETE 5929 / 5929 (100.0%), full integrity audit, legacy factors re-certified [U(1)-false]
+
+Setting unchanged from A87-A92: Lemma S (proved) adaptive-rank truncation with absolute tolerance 1e-9, fl-Cholesky certificate lambda_min(T) > -1e-3 w_0 (rigorous* (float)), float64, A64 ||W||^2 = 4.1114 caveat still applies. Scripts a18/a93_four_run.py (= a92_four_run.py, wall cap 2100 s), a18/a93_recert.py, a18/a93_audit.py (+ JSON outputs), all via run18.sh (1 GiB AS, 1 thread, nice 19), strictly serial. Resumed in place in /tmp/ym35/a87/four.
+
+**1. Final batch (numeric timings, rigorous* (float) bounds).**
+- **1601 new points: 4328 -> 5929 / 5929 (100.0%)** in 1772.9 s, mean 1.10 s/pt; last point (152, 0) = V(pi,0) itself.
+- Cholesky certificate passed at all 1601 new points; top-128 fallbacks 0; rank min 32, max 46, mean 38.82 (0.912 MB/pt); max tail bound 9.99929e-10 <= 1e-9.
+- Safety re-check (full spectrum): V(pi,0) rank 46 (bound 7.9e-10; exact minimal rank 38), dm rank 29 (bound 8.7e-10; exact minimal 25), both Cholesky-certified.
+
+**2. Drift check (3 new points, incl. V(pi,0) = (152,0)).** Stored factors vs dense eigh cut at the same rank: ||diff||_F = 5.3e-16 at (96,52), 7.2e-16 at (113,19), **1.11e-15 at (152,0) = V(pi,0)** (all <= 1e-14); |dl0| <= 4.4e-15. Dense full Z00 vs rank-r factors: 3.3e-10, 3.0e-10, 3.3e-10, below per-point bounds 7.5e-10, 9.99e-10, 7.9e-10 (intended truncation, not drift).
+
+**3. Legacy re-certification (finding).** The first 416 points (96 A87 pilot + 320 A88) had been stored with fixed rank 128 and the OLD lemma, with tail bounds up to 2.79e-9 > 1e-9 (and no Cholesky flag, 96 had no rank field). They were recomputed with the A93 Lemma S evaluator (a93_recert.py, 485 s): rank 26-27 (mean 26.94), max tail bound 9.998e-10, Cholesky 416/416, 0 fallbacks, dense-vs-lowrank 3.9e-10 and same-rank drift 9.0e-16 on a 3-point check. New factors replaced the old files and ckpt records in /tmp/ym35/a87/four (backups: /tmp/ym35/a93/ckpt_pre_swap.jsonl, /tmp/ym35/a93/legacy_old/, /tmp/ym35/a93/ckpt_before.jsonl). Freed 1.0 GB. This closes the gap that the global bound was only <= 2.79e-9 before.
+
+**4. Complete 5929 / 5929 integrity audit (a93_audit.py, rigorous* (float) bookkeeping).**
+- ckpt.jsonl: 5929 lines, 5929 unique, 0 duplicates, 0 missing, 0 extra vs expected grid {(j,k): 0<=k<=j, j+k<=152}. p_j_k.npy: 5929 files, 0 missing, 0 extra, **5929 load cleanly**, 0 corrupt/inconsistent (shape (1469, rank) complex128, all finite, w real ascending, w[-1] = l0 > 0 matching ckpt to 1e-12, rank matches ckpt).
+- Column norms |v|=1: max deviation 1.2e-15.
+- **Global rank over all 5929: min 26, max 46, mean 32.05, median 30; 0 points at rank 128.**
+- **Global max tail bound over all 5929: 9.99999e-10 (0 points above 1e-9).**
+- **Cholesky: 5929 / 5929 pass (0 fail), all 5929 records Lemma S, 0 K=128 fallbacks.**
+- Factor disk: 4.467 GB (4.2 GiB by du; mean 0.753 MB/pt, vs 17.8 GB at fixed rank 128). Staging file /tmp/ym35/a88/B00.tmp (1.48 GB) removed after verification; /tmp 21 GB free (85% used); /tmp/ym35/a87/four kept intact.
+
+**5. Resources.** Peak RSS 775 MiB (769,312 KiB by run18 monitor) for the Fourier pass, 774 MiB for the recert (790,940 KiB monitor), audit about 41 MiB monitor. MemAvailable 10.5-11.7 GiB typical; it dipped to 3.9 GiB and 4.6 GiB for two stretches, which coincided with an external sand-host process (RSS about 3.4 GB), not with this job (job RSS stayed under 800 MiB). No overlap of my heavy jobs.
+
+**Status.** The certified N = 304 real-axis b00 Fourier sample grid (5929 points on Delta_2D) is complete and every point is stored as a rank-26..46 factorisation with certified tail <= 1e-9. The 2D Fourier coefficients themselves (fft2 over the 32-fold symmetric torus grid) and L_psi have NOT yet been computed; no claim about the sup bound on T^2 follows from this addendum alone.
+
+**Next (A94).** Chunked fft2 over T^2 from the rank-r factors (Delta_2D -> full 304 x 304 via the proved symmetry), accumulating in-band coefficients with the truncation tail budget, then L_psi on in-band coefficients; then the checkpointed 72-orbit non-b00 sweep (~4.5 h) over the remaining 262 leaves.

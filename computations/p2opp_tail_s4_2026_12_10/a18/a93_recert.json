@@ -1,0 +1,45 @@
+{
+ "label": "legacy re-certification with Lemma S; rigorous* (float); U(1)-false; ||W||^2=4.1114 (A64)",
+ "n_legacy": 416,
+ "n_recert": 416,
+ "rank_min": 26,
+ "rank_max": 27,
+ "rank_mean": 26.94471153846154,
+ "max_tailF_bound": 9.998048269925868e-10,
+ "chol_all": true,
+ "K128_fallback": 0,
+ "drift": [
+  {
+   "jk": [
+    0,
+    0
+   ],
+   "rank": 26,
+   "drift_same_rank_F": 7.545628276015714e-16,
+   "dense_full_vs_lowrank_F": 4.0935951922883405e-10,
+   "tail_bound": 9.959787385722708e-10
+  },
+  {
+   "jk": [
+    19,
+    18
+   ],
+   "rank": 27,
+   "drift_same_rank_F": 4.297486359450115e-16,
+   "dense_full_vs_lowrank_F": 3.790633802973367e-10,
+   "tail_bound": 9.839060714742294e-10
+  },
+  {
+   "jk": [
+    28,
+    9
+   ],
+   "rank": 27,
+   "drift_same_rank_F": 9.02139800340134e-16,
+   "dense_full_vs_lowrank_F": 3.8893711064509226e-10,
+   "tail_bound": 9.902215465669155e-10
+  }
+ ],
+ "maxrss_MiB": 774.2421875,
+ "wall_s": 485.3122673034668
+}
