@@ -1,0 +1,72 @@
+{
+ "label": "rigorous* (float)",
+ "U1": "U(1)-false",
+ "point": "V_pi0=(pi,0)",
+ "c": 0.715,
+ "R": 16,
+ "fiber_LB": 1.2415763858492785e-06,
+ "ncells_pos": 64,
+ "ncells": 64,
+ "chord_pl": 9.351260427584121e-08,
+ "sup_d2_G_bound": 0.0012418820015005065,
+ "nodes": [
+  {
+   "psi_over_pi": 0.0,
+   "solved_in": "a77",
+   "warm_from": "a76 node",
+   "LB": 1.3350889901250028e-06,
+   "UB": 2.5876253235779186e-05,
+   "stopped_early": null
+  },
+  {
+   "psi_over_pi": 0.0625,
+   "solved_in": "a78",
+   "warm_from": "a77 V psi=0",
+   "LB": 4.577422350085686e-06,
+   "UB": 0.0001046500406146425,
+   "stopped_early": 3
+  },
+  {
+   "psi_over_pi": 0.125,
+   "solved_in": "a78",
+   "warm_from": "a78 psi=pi/16",
+   "LB": 4.303640874675123e-06,
+   "UB": 9.332992253083173e-05,
+   "stopped_early": 3
+  },
+  {
+   "psi_over_pi": 0.1875,
+   "solved_in": "a78",
+   "warm_from": "a78 psi=pi/8",
+   "LB": 2.890957840608488e-06,
+   "UB": 9.175955643918408e-05,
+   "stopped_early": 3
+  },
+  {
+   "psi_over_pi": 0.25,
+   "solved_in": "a78",
+   "warm_from": "a78 psi=3pi/8",
+   "LB": 2.2598395526110867e-06,
+   "UB": 8.817330857002473e-05,
+   "stopped_early": 7
+  },
+  {
+   "psi_over_pi": 0.375,
+   "solved_in": "a78",
+   "warm_from": "a77 V psi=pi/2",
+   "LB": 4.253635593384208e-06,
+   "UB": 9.768358686563426e-05,
+   "stopped_early": 3
+  },
+  {
+   "psi_over_pi": 0.5,
+   "solved_in": "a77",
+   "warm_from": "a76 node",
+   "LB": 2.3779330462945557e-06,
+   "UB": 2.6830996299616526e-05,
+   "stopped_early": null
+  }
+ ],
+ "min_cell_LB_pl": 1.2415763858492785e-06,
+ "argmin_cell": 0
+}

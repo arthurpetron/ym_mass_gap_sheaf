@@ -6205,3 +6205,62 @@ All three nodes are now positive certificates, with duality gaps of ~1.3e-5 to 2
 
 Caveats: everything is float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. (ii) uses sampled rays (not all of |Im| ≤ η) and the b00 block only (other blocks enter M_Z in quadrature and are unmeasured off the real axis); the Hutchinson Frobenius estimate and the power-iteration resolvent norms are numeric estimates. The η_sing bracket is coarse (0.2 steps). The cert-centre model is a 4D box count, not a construction.
 Next (A78): (a) replace D2op in the complex-centre Kato step with a sharper perturbation bound: exact ‖T(z_c + w) − T(z_c)‖ on small polydiscs via derivative norms, or interval evaluation at the complex centre. This raises R_loc_c and makes η = 0.3 certifiable (~9 h Fourier). (b) Refine η_sing at V_π0 (0.02 steps, full spectrum) and scan more rays around (π,0). (c) Solve the remaining 5 ψ-nodes at I1 and V_π0 with adaptive ρ and refiber at R = 16.
+
+---
+
+## Addendum 78 (2026-12-12): Local-Taylor sharp complex-centre certification radius; full R = 16 fiber at the worst-radius vertex V_π0 = (π, 0)  [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a78_sharp_cert.py, a78_sharp_cert.json, a78_vpi0_fiber.json, chain78.sh, chain78b.sh}; scratch /tmp/ym35/a78 (not committed).
+Resources: strictly serial under run18.sh (1 GiB AS cap, 1 thread, nice 19). Peak RSS 783 MiB (ADMM nodes), 359 MiB (fiber), 504 MiB (a78_sharp_cert). MemAvailable 5.5–12.2 GiB (other box load dipped it to ~5.5 GiB at one point during the sharp-cert run).
+
+### (1) Local-Taylor Perturbation Lemma (proved, U(1)-false)
+For T(z) = Σ_q A_q e^{iq·z}, z = x + iy, and complex w with |w|_∞ ≤ r: T(z+w) − T(z) = Σ_q A_q e^{iq·z}(e^{iq·w} − 1), |e^{iq·z}| = e^{−q·y}, |q·w| ≤ |q|_1 r, and |e^ζ − Σ_{k<n} ζ^k/k!| ≤ e^{|ζ|} − Σ_{k<n}|ζ|^k/k!. Hence
+- Δ_1(r) = r(‖∂_0T(z)‖ + ‖∂_1T(z)‖) + Σ_q ‖A_q‖ e^{−q·y}(e^{|q|_1 r} − 1 − |q|_1 r),
+- Δ_2(r) = Δ_1-linear term + (r²/2)(‖∂_00T‖ + 2‖∂_01T‖ + ‖∂_11T‖) + Σ_q ‖A_q‖ e^{−q·y}(e^s − 1 − s − s²/2), s = |q|_1 r,
+both bound ‖T(z+w) − T(z)‖ (the linear term i(q·w) = w_0(iq_0) + w_1(iq_1) is kept in exact phase-cancelled operator norms ∂_jT(z) = Σ iq_j e^{iq·z}A_q).
+**Correction to A77 (honest):** the A77 code's D2op(r) = Σ‖A_q‖(e^{|q|_1 r} − 1) omitted the centre weight e^{−q·y}; it is NOT a valid bound off the real axis. The valid triangle-inequality bound is Δ_cc(r) = Σ‖A_q‖e^{−q·y}(e^{|q|_1 r} − 1). A77's crude radii were therefore optimistic by up to (0.0170/0.0142)^4 ≈ 2.1× in centre count at η = 0.3. Both are reported below.
+Kato step as in A77: r_cert = sup{r : Δ(r) < 1/sup_ζ ‖(ζ − T(z))^{-1}‖}, contour |ζ − λ0| = gap_c/2; the resolvent sup is the same 4-point, 5-step inverse-power estimate as A77 (numeric, a lower estimate of the sup, so r_cert is numeric, not rigorous). ∂-norms: Lanczos on the Gram operator (numeric), matching dense Gram eigh to ≤ 1e-15 relative at all 5 η = 0 centres.
+
+### (2) Complex-tube symmetry (rigorous* (float) check of proved algebra, U(1)-false)
+At z = (0.73 + 0.13i, 0.41 − 0.07i): T(x − iy) = T(x + iy)^† entrywise to 9.7e-17 rel; all 16 complexified maps g(x+iy) = (Ax+b) + iAy (D4 × {0, (π,π)}) preserve tr T, tr T², tr T³, ‖T‖_F, ‖T‖_2 to ≤ 2.4e-14 rel (16/16); control (x_0 + π, x_1) fails (0.80 rel). So the 32-element group G × {conj} acts on T² × [−η, η]², and Δ_2D × ([0, η] × [−η, η]) is a fundamental domain: exactly 1/32 of the tube (what the A77 sizing already assumed).
+
+### (3) Sharp vs crude r_cert on b00 (numeric, U(1)-false; min over the A77 rays at each point)
+| point | η | r_crude (A77 code) | r_crude corrected | r_sharp1 | r_sharp2 | (r_sharp/r_A77)^4 | vs corrected |
+|---|---|---|---|---|---|---|---|
+| V_00 | 0 / 0.1 / 0.2 / 0.3 | .0980/.0971/.0933/.0862 | .0980/.0953/.0865/.0725 | .185/.176/.156/.127 | .225/.211/.183/.145 | 27.6/22.2/14.7/7.9 | 27.6/24.0/19.9/15.8 |
+| dm | same | .0909/.0832/.0741/.0639 | .0909/.0816/.0686/.0536 | .169/.155/.134/.107 | .205/.187/.160/.125 | 25.7/23.0/16.5/9.0 | 25.7/24.8/22.4/18.2 |
+| I1 | same | .0870/.0794/.0708/.0610 | .0870/.0779/.0655/.0511 | .169/.156/.137/.108 | .210/.194/.167/.124 | 33.8/30.1/20.9/11.9 | 33.8/32.5/28.5/24.0 |
+| V_pp | same | .1039/.1024/.0837/.0725 | .1039/.1005/.0775/.0609 | .202/.191/.149/.115 | .252/.235/.178/.131 | 34.7/27.5/20.5/10.8 | 34.7/29.7/27.9/21.7 |
+| V_π0 | same | .0478/.0375/.0269/.0170 | .0478/.0367/.0249/.0142 | .129/.107/.080/.051 | .175/.144/.105/.064 | 180/207/230/194 | 180/215/272/344 |
+At η = 0 the crude radius equals the A75 R_loc_2D (0.0478 at V_π0), as it should. Second order (Δ_2) beats first order everywhere; the gain is largest at the worst vertex V_π0, where the crude bound wasted the most phase cancellation (‖∂_jT‖ ≈ 0.81 vs Σ|q_j|‖A_q‖ much larger).
+
+### (4) Updated budget (numeric model; A77 Fourier hours, A77 tube-centre formula with r → global min over the sampled centres, conj + 16-fold reduction)
+| η | Fourier h (A77) | cert h: A77 reported | crude corrected | sharp1 | sharp2 | **total (Fourier + sharp2 cert)** |
+|---|---|---|---|---|---|---|
+| 0.1 | 101.0 | 52.1 | 55.9 | 0.78 | 0.24 | **101.2 h** |
+| 0.2 | 21.8 | 773.6 | 1067 | 9.9 | 3.4 | **25.2 h** |
+| 0.3 | 9.2 | 10 860 | 22 607 | 130.6 | 56.1 | **65.3 h** |
+The certification grid is no longer the bottleneck at η ≤ 0.2; the best total is now **η = 0.2 at ~25 h** (was ~153 h at η = 0.1 in A77). Caveats: min r is over sampled rays/points (V_π0 along (1,1) binds), not a proved inf over the tube; the resolvent sup is numeric; Fourier hours inherit A77's M model (927 × M00 ratio) and the 2e-4 tail target.
+
+### (5) Refined η_sing at V_π0 along (1,1) (numeric, U(1)-false)
+Continuation of λ0 for η = 0.3, 0.4, 0.45, …, 0.75: gap_rel 0.530, 0.491, 0.461, 0.416, 0.344, 0.237, 0.163, 0.131, 0.115; eigenvalue condition number ‖P‖ 1.39, 1.99, 2.65, 4.00, 7.46, **13.3 (η = 0.60)**, 10.5, 8.4, 7.5. ‖P‖ peaks at η ≈ 0.60 and then falls with no exact collision on the ray, so this looks like an avoided crossing with a branch point slightly off the ray. Nearest-singularity estimate: **η_sing ≈ 0.55–0.65** along (1,1) (refines A77's (0.5, 0.7)). λ0 stays simple and well isolated (‖P‖ ≤ 4) for η ≤ 0.5.
+
+### (6) Off-real sub-leading block (block 80, m = 1260, the A75 argmax_other_block at V_π0 and dm; numeric/rigorous* (float), U(1)-false)
+- V_π0: ρ(T_80)/|λ0| = 0.628 (η = 0) → 0.635, 0.646 (η = 0.2, 0.3 along (1,0)), 0.642 (η = 0.2 along (1,1)); ‖T_80‖/|λ0| ≤ 0.674; ‖(T_80/λ0)^7‖_F / ‖Z_00‖_F = 0.076 → 0.080–0.085.
+- dm: ρ/|λ0| = 0.810 → 0.811–0.817; ‖T_80‖/|λ0| ≤ 0.883 (η = 0.3, (1,−1)); ratio of Z norms 0.32 → 0.31–0.35.
+So off the real axis b00 still dominates (sub-leading block ≤ 0.35 of ‖Z_00‖_F), and λ0 stays separated from block 80's spectrum by a ≥ 18% margin up to η = 0.3. (Exact Frobenius norms; this checks one block, not all of them.)
+
+### (7) Full R = 16 fiber at V_π0 = (π, 0) — CERTIFIED (rigorous* (float), U(1)-false)
+The remaining 5 ψ-nodes were solved with adaptive-ρ ADMM (ADAPT=1, STOPLB = 2.2e-6), warm-started by continuation from the nearest solved V_π0 node:
+| ψ/π | 0 (A77) | 1/16 | 1/8 | 3/16 | 1/4 | 3/8 | 1/2 (A77) |
+|---|---|---|---|---|---|---|---|
+| LB | 1.335e-6 | 4.577e-6 | 4.304e-6 | 2.891e-6 | 2.260e-6 | 4.254e-6 | 2.378e-6 |
+| UB | 2.59e-5 | 1.05e-4 | 9.33e-5 | 9.18e-5 | 8.82e-5 | 9.77e-5 | 2.68e-5 |
+| iters | 32 | 3 | 3 | 3 | 7 | 3 | 31 |
+The R = 16 piecewise-linear fiber gives **fiber_LB = +1.2416e-6, 64/64 cells positive**, chord_pl = 9.35e-8, sup|∂²G| bound 1.24e-3, binding cell 0 (ψ = 0 end). So the worst-radius vertex of Δ_2D now has a full ψ-fiber certificate, at a margin comparable to the 3D interior cube corners (1.44–1.66e-6). The early-stopped nodes have large duality gaps, because STOPLB stops each node as soon as it is good enough, not at the optimum.
+
+### Caveats
+Everything here is float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. The fiber is at a single 2D point (no 2D Cauchy neighbourhood yet). r_cert and the budgets are numeric (sampled rays, numeric resolvent sup); the Local-Taylor lemma itself is proved.
+
+### Next (A79)
+(a) Make the Kato step rigorous: exact σ_min(ζ − T(z)) on a certified contour (dense SVD at contour points plus a Lipschitz bound in ζ), so r_cert becomes rigorous* (float). (b) Pilot the η = 0.2 global Fourier + sharp2 certification on one Δ_2D sub-cell next to V_π0 to measure true per-centre cost against the ~25 h model. (c) A 2D Cauchy/Taylor neighbourhood around V_π0 using the new fiber (like the A71/A74 cubes), and fibers at 1–2 more A75 survey points (E0(3π/4, 0), Ea(3π/4, π/4)).
