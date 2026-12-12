@@ -5490,3 +5490,62 @@ Scripts (computations/p2opp_tail_s4_2026_12_10/a18): a61_harm.py, a61_verify.py,
 Resources: strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2); peak RSS 818 MiB; MemAvailable 11.2–11.9 GiB throughout.
 
 Committed: a61_harm.py, a61_verify.py, a61_bounds.py, chain61.sh, a61_harm.json, a61_verify_pts.json, a61_verify_edge.json, a61_bounds.json.
+
+
+## Addendum 62 (2026-12-11): global 2D T_ex lower bound and global 2D Perron gap on 100% of Δ (hence ℝ²); p2 = (π/2, π/4) at ψ = 3π/8 [U(1)-false]
+
+### 1. Method (proved lemmas + rigorous* (float) evaluations)
+- **Per-block harmonic bounds** (a62_blocks.py → a62_blocks.json). For each of the 145 blocks b, the exact image list of all 85 harmonics A_{q,b} comes from the A61 reps and the A56 D4 block maps (‖A_{gq}[b]‖ = ‖A_q[src_g(b)]‖, since signed permutations are orthogonal). Bounds use ν = min(‖·‖_F, √(‖·‖_1‖·‖_∞)):
+  - N_b = Σ_{q≠0} ν(A_{q,b})
+  - S_ii^b = Σ q_i² ν(A_{q,b})
+  - λ_min(T_b) ≥ λ_min(A_{00,b}) − N_b (analytic) and ‖T_b‖ ≤ ‖A_{00,b}‖ + N_b.
+  - [proved given norms; rigorous* (float); U(1)-false]
+- **Lemma B (bilinear interpolation, proved).** Let F be matrix-valued and C² on a square cell of side h, and let I F be the bilinear interpolant of its 4 corner values. Then ‖F − I F‖ ≤ (h²/8)(sup‖∂0²F‖ + sup‖∂1²F‖) =: E_b. Proof: the Peano kernel is ≥ 0 and I_x is contractive. I F(t) is a convex combination of the corner matrices. So:
+  - λ_min(T_b(t)) ≥ min_corners λ_min − E_b (concavity of λ_min);
+  - λ_max(T_b(t)) ≤ max_corners λ_max + E_b (convexity);
+  - (λ_0+λ_1)(T_b0(t)) ≤ max_corners (λ_0+λ_1) + 2E_b0 (Ky Fan convexity).
+  - Here sup‖∂_i²T_b‖ ≤ min(S_ii^b, 5.448), the second being the A61 global op bound.
+- **λ_0 lower bound (Courant–Fischer, proved).** λ_0(T_b0(t)) ≥ r_j(t) = v_j†T_b0(t)v_j for each corner Perron vector v_j. r_j is a scalar trig polynomial with exact coefficients c_j(q) = v_j†A_q v_j. It is minimised on a 9×9 sub-grid of each cell plus scalar Lemma B, with ‖r_j''‖ ≤ 2Σ q_i²|c_j(q)|. Self-check: r_j(t_j) = λ_0(t_j) to 1.6e-14.
+- **Vertex pass** (a62_vertices.py, mesh h = π/22, 132 cells covering Δ, 166 vertices). T_b(v) is assembled exactly from all 85 harmonics as S + S†, with S = A_00/2 + Σ_{half-plane} A_q e^{iq·v}.
+  - Every mesh block: LAPACK zpotrf of T_b + 1e-4·I. All 13,446 vertex tests succeeded, with 0 eigvalsh fallbacks, so λ_min(T_b(v)) > −1e-4 at every vertex.
+  - Perron block (0,0): top-2 eigenpairs (evr).
+  - 24 competitor blocks (charges |k_i| ≤ 3, sup bound ≥ 0.9): λ_max(T_b(v)) < λ_0(v) − G, certified by zpotrf of (λ_0 − G)I − T_b with G bisected in steps of 0.075.
+  - 29,382 Cholesky factorisations in total.
+
+### 2. Global 2D T_ex lower-bound theorem [rigorous* (float); U(1)-false]
+- **λ_min(T_ex(t0, t1)) ≥ −0.02788 on 100% of Δ, all 145 blocks** (threshold −0.03 from A47–A48: PASS). So the A47–A48 hypothesis holds on 100% of ℝ² by the D4 × ℤ2 symmetry used since A61.
+- 64 blocks pass analytically with no mesh points; the worst analytic value is −0.02534.
+- 81 blocks were checked on the mesh, and 132/132 cells pass. The worst is block (0,0) at cell [0, h]², where the bound −0.02788 = −1e-4 − E_b0 (E_b0 = 0.02778) is entirely interpolation slack: the vertex values themselves are all > −1e-4, and A61 found λ_min ≈ +2e-5 on the grid.
+
+### 3. Global 2D Perron-gap theorem [rigorous* (float); U(1)-false]
+- **λ_0(t) − max_{j≥1}|λ_j(t)| ≥ g* = 0.1009 on 100% of Δ** (all 145 blocks; 132/132 cells positive). Hence the gap holds on ℝ² by symmetry.
+- Worst cell: [16h, 17h] × [5h, 6h] ≈ t ∈ [2.285, 2.427] × [0.714, 0.857], near the A61 grid minimum at (3π/4, π/4). In that cell, λ_0 ≥ 1.968, the competitor bound is 1.867, and the in-block λ_1 ≤ 0.931.
+- In every cell the binding term is a competitor block ((±1,±1), (±2,0), ...), never the Perron block's own λ_1. Blocks off the mesh are bounded by sup ≤ 0.821. Vertex λ_0 ranges over [1.425, 3.396].
+- **Uniform 2D analyticity strip:** ‖T(t+is) − T(t)‖ ≤ Σ_q ‖A_q‖_op (e^{(|q0|+|q1|)R} − 1) < g*/2 for |s_i| < **R* = 6.32e-3**, uniformly in t ∈ ℝ². By Kato, the Perron eigenvalue and projector P_0(t0, t1), and hence G'_smooth(t0, t1, ψ), extend holomorphically to that strip. R* is conservative because it uses the triangle bound with per-rep op maxima. [rigorous* (float); U(1)-false]
+
+### 4. p2 = (π/2, π/4) ψ-sweep (fixed ρ = 3e-4, dual warm start from A58 p2; c = 0.715) [rigorous* (float); U(1)-false]
+| ψ | iters | primal LB λ_min(G'+L) | dual UB | ‖P_V L‖_F (independent old-route recheck) | status |
+|---|---|---|---|---|---|
+| π/2 (A58) | 22 | +1.380e-6 | +1.104e-5 | 5.3e-19 | certified (A58) |
+| 3π/8 | 7 | **+2.271e-6** (low5 2.27–2.44e-6, eig err ≤ 4.0e-15) | +4.067e-5 | 1.09e-18 | **certified** |
+| π/4 | 15 (120 s budget) | −5.77e-7 (climbing from −1.80e-6 at it 11) | +3.78e-5 | 1.05e-18 | open (dual UB > 0) |
+| π/8, 0 | — | — | — | — | not run (time) |
+- The p2 fiber (32 cells) was not attempted: a60_fiber.py needs nodes covering [0, π/2], and the π/4 node is still open. By the proved t0 ↔ t1 symmetry, p11 = (π/4, π/2) inherits the ψ = 3π/8 certificate.
+
+| Item | Status | Tag |
+|---|---|---|
+| Per-block harmonic bounds N_b, S_i^b, S_ii^b (145 blocks) | proved + rigorous* (float) constants | U(1)-false |
+| Lemma B (matrix bilinear interpolation) + λ_min concave / λ_max, Ky Fan convex | proved | U(1)-true |
+| λ_min(T_ex) ≥ −0.02788 on 100% of Δ (≥ −0.03 PASS) | rigorous* (float) | U(1)-false |
+| Perron gap ≥ 0.1009 on 100% of Δ; strip R* = 6.32e-3 | rigorous* (float) | U(1)-false |
+| p2 ψ = 3π/8: +2.271e-6 | rigorous* (float) | U(1)-false |
+| p2 ψ = π/4: −5.77e-7 | numeric (open) | U(1)-false |
+
+### 5. Next (Addendum 63)
+- p2 ψ = π/4 (warm start from p2_2, longer budget), then π/8 and 0; then the 32-cell fiber. p1 needed 25–38 iterations at its lower nodes.
+- Tighten T_ex to a positive lower bound with a finer mesh on block (0,0) only (E ∝ h²), plus per-block op norms.
+- Tighten R* with per-block op norms and the Perron-block-only perturbation.
+
+Resources: strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2). Vertex pass 924 s, peak RSS 802 MiB; ADMM peak RSS 758 MiB; MemAvailable 10.4–11.9 GiB throughout.
+
+Committed: a62_common.py, a62_blocks.py, a62_vertices.py, a62_cells.py, chain62.sh, chain62b.sh, chain62c.sh, a62_blocks.json, a62_vertices.json, a62_tex2d.json, a62_perron2d.json, a62_admm_p2_3.json, a62_recheck_p2_3.json, a62_admm_p2_2.json, a62_recheck_p2_2.json.
