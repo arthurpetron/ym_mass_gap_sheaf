@@ -6457,3 +6457,37 @@ Files: a18/a83_global_tube.py (resume copy of a82_global_tube.py, identical leaf
 
 ### Next (A84)
 (a) Finish the last 4 tiles (5_0 and the tiles nearest V_pi0; 4_0 needed 27 leaves, so expect ~15-25 min) and re-run a83_tube_verify.py + a83_tube_certify.py for 20/20.  (b) Tighten sup M00 by re-certifying the worst leaves at d <= s/2 (split only the M00-binding leaves) or with a bulk contour |zeta| = R_b.  (c) Feed the certified M into the global Fourier sampling bound at eta = 0.20 and start the ~14 h Fourier run in resumable chunks.
+
+## Addendum 84 (2026-12-12): global eta = 0.20 tube cover 18/20 tiles = 90.625% of Delta_2D; 1310/1310 continuity pairs, 1 component; certified sup M00 = 306.3 -> certified b00 Fourier grid N = 304 (19.7 h) [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a84_global_tube.py, a84_tube_verify.py, a84_tube_certify.py (path-only copies of the A83 scripts), a84_fourier.py, a84_blocks.py, a84_audit_gen.py, chain84.sh, chain84b.sh} and compact JSON {a84_global_tube_verify.json, a84_tube_certify.json, a84_fourier.json, a84_blocks.json}; scratch /tmp/ym35/a84 (resumed from a copy of /tmp/ym35/a83/tube_ckpt.json + vecs; not committed). All U(1)-false; float, not arb; ||W||^2 = 4.1114 caveat (A64).
+
+**1. Tube cover (rigorous* (float), lemmas K1/K2/BC/M proved in a82_global_tube.py).** Resumed run added tiles 5_0 (28 centres / 27 leaves / 816 s) and 6_1 (13 / 12 / 259 s). I stopped the run by hand (SIGTERM, exit 143) after 6_1 at 1,102 s because the last two tiles 6_0 and 7_0 (the ones containing / touching V_pi0) were projected at >= 800 s each; the checkpoint only records completed tiles, so nothing partial entered. Verifier: 18 tiles, every leaf re-accepted, exact non-overlapping cover (cover_ok_all = True), 186 leaves / 204 evaluations, certified area 2.236082 of pi^2/4 = 2.467401, **90.625% of Delta_2D** (cumulative tile wall 3603 s over A82-A84). By the proved 32-fold complex-tube symmetry this is 90.625% of T^2 x [-0.2, 0.2]^2. **Not 100%: tiles 6_0, 7_0 remain (9.375%).**
+
+**2. Branch continuity + leaf-wide sup M00 (L1-L4, M-prime proved in a83_tube_certify.py docstring; numbers rigorous* (float)).** On the 18 finished tiles: adjacent pairs 1310, certified 1310, uncertified 0, **components = 1 (size [186]), Perron-anchored on leaf 0 (lam_top = 3.3877)**; min / median edge margin 0.005694 / 0.352; max r_in/rho 0.910; min mu/lam 0.729; max ||P|| 14.00; max float error 1.51e-04. **Certified leaf-wide sup M00 = 306.3** (unchanged from A83: the binding leaf is #143 in tile 5_1), median 120.6, max M00 at centres 3.022 (numeric). Top leaves: #143 (5_1) 306.3, #180 (6_1) 283.2, #144 (5_1) 274.9, #139 (5_1) 263.9, #182 (6_1) 261.9; 20 of 186 leaves exceed 200, 137 exceed 100, so splitting ~5-10 leaves would NOT cut sup by 10x (the bound is uniformly ~100x loose from the d/s = 0.55-0.83 acceptance, not set by a few outliers).
+
+**3. Certified eta = 0.20 b00 Fourier grid (tail formula proved = a76-a80 four_N; runtime numeric, SEC_PT = 12.29 s/point, 16-fold reduction N^2/16).**
+
+| M00 used | tail | N0 = N1 | points in Delta_2D | hours |
+|---|---|---|---|---|
+| cert_sup_M00 = 306 | 2e-04 | 304 | 5776 | 19.7 |
+| cert_sup_M00 = 306 | 1e-04 | 304 | 5776 | 19.7 |
+| median_leafwide_cert = 121 | 2e-04 | 288 | 5184 | 17.7 |
+| median_leafwide_cert = 121 | 1e-04 | 304 | 5776 | 19.7 |
+| max_centres = 3.02 | 2e-04 | 256 | 4096 | 14.0 |
+| max_centres = 3.02 | 1e-04 | 256 | 4096 | 14.0 |
+| M3.4 = 3.4 | 2e-04 | 256 | 4096 | 14.0 |
+| M3.4 = 3.4 | 1e-04 | 256 | 4096 | 14.0 |
+| M50 = 50 | 2e-04 | 288 | 5184 | 17.7 |
+| M50 = 50 | 1e-04 | 288 | 5184 | 17.7 |
+
+Because the tail decays like e^{-eta N/2}, the 100x looseness of the certified sup costs only 256 -> 304 per dimension (14.0 h -> 19.7 h). Caveat: the certified sup is over 90.625% of Delta_2D only; tiles 6_0/7_0 could raise it (V_pi0 is binding for the radius).
+
+**4. Non-b00 block inventory at eta = 0.20, u = (1,1) (spectra rigorous* (float) at the centres only; Hutchinson ||Z_b||_F numeric).** 145 blocks, total dim 38416, largest m_b [1468, 1260, 1260, 1260, 1260, 1172].
+- V_pi0: |lam0| = 1.3693, b00 second/lam0 = 0.4491; max_{b != 00} rho(T_b)/|lam0| = 0.6441 (block [1, 1], m = 1260); #blocks with rho/|lam0| > 0.5: 4, > 0.8: 0; sum_{b != 00} ||Z_b||_F = 0.2815 (l2 0.1301), i.e. W^2-weighted 1.157. Top: (1, 1) m=1260 rho 0.644 Z 0.069; (-1, -1) m=1260 rho 0.644 Z 0.069; (-1, 1) m=1260 rho 0.642 Z 0.060; (1, -1) m=1260 rho 0.642 Z 0.061; (0, 2) m=1172 rho 0.437 Z 0.005
+- dm: |lam0| = 2.9589, b00 second/lam0 = 0.4590; max_{b != 00} rho(T_b)/|lam0| = 0.8114 (block [1, -1], m = 1260); #blocks with rho/|lam0| > 0.5: 6, > 0.8: 2; sum_{b != 00} ||Z_b||_F = 0.5830 (l2 0.2934), i.e. W^2-weighted 2.397. Top: (1, -1) m=1260 rho 0.811 Z 0.208; (-1, 1) m=1260 rho 0.811 Z 0.176; (1, 1) m=1260 rho 0.684 Z 0.088; (-1, -1) m=1260 rho 0.684 Z 0.064; (-2, 2) m=942 rho 0.529 Z 0.011
+
+**Not yet / caveats.** Tiles 6_0, 7_0 (9.375% of Delta_2D, at V_pi0) not covered; continuity and sup M00 hold on the 18 tiles only; float, not arb; ||W||^2 = 4.1114 caveat; Fourier step itself not run; non-b00 blocks only sampled at two centres.
+
+### Next (A85)
+(a) Finish 6_0 and 7_0 (expect ~15-30 min each; consider splitting each into 4 sub-tiles with their own checkpoints) and re-run verify + certify for 20/20. (b) Tighten sup M00 uniformly (re-accept leaves at d <= s/2 or use a bulk contour bound), since it is not outlier-driven. (c) Start the certified eta = 0.2 b00 Fourier pass (N = 304, ~20 h serial, checkpointed). (d) Extend leaf-wide certification to the sub-leading blocks from the inventory.

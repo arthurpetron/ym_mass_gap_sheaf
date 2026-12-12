@@ -1,0 +1,129 @@
+{
+ "label": "tail formula proved; certified sup M00 rigorous* (float) on pct_Delta of Delta_2D only; runtimes numeric; U(1)-false; ||W||^2=4.1114 (A64)",
+ "U1": "U(1)-false",
+ "eta": 0.2,
+ "pct_Delta": 90.625,
+ "tiles_done": [
+  "0_0",
+  "1_0",
+  "1_1",
+  "2_0",
+  "2_1",
+  "2_2",
+  "3_0",
+  "3_1",
+  "3_2",
+  "3_3",
+  "4_0",
+  "4_1",
+  "4_2",
+  "4_3",
+  "5_0",
+  "5_1",
+  "5_2",
+  "6_1"
+ ],
+ "sup_M00_cert": 306.340081963072,
+ "rows": [
+  {
+   "M_label": "cert_sup_M00",
+   "M": 306.340081963072,
+   "tail": 0.0002,
+   "N0": 304,
+   "N1": 304,
+   "points_T2": 92416,
+   "points_Delta": 5776.0,
+   "hours": 19.718304510451045
+  },
+  {
+   "M_label": "cert_sup_M00",
+   "M": 306.340081963072,
+   "tail": 0.0001,
+   "N0": 304,
+   "N1": 304,
+   "points_T2": 92416,
+   "points_Delta": 5776.0,
+   "hours": 19.718304510451045
+  },
+  {
+   "M_label": "median_leafwide_cert",
+   "M": 120.55669122437493,
+   "tail": 0.0002,
+   "N0": 288,
+   "N1": 288,
+   "points_T2": 82944,
+   "points_Delta": 5184.0,
+   "hours": 17.69731485148515
+  },
+  {
+   "M_label": "median_leafwide_cert",
+   "M": 120.55669122437493,
+   "tail": 0.0001,
+   "N0": 304,
+   "N1": 304,
+   "points_T2": 92416,
+   "points_Delta": 5776.0,
+   "hours": 19.718304510451045
+  },
+  {
+   "M_label": "max_centres",
+   "M": 3.0223038721562054,
+   "tail": 0.0002,
+   "N0": 256,
+   "N1": 256,
+   "points_T2": 65536,
+   "points_Delta": 4096.0,
+   "hours": 13.983063586358636
+  },
+  {
+   "M_label": "max_centres",
+   "M": 3.0223038721562054,
+   "tail": 0.0001,
+   "N0": 256,
+   "N1": 256,
+   "points_T2": 65536,
+   "points_Delta": 4096.0,
+   "hours": 13.983063586358636
+  },
+  {
+   "M_label": "M3.4",
+   "M": 3.4,
+   "tail": 0.0002,
+   "N0": 256,
+   "N1": 256,
+   "points_T2": 65536,
+   "points_Delta": 4096.0,
+   "hours": 13.983063586358636
+  },
+  {
+   "M_label": "M3.4",
+   "M": 3.4,
+   "tail": 0.0001,
+   "N0": 256,
+   "N1": 256,
+   "points_T2": 65536,
+   "points_Delta": 4096.0,
+   "hours": 13.983063586358636
+  },
+  {
+   "M_label": "M50",
+   "M": 50.0,
+   "tail": 0.0002,
+   "N0": 288,
+   "N1": 288,
+   "points_T2": 82944,
+   "points_Delta": 5184.0,
+   "hours": 17.69731485148515
+  },
+  {
+   "M_label": "M50",
+   "M": 50.0,
+   "tail": 0.0001,
+   "N0": 288,
+   "N1": 288,
+   "points_T2": 82944,
+   "points_Delta": 5184.0,
+   "hours": 17.69731485148515
+  }
+ ]
+}
