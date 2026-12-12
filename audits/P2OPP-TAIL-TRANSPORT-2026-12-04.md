@@ -5021,3 +5021,94 @@ p6 = (3π/16, π) vs node 13 = (13π/16, 0), K-real basis, g1 = diag(1_{1376}, �
 1. Extract the 43 independent A_{q0,q1} into /tmp/ym35/a54. Check the residual against the p1/p2/p4/p9/p10 texb builds and check the G2/G3 identities blockwise.
 2. Run a 2D A48-style near-PSD and Perron-gap certificate on Δ*.
 3. Solve fresh K-real multipliers at the Δ* vertex (π/2, π/2) (the A18–A25 centre, already certified at c = 0.715) and at the mid-side points (π/2, π/4) and (3π/4, π/4). Start the Schur simplex chord (r_Δ²/2) on Δ*, with ψ ∈ [0, π/2] as the third direction (G'(ψ) exact degree-4 trig polynomial).
+
+
+---
+
+## Addendum 55 (2026-12-11, 15:47–16:10 PT): interior ψ-structure at the apex, diagonal and interior points of Δ*. The apex (π/2, π/2) is certified at all 5 test ψ by the A22 constant windows. Fresh single-ψ K-real re-solves at (π/2, π/4) and (π/4, π/4) are still negative after short runs. ψ ↦ π/2 − ψ is NOT a symmetry at the apex. The 2D A_{q0,q1} were NOT extracted [U(1)-false unless noted]
+
+Scripts (computations/p2opp_tail_s4_2026_12_10/a18): chain55a.sh (build25 at p4/p2/p1 from the A54 texb22 builds), a55_solve.py, a55_eval.py, chain55b.sh. Outputs: build25_a55p{4,2,1}.json, a55_eval.json, a55_cross.json, a55_solve_{p2_pi2,p2_0,p1_pi2}.json. Scratch: /tmp/ym35/a55/k*, s_* (C_k, L.bin; **not committed**).
+
+Points: p4 = (π/2, π/2) is the apex of Δ*. p1 = (π/4, π/4) lies on the diagonal side. p2 = (π/2, π/4) is interior. G' is the edge pipeline's K-real build25 operator (c = 0.715, cut + tau). Its smooth-vs-cut difference was ≈ 1.2e-8 on the edge (A43); that difference was not re-measured here.
+
+### 1. Exact ψ-harmonic content (build25 Fourier, numeric float)
+- G'(t, ψ) = A_0 + Σ_{m=1..4} (A_m cos mψ + C_m sin mψ) exactly. The aliasing norms at m = 5..8 are ≤ 8.3e-18, and the off-grid reconstruction error is ≤ 1.3e-15 relative.
+- **All of m = 1, 2, 3, 4 are present, odd m included.** So ψ ↦ ψ + π is only a spectral symmetry, not a matrix identity.
+- Op norms (‖A_m‖, ‖C_m‖):
+
+| point | m0 | m1 | m2 | m3 | m4 | Σm‖·‖ | **Σm²‖·‖ ≥ sup‖∂²_ψG'‖** |
+|---|---|---|---|---|---|---|---|
+| p4 | 2.23e-4 | 1.84e-4, 1.49e-4 | 6.41e-5, 5.08e-5 | 3.13e-5, 8.4e-6 | 4.2e-6, 1.3e-6 | 7.04e-4 | **1.24e-3** |
+| p2 | 3.83e-4 | 3.46e-4, 3.72e-4 | 9.71e-5, 1.02e-4 | 1.84e-5, 1.59e-5 | 2.1e-6, 1.5e-6 | 1.23e-3 | **1.88e-3** |
+| p1 | 5.04e-4 | 4.98e-4, 5.41e-4 | 1.51e-4, 1.44e-4 | 2.43e-5, 2.48e-5 | 2.0e-6, 1.9e-6 | 1.79e-3 | **2.72e-3** |
+
+- **ψ-chord step-size estimate** (Decoupled Chord Theorem in ψ, Weyl remainder h²M2/8, numeric): with node margin m, the step is h = √(8m/M2).
+  - Apex, m = 1e-6: h ≈ 0.080, so **≈ 20 ψ-cells** on [0, π/2]; m = 2e-6 gives ≈ 14.
+  - p2: ≈ 24 cells at m = 1e-6. p1: ≈ 29 cells at m = 1e-6.
+  - The A22 walk-certified constant windows at the apex are 0.5–0.8 rad long, i.e. 3 windows. So Weyl overestimates the ψ-count by about 5–7×. The Schur variant (A43) should land in between.
+
+### 2. ψ ↦ π/2 − ψ at the apex: NOT a symmetry (numeric, decisive)
+- Spectral difference at p4 between ψ = π/8 and 3π/8 is **3.27e-5** (‖G'‖ = 4.1e-4).
+- ψ ↦ −ψ gives 2.7e-18 and ψ ↦ π − ψ gives 4.0e-18, so (G5) is confirmed at the apex.
+- Reason (proved, elementary): (G4) maps (s, d) = (π, 0) to (0, π). These are different orbits of the s/d lattice (2πZ)² with s ↦ −s and d ↦ −d. The fixed line of G4 is s = d, i.e. t1 = 0 (Theorem J), so the apex is not fixed.
+
+### 3. λ_min(G'(ψ) + L), lowest eigenpair (LAPACK evr; rigorous* (float) pointwise)
+Multipliers tested at each ψ:
+- the A18–A22 centre windows w715_75, cb3_81_1335, a3_14865 (data18, loaded block-diagonal into the K-real basis);
+- the A41 edge witnesses at (π/2, 0) and (π/4, 0);
+- the A55 re-solves.
+
+| ψ | p4: λ_min(G') | **p4 best** (multiplier) | p2 best | p1 best |
+|---|---|---|---|---|
+| 0 | −3.01e-5 | **+3.58e-7** (w715_75) | −1.71e-5 (A55 solve at ψ = 0) | −5.49e-5 |
+| π/8 | −3.08e-5 | **+1.90e-6** (w715_75) | −2.48e-5 | −5.59e-5 |
+| π/4 | −3.23e-5 | **+3.71e-7** (w715_75) | −3.76e-5 | −4.50e-5 |
+| 3π/8 | −3.25e-5 | **+8.88e-7** (cb3_81_1335) | −3.08e-5 | −2.29e-5 |
+| π/2 | −3.14e-5 | **+2.00e-7** (a3_14865) | −1.54e-5 (A55 solve at π/2) | −8.08e-6 (A55 solve at π/2) |
+
+- **Apex:** the A22 three-window tiling, previously certified on the Z2×Z2 block pipeline (verify18b), is reproduced in the K-real build25 basis at all 5 test ψ. All values are positive, min +2.0e-7 (rigorous* (float) pointwise).
+  - No single ψ-independent multiplier works at the apex. For example, w715_75 is −7.5e-5 at π/2 and a3_14865 is −6.9e-5 at 0.
+  - The 3-window constant tiling is the established ψ-structure there.
+- **Re-solves (a55_solve.py).** Single-ψ trust-region ascent, 13 trials (9 accepted) in about 165 s each, still climbing when the budget ended:
+
+| solve | warm start | λ_min before → after | ‖P_V L‖_F |
+|---|---|---|---|
+| p2, ψ = π/2 | edge L(π/2, 0) | −4.02e-5 → **−1.54e-5** | 1.9e-18 |
+| p2, ψ = 0 | w715_75 | −3.87e-5 → **−1.71e-5** | 2.0e-18 |
+| p1, ψ = π/2 | edge L(π/2, 0) | −1.66e-5 → **−8.08e-6** | 1.9e-18 |
+
+  - Each re-solve improves its own ψ by 2–2.5e-5, but **no positive interior witness exists yet** (numeric search; full-eigvalsh rechecks agree with the model values to 1e-18).
+  - The re-solved Ls lose 6–8e-5 a quarter-period away in ψ (cross table in a55_cross.json). This is consistent with ‖ΔG'‖_ψ ≈ M1 · Δψ, and **confirms that L must vary with ψ** at p1 and p2.
+- Not done: ψ ∈ {π/8, π/4, 3π/8} re-solves at p1 and p2, and the smooth-Gfull re-evaluation of the re-solves.
+
+### 4. Symmetry-reduced A_{q0,q1} count (proved combinatorics; extraction NOT run)
+- 85 harmonics: |q0|, |q1| ≤ 6, q0 ≡ q1 (mod 2), giving 49 even + 36 odd.
+- Hermiticity A_{−q} = A_q^T and g1 (A_q^T = g1 A_q g1⁻¹) pair q with −q. That gives **43** independent blocks; g1 is a constraint, not a further reduction.
+- Adding the swap S12 (q0 ↔ q1): Burnside on {id, −1, swap, −swap} gives (85 + 1 + 13 + 13)/4 = **28** orbits, not 25.
+- Adding t1 ↦ −t1 (dihedral group of order 8): (85 + 1 + 13 + 13 + 7 + 7 + 1 + 1)/8 = **16** orbits, with representatives 0 ≤ q1 ≤ q0 ≤ 6, q0 ≡ q1 (mod 2).
+  - But t1 ↦ −t1 is so far only a **spectral** symmetry of T_ex (A54: 1.3e-15). No basis-level implementing operator V on the T block space is known, so the 16-block reduction is **conjectural** until V is written down.
+  - S12 on the T block space likewise has to be written as a block/sector permutation before 28 can be used. Until then the safe extraction set is the 43.
+- No extraction was run this round, so there is no reconstruction residual.
+
+| Item | Status | Tag |
+|---|---|---|
+| G'(t, ψ) exact trig polynomial of degree 4 in ψ, all m = 1..4 present, at p1/p2/p4 | numeric (alias ≤ 8e-18) | U(1)-false |
+| sup‖∂²_ψG'‖ ≤ 1.24e-3 / 1.88e-3 / 2.72e-3 (p4/p2/p1), Fourier triangle bound | rigorous* (float) | U(1)-false |
+| ψ ↦ π/2 − ψ not a symmetry at the apex (3.3e-5); ψ ↦ −ψ, π − ψ are (≤ 4e-18) | numeric + proved orbit argument | U(1)-false |
+| Apex: A22 3-window constant multipliers positive at ψ = 0, π/8, π/4, 3π/8, π/2 (min +2.0e-7) in the K-real basis | rigorous* (float) pointwise | U(1)-false |
+| p2, p1 re-solves: best −1.54e-5 / −1.71e-5 (p2), −8.08e-6 (p1, π/2); not converged | numeric | U(1)-false |
+| Single constant L across ψ fails at p4, p2, p1 | numeric | U(1)-false |
+| A_{q0,q1} orbit counts 43 / 28 / 16 | proved (Burnside); 16 conditional on a basis-level t1 ↦ −t1 operator | U(1)-false |
+| A_{q0,q1} extraction and reconstruction residual | not done | — |
+
+### 5. Resources
+- Strictly serial runs (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2).
+- Peak RSS: build25 615 MiB, eval 574 MiB, solves 668–671 MiB, cross 767 MiB.
+- MemAvailable 6.9–12.1 GiB. The dips to 6.9–8.0 GiB came from other box load, not these jobs.
+- /tmp/ym35/a55 ≈ 4.7 GB. /workspace unchanged apart from small JSON and scripts.
+
+### Next step (Addendum 56)
+1. Longer re-solves at p1 and p2. The ascent was still gaining about 1.5e-7 per second when stopped, so run 600–900 s per ψ, plus multi-ψ windows (solve25-style) of width about 0.4 rad. Target: positive margins at all 5 ψ, ≥ 1e-6.
+2. Write S12 (and, if it exists, the t1 ↦ −t1 operator) on the T block space, then extract the 28 (or 16) independent A_{q0,q1}, with residuals checked against /tmp/ym35/a54/p{1,2,4,9,10}.
+3. Build the 3D Schur chord on Δ* × [0, π/2] with ψ-cells of about 0.1–0.2 rad.
+
