@@ -6015,3 +6015,19 @@ Bilinear lemma: λ_min ≥ min_corners − 4e-15 − 2η_2D − (h²/4) S, where
 | Square Q at ψ=π/2 (needs S < 3.64e-2); cube Q × [0, π/2] (needs S < 2.16e-3) | conjectural (conditional) | U(1)-false |
 
 **Resources.** Strictly serial. Peak RSS: texb22 553 MiB, build25 ≤ 617 MiB, a70_symX_G 751 MiB, symX diagnostic 731 MiB, a60_fiber 359 MiB. MemAvailable was 10.9–12.3 GiB. Settings: 1 GiB cap, nice 19, 1 thread, python −P.
+
+
+## Addendum 71 (2026-12-11): 2D polydisc Cauchy-FFT at p_c = (pi/4+0.01, pi/4+0.01); first macroscopic interior square Q = [pi/4, pi/4+0.02]^2 (psi = pi/2) and first full 3D interior cube Q x [0, pi/2]  [U(1)-false]
+
+Scripts (a18/): a71_cauchy2d.py, a71_post.py. Results: a71_cauchy2d_pc.json, a71_post.json. Scratch /tmp/ym35/a71 (not committed; temporaries deleted).
+
+1. Preflight 1 (conjugate pairing, numeric (float), U(1)-false): T_b(p_c + conj z) vs T_b(p_c + z)^dagger from the FULL 85-term harmonic sum, every block, at z = (0.007+0.004i, -0.005+0.006i): max rel err 2.899e-16; half-set evaluation (A_{-q} = A_q^dagger) vs full sum: 5.423e-16; b00 Z level incl. Perron projector: rel 6.528e-15, |lambda(conj z) - conj lambda(z)| = 1.408e-15. Hence the 14 x 11 grid needs only 78 of 154 solves.
+2. Preflight 2 (d1^2 = d0^2 reduction checked directly on the actual Taylor coefficients, numeric (float)): ||U_X L_pi/2(Zhat_ab) U_X^T - L_pi/2(Zhat_ba)||_op / ||L(Zhat_ba)||_op for (a,b) = (2,0),(2,1): 5.554e-11, 3.801e-09 (U_X = A70 signed rest-link swap (-1)^(a+b); the separate random-Z test of the linear-map identity L_psi[Pi4 Z Pi4^T] = U_X L_psi[Z] U_X^T was NOT run this round).
+3. 2D Cauchy-FFT at p_c (rigorous* (float), U(1)-false): N0 = 14, N1 = 11, r0 = r1 = 0.0105; center l0 = 2.971, gap g00 = 1.627; R_loc_2D(p_c) = 0.09096 (own, not borrowed from p1); R = 0.08186 (0.9 R_loc), M_R^2D(p_c) = 242.6; Perron max |lambda - l0| = 0.007875 <= D00(r) = 0.08427, max residual 8.032e-14.
+   Exact L_psi (sup over all psi) for a >= 2, a + b <= 4: (2, 0): 5.815e-08; (2, 1): 9.23e-10; (2, 2): 1.778e-11; (3, 0): 5.206e-10; (3, 1): 1.171e-11; (4, 0): 2.322e-12. a = 0, 1 rows are annihilated by d0^2 (contribute 0).
+   S = sup_{Q, all psi} ||d0^2 G'_poly|| <= 0.00126 = exact 0.001099 + frob (||W||^2 ||Zhat||_F, a+b > 4) 3.425e-05 + aliasing 1.89e-05 + tail 0.0001075. chord_2D = (0.02^2/4) S = 1.26e-07. Center check ||Zhat_00 - Z(p_c)||_F = 2.563e-15.
+4. Square Q at psi = pi/2 (rigorous* (float), U(1)-false): min corner 3.64e-06 - EIG 4e-15 - 2 eta_2D 3.533e-09 - chord_2D -> lambda_min >= 3.51e-06 (CERTIFIED).
+5. Cube Q x [0, pi/2] (rigorous* (float), U(1)-false): min corner fiber LB 2.195e-07 (dm) -> lambda_min >= 8.997e-08 (CERTIFIED; S threshold 0.002159, margin 0.0008997).
+6. Resources: maxrss 706 MiB (run18 1 GiB AS cap), wall 2888 s, min MemAvailable during run 5348 MiB; exit=0 end 2026-12-12T00:08:31-08:00 peakRSS_KiB=723564 memavail_MiB=12030.
+Caveats (all U(1)-false): NEX = 4 extra (a+b>4) tail handled by Frobenius bound + aliasing + tail terms above; A64 eta_2D uses ||W||^2 = 4.1114; the -tau/n shift is assumed t-independent; all numbers float (rigorous*), not arb; the (-1)^(a+b) sign of U_X is checked numerically (A70 + item 2), not proved; corner fiber LBs from A69/A70.
+
