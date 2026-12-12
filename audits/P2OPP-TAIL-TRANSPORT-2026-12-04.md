@@ -6085,3 +6085,49 @@ Scripts (a18/): a74_cauchy2d_fast.py (A71 pipeline + fast path; A74_BENCH mode),
 5. Resources: maxrss 686 MiB (run18 1 GiB AS cap), wall 3588 s, min MemAvailable during run 10478 MiB; exit=0 end 2026-12-12T02:13:57-08:00 peakRSS_KiB=702668 memavail_MiB=11998. Large blocks: b72 m=1468 570.0s; b54 m=942 93.34s; b55 m=1172 173.9s; b56 m=942 90.0s; b63 m=1260 212.86s; b64 m=1260 212.24s.
 Caveats: all float (rigorous*), not arb; A64 eta_2D uses ||W||^2 = 4.1114; the -tau/n shift is assumed t-independent; e' corner taken from e by the (proved) W_X symmetry, not re-solved; grid choice from a numeric model (the certified S is the computed one).
 
+
+
+## Addendum 75 (2026-12-12, YM Bot) — global Δ_2D survey of the 2D transfer data; Sub-Cell Single-FFT Lemma + covering budget; e/e' corner lift, macro-cube LB ×1.96  [U(1)-false]
+
+Scripts/JSON: computations/p2opp_tail_s4_2026_12_10/a18/{a75_delta_map.py,.json; a75_tiling.py,.json; a75_fiber_e_R16.json; a75_post.py,.json; chain75.sh}. Compute strictly serial via run18.sh (1 GiB AS, 1 thread, nice 19); peak RSS: Δ-map 503 MiB, ADMM 744 MiB, fiber 350 MiB; MemAvailable ≥ 9.7 GiB throughout.
+
+**(i) Δ_2D survey (a75_delta_map.py; rigorous* (float) per point, U(1)-false; a SAMPLE of 15 points, not a sup/inf certificate).** Same harmonic sum (A61 A2d.bin, 85 harmonics), ν_q data and M_Z/M_R formula as the A74 CENTER step. Validation: the reference point dm reproduces A74 exactly (R_loc_2D = 0.0909284, M_R(0.95) = 352.679). Hermiticity of T(t) ≤ 1.1e-16 at every point.
+
+| point | l0 | l1 | g00 | R_loc_2D | M_R(0.90) | M_R(0.95) | max_{b≠00}‖T_b‖/l0 |
+|---|---|---|---|---|---|---|---|
+| V(0,0) | 3.3965 | 1.6262 | 1.7703 | 0.0980 | 210.7 | 308.4 | 0.757 |
+| V(π,0) | 1.4250 | 0.6193 | **0.8058** | **0.0478** | 265.2 | 382.2 | 0.628 |
+| V(π/2,π/2) | 2.6478 | 0.7560 | 1.8918 | 0.1039 | 648.1 | **927.2** | 0.853 |
+| (π/4,0) | 3.1291 | 1.4943 | 1.6348 | 0.0913 | 212.9 | 311.3 | 0.756 |
+| (π/2,0) | 2.4761 | 1.1707 | 1.3055 | 0.0746 | 220.0 | 321.0 | 0.750 |
+| (3π/4,0) | 1.7740 | 0.8149 | 0.9591 | 0.0562 | 236.6 | 343.3 | 0.729 |
+| (π/8,π/8) | 3.2659 | 1.5567 | 1.7092 | 0.0950 | 213.4 | 311.9 | 0.772 |
+| (π/4,π/4)=p1 | 2.9786 | 1.3510 | 1.6277 | 0.0910 | 241.1 | 348.6 | 0.808 |
+| (3π/8,3π/8) | 2.7352 | 1.0463 | 1.6890 | 0.0940 | 358.4 | 508.5 | 0.841 |
+| (3π/4,π/4) | 2.0541 | 0.6958 | 1.3583 | 0.0774 | 465.0 | 657.7 | 0.827 |
+| (5π/8,3π/8) | 2.4748 | 0.7387 | 1.7361 | 0.0963 | 597.5 | 851.1 | 0.847 |
+| (π/2,π/4) | 2.5673 | 1.0198 | 1.5475 | 0.0870 | 329.9 | 468.8 | 0.834 |
+| (π/2,π/8) | 2.5042 | 1.1281 | 1.3761 | 0.0783 | 246.6 | 356.0 | 0.803 |
+| (3π/8,π/8) | 2.8257 | 1.3067 | 1.5191 | 0.0856 | 230.8 | 335.0 | 0.796 |
+| (5π/8,π/8) | 2.1663 | 0.9435 | 1.2228 | 0.0703 | 267.7 | 384.2 | 0.805 |
+
+Findings: g00 > 0 and the Perron block dominates (other-block ratio ≤ 0.853) at every sample. R_loc_2D ranges over [0.0478, 0.1039]: it does NOT shrink at (0,0) or (π/2,π/2) (0.098, 0.104) but falls steadily along the t1 = 0 edge toward the vertex (π,0) (0.091 → 0.075 → 0.056 → 0.048), tracking g00 (0.81 at (π,0)). M_R(0.95) ranges over [308, 927], largest at the vertex (π/2,π/2) and along the anti-diagonal edge t0 + t1 = π (658–927). Worst vertex for radius: (π,0); worst for M_R: (π/2,π/2).
+
+**(ii) Sub-Cell Single-FFT Lemma (proved, elementary) + design model (numeric), a75_tiling.py.** If one 2D polydisc Cauchy-FFT about p_c certifies S ≥ sup_{|x0|,|x1|≤d, ψ} max(‖∂0²G'_poly‖, ‖∂1²G'_poly‖) (∂1² by W_X on the diagonal, otherwise a second set of L_ψ norms), then for every axis-parallel sub-square C of side h' in the tile, the A70 lemma on C gives λ_min ≥ min_corners(C) LB − EIG − 2η_2D − (h'²/4)S, because the second-derivative sup over C is ≤ the sup over the tile. With an M×M subgrid (h' = 2d/M): chord_sub = d²S/M². Proof: the A70 lemma only uses C's corner values and the second-derivative sup over C. ∎
+Model: S = core (measured A74 Taylor data; the |c_k| stay flat at ~2–3 for k ≤ 9, so the true analyticity radius is ≫ R_loc and the Cauchy majorant M_R/R^k is extremely pessimistic) + DFT noise + alias + Cauchy tail (M_R, R = 0.95 R_loc from (i)). Check: the model reproduces A74's S at d = 0.02 (1.53081e-3 vs 1.53088e-3). Cost model: 12.3 s per solved point (A74), +7 min L_ψ, +6 min for the extra ∂1² coefficients off the diagonal (0,2),(1,2),(0,3),(1,3),(0,4) (5 coefficients; no extra T^7 solves), ~10 min per corner (k-dir + 7-node ADMM + R=16 fiber; estimate). Chord target 4e-7.
+Interior values (dm: R = 0.0864, M_R = 353):
+
+| h=2d | N | r | points | S | M | chord_sub | tiles | corners | FFT h | corner h | total h |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.04 | 28 | 0.040 | 420 | 1.64e-3 | 2 | 2.0e-7 | 1638 | 6360 | 2698 | 1060 | 3758 |
+| 0.06 | 36 | 0.047 | 684 | 2.43e-3 | 3 | 2.0e-7 | 750 | 6360 | 1910 | 1060 | 2970 |
+| **0.08** | 48 | 0.054 | 1200 | 3.86e-3 | 4 | 3.9e-7 | 434 | 6360 | 1869 | 1060 | **2929** |
+| 0.10 | 68 | 0.061 | 2380 | 6.11e-3 | 7 | 3.1e-7 | 286 | 12357 | 2383 | 2060 | 4443 |
+| 0.12 | 100 | 0.068 | 5100 | 1.01e-2 | 10 | 3.6e-7 | 204 | 17452 | 3594 | 2909 | 6503 |
+
+Worst case (pessimistic combination min R_loc = 0.0478 with max M_R = 927): only d ≤ 0.03 is feasible (d = 0.02: N = 52, 1404 points), and a uniform covering would take 9.3k h; h = 0.08–0.12 tiles cannot be used near (π,0). Conclusion (numeric): the best uniform covering is h = 0.08, M = 4, at ~2.9k serial hours (~4 months). Corners at a fixed 0.02 spacing (6360 R=16 fibers) are an irreducible ~1.1k h. Brute-force covering is therefore expensive. The big levers are (a) adaptive tile size (R_loc is ~0.09–0.10 on most of Δ), (b) corner LBs well above 1e-6, which allow a larger h_sub (corner count ∝ 1/h_sub²), and (c) a sharper tail (the true radius ≫ R_loc).
+
+**(iii) e/e' corner lift (rigorous* (float), U(1)-false).** The e fiber (A69, +1.037e-6) was limited only by the ψ = 0 node (node λ_min 1.159e-6; the other nodes were ≥ 2.03e-6). Warm-start ADMM at ψ = 0 on k_e0.04 (CHK=4 ADAPT=0 K0=900, 110 s budget) gave a node LB of 1.612e-6. The R=16 refiber (64/64 cells, chord_pl 1.223e-7) gives **e fiber LB = +1.4894e-6** (was +1.0370e-6), and e' = W_X(e) has the same value.
+**Macro-cube [π/4, π/4+0.04]² × [0, π/2]:** corners p1 1.6557e-6, e = e' 1.4894e-6, de 1.4429e-6 (now binding); the A74 S = 1.5309e-3 gives chord 6.124e-7, 2η_2D = 3.53e-9, EIG = 4e-15. **Certified λ_min ≥ +8.270e-7** (was +4.212e-7, ×1.96).
+
+Caveats: the A64 ‖W‖² = 4.1114 caveat applies throughout; (i) is pointwise at 15 samples (a Δ-wide inf/sup still needs Lipschitz control of g00 between samples, or a denser grid); the (ii) budget is a model (the core coefficients are taken from dm, and fiber LBs ~1e-6 are assumed at all corners, which is unverified away from the p1 region, especially near (π,0) and the anti-diagonal edge).
