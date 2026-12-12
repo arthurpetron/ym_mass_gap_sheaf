@@ -5662,3 +5662,53 @@ Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2)
 ### Next
 1. Apex: run the π/8 and 0 nodes (warm from p4b_2 / p4_1), polish all nodes to ≥ 1e-6, then run a60_fiber.py R = 8 (expect midpoints).
 2. Run the polarized Cauchy-FFT (§3) at p1 first (largest margin) in a dedicated round.
+
+## Addendum 65 (2026-12-11, A65): apex p4 = (π/2, π/2) complete ψ-fiber (32/32); trig-polynomial L(ψ) no-go; Cauchy-FFT not run [U(1)-false]
+
+### 1. Apex p4 = (π/2, π/2): complete ψ ∈ [0, π/2] fiber at c = 0.715 (rigorous* (float), U(1)-false)
+New fixed-ρ (3e-4) full-rank ADMM nodes (a60_admm.py, each warm from the best certified witness L + dual Zs so far). Every node was independently rechecked with the old A57 P_V route and a full LAPACK eigvalsh of G'(p4, ψ) + L (a59_recheck.py):
+
+| ψ | witness | λ_min(G' + L) | ‖P_V L‖_F (old route) | warm start |
+|---|---|---|---|---|
+| 0 | a65 q0_2 | +1.3347e-6 | 9.24e-19 | A65 ψ = π/8 witness (pass 1 +5.78e-7, pass 2 +1.335e-6) |
+| π/16 | a65 qm1 | +1.4728e-6 | 9.23e-19 | average of the ψ = 0 and π/8 witnesses (L and Zs) |
+| π/8 | a65 q1_2 | +1.5125e-6 | 9.45e-19 | A64 p4_1 (−2.905e-6) → pass 1 +1.188e-6 → pass 2 +1.513e-6 |
+| π/4 | a65 q2_1 | +1.4972e-6 | 9.79e-19 | A64 p4b_2 (+5.776e-7) polished |
+| 3π/8 | A64 p4b_3 | +7.106e-7 | 1.00e-18 | (A64, unchanged; polishing stopped for time) |
+| π/2 | A64 p4c_4 | +1.189e-6 | 9.80e-19 | (A64) |
+
+- a60_fiber.py computes sup_ψ ‖∂_ψ² G'(p4, ψ)‖_op ≤ Σ m² ‖[C_m C_{4+m}]‖ = **8.440e-4** directly (per m: 2.068e-4, 7.159e-5, 3.130e-5, 4.32e-6). This replaces A55's figure. Chord penalty on h = π/64 is 2.542e-7.
+- 5-node fiber {0, π/8, π/4, 3π/8, π/2}: **25/32**. Cells 0–6 fail because the p.l. interpolant between ψ = 0 and π/8 dips to −1.69e-6 at ψ = π/16.
+- **6-node fiber (+ π/16): 32/32 cells PASS, min_{ψ ∈ [0, π/2]} λ_min(G'(p4, ψ) + L(ψ)) ≥ +9.43e-8** (rigorous* (float), U(1)-false). The smallest grid value is +3.486e-7 at ψ = 21π/64 (the 3π/8 node at +7.1e-7 is the weak spot). The minimum grid value on [0, π/8] is +5.93e-7.
+- Status: the ψ-fibers at all three interior anchors p1 (A60), p2/p11 (A63) and p4 (A65) are now complete. The p4 margin is the thinnest (9.4e-8). Re-polishing 3π/8, or adding 5π/16 and 7π/16 nodes, would lift it to about 3e-7.
+
+### 2. Trig-polynomial L(ψ) interpolation of the certified witnesses: negative (rigorous* (float) numbers; U(1)-false)
+Idea: put L_trig(ψ) = Σ_j a_j(ψ) L_j with a_j in a trig space and a_j(ψ_i) = δ_ij. This is **proved** to keep the node certificates and to stay in V^⊥ (‖P_V L_trig(ψ)‖_F ≤ Σ|a_j| · max‖P_V L_j‖ ≤ 1.99 × 1.0e-18). G' + L_trig is again in span(coefs), so the chord lemma applies with sup‖S''‖ ≤ Σ m²‖[S_m S_{4+m}]‖. We used a65_trig.py, R = 8 (33 eigvalsh grid points):
+
+| point | variant | sup‖S''‖ bound | p.l. sup‖G''‖ | min grid λ_min | cells PASS |
+|---|---|---|---|---|---|
+| p4 | trig2 {1, cos2ψ, sin2ψ, cos4ψ, sin4ψ}, 5 nodes | 1.564e-3 | 8.44e-4 | −1.96e-6 | 11/32 |
+| p4 | minD2 (9-dim, weighted min-norm Σ m⁴c², 6 nodes) | 1.232e-3 | 8.44e-4 | −2.40e-6 | 13/32 |
+| p2 | trig2, 5 nodes | 1.614e-3 | 1.144e-3 | −1.73e-7 | 26/32 |
+| p1 | trig2, 5 nodes | 2.138e-3 | 1.648e-3 | −1.22e-6 | 25/32 |
+
+Verdict (numeric/rigorous* (float), U(1)-false): **no margin amplification.** The witnesses L_j are separate ADMM solutions and do not depend smoothly on ψ. Trig interpolation multiplies them by Lagrange weights with Σ|a_j| up to 1.99, which overshoots between nodes, and it raises the curvature bound by 1.3–1.9×. Piecewise-linear L (S'' = G'' exactly within a cell) remains strictly better. A smooth-in-ψ witness would have to be solved jointly: one SDP over trig-coefficient matrices L_k ∈ V^⊥ with λ_min(G'(ψ_i) + L(ψ_i)) maximised on a fine ψ grid. This stays open (conjectural benefit).
+
+### 3. Polarized 1D Cauchy-FFT at p1: not run (time budget; the serial queue was used by §1–2).
+
+| Item | Status | Tag |
+|---|---|---|
+| p4 nodes ψ = 0, π/16, π/8, π/4 at +1.33e-6 to +1.51e-6, ‖P_V L‖_F ≤ 9.8e-19 | rigorous* (float) | U(1)-false |
+| sup_ψ‖∂_ψ² G'(p4, ψ)‖ ≤ 8.440e-4 | rigorous* (float) | U(1)-false |
+| Complete apex fiber p4: 32/32 cells, λ_min ≥ +9.43e-8 on ψ ∈ [0, π/2] | rigorous* (float) | U(1)-false |
+| Node-interpolating trig L(ψ) stays in V^⊥ and keeps node values | proved | U(1)-true (pure linear algebra; P_V ψ-independent) |
+| Trig L(ψ) amplification at p1/p2/p4 | negative (numeric/rigorous* (float)) | U(1)-false |
+| Polarized Cauchy-FFT 2D Hessian at p1 | not run | — |
+
+### 4. Resources
+Strictly serial runs under run18.sh (1 GiB ulimit -v, 1 thread, nice 19, python -P, venv2), 20:16–20:42 PT. ADMM peak RSS 724–818 MiB, rechecks 415–489 MiB, fiber and trig runs about 360 MiB. MemAvailable stayed at 11.6–11.9 GiB. Process note: chain65.sh lost its ψ = 0 warm-start copy in an edit, so its ψ = 0 passes exited at once without computing anything. The 3π/8 polish was stopped for time. chain65c.sh and chain65d.sh did the actual ψ = 0, π/16 and fiber runs.
+
+### Next
+1. Re-polish p4 at 3π/8 (or add 5π/16 and 7π/16) to lift the apex margin from 9.4e-8 to about 3e-7.
+2. Polarized Cauchy-FFT u = (1, 0) at p1 (bilinear cell lemma needs only ∂_0² and ∂_1²; these are equal at p1 by t_0 ↔ t_1).
+3. Joint ψ-smooth witness SDP (see §2) as the route to fewer ψ-nodes per 2D vertex.
