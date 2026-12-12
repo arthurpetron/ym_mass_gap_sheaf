@@ -5549,3 +5549,54 @@ Committed: a61_harm.py, a61_verify.py, a61_bounds.py, chain61.sh, a61_harm.json,
 Resources: strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2). Vertex pass 924 s, peak RSS 802 MiB; ADMM peak RSS 758 MiB; MemAvailable 10.4–11.9 GiB throughout.
 
 Committed: a62_common.py, a62_blocks.py, a62_vertices.py, a62_cells.py, chain62.sh, chain62b.sh, chain62c.sh, a62_blocks.json, a62_vertices.json, a62_tex2d.json, a62_perron2d.json, a62_admm_p2_3.json, a62_recheck_p2_3.json, a62_admm_p2_2.json, a62_recheck_p2_2.json.
+
+## Addendum 63 (2026-12-11, 19:12–19:45 PT): tightened 2D analyticity strips (b00 Perron projector vs global); p2 = (π/2, π/4) ψ-fiber [U(1)-false unless noted]
+
+Scripts: a18/a63_strip.py → a18/a63_strip.json; a18/chain63.sh (a60_admm.py, a59_recheck.py, a60_fiber.py unchanged). Scratch (NOT committed): /tmp/ym35/a63/p2_{2,1,0} (L.bin, Zs.bin), /tmp/ym35/a63/fib_p2.
+
+### 1. Which spectral gap governs G'_smooth [proved, U(1)-false]
+- **Theorem (strip of G'_poly).** As used in A45 (1b) and A49 (b)/(d), Z(t) := (c+1) P_0(T(t)) − T(t)^7 / λ_0(t)^7 and G'_poly = 𝓛_C(Z). Here P_0 and λ_0 are the simple top eigenpair **of block (0,0) only** (b00, size 1468), and T^7 is a polynomial (entire). Since every harmonic A_q is block-diagonal across the 145 charge blocks, the complexified T(t + is) stays block-diagonal, and Z is computed blockwise. So G'_poly is holomorphic on every complex neighbourhood where λ_0 stays isolated **inside b00**. Kato/Riesz: a circle of radius ρ about λ_0(t), with T_b00(t) Hermitian, gives this when 2 D_00 < g00(t), where g00 = λ_0 − λ_1 of b00. **No other block's gap enters G'_poly.**
+- **The competitor blocks enter only through the global Perron property** (λ_0 is the spectral radius of all of T_ex). The condition is D_00 + D_b < dist(λ_0(t), spec T_b(t)) for every b ≠ b00. It is needed for the "Perron" reading of M and for the A62 Perron-gap theorem, not for the holomorphy of the formula Z.
+- **Caveat on G'_smooth itself (proved).** G'_smooth uses |T|^7, not T^7. They agree wherever T_ex ⪰ 0, and the difference is 𝓛((|T|^7 − T^7)/λ_0^7), which is supported on negative eigenvalues. A62 gives λ_min(T_ex) ≥ −0.02788 on ℝ², so ‖(|T|^7 − T^7)/λ_0^7‖ ≤ 2 (0.02788)^7 / 1.425^7 ≤ 2.2e-12 (rigorous* (float)). G'_smooth is real-analytic exactly where no eigenvalue of any block crosses 0. Otherwise it is C^6, and it equals G'_poly up to this ≤ 2.2e-12·‖𝓛‖ term (A47/A48 transfer). So the strip below is the strip of **G'_poly** (and of P_0, λ_0), and G'_smooth inherits it modulo that term.
+
+### 2. Tightened strips (a63_strip.py, rigorous* (float), U(1)-false)
+Perturbation bound (proved from A61 (1a)): ‖T_b(t+is) − T_b(t)‖ ≤ D_b(R) = Σ_{q≠0} ‖A_{q,b}‖ (e^{k(q)R} − 1). Here k(q) = |q0| + |q1| on the ℓ∞ polydisc |s_0|, |s_1| < R, and k(q) = max(|q0|, |q1|) on the ℓ1 ball |s_0| + |s_1| < R. The bound uses |e^{−q·s} − 1| ≤ e^{|q·s|} − 1. For b00 the 84 non-constant harmonics use **exact** spectral norms (LAPACK SVD of the 16 reps; 30–45% below the A62 ν = min(Frobenius, √(ℓ1 ℓ∞)) values). The other blocks use ν. Gaps are applied **per cell** on the certified A62 h = π/22 mesh (l0lb, l1ub_b0, cmp_ub), and R_* = min over the 132 cells.
+- **b00 gap on Δ (correction).** The uniform b00-internal gap is min_cells(l0lb − l1ub_b0) = **0.6617** (worst cell (18, 0), on the t1 = 0 edge near t0 ≈ 2.6, where A50 already showed g/2 falling to 0.40). It is **not 1.037**: 1.037 is the b00 gap at the cell where the cross-block gap 0.1009 is worst. Still 6.6× the cross-block gap.
+- b00 per-harmonic spectral norms: ‖A_{(±1,±1)}‖ = 0.65535, ‖A_{(±2,±2)}‖ = 0.11041, ‖A_{(±2,0)}‖ = ‖A_{(0,±2)}‖ = 0.06707, ‖A_{(±3,±3)}‖ = 8.23e-3, ‖A_{(3,1)}‖-orbit = 4.86e-3, q = 4: ≤ 2.6e-4, q = 5: ≤ 2.6e-6, q = 6: ≤ 5.3e-9. Σ_{q≠0} ‖A_{q,b00}‖ = 3.406 − ‖A_00‖ (‖A_{00,b00}‖ = 1.97578).
+
+| strip | ℓ∞ polydisc (|Im t_i| < R) | ℓ1 ball (|Im t_0| + |Im t_1| < R) |
+|---|---|---|
+| **R_*^{(0,0)}** (P_0, λ_0, G'_poly; exact b00 op norms) | **0.03966** | **0.07346** |
+| R_*^{(0,0)} with ν norms (A62-type) | 0.02954 | 0.05376 |
+| **R_*^{glob}** (global Perron projector; per-block norms, competitors + others) | **0.006266** | **0.011464** |
+| A62 R_* (global harmonic norms) | 0.006322 (stated) | — |
+| 1D edge (s_1 = 0), b00 only, uniform gap | 0.07909 | |
+
+- Per-cell and uniform-gap values coincide because D_b(R) does not depend on t and the worst cell sets the minimum. **R_*^{(0,0)} ≈ 6.3× (ℓ∞) the A62 strip.** R_*^{glob} does not improve: it is pinned by the cross-block gap 0.1009 (at R = 0.00627 the competitor term max_cmp D_b = 0.0509 alone uses half of it). The A62 value 6.32e-3 used g*/2 with global harmonic norms; the per-block two-sided criterion D_00 + D_b < g lands at essentially the same place. Since G'_poly needs only b00, **the analyticity radius for the Cauchy/Taylor machinery on G' is R_*^{(0,0)} = 0.0397 (ℓ∞) / 0.0735 (ℓ1)**.
+- Telemetry: 71 s wall, peak RSS 167 MiB, MemAvailable 11.8–11.9 GiB.
+
+### 3. p2 = (π/2, π/4): ψ-nodes (rigorous* (float), U(1)-false, c = 0.715, cut G')
+Fixed ρ = 3e-4 ADMM (a60_admm.py), chained L + Zs dual warm start, CHK = 4. Every witness was rechecked independently with a59_recheck.py: the old A57 P_V route plus a fresh LAPACK eigvalsh, with float allowance ≤ 4.0e-15.
+
+| ψ | node | iters | primal LB λ_min(G'+L) | dual UB | ‖P_V L‖_F (old route) | next eigenvalues |
+|---|---|---|---|---|---|---|
+| 0 | A63 p2_0 (warm p2_1) | 47 | **+1.2320e-6** | 2.915e-5 | 9.7e-19 | 1.266e-6, 1.270e-6 |
+| π/16 | A63 p2_m1 (midpoint, warm p2_1) | ≥16 (the ADMM process then stopped on the 1 GiB ulimit-v with a MemoryError in PVo after the last checkpoint wrote L.bin; no res.json. The witness rests entirely on the independent recheck) | **+8.918e-7** | — | 1.03e-18 | 9.97e-7, 1.003e-6 |
+| π/8 | A63 p2_1 (warm p2_2) | 38 | **+1.4458e-6** | 3.134e-5 | 1.00e-18 | 1.497e-6, 1.505e-6 |
+| π/4 | A63 p2_2 (warm A62 p2_2) | 16 | **+2.1750e-6** | 3.412e-5 | 1.05e-18 | 2.281e-6, 2.289e-6 |
+| 3π/8 | A62 p2_3 | — | +2.271e-6 | — | (A62) | — |
+| π/2 | A58 p2 | — | +1.3799e-6 | 1.104e-5 | (A58) | — |
+
+ψ = 0 at p2 is also the gauge partner of **p9 = (π/2, −π/4) at ψ = π/2**, so p9 is certified there.
+
+### 4. Complete ψ-fiber theorem at p2 (and p11) [rigorous* (float), U(1)-false]
+- a60_fiber.py, R = 8 (h = π/64, 33 grid points, full eigvalsh), piecewise-linear L(ψ) in V⊥. The exact bound is sup‖∂_ψ² G'(p2, ψ)‖ ≤ Σ_m m²‖[C_m C_{4+m}]‖ = **1.1438e-3** (m = 1: 4.255e-4, m = 2: 1.218e-4, m = 3: 2.18e-5, m = 4: 2.20e-6). Chord penalty h²/8 · sup = 3.445e-7.
+- The 5-node run (0, π/8, π/4, 3π/8, π/2) gave 28/32. Cells 2–5 (ψ ∈ [π/32, 3π/32]) FAILED, with fiber LB −2.15e-7, because the linear interpolation between ψ = 0 and π/8 dips there. One midpoint node at ψ = π/16 fixed this.
+- **6-node run: 32/32 cells PASS. Over the whole ψ-fiber, min_{ψ ∈ [0, π/2]} λ_min(G'(p2, ψ) + L(ψ)) ≥ +3.742e-7.** The minimum grid value is 7.19e-7 and the worst cells are 2–3 at 5.42e-7 before the chord penalty. **So 100% of ψ ∈ [0, π/2] at p2 = (π/2, π/4) is certified.**
+- By the proved t_0 ↔ t_1 symmetry W_X (A56), **100% of the ψ-fiber at p11 = (π/4, π/2) is certified too.** Complete interior fibers now: p1 (A60), p2 and p11 (A63).
+
+### 5. Resources
+Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2), 19:14–19:41 PT. ADMM: 186 / 405 / 469 / ~210 s wall, peak RSS 829 MiB. Rechecks: peak 415 MiB. Fibers: 62 s CPU, 359 MiB. MemAvailable 11.5–11.95 GiB throughout. Scratch is in /tmp/ym35/a63 only.
+
+### Next
+Use the R_*^{(0,0)} = 0.0397 (ℓ∞) strip for the 2D Cauchy-FFT sup bound of ∂²G' on interior simplices: (t_0, t_1)-cells of Δ with node fibers at p1, p2, p11, p9, p10. Then fill in the ψ-fibers at p4/p9/p10 and the remaining interior nodes.
