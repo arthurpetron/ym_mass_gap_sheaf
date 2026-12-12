@@ -6526,3 +6526,22 @@ Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a85_global_tube.py (A
 
 ### Next (A86)
 (a) Start the certified eta = 0.2 b00 Fourier pass at the N in row 1 (serial, checkpointed per point). (b) Tighten sup M00 uniformly (re-accept leaves at d <= s/2 or a bulk contour bound). (c) Leaf-wide certification of the (+-1, +-1) blocks on the same tube cover (same K1/K2/M machinery per block). (d) arb re-run of the binding leaves.
+
+## Addendum 86 (2026-12-12): surgical split of 9 leaves -> global eta = 0.20 tube: 100% exact cover, branch continuity 2234/2234 pairs (0 failed), 1 component, Perron-anchored; certified sup M00 = 306.34 (from 3062.7) -> certified b00 Fourier N = 304 (19.7 h) [U(1)-false]
+
+Scripts / data: computations/p2opp_tail_s4_2026_12_10/a18/{a86_split.py (machinery = a85_global_tube.py up to the tile loop; tile loop replaced by a targeted leaf bisection), a86_tube_verify.py, a86_tube_certify.py, a86_fourier.py (path-only copies of the A85 scripts), chain86.sh} and compact JSON {a86_global_tube_verify.json, a86_tube_certify.json, a86_fourier.json}; scratch /tmp/ym35/a86 (copy of /tmp/ym35/a85/tube_ckpt.json + vecs; /tmp/ym35/a85 untouched; not committed). All U(1)-false; float64, not arb (rigorous* (float)); ||W||^2 = 4.1114 caveat (A64).
+
+**1. Surgical split (rigorous* (float); same centre / leaf acceptance as A82-A85).** Targets (A85 indices): the 4 continuity-failing leaves' endpoints #175, #181 (6_1) and #193, #195 (6_0.11), #213, #215 (7_0.01), the M00 outlier #192 (6_0.00), and additionally #186, #188 (6_0.01), whose A85 certified M00 (398.5, 352.3) also exceeded 310. Each was bisected in (x0, y0) (the complex t0-direction; chosen by predicted Local-Taylor d with the parent centre's bounds, which preferred it for all 9) into 4 children, each accepted at first try: 36 new evaluations, 0 recursive refinements, wall 887 s, children d/s 0.54-0.72 (parents 0.77-0.997). One round sufficed (no second round needed).
+
+**2. Exact cover (rigorous* (float)).** 25 tile entries, 277 leaves / 318 evaluations; every leaf re-accepted, exact non-overlapping leaf partition in every entry (cover_ok_all = True), tile overlaps 0, y-tube [0, 0.2] x [-0.2, 0.2] in every entry, certified area 2.4674011002723395 = pi^2/4 (relative error 0.0) => **full_cover_Delta = True: 100% of Delta_2D x [0, 0.2] x [-0.2, 0.2]**, hence 100% of T^2 x [-0.2, 0.2]^2 by the proved 32-fold symmetry.
+
+**3. Branch continuity (L1-L4 proved, a83_tube_certify.py docstring; numbers rigorous* (float)).** **Adjacent pairs 2234, certified 2234, failed 0; components = 1 (size 277), anchored on leaf 0 to the real-axis Hermitian Perron eigenvalue 3.3877 (anchor ok).** min / median edge margin 0.00569 / 0.290; max r_in/rho 0.910 (A85: 0.997); min mu/lam 0.729. Since every overlapping pair is certified same-branch (L4), the A85 monodromy gap is closed: ONE analytic Perron branch on 100% of the tube with no uncertified overlaps (rigorous* (float), U(1)-false).
+
+**4. Certified leaf-wide sup M00 (M-prime proved).** **sup M00 = 306.34** (A85: 3062.7; A84: 306.3), median 106.8, max at centres 3.130 (numeric); max ||P|| bound 14.0 (A85: 405.5). Top 5 leaves: 5_1 306.34, 6_1 283.2, 5_1 274.9, 5_1 263.9, 6_1 261.9 -- the sup is now set by an untouched A84 leaf in 5_1, not by the V_pi0 region.
+
+**5. Certified eta = 0.20 b00 Fourier grid (tail formula proved; runtime numeric, 12.29 s/point, N^2/16 points).** With certified sup M00 = 306.34: **N0 = N1 = 304 for tail 2e-4 and for tail 1e-4 (5,776 points in Delta_2D, 19.7 h)**, vs N = 320 / 336 (21.8 / 24.1 h) in A85.
+
+**Not done / caveats.** The bonus leaf-wide spectral-radius bound for the (+-1, +-1) dim-1260 blocks was not attempted (time); those blocks remain only centre-checked (A85, numeric, max rho/|lam0| 0.679). Float64, not arb; ||W||^2 = 4.1114 (A64); U(1)-false throughout; the b00 Fourier pass itself has not been run.
+
+### Next (A87)
+(a) Start the certified eta = 0.20 b00 Fourier pass at N = 304 (19.7 h, serial, checkpointed per point). (b) Leaf-wide certified spectral-radius bound for the (+-1, +-1) blocks on the same 277-leaf cover (pilot on the worst 7_0.10 / 6_0.11 corner leaves first). (c) Optional: split leaf 5_1 #143 to push sup M00 below ~285 (no change in N at these tails). (d) arb re-run of the binding leaves.
