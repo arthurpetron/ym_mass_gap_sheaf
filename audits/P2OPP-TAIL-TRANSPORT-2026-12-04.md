@@ -6648,3 +6648,19 @@ Setting unchanged from A87-A90: Lemma S (proved) adaptive-rank truncation with a
 
 **Next (A92).** Finish the Fourier pass (~1.0 h, ~3 batches of 25 min), then chunked fft2 from the rank-r factors and L_psi on in-band coefficients; start the checkpointed 72-orbit sweep over the remaining 262 leaves (~4.5 h); arb re-run of the binding boxes of leaves 212 and 268.
 
+
+## Addendum 92 (2026-12-12): N = 304 real-axis b00 Fourier pass 4328 / 5929 (73.0%) [U(1)-false]
+
+Setting unchanged from A87-A91: Lemma S (proved) adaptive-rank truncation with absolute tolerance 1e-9, fl-Cholesky certificate lambda_min(T) > -1e-3 w_0 (rigorous* (float)), float64, A64 ||W||^2 = 4.1114 caveat still applies. Script a18/a92_four_run.py (= a91_four_run.py with output a92_four_run.json), run via run18.sh (1 GiB AS, 1 thread, nice 19), wall cap 1600 s. Resumed in place from /tmp/ym35/a87/four/ckpt.jsonl.
+
+**1. Progress (numeric timings, rigorous* (float) bounds).**
+- **1672 new points: 2656 -> 4328 / 5929 (73.0%)** in 1602.7 s, mean 0.953 s/pt (last point (96,51)).
+- Cholesky tau certificate passed at all 1672 new points. Top-128 fallbacks: 0.
+- Rank: min 28, max 36, **mean 31.25**. **Max tail bound 9.99949e-10 <= 1e-9.** Storage 0.735 MB/pt.
+- Safety re-check at V(pi,0) and dm (full spectrum): both Cholesky-certified, V(pi,0) rank 46 (bound 7.9e-10), dm rank 29 (bound 8.7e-10).
+
+**2. Drift check (3 new points: (72,28), (83,48), (96,51)).** Stored factors vs dense eigh cut at the same rank: ||diff||_F = 1.16e-15, 9.5e-16, 8.1e-16 (all <= 1e-14), |dl0| <= 6.7e-15. Dense full Z00 vs rank-r factors: 3.5e-10, 3.3e-10, 3.3e-10, below per-point bounds 8.4e-10, 7.8e-10, 7.7e-10 (intended truncation, not drift).
+
+**3. Resources.** Factors 3.99 GB, staging 1.48 GB, projected total 5.17 GB; /tmp 21 GB free (84% used). **Remaining: 1601 points, about 0.42 h** (numeric; one final batch). Peak RSS 775 MiB in-script (787,736 KiB by run18 monitor); MemAvailable min 10.3 GiB, max 11.5 GiB in 20 s samples.
+
+**Next (A93).** Finish the last 1601 points (~25 min), then chunked fft2 from the rank-r factors and L_psi on in-band coefficients; start the checkpointed 72-orbit sweep over the remaining 262 leaves (~4.5 h).
