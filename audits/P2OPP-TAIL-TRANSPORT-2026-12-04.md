@@ -5600,3 +5600,65 @@ Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2)
 
 ### Next
 Use the R_*^{(0,0)} = 0.0397 (ℓ∞) strip for the 2D Cauchy-FFT sup bound of ∂²G' on interior simplices: (t_0, t_1)-cells of Δ with node fibers at p1, p2, p11, p9, p10. Then fill in the ψ-fibers at p4/p9/p10 and the remaining interior nodes.
+
+
+## Addendum 64 (2026-12-11, 19:46–20:20 PT): apex p4 = (π/2, π/2) ψ-nodes by full-rank ADMM (3 of 5 certified: π/4, 3π/8, π/2, fiber NOT closed); global 2D transfer error η_2D ≤ 1.77e-9 on 100% of Δ; interior mesh estimate (Hessian stand-in, NOT certified); polarized 2D Cauchy-FFT NOT run [U(1)-false unless noted]
+
+Scripts (a18): chain64.sh, chain64b.sh, chain64c.sh (a60_admm.py, a59_recheck.py unchanged), a64_eta2d.py → a64_eta2d.json, a64_apex.json (node table). Scratch (NOT committed): /tmp/ym35/a64/p4_k, p4b_k, p4c_4 (L.bin, Zs.bin, recheck.json).
+
+### 1. Apex ψ-nodes (c = 0.715, cut G', K-real build25 at p4 = /tmp/ym35/a55/kp4) [rigorous* (float) pointwise, U(1)-false]
+- No saved A55 L.bin exists for p4. A55's apex values came from the A18–A22 constant windows loaded block-diagonally (not stored as K-real L.bin), so every p4 witness was built from scratch. Each started from the p2 witness at the same ψ (L + Zs; P_V does not depend on the point, so L stays in V⊥) and ran fixed ρ = 3e-4 ADMM with CHK = 4.
+- Every witness was rechecked independently with a59_recheck.py: the old A57 P_V route plus a fresh LAPACK eigvalsh, with float allowance ≤ 3.94e-15.
+
+| ψ | pass 1 (warm p2, ~25–30 it, 200 s) | pass 2 (own warm, ≤ 150 s) | pass 3 | ‖P_V L‖_F (old route) | status |
+|---|---|---|---|---|---|
+| 0 | not run (time budget) | — | — | — | open |
+| π/8 | −2.905e-6 | not run | — | 9.7e-19 | open |
+| π/4 | −2.307e-6 | **+5.776e-7** (15 it, UB 2.99e-5) | — | 9.6e-19 | **certified** |
+| 3π/8 | −2.630e-6 | **+7.106e-7** (15 it, UB 3.34e-5) | — | 1.00e-18 | **certified** |
+| π/2 | −4.353e-6 | −7.965e-8 (16 it) | **+1.1893e-6** (7 it, warm p4b_4, UB 3.46e-5) | 9.8e-19 | **certified** |
+
+- Pass-2 climb rate was about +2.9e-6 per 15 iterations. The two remaining nodes (π/8 and 0, both negative or unrun) plus probable midpoints are each about 3–6 more minutes of ADMM.
+- **The apex fiber is NOT closed this round. a60_fiber.py was not run, so there is no 32-cell result.** The sup‖∂²_ψ G'(p4, ψ)‖ entering the chord is the A55 Fourier triangle bound ≤ 1.24e-3 (rigorous* (float)). With h = π/64 that gives a chord penalty of (π/64)²/8 · 1.24e-3 = 3.73e-7. The a60_fiber per-m [C_m C_{4+m}] bound (≤ the A55 value) was not evaluated at p4. The penalty already exceeds the π/4 node margin (5.78e-7) by less than 2×, so the fiber will need node margins around 1e-6 or a midpoint between each pair of nodes.
+
+### 2. Global 2D transfer error η_2D (a64_eta2d.py) [rigorous* (float), U(1)-false; the abstract lemma is A47/A48, proved]
+- A47 sec. 2 lemma gives ‖G'_smooth − G'_poly‖_op ≤ ‖W‖² · 2ε^7 · √N_neg / λ_{0,lo}^7. Inputs:
+  - ε = 0.027876, the A62 2D lower bound λ_min(T_ex) ≥ −0.02788 on all of ℝ².
+  - λ_{0,lo} = 1.42504, the A63 minimum certified cell lower bound of the b00 Perron eigenvalue over the 132 A62 cells of Δ.
+  - ‖W‖² = 4.1114 (A46 wnorm46.json) and √N_neg ≤ 14² (A48).
+- **η_2D ≤ 1.766e-9 for all t ∈ Δ (hence ℝ²) and all ψ**, and the transfer cost is 2η_2D ≤ 3.53e-9. That is ≤ 1.2% of the smallest certified fiber margin (+3.12e-7 at p1). Caveat: as in A48, ‖W‖² is taken to be ψ-independent; the twist enters G_a(ψ) only through unit-modulus phases (A25/A46).
+
+### 3. Polarized 1D Cauchy-FFT bounds on D²_t G'_poly at p1, p2, p4: NOT RUN [honest status]
+- The plan is unchanged and costed. Along u ∈ {(1,0), (0,1), (1,1), (1,−1)}, f(z) = 𝓛_C(Z(t_* + z u)) is holomorphic on |z| < R_u, with R_u ≥ R_*^{(0,0)} = 0.0397 for the axis directions (ℓ∞) and ≥ 0.0735/2 for the diagonals (ℓ1 ball: |Im z|·2 < 0.0735). Then ∂_0∂_1 = (∂²_{(1,1)} − ∂²_{(1,−1)})/4 by polarization, with the A49 alias + tail theorem on each line.
+- Cost: one A49 pb49 + pc49 pass is about 5–6 min per (point, direction) at N = 32 (17 complex points × 145 blocks). 3 points × 4 directions is about 70 min serial. That does not fit a round that also runs the serial ADMM chain, so **no certified interior Hessian exists yet.**
+- One extra caveat for the interior: the small R_u (0.04 vs 0.16–0.28 on the edge) forces the Cauchy disc radius r < 0.04. The resulting sup bound covers only |Δt| ≲ 0.03 per disc, so the certified sup over a cell of side h_t needs about (h_t/0.06)² discs.
+
+### 4. Interior 2D mesh estimate (bilinear cell lemma A62 Lemma B, trilinear in (t_0, t_1) at each ψ grid point) [numeric stand-in; conjectural until §3 runs]
+- Stand-in for sup‖∂²_{t_i} G'‖: the exact edge values ‖∂²_{t_0} G'_poly(t_m, 0)‖_op from pc49 (A49–A52) are 5.85e-4 to 6.0e-4 for t_0 ≤ 1.77 and rise to 1.44e-3 at t_0 = 2.45. A44 FD gives ~3.3e-3 near t_0 = π.
+- Spare margin after the ψ-chord is about 3.7e-7, from the p2 grid minimum 7.19e-7 minus the 3.44e-7 chord. The condition is (h_t²/8)(M_00 + M_11) ≤ spare, so h_t = √(8·spare/(2M)):
+
+| M each | spare 2e-7 | spare 3.7e-7 | spare 1e-6 |
+|---|---|---|---|
+| 6.0e-4 | h_t 0.0365 (≈1850 cells) | **0.0497 (≈1000 cells, ≈1060 vertices)** | 0.0816 (≈370) |
+| 1.44e-3 | 0.0236 (≈4450) | 0.0320 (≈2400) | 0.0527 (≈890) |
+| 3.3e-3 | 0.0156 (≈10200) | 0.0212 (≈5500) | 0.0348 (≈2040) |
+
+(Area of Δ* = π²/4.) Each vertex needs a full ψ-fiber (5–7 ADMM nodes; about 0.5–4 min each with neighbour warm starts). So closing 100% of Δ × [0, π/2] with the present constant-c ADMM route is about 10³ vertices × ~6 nodes, i.e. on the order of 50–400 serial hours (estimate). Improving node margins to ~1e-6 roughly divides the vertex count by 2.7.
+- Certified 2D neighbourhood radii around p1/p2/p4: **not computed**. This needs a certified sup‖∇_t G'‖ (first-order chord with a t-constant L), which is part of §3.
+
+| Item | Status | Tag |
+|---|---|---|
+| p4 ψ = π/4: λ_min(G'+L) ≥ +5.776e-7, ‖P_V L‖_F = 9.6e-19 | rigorous* (float) | U(1)-false |
+| p4 ψ = 3π/8: λ_min ≥ +7.106e-7, ‖P_V L‖_F = 1.0e-18 | rigorous* (float) | U(1)-false |
+| p4 ψ = π/2: λ_min ≥ +1.189e-6, ‖P_V L‖_F = 9.8e-19 | rigorous* (float) | U(1)-false |
+| p4 ψ = 0, π/8; apex 32-cell fiber | open (not certified) | U(1)-false |
+| η_2D = sup_{Δ×ψ} ‖G'_smooth − G'_poly‖ ≤ 1.766e-9 | rigorous* (float) (lemma proved) | U(1)-false |
+| Polarized 2D Cauchy-FFT Hessians at p1/p2/p4 | not run | — |
+| Interior h_t ≈ 0.03–0.05, ~1000–2400 cells | numeric stand-in / conjectural | U(1)-false |
+
+### 5. Resources
+Strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2), 19:46–20:14 PT. ADMM peak RSS 764–815 MiB; rechecks ~390 MiB; MemAvailable 11.4–11.9 GiB throughout. a64_eta2d.py is pure arithmetic on committed JSON (<1 s).
+
+### Next
+1. Apex: run the π/8 and 0 nodes (warm from p4b_2 / p4_1), polish all nodes to ≥ 1e-6, then run a60_fiber.py R = 8 (expect midpoints).
+2. Run the polarized Cauchy-FFT (§3) at p1 first (largest margin) in a dedicated round.
