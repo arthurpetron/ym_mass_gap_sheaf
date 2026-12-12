@@ -1,0 +1,55 @@
+{
+ "label": "rigorous* (float): primal LB = lambda_min(G_prime + L_c) (full eigvalsh); UB = A57 identity-shift dual bound",
+ "U1": "U(1)-false",
+ "method": "a60_admm.py, ADAPT=1 (adaptive rho), CHK=4, K0=900, warm L+Z continuation of the A76 nodes, rho0=3e-4, alpha=1.6",
+ "nodes": {
+  "I1_q0": {
+   "iters": 20,
+   "best": {
+    "LB": 1.3600299130577546e-06,
+    "UB": 1.4420585078379771e-05,
+    "LB_it": 11,
+    "PVL": 4.5241529230005955e-19,
+    "UB_it": 19,
+    "Zperp": 1.1372618824777905e-16,
+    "d": 8.481336133388603e-05
+   },
+   "rho_end": 0.0192,
+   "wall_s": 264,
+   "maxrss_MiB": 831,
+   "psi": 0.0
+  },
+  "V_q4": {
+   "iters": 31,
+   "best": {
+    "LB": 2.3779330462945557e-06,
+    "UB": 2.6830996299616526e-05,
+    "LB_it": 19,
+    "PVL": 7.28665140422782e-19,
+    "UB_it": 27,
+    "Zperp": 1.2212872403565495e-16,
+    "d": 6.466222870556397e-05
+   },
+   "rho_end": 0.0384,
+   "wall_s": 305,
+   "maxrss_MiB": 829,
+   "psi": 1.5707963267948966
+  },
+  "V_q0": {
+   "iters": 32,
+   "best": {
+    "LB": 1.3350889901250028e-06,
+    "UB": 2.5876253235779186e-05,
+    "LB_it": 19,
+    "PVL": 7.346145385024407e-19,
+    "UB_it": 31,
+    "Zperp": 1.1467324714207974e-16,
+    "d": 5.264026031455202e-05
+   },
+   "rho_end": 0.0768,
+   "wall_s": 320,
+   "maxrss_MiB": 831,
+   "psi": 0.0
+  }
+ }
+}

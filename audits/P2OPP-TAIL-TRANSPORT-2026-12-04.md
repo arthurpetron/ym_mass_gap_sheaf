@@ -6163,3 +6163,45 @@ Tube-cover data (real survey grid, 21.2 s/point measured A75): s = 0.02: 1638 po
 What still scales with h: the model curvature core S_core(d) grows fast (1.4e-3 at d = 0.02, 3.5e-3 at 0.04, 2.1e-2 at 0.08, 0.38 at 0.2; model extrapolated from the dm Taylor data). Corner spacing is set by chord_sub = h_sub² S/4 ≤ 4e-7, so h_sub ≈ 0.032 (S = 1.53e-3) to 0.023 (S = 3e-3), i.e. 2480-4792 corners, independent of the FFT/Chebyshev choice. Corner hours with the measured A76 costs: full 7-node re-solve 873-1687 h; witness reuse (k-build + fiber only) 198-382 h; reuse + 2 re-solved nodes 489-945 h. Witness reuse requires a reach ≥ h_sub, but measured reach is only ~0.02-0.04 near p1 and 0 at I1/V_π0 from p1 witnesses, so reuse must be local (piecewise-constant per ~0.03 patch).
 Caveats: float only (rigorous*), not arb; the A64 ‖W‖² = 4.1114 caveat applies; the budgets are models (M from 15 samples; S_core extrapolated); ADMM LBs at V_π0 are budget-limited, not converged.
 Next (A77): long/cold adaptive-ρ ADMM at V_π0 (ψ = 0, π/2) and the I1 ψ = 0 node to get converged margins; a dense real survey grid (s = 0.02, ~10 h) to certify g00 > 0 / R_loc on all of Δ_2D (the tube lemma input); and an attempt at a sharper analyticity strip η (resolvent check at complex sample points) to cut the global-Fourier cost toward ≤ 100 h.
+
+## Addendum 77 (2026-12-12, YM Bot): exact 16-fold torus symmetry; TRUE complex analyticity strip of the b00 Perron data (η_sing ∈ (0.5, 0.7), set at V_π0); converged-positive ADMM nodes at I1 ψ=0 and V_π0 ψ=0, π/2  [U(1)-false]
+
+Scripts/JSON: computations/p2opp_tail_s4_2026_12_10/a18/{chain77.sh, a77_complex_strip.py, a77_complex_strip.json, a77_admm.json}. Scratch /tmp/ym35/a77 (ADMM witnesses L.bin/Zs.bin; NOT committed). All jobs strictly serial via run18.sh (1 GiB AS, 1 thread, nice 19). Peak RSS: ADMM 0.77-0.79 GiB (run18 sampler; 0.83 GiB ru_maxrss), strip 0.53 GiB. MemAvailable 8.6-12.3 GiB throughout.
+
+**(i) Exact torus symmetry (algebra proved; numerics rigorous* (float), U(1)-false).** Every harmonic q of T has q0 + q1 even (85 harmonics, |q|_1 ≤ 12). Hence T(t + (π,π)) = T(t) exactly. The D4 signed permutations act as T(g t) = W_g T(t) W_g^T (A56 images; b00 = key (0,0) is mapped to itself). The symmetry group of T on T² = R²/2πZ² is therefore D4 ⋉ {0, (π,π)}, of **order 16**. That matches area(T²)/area(Δ_2D) = 4π²/(π²/4) = 16, so Δ_2D is a genuine fundamental domain. Numerical check at t = (0.73, 0.41): all 16 images give the same full b00 spectrum (1468 eigenvalues) with relative difference ≤ 9.97e-16, and ‖T(t+(π,π)) − T(t)‖_max/‖T‖_max = 1.09e-16. Negative control (t0 + π, t1): relative difference 0.416, so it is NOT a symmetry. The verified order is 16, not 32. (y → −y is T → T^† and preserves norms. Within each ray scan it is a separate conjugation symmetry.)
+
+**(ii) True complex strip (numeric, U(1)-false).** b00 (m = 1468) is the worst M_Z block at all 15 A75 points. Z_00 = (1+c)P − (T/λ0)^7 is analytic wherever λ0 is simple and nonzero (T^7 is entire), so its only singularities are eigenvalue collisions of the non-Hermitian T(x+iy). I used rays y = η u (directions reduced by the stabiliser of x) with η ∈ {0, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0}. At each point: λ0 by shift-invert continuation, complex gap_c (ARPACK, nearest 4), ‖P‖ = eigenvalue condition number, sup of ‖(ζ−T)^{-1}‖ on 4 points of |ζ−λ0| = gap_c/2, Kato radius R_loc_c, and M00 = ‖W‖²‖Z_00‖_F (Hutchinson, 16 probes). Check at η = 0: R_loc_c reproduces A75's R_loc_2D (0.0980, 0.0909, 0.0870, 0.1039, 0.0478).
+
+| point | dir u | gap_c at η=0 / 0.3 / 0.5 / 1.0 | ‖P‖ at 0.3 / 0.5 / 1.0 | M00 at 0 / 0.3 / 0.5 / 1.0 |
+|---|---|---|---|---|
+| V_00 | (1,0) | 1.770 / 1.791 / 1.829 / 2.022 | 1.03 / 1.10 / 1.49 | 3.0 / 3.1 / 3.3 / 4.6 |
+| V_00 | (1,1) | 1.770 / 1.816 / 1.916 / 2.795 | 1.08 / 1.28 / 4.33 | 3.0 / 3.2 / 3.8 / 12.6 |
+| dm | (1,1) | 1.626 / 1.574 / 1.460 / 1.140 | 1.09 / 1.35 / 6.34 | 2.9 / 3.0 / 3.5 / 474 |
+| dm | (1,−1) | 1.626 / 1.701 / 1.851 / 2.923 | 1.10 / 1.36 / 3.74 | 2.9 / 3.2 / 3.8 / 72 |
+| I1 | (1,1) | 1.548 / 1.497 / 1.405 / 1.420 | 1.08 / 1.29 / 3.39 | 2.6 / 2.7 / 3.2 / 15.6 |
+| I1 | (1,−1) | 1.548 / 1.622 / 1.772 / 2.815 | 1.12 / 1.42 / 6.00 | 2.6 / 3.0 / 3.8 / 26 |
+| V_pp | (1,−1) | 1.892 / 1.990 / 2.181 / 3.339 | 1.13 / 1.43 / 4.74 | 3.0 / 3.2 / 4.0 / 16.2 |
+| **V_π0** | (1,0) | 0.806 / 0.716 / 0.518 / 0.029 | 1.16 / 1.73 / 3.2 | 3.1 / 3.7 / 5.8 / 2.1e6 |
+| **V_π0** | (1,1) | 0.806 / 0.686 / 0.420 / 0.000 | 1.39 / **10.3** / 124 | 3.1 / 4.4 / **73** / 6.9e7 |
+
+The remaining rays (V_00 and dm (1,0), I1 (1,0)/(0,1), V_pp (1,0)/(1,1)) stay benign through η = 1.0: M00 ≤ 6.4 and ‖P‖ ≤ 2.4. At V_π0, |λ0| goes 1.425 → 1.23 (η = 0.5) → 0.22/0.11 (η = 0.7). Between η = 0.5 and 0.7 the Perron eigenvalue either hits a branch point or loses dominance (the continuation step is coarse, so it is not resolved which). By η = 1.0 along (1,1) the gap is 0 to 4 digits. So **η_sing ∈ (0.5, 0.7)** (numeric bracket, sampled rays only, b00 block only). It is set by the worst-radius vertex V_π0, as A75's R_loc suggested, but it is ~10× larger than R_loc = 0.048. The strip maximum relative to the real axis, max over rays of M00(η)/M00(0): **1.036 (η=0.1), 1.158 (0.2), 1.429 (0.3), 23.7 (0.5)**. min gap_c/|λ0| ≥ 0.521 up to η = 0.3. So A75's small R_loc was an artefact of the triangle-inequality D2op, not of a resolvent pole.
+
+**(iii) Complex-boundary tube lemma (proved) + sizing (numeric).** Lemma A (A76) holds with a complex base point. If T(z_c) has an isolated λ0 and ‖ΔT‖ < 1/sup_{|ζ−λ0|=r}‖(ζ−T(z_c))^{-1}‖, the Riesz projector and Z_00 are analytic on the polydisc around z_c where D2op(|w|_∞) satisfies that bound (Kato). Polydiscs centred on a ladder of complex heights 0 → η therefore certify analyticity on the whole tube |Im t| ≤ η, without needing R_loc(x) > η. The maximum principle then bounds M on the distinguished boundary. Sizing (16-fold symmetry, conjugation halving, M_model = 927 × measured strip ratio, a76 four_N tail 2e-4, 12.3 s/point; certification centres at sup-spacing 2s, s = 0.95 R_loc_c,min/√2, ~24 s/centre):
+
+| η | M_model | N/dim | Fourier h | min R_loc_c (≤η) | cert centres | cert h | total h |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 960 | 688 | 101 | 0.0374 | 7.7e3 | 52 | **153** |
+| 0.2 | 1073 | 320 | 22 | 0.0269 | 1.2e5 | 774 | 796 |
+| 0.3 | 1325 | 208 | 9.2 | 0.0170 | 1.6e6 | 1.1e4 | — |
+
+Honest reading: the analyticity strip is wide (η ≈ 0.3-0.5 with M within 1.4× of real, and η = 0.3 would cost only ~9 h of Fourier sampling). The new bottleneck is certifying that strip. The Kato radius still uses the crude D2op, so R_loc_c shrinks with height (0.048 → 0.017 at V_π0 by η = 0.3), and the 4D centre count grows like (η/R)². Best combined budget now: **~153 h at η = 0.1** (vs 1025 h worst-case in A76 and 2929 h in A75), plus corners.
+
+**(iv) ADMM continuations (rigorous* (float) LB, U(1)-false).** Settings: a60_admm.py with ADAPT=1 (adaptive ρ, 3e-4 → 0.019-0.077), CHK=4, K0=900, warm L+Z from the A76 nodes, budgets 230/290/290 s.
+- **I1 ψ = 0: LB = +1.360e-6** (was −1.224e-6), UB 1.442e-5, 20 iterations, d 8.5e-5.
+- **V_π0 ψ = π/2: LB = +2.378e-6** (was −9.645e-6), UB 2.683e-5, 31 iterations.
+- **V_π0 ψ = 0: LB = +1.335e-6** (was −1.720e-5), UB 2.588e-5, 32 iterations. (Iteration 23 dipped to 5.3e-7; the best certificate is kept.)
+
+All three nodes are now positive certificates, with duality gaps of ~1.3e-5 to 2.5e-5 (not converged; the true λ_min* lies in [LB, UB]). Adaptive ρ was decisive. These are node certificates, not R = 16 fibers: refibers at I1/V_π0 still need all 7 ψ-nodes re-solved, since e's witnesses do not transfer (A76).
+
+Caveats: everything is float (rigorous*), not arb. The A64 ‖W‖² = 4.1114 caveat applies. (ii) uses sampled rays (not all of |Im| ≤ η) and the b00 block only (other blocks enter M_Z in quadrature and are unmeasured off the real axis); the Hutchinson Frobenius estimate and the power-iteration resolvent norms are numeric estimates. The η_sing bracket is coarse (0.2 steps). The cert-centre model is a 4D box count, not a construction.
+Next (A78): (a) replace D2op in the complex-centre Kato step with a sharper perturbation bound: exact ‖T(z_c + w) − T(z_c)‖ on small polydiscs via derivative norms, or interval evaluation at the complex centre. This raises R_loc_c and makes η = 0.3 certifiable (~9 h Fourier). (b) Refine η_sing at V_π0 (0.02 steps, full spectrum) and scan more rays around (π,0). (c) Solve the remaining 5 ψ-nodes at I1 and V_π0 with adaptive ρ and refiber at R = 16.
