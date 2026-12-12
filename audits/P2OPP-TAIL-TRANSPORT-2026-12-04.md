@@ -5950,3 +5950,68 @@ For each ψ, L(t0, ψ) is the linear t0-interpolation of the certified fiber fam
 | m' fiber via W_X; 2D Cauchy-FFT sup_Q‖∂_0²G'‖; square Q; cube Q × [0, π/2] | open | U(1)-false |
 
 **Resources.** Strictly serial. Peak RSS: a60_admm ≤ 772 MiB, a59_recheck ≤ 430 MiB, a60_fiber ≤ 359 MiB. MemAvailable was 11.6–12.2 GiB, except one dip to 6.3 GiB from another process on my computer during the p1 R = 16 fiber. Settings: 1 GiB cap, nice 19, 1 thread, python −P.
+
+
+---
+
+## Addendum 70 (2026-12-11): W_X (t0 ↔ t1) verified at the G' level; m' = (π/4, π/4 + 0.02) full-ψ fiber certified; 2D Cauchy-FFT sized but NOT run; square Q / cube Q × [0, π/2] still open  [U(1)-false]
+
+Scripts (a18/): `a70_symX_G.py`, `a70_symX_diag.py`, `a70_sizing.py`, `a70_post.py`, `chain70a.sh`, `chain70b.sh`. Results: `a70_symX_G.json`, `a70_symX_diag.json`, `a70_sizing.json`, `a70_post.json`, `a70_fiber_mp_R16.json`, `build25_a70mp.json`, `build25_a70p11.json`. Scratch in /tmp/ym35/a70 (not committed).
+
+### 1. W_X at the G' (K-real, n = 2744) level  [numeric (float), U(1)-false]
+- **Correction to the A56/A69 expectation.** The plain rest-link permutation p_X: (s,a,b) → (s,b,a) with trivial signs (the A56 T_ex-level map) does **not** intertwine G': residual relative 2.0 on every C_k, including the self-check p1 → p1. A search over the 8 A56 sign patterns × {linear, antilinear} (`a70_symX_diag.py`, on C_0, C_1, C_5 at p1 and m → m') finds exactly one consistent map up to the trivial ±1 overall gauge: **linear, per-link sign (−1)^(a+b), same ψ** (residual ≤ 5.3e-15 relative). The antilinear and ψ → −ψ alternatives fail with residual ~2.
+- **Operator.** Π3 = ⊗_{3 rest links} (signed p_X); K-real U_X = Q^T Π3 Q.
+  - (+,−) blocks of Q^T Π3 Q: ‖·‖_F = 6.35e-14. These are dropped, so U_X is real block-diagonal.
+  - ‖U_X^T U_X − I‖_max = 4.0e-15 and ‖U_X² − I‖_max = 4.0e-15, so U_X is an involution.
+- **P_V commutes with U_X.**
+  - Pi1 (196 × 196) commutes with the signed p ⊗ p to 5.6e-17 (max abs). Since P_V = ⊗ Pi1, this gives U_X P_V = P_V U_X.
+  - Random check: ‖U_X P_V(M) U_X^T − P_V(U_X M U_X^T)‖_max = 2.8e-15 (scale 0.90). For a random (1 − P_V)M, P_V(U_X L U_X^T) has Frobenius norm 9.1e-13 (rounding scale for ‖M‖ ~ 10²).
+- **G' intertwining on all 9 ψ-Fourier coefficients, so for all ψ:** max_k ‖U_X C_k(src) U_X^T − C_k(tgt)‖_max.
+  - m = (π/4 + 0.02, π/4) → m' = (π/4, π/4 + 0.02), fresh A70 texb22 + build25: **4.1e-19** (relative ≤ 3.1e-13).
+  - p2 = (π/2, π/4) → p11 = (π/4, π/2), fresh build25 from A56 texb: **1.7e-18** (relative ≤ 2.9e-13).
+  - p1 → p1: **2.6e-19**.
+  - dm → dm: **2.6e-19**.
+  - Hence G'(t1, t0, ψ) = U_X G'(t0, t1, ψ) U_X^T to rounding on all four tested points, including the −τ/n shift, which commutes with U_X.
+- **Not done.** The direct check of the polynomial-model intertwining L_ψ[Π4 Z Π4^T] = U_X L_ψ[Z] U_X^T was not run. That check is the one that supports sup_Q‖∂_1² G'_poly‖ = sup_Q‖∂_0² G'_poly‖. The disk-build checks above support it but do not replace it.
+
+### 2. m' corner fiber, certified directly  [rigorous* (float), U(1)-false]
+- Witnesses: the 7 m-node witnesses conjugated, U_X L_m U_X^T (ψ/π ∈ {0, 1/16, 1/8, 3/16, 1/4, 3/8, 1/2}).
+  - ‖P_V(U_X L U_X^T)‖_F ≤ 3.13e-18 by the old P_V route (originals ≤ 1.13e-18).
+- a60_fiber.py, R = 16 (64 cells), run on the **fresh m' build** (it does not rely on the symmetry argument): **64/64 cells, fiber λ_min ≥ +9.9914e-7.**
+  - ψ-chord 1.232e-7; sup‖∂_ψ² G'‖ = 1.6362e-3, the same as at m.
+  - Gridpoint λ_min differences vs the A69 m fiber are ≤ 3.8e-19.
+  - Wall time 115 s.
+- A first run with the unsigned U_X failed (fiber_LB = −1.37e-4, 2/64 cells). That run was discarded and superseded; it is how the sign error was found.
+
+### 3. 2D Cauchy-FFT at p_c = (π/4 + 0.01, π/4 + 0.01): sized, NOT run  [open]
+- **Sizing** (`a70_sizing.py`, pure arithmetic): uses the A68 p1 2D values M_R^2D = 241.1 and R2 = 0.0819 as stand-ins for p_c, with δ = 0.01 and conjugate pairing Z(p_c + z̄) = Z(p_c + z)^†.
+  - N0 = 14, N1 = 11, r0 = r1 = 0.0105 (79 distinct points): crude tail + aliasing in sup‖∂_0² G'_poly‖ = **1.25e-4**.
+  - N0 = 15, N1 = 11 (84 points): 4.3e-5.
+  - N0 = 12 is inadequate.
+- **Cost.** The estimated run is about 35 min (pass 1 ≈ 2.5 min, about 15 s per point, and 10 exact L_ψ coefficient sets at about 60 s each). This did not fit this run. `a70_cauchy2d.py` was **not written or run**.
+- **Not checked.** The conjugation symmetry T_b(p_c + z̄) = T_b(p_c + z)^† was **not numerically checked**.
+
+### 4. Square Q = [π/4, π/4 + 0.02]² and cube Q × [0, π/2]: conditional only  [conjectural / open, U(1)-false]
+Bilinear lemma: λ_min ≥ min_corners − 4e-15 − 2η_2D − (h²/4) S, where S = sup_Q ‖∂_0² G'_poly‖, and ∂_1² is handled through W_X (see §1 caveat).
+- **ψ = π/2.** Corners: p1 3.6613e-6, m 3.6585e-6, m' 3.6585e-6, dm 3.6399e-6. Spare 3.636e-6, so the square is **certified iff S < 3.64e-2**.
+  - The 1D sups are of order 1.2–1.5e-3 (A66: S2_e0(0.02) = 1.156e-3), so this is expected to pass with large margin.
+  - It is **not certified**, because S is unbounded until the 2D Cauchy-FFT runs.
+- **Cube, all ψ.** Corners: R16 fibers p1 6.845e-7, m 9.991e-7, m' 9.991e-7, dm 2.195e-7. Spare 2.159e-7, so the cube is **certified iff S < 2.159e-3**.
+  - This is tight against the expected S ≈ 1.3e-3 + 1.25e-4 crude.
+  - A dm node touch-up, lifting dm above 6e-7, would relax the threshold to ≈ 6e-3.
+
+**Caveats.**
+- The A64 η_2D carries the ψ-independent ‖W‖² = 4.1114 caveat.
+- The −τ/n shift is assumed t-independent.
+- All results are float, not arb.
+- Fiber minima use eigvalsh at grid points with an n·eps allowance of ≤ 4e-15.
+- U_X was found by search and verified numerically. No proof of the (−1)^(a+b) gauge is given here.
+
+| Item | Status | Tag |
+|---|---|---|
+| U_X (signed X, (−1)^(a+b)) orthogonal 4e-15, [U_X, P_V] = 0 (Pi1 5.6e-17), G' intertwining m→m', p2→p11, p1, dm ≤ 1.7e-18 abs | numeric (float) | U(1)-false |
+| m' = (π/4, π/4+0.02) R=16 fiber 64/64 ≥ +9.9914e-7 (fresh build, conjugated witnesses) | rigorous* (float) | U(1)-false |
+| 2D Cauchy-FFT at p_c: sized (N0=14, N1=11, r=0.0105, crude 1.25e-4), not run | open | U(1)-false |
+| Square Q at ψ=π/2 (needs S < 3.64e-2); cube Q × [0, π/2] (needs S < 2.16e-3) | conjectural (conditional) | U(1)-false |
+
+**Resources.** Strictly serial. Peak RSS: texb22 553 MiB, build25 ≤ 617 MiB, a70_symX_G 751 MiB, symX diagnostic 731 MiB, a60_fiber 359 MiB. MemAvailable was 10.9–12.3 GiB. Settings: 1 GiB cap, nice 19, 1 thread, python −P.

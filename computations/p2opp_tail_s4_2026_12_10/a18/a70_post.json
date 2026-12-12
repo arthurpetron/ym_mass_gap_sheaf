@@ -1,0 +1,42 @@
+{
+ "tag": "U(1)-false",
+ "two_eta_2D": 3.532956294490726e-09,
+ "eig_allowance": 4e-15,
+ "h": 0.02,
+ "mp_fiber": {
+  "fiber_LB": 9.991405459482774e-07,
+  "ncells_pos": 64,
+  "ncells": 64,
+  "chord_psi": 1.2320150891117998e-07,
+  "sup_d2psi": 0.0016361616453668413,
+  "max_grid_diff_vs_m": 3.773531780017908e-19,
+  "m_fiber_LB": 9.991405459480856e-07,
+  "m_sup_d2psi": 0.0016361616453668324,
+  "wall_s": 115.27659010887146,
+  "maxrss_MiB": 350.2890625
+ },
+ "square_psi_pi2": {
+  "corners": {
+   "p1": 3.6613442578317185e-06,
+   "m": 3.658475182955032e-06,
+   "mp": 3.658475182955053e-06,
+   "dm": 3.639891428824234e-06
+  },
+  "min_corner": 3.639891428824234e-06,
+  "spare": 3.6363584685297434e-06,
+  "S_threshold": 0.036363584685297434,
+  "status": "conditional on sup_Q||d0^2 G_poly|| < S_threshold (not yet certified)"
+ },
+ "cube_all_psi": {
+  "corners": {
+   "p1": 6.844684796533243e-07,
+   "m": 9.991405459480856e-07,
+   "mp": 9.991405459482774e-07,
+   "dm": 2.1946349294407806e-07
+  },
+  "min_corner": 2.1946349294407806e-07,
+  "spare": 2.1593053264958734e-07,
+  "S_threshold": 0.002159305326495873,
+  "status": "conditional on sup_Q||d0^2 G_poly|| < S_threshold (not yet certified)"
+ }
+}
