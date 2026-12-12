@@ -5224,3 +5224,68 @@ Target 1 used the whole serial budget, so no 2D A_q binaries were produced and n
 ### Next step (Addendum 58)
 1. **Wide bundle, streamed from disk.** Use K ≈ 48–64 (1.2k–2k compressed pairs), with the Gram matrix accumulated blockwise from /tmp so it stays under the 1 GiB cap, to match the flat cluster. Run at least 15 min per point. Alternatively, solve the dual directly in V coordinates, using X = Σ c_abc W_a⊗W_b⊗W_c restricted to the bottom ~200 eigenvectors.
 2. After that, extract the 16 A_{q0,q1} with a chain script.
+
+## Addendum 58 (2026-12-11, 17:00–17:20 PT): full-rank ADMM with exact P_V. **First positive interior witnesses at c = 0.715**: p1 (π/4, π/4) and p2 (π/2, π/4), ψ = π/2 [U(1)-false unless noted]
+
+### 1. Exact full-matrix P_V via the rank-55 basis U1 (a58_admm.py, bench mode; `/tmp/ym35/a58/bench/bench.json` → a58_bench.json)
+- P_V(M) is computed as 3 contractions with U1ᵀ (196 → 55), then 3 expansions with U1, on the exact reshape (14,14,14;14,14,14) → (196,196,196). Pi1 = U1U1ᵀ.
+- On a random symmetric M it takes **0.084 s** (old dd.PVfull: 0.28 s). ‖P_V,new(M) − P_V,old(M)‖_F / ‖P_V,old(M)‖_F = 1.6e-15, and idempotence holds to 1.2e-15 (relative). *numeric (exactness check).*
+- The K-real P_V uses block rotor/kreal: 2.26 s (A57 route: 3.51 s). It agrees with the A57 route to 1.4e-15 relative, and ‖(I − P_V)G′‖_F = 8.3e-18.
+- The low-rank lift P_V(VSVᵀ) takes 1.2 s at r = 20 and agrees with the dense route to 7e-17.
+- Timings: eigh top-k (evr) 1.2–1.3 s, full eigvalsh 1.25 s, full eigh 2.1 s (1 thread).
+
+### 2. ADMM / Douglas–Rachford in L-form (ρ-invariant)
+- Problem: min ⟨G′, X⟩ s.t. X ⪰ 0, tr X = 1, X ∈ V. The split is X ∈ S₊¹, Z ∈ V, and U ∈ V⊥ after the first step. Write L = ρU⊥ and H = G′ + L.
+- Updates: X ← Π_{S₊¹}(Z − H/ρ), using top-k eigh with an exact simplex-threshold check (k doubled until the threshold falls below the smallest computed eigenvalue). Then Y = P_V X (exact low-rank lift), Z ← αY + (1−α)Z, H ← H + ρα(X − Y), with α = 1.6.
+- Sign check (proved): at a fixed point, G′ + ρU = μI + S with S ⪰ 0 and S X = 0, so the primal certificate is **L = +ρ(I − P_V)U**.
+- Primal LB (weak duality, proved, U(1)-true): ⟨G′, X⟩ = ⟨G′ + L, X⟩ ≥ λ_min(G′ + L) for every feasible X whenever P_V L = 0.
+- Dual UB: the A57 identity-shift lemma (proved, U(1)-true), applied to Z_s = sym(Z)/tr Z ∈ V.
+- Warm start: L = L_A57 (sb_p1 / sb_p2), Z⁰ = 0.
+- Quick ρ probes at p1 (8 iterations each, no adaptation):
+
+| ρ | λ_min(G′ + L) after 8 it | rank X |
+|---|---|---|
+| 3e-6 | −3.476e-6 | 192 |
+| 3e-5 | −2.675e-6 | 288 |
+| 3e-4 | **+1.017e-6** | 667 |
+
+- Main runs: ρ₀ = 1e-3, Boyd residual balancing on relative residuals, 20 iterations, 230 s each, checks every 10 iterations (chain58.sh).
+- The adaptation drove ρ to 0.032. The best primal came at iteration 9; after that the iterate drifted, so later checks were negative. Only the best certificates are kept.
+
+### 3. Certified intervals for p* at ψ = π/2 (cut G′, c = 0.715)
+| Point | primal LB = λ_min(G′+L) (full eigvalsh) | dual UB | ‖P_V L‖_F (new / A57 route) | ‖(I−P_V)Z_s‖_F, d | Verdict | Label | Tag |
+|---|---|---|---|---|---|---|---|
+| p1 (π/4, π/4) | **+1.5227e-6** (next: 2.65e-6, 2.70e-6) | +1.169e-5 | 5.3e-19 / 1.13e-18 (‖L‖_F = 9.67e-3) | 1.2e-16, 4.17e-5 | **CERTIFIED FEASIBLE (> 0)** | rigorous* (float) | U(1)-false |
+| p2 (π/2, π/4) | **+1.3799e-6** (next: 2.57e-6, 2.61e-6) | +1.104e-5 | 5.3e-19 / 1.12e-18 (‖L‖_F = 9.63e-3) | 1.2e-16, 3.90e-5 | **CERTIFIED FEASIBLE (> 0)** | rigorous* (float) | U(1)-false |
+- p* ∈ [+1.52e-6, +1.17e-5] at p1 and p* ∈ [+1.38e-6, +1.10e-5] at p2.
+- The A57 values −3.630e-6 and −8.037e-6 were bundle stalls, not the optimum. The flat 5-cluster was the signature of a degenerate face that a 14-vector bundle cannot span; full-rank X (rank 600–1700) resolves it.
+- Independent recheck (a58_recheck.py, json a58_recheck_p{1,2}.json): the witnesses were reloaded from /tmp/ym35/a58/p{1,2}/L.bin. The A57 P_V route was used, plus a fresh LAPACK eigvalsh.
+  - The recheck reproduces λ_min = +1.52272750822044e-6 and +1.3798821443167236e-6.
+  - L is symmetric to 3e-20, and the eigenvalue float allowance is n·ε·‖G′+L‖₂ ≈ 4e-15 ≪ 1.4e-6.
+  - The P_V-residual perturbation is ‖P_V L‖_F ≈ 1e-18 ≪ 1.4e-6.
+  - Label: **rigorous* (float)**, pointwise at a single (t, ψ).
+- Scope: these are pointwise witnesses on the cut G′ at ψ = π/2 only. Covering Δ* × [0, π/2] still needs ψ-cells (A55: sup‖∂²_ψ G′‖ ≤ 1.88e-3 interior), t-cells, and the G′_smooth − G′_cut transfer. G′_smooth − G′_cut was not checked this addendum.
+- Margin: 1.4e-6 against sup‖∂²_ψ G′‖ ≈ 1.9e-3 gives a ψ-cell half-width ≈ √(2·1.4e-6/1.9e-3) ≈ 0.038 if the ψ-derivative of L is matched. *numeric estimate.*
+
+### 4. 16-block A_{q0,q1} extraction: deferred to Addendum 59
+Goal 1 was settled first, within the time cap, so no A_q binaries were produced.
+
+### 5. Resources
+- Strictly serial: run18.sh (ulimit -v 1 GiB, 1 thread, nice 19, python -P).
+- Peak RSS: 820 MiB (probe ρ = 3e-5), 789 MiB (p1), 770 MiB (p2), 523 MiB (bench), 430 MiB (recheck).
+- MemAvailable 10.7–12.0 GiB.
+- Scratch lives in /tmp/ym35/a58 (L.bin, Zs.bin, not committed).
+
+| Item | Status | Tag |
+|---|---|---|
+| Exact U1 mode-contraction P_V (1.6e-15 vs old) | numeric (exactness) | U(1)-false |
+| L-form ADMM sign L = +ρ(I−P_V)U; weak duality LB | proved | U(1)-true |
+| p1 ψ=π/2: p* ≥ +1.523e-6 | rigorous* (float) | U(1)-false |
+| p2 ψ=π/2: p* ≥ +1.380e-6 | rigorous* (float) | U(1)-false |
+| dual UBs +1.17e-5 / +1.10e-5 | rigorous* (float) | U(1)-false |
+
+### Next step (Addendum 59)
+1. Run fixed ρ ≈ 3e-4 to 1e-3 (cap the adaptation) to push the LB margin.
+2. Get witnesses at the A55 ψ-grid and at the other interior points p4, p9, p10, p11. Then build ψ-cells with a trig-degree-1/2 L(ψ) and certify cells via sup‖∂²_ψ‖.
+3. Run the 16 A_{q0,q1} extraction.
+
