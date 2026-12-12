@@ -5351,3 +5351,55 @@ Each witness L_k is cleaned (L − P_V L), then λ_min(G'(p1, ψ_k) + L_k) is ta
 | p1 fiber ψ ∈ [7π/32, π/2] certified | rigorous* (float) | U(1)-false |
 | m = 1 harmonic of G' not cancellable by π/2-periodic L | proved (elementary) | U(1)-false |
 | p11 ≅ p2 (G3), p9 ≅ p2@ψ=0, p10 ≅ p1@ψ=0 (G4) | proved / gauge-level (A54) | U(1)-false |
+
+
+---
+
+## Addendum 60 (2026-12-11): COMPLETE psi-fiber at p1 = (pi/4, pi/4): 32/32 cells of psi in [0, pi/2] certified at c = 0.715  [U(1)-false]
+
+Scope: cut G'(t0, t1, psi) of the interior SDP at c = 0.715 (A54-A59), interior twist point p1 = (pi/4, pi/4), the whole fiber psi in [0, pi/2].
+All items U(1)-false.  Scratch /tmp/ym35/a60 (not committed).  Box: strictly serial jobs under run18.sh (1 GiB AS cap, 1 thread, nice 19).
+
+**A60.1 Dual warm start (numeric, method).**  `a60_admm.py` = `a59_admm.py` + optional dual warm start (WARMZ = trace-normalised Z in V saved by
+the previous run) + early stop at a target certified LB (STOPLB).  Restarting with both H = G' + L and Z (instead of Z = 0) cut the first-iteration
+primal residual from 0.15 to 0.016 and roughly doubled the LB climb rate (p1_1: +4e-7 per 4 iterations with no sign of stalling).  Fixed rho = 3e-4 (ADAPT = 0), alpha = 1.6.
+Driver `chain60.sh`, `chain60b.sh`; midpoint warm start = average of the neighbouring nodes' L and Z (`a60_avg.py`; V-perp and V are linear, so both stay in their spaces).
+
+**A60.2 Node witnesses at p1 (rigorous* (float), U(1)-false).**  Each is lambda_min(G'(psi) + L) from a full LAPACK eigvalsh of the dense 2744 x 2744 matrix, rechecked
+independently from disk (`a59_recheck.py`: old A57 P_V route, fresh eigvalsh, float allowance n eps ||S|| <= 4.0e-15):
+
+| psi | source | iters | certified lambda_min (primal LB) | ||P_V L||_F (old route) | dual UB |
+|---|---|---|---|---|---|
+| 0 | A60 (warm L+Z from A59 -2.838e-6) | 39 | **+8.085e-7** | 1.02e-18 | +3.28e-5 |
+| pi/16 | A60 midpoint (new) | 16 | **+2.079e-6** | 1.01e-18 | +3.07e-5 |
+| pi/8 | A60 (warm L+Z from A59 -2.97e-7) | 27 | **+1.952e-6** | 1.04e-18 | +3.16e-5 |
+| 3pi/16 | A60 midpoint (new, early stop) | 4 | **+2.027e-6** | 1.04e-18 | +4.12e-5 |
+| pi/4 | A59 | - | +2.058e-6 | (A59) | +3.60e-5 |
+| 3pi/8 | A59 | - | +3.100e-6 | (A59) | +2.92e-5 |
+| pi/2 | A59 | - | +3.661e-6 | (A59) | +1.67e-5 |
+
+Both open A59 nodes (psi = 0, pi/8) are now positive.  Note psi = 0 at p1 is the gauge partner of p10 = (pi/4, -pi/4) at psi = pi/2 (A56/A59), so p10 at psi = pi/2 is
+also certified at +8.085e-7 (same matrix up to the A56 signed permutation; rigorous* (float)).
+
+**A60.3 Complete psi-fiber theorem at p1 (rigorous* (float), U(1)-false).**  L(psi) = piecewise linear interpolation of the 7 node witnesses
+{0, pi/16, pi/8, 3pi/16, pi/4, 3pi/8, pi/2} (in V-perp for every psi).  On each grid cell [a, a + h], h = pi/64, S'' = G'' (L is linear there), and the A59 chord lemma
+(proved: Weyl + concavity + Taylor remainder) gives lambda_min(S(psi)) >= min(lambda_min S(a), lambda_min S(a + h)) - (h^2/8) sup||G''||,
+with sup||G''||_op <= sum_m m^2 ||[C_m C_{4+m}]||_op = 1.6478e-3 (recomputed, matches A59), chord penalty 4.963e-7.
+Full eigvalsh at all 33 grid points (`a60_fiber.py`, arbitrary node set):
+
+- First pass with the 5 nodes {0, pi/8, pi/4, 3pi/8, pi/2}: 26/32 cells, fails 0..5 (psi in [0, 3pi/32]; min cell -5.28e-7).
+- Final pass with the 7 nodes: **32/32 cells PASS.  Global certified bound min_{psi in [0, pi/2]} lambda_min(G'(psi) + L(psi)) >= +3.122e-7** (cell 0, psi in [0, pi/64],
+  grid values +8.09e-7, +9.74e-7).  Grid lambda_min (units 1e-6, psi = k pi/64, k = 0..32):
+  0.809 0.974 1.248 1.685 2.079 1.948 1.803 1.859 1.952 1.956 1.972 2.015 2.027 2.042 2.014 2.029 2.058 2.047 1.941 1.982 2.172 2.510 2.956 3.126 3.100 3.301 3.411 3.483 3.545 3.610 3.665 3.686 3.661.
+
+Hence: at the interior twist point p1 = (pi/4, pi/4) the c = 0.715 cut G' admits a feasible witness L(psi) in V-perp for EVERY psi in [0, pi/2], i.e. p*(p1, psi) >= +3.12e-7 > 0
+on the whole fiber (rigorous* (float); the float allowance 4e-15 is negligible).  Status: rigorous* (float) — not arb; upgrading needs an interval eigen-bound on 33 dense matrices
+plus interval sup||G''||.  This is a single twist point (t0, t1); covering the 2D interior (t0, t1) still needs a (t0, t1) chord/Lipschitz step (open).
+
+**A60.4 Resources.**  Peak RSS 824-833 MiB (ADMM), 415-430 MiB (rechecks), 351 MiB (fiber); min MemAvailable 10.8 GiB; wall ~21 min total.
+
+**A60.5 Not done.**  16-block A_{q0,q1} extraction (A56 W_R, W_X): deferred to A61 (Goal 1 used ~21 min; the extraction needs a harmonic-resolved T_ex build, which the six
+fixed-(t0, t1) builds on disk cannot supply alone).  p2 fiber, p4, p9-p11 fibers open.
+
+Committed: a60_admm.py, a60_fiber.py, a60_avg.py, chain60.sh, chain60b.sh, a60_admm_p1_{psi0,psi1,m1,m3}.json, a60_recheck_p1_{psi0,psi1,m1,m3}.json, a60_fiber_p1_{5node,7node}.json.
+
