@@ -1,0 +1,13 @@
+{
+ "calibration": "P",
+ "a_rotor_DgT_eq_DgTransp_maxerr": 7.892362715077417e-16,
+ "a_rotor_signed_variant_maxerr": 1.9768839687643776,
+ "b_phi_zT_unsigned_swap_maxerr": 0.0,
+ "b_phi_zT_signed_swap_maxerr": 2.8243440235135275,
+ "c_phi_hzh_sign_maxerr": 0.0,
+ "c_phi_hzTh_signed_swap_maxerr": 0.0,
+ "d_qpsi_fixed_by_hzTh_maxerr": 0.0,
+ "d_qpsi_moved_by_zT_min": 1.2246467991473532e-16,
+ "M_swap_check": 0.0,
+ "casimir_link_check": 2.482534153247273e-16
+}
