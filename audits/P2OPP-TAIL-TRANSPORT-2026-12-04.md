@@ -5403,3 +5403,90 @@ fixed-(t0, t1) builds on disk cannot supply alone).  p2 fiber, p4, p9-p11 fibers
 
 Committed: a60_admm.py, a60_fiber.py, a60_avg.py, chain60.sh, chain60b.sh, a60_admm_p1_{psi0,psi1,m1,m3}.json, a60_recheck_p1_{psi0,psi1,m1,m3}.json, a60_fiber_p1_{5node,7node}.json.
 
+
+
+## Addendum 61 (2026-12-11, 18:15–18:40 PT): the 16 independent 2D harmonics A_{q0,q1} of T_ex(t0, t1) are built exactly (Route A, exponent tagging); all 85 rebuilt by W_R, W_X and checked against 10 texb22 builds to ≤ 2.2e-15; global 2D derivative bounds; T_ex ≻ 0 with an open Perron gap on the π/8 grid of Δ [U(1)-false unless noted]
+
+Scripts (computations/p2opp_tail_s4_2026_12_10/a18): a61_harm.py, a61_verify.py, a61_bounds.py, chain61.sh. Outputs: a61_harm.json, a61_verify_pts.json, a61_verify_edge.json, a61_bounds.json. Scratch: /tmp/ym35/a61/Aq2d/A2d.bin (16 rows × texb offsets, complex128, 7.3 GB), A2d_off.npy, A2d.json (**not committed**).
+
+### 1. Exact extraction by exponent tagging (Route A) [proved construction; numeric float values]
+- The twist enters M_ex = A3 A2 A1 A0 only through A0 = Ptw(t0, t1) = Σ_t c_t Σ_{a,b ≤ t} e^{i t0 (2a − t)} e^{i t1 (2b − t)} Y_ab ⊗ Y_abᵀ (mgap.py; A45 (1a)). So Ptw = Σ_q e^{i q·t} Ptw_q, where Ptw_q collects the (t, a, b) with 2a − t = q0 and 2b − t = q1.
+- **Support (proved):** q0 ≡ q1 ≡ t (mod 2) and |q0|, |q1| ≤ t ≤ T = 6. The harmonic set is therefore max(|q0|, |q1|) ≤ 6 with q0 ≡ q1 (mod 2), which is 7² + 6² = **85** harmonics. (Correction to the earlier wording "|q0| + |q1| ≤ 6": the count of 85 is right, but the support is the ℓ∞ ball, not the ℓ1 ball.) All 85 Ptw_q are nonzero (11,292 nnz in total). Harmonics outside this set are **identically zero by construction**, not just numerically small.
+- **Check:** Σ_q e^{iq·(π/2, π/2)} Ptw_q − Ptw(apex) = 1.2e-32.
+- **One chain product per block.** Yt = A1ᵀ A2ᵀ A3ᵀ is twist-free and is built once per charge block. Then M_qᵀ = A0_qᵀ Yt (a cheap sparse product), and A_q = kh (M_q + M_{−q}^†)/2 kh exactly, because sym is linear; A_{−q} = A_q^† holds by construction. The 16 representatives 0 ≤ q1 ≤ q0 ≤ 6, q0 ≡ q1 (mod 2), were written for all 145 blocks. A_{0,0} is Hermitian to 1.4e-17.
+- Telemetry: 499 s wall, 470 s CPU (194 s of it svdvals), peak RSS 660 MiB, MemAvailable 11.2–11.9 GiB.
+
+### 2. Rebuilding all 85 from 16, and verification (a61_verify.py) [rigorous* (float) residuals; U(1)-false]
+- **Rebuild.** ⟨R, X⟩ acts on ℤ² as D4 (order 8, enumerated from words; −I = (RX)²). Each g gives A_{g q}[g k] = W_g A_q[k] W_gᵀ, a block-to-block signed permutation. The 16 orbits produce exactly **85 distinct images**.
+- **Consistency checks:**
+  - Different words that reach the same image (stabilisers of the diagonal and axis reps) agree to **0.0**.
+  - The −I route against Hermiticity, A_{−q} = A_q^† (an independent identity), agrees to **1.4e-17**.
+- **Against the texb22 builds on disk** (T_rebuilt(t) = Σ_85 A_q e^{iq·t} vs the symmetrised raw blocks, max over the 145 blocks of the Frobenius residual; entries up to about 4.3):
+
+| point | (t0, t1) | ‖T_rebuilt − T_disk‖_F (max block) |
+|---|---|---|
+| a54/p1 | (π/4, π/4) | 1.29e-15 |
+| a54/p2 | (π/2, π/4) | 1.10e-15 |
+| a54/p4 | (π/2, π/2) | 1.96e-15 |
+| a54/p9 | (π/2, −π/4) | 1.13e-15 |
+| a54/p10 | (π/4, −π/4) | 1.31e-15 |
+| a56/p11 | (π/4, π/2) | 1.11e-15 |
+| a54/p6 | (3π/16, π) | 1.07e-15 |
+| data27/tc00 (edge) | (0, 0) | 2.18e-15 |
+| data27/tch0 (edge) | (π/2, 0) | 8.0e-16 |
+| data27/tcp0 (edge) | (π, 0) | 1.35e-15 |
+
+  All of these are below the 1e-13 target by about 45×.
+- **Edge sum against the A46 1D fit:** ‖Σ_{q1} A_{q0,q1} − A_{q0}^{A46}‖_F (max block) = 2.28e-12, 2.10e-12, 1.53e-12, 9.9e-13, 3.9e-13, 1.2e-13, 2.0e-14 for q0 = 0..6. This sits at the known A46 least-squares noise level (fit residual 8.5e-13, cond(X) = 2.8e4) and is **not** a defect of the 2D blocks: at the edge nodes the 2D rebuild agrees with the direct builds to ≤ 2.2e-15. The exact 2D blocks therefore **supersede** /tmp/ym35/a46/Aq.bin. Since ‖A_6^{2D}‖ is at the 1e-9 level, the q0 = 6 sum is genuinely nonzero, and A46's ‖A_6‖ = 1.01e-8 was of the right order.
+- Telemetry: pts 176 s (peak RSS 818 MiB); edge 109 s (peak RSS 692 MiB); MemAvailable 11.4–11.9 GiB.
+
+### 3. Harmonic norms and global 2D derivative bounds (a61_bounds.py) [proved from (1a) + orbit invariance; constants rigorous* (float)]
+- ‖A_{gq}‖ = ‖A_q‖, because signed permutations and † preserve the norm. Hence sup_{t ∈ ℝ²} ‖∂0^a ∂1^b T_ex(t)‖ ≤ Σ_{85 q} |q0|^a |q1|^b ‖A_q‖. These bounds hold on all of ℝ², in particular on Δ.
+- ‖A_q‖_op (svdvals, max over blocks), one value per rep:
+
+| (q0,q1) | (0,0) | (1,1) | (2,0) | (2,2) | (3,1) | (3,3) | (4,0) | (4,2) |
+|---|---|---|---|---|---|---|---|---|
+| ‖A‖_op | 1.9758 | 0.65535 | 6.707e-2 | 0.11041 | 4.860e-3 | 8.230e-3 | 1.578e-4 | 1.367e-4 |
+
+| (q0,q1) | (4,4) | (5,1) | (5,3) | (5,5) | (6,0) | (6,2) | (6,4) | (6,6) |
+|---|---|---|---|---|---|---|---|---|
+| ‖A‖_op | 2.617e-4 | 1.332e-6 | 1.340e-6 | 2.551e-6 | 2.39e-9 | 2.65e-9 | 2.77e-9 | 5.32e-9 |
+
+- **Global bounds (op-norm route):**
+  - sup ‖T_ex‖ ≤ **5.382**
+  - sup ‖∂_{t0} T_ex‖ = sup ‖∂_{t1} T_ex‖ ≤ **3.958**
+  - sup ‖∂²_{t0} T_ex‖ = sup ‖∂²_{t1} T_ex‖ ≤ **5.448**
+  - sup ‖∂_{t0}∂_{t1} T_ex‖ ≤ **4.827**
+  - sup ‖∂³_{t0} T_ex‖ ≤ 8.790 and sup ‖∂⁴_{t0} T_ex‖ ≤ 16.61
+- **Fully certified-type route.** Using min(‖·‖_F, √(‖·‖_1 ‖·‖_∞)) in place of svdvals, which avoids trusting the LAPACK top singular value, gives 7.413, 5.391, 7.430, 6.376, 7.430.
+- The ∂_{t0} bound (3.958) is uniform in t1. It is looser than the A46 edge-only value of 2.524 because the edge sum Σ_{q1} lets harmonics cancel.
+
+### 4. T_ex spectrum on the π/8 grid of Δ = {0 ≤ t1 ≤ t0, t0 + t1 ≤ π} (25 points; exact T_ex from the shared Yt; full eigvalsh, all 145 blocks) [rigorous* (float) pointwise; U(1)-false]
+- **λ_min(T_ex) > 0 at all 25 points**: the minimum is **+2.076e-5** at (0, 0) and the maximum +2.71e-5 at (π/2, π/2). So T_ex ≻ 0 on the grid, which is consistent with the A46 numeric lead that T ≻ 0 makes |T|^7 = T^7 and G'_smooth real-analytic.
+- **The Perron gap is open everywhere on the grid.** λ_0 is the top eigenvalue of block (0,0); λ_1 is the largest |λ| over everything else.
+  - Minimum gap λ_0 − |λ_1| = **0.3551** at (3π/4, π/4).
+  - Maximum ratio |λ_1|/λ_0 = **0.8526** at the apex (π/2, π/2).
+  - Edge row (t1 = 0): ratio 0.628 to 0.757, matching A45/A46 (0.7573 at t0 = 0, 0.6277 at t0 = π).
+  - The interior is tighter: ratio 0.77 to 0.85, increasing toward the apex.
+- **Uniform gap on all of Δ** (from these node values together with the §3 bound sup‖∂_u T‖ ≤ 3.958·(|u0| + |u1|) and Weyl): at grid spacing h = π/8 the Weyl radius is far larger than the gap, so a uniform 2D gap certificate needs either a finer mesh or the A46-style midpoint/per-block Δ^b construction. This is **not done**; it is the next step.
+
+| Item | Status | Tag |
+|---|---|---|
+| Support of T_ex harmonics = {max(\|q0\|,\|q1\|) ≤ 6, q0 ≡ q1 mod 2} (85); all others identically 0 | proved (construction) | U(1)-false |
+| 16 reps A_{q0,q1} built exactly via exponent tagging (one twist-free chain product per block) | numeric (float), exact up to round-off | U(1)-false |
+| 85 rebuilt by D4 = ⟨W_R, W_X⟩: stabiliser agreement 0.0, −I vs † 1.4e-17 | rigorous* (float) | U(1)-false |
+| T_rebuilt vs 10 texb22 builds (6 interior + p6 + 3 edge): ≤ 2.18e-15 Frobenius per block | rigorous* (float) | U(1)-false |
+| Σ_{q1} A_{q0,q1} vs A46 1D fit: ≤ 2.3e-12 (A46 fit noise) | numeric | U(1)-false |
+| Global sup bounds ‖T‖ ≤ 5.382, ‖∂_i T‖ ≤ 3.958, ‖∂_i² T‖ ≤ 5.448, ‖∂0∂1 T‖ ≤ 4.827 (op); 7.41 / 5.39 / 7.43 / 6.38 (F/√(1·∞)) | proved + rigorous* (float) constants | U(1)-false |
+| λ_min(T_ex) ≥ +2.08e-5 and Perron gap ≥ 0.355 (ratio ≤ 0.853) at the 25 π/8 grid points of Δ | rigorous* (float) pointwise | U(1)-false |
+| Uniform Perron gap / T_ex ≻ 0 on all of Δ | open (needs mesh + per-block Weyl) | — |
+| p2 = (π/2, π/4) ψ-sweep | not run (deferred to A62) | — |
+
+### 5. Next (Addendum 62)
+- p2 = (π/2, π/4) ψ-sweep (dual warm-started a60_admm.py, ψ ∈ {π/2, 3π/8, π/4, π/8, 0}; p2 also covers p9 and p11 by symmetry).
+- Uniform 2D Perron gap and T ≻ 0 on Δ: per-block Weyl radii from the 16 rep norms on a π/16–π/32 mesh. Evaluating T from A2d.bin is now pure index maps, and the direct Yt route costs about 8 min for 25 points × 145 blocks.
+- Use the exact A_{q0,q1} for the A45 §4(b) Taylor model in ΔT on 2D cells.
+
+Resources: strictly serial (run18.sh: ulimit -v 1 GiB, 1 thread, nice 19, python -P, venv2); peak RSS 818 MiB; MemAvailable 11.2–11.9 GiB throughout.
+
+Committed: a61_harm.py, a61_verify.py, a61_bounds.py, chain61.sh, a61_harm.json, a61_verify_pts.json, a61_verify_edge.json, a61_bounds.json.
