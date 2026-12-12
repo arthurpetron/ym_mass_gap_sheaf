@@ -1,0 +1,91 @@
+{
+ "label": "truncation lemma proved, bounds rigorous* (float); timings numeric; U(1)-false; ||W||^2=4.1114 (A64)",
+ "U1": "U(1)-false",
+ "N": 304,
+ "TOL": 1e-09,
+ "n_points_Delta": 5929,
+ "done_before": 96,
+ "done_now": 416,
+ "new_points": 320,
+ "batch_wall_s": 329.1147840023041,
+ "mean_s_per_pt": 1.0054572261869907,
+ "max_tailF_bound_new": 2.7911339380414078e-09,
+ "max_tail128_new": 2.7911339380414078e-09,
+ "rank_min": 128,
+ "rank_max": 128,
+ "rank_mean": 128.0,
+ "mean_MB_per_pt_new": 3.008512,
+ "disk_factors_GB": 1.25159424,
+ "staging_GB": 1.482656512,
+ "remaining_points": 5513,
+ "remaining_hours": 1.5397460244357999,
+ "projected_disk_total_GB": 17.837520895999997,
+ "rank_safety": [
+  {
+   "point": "V_pi0",
+   "x": [
+    3.141592653589793,
+    0.0
+   ],
+   "l0": 1.4250470890516158,
+   "min_eig_over_l0": 1.6739656282230407e-05,
+   "bound128": 2.43959987401756e-07,
+   "exact128": 2.3877345854887793e-13,
+   "r_adapt": 128,
+   "bound_r": 2.43959987401756e-07,
+   "exact_r": 2.3877345854887793e-13
+  },
+  {
+   "point": "dm",
+   "x": [
+    0.8053981633974483,
+    0.8053981633974483
+   ],
+   "l0": 2.9636449315335325,
+   "min_eig_over_l0": 7.771193259859481e-06,
+   "bound128": 3.6890998345203376e-09,
+   "exact128": 5.679328165255259e-15,
+   "r_adapt": 128,
+   "bound_r": 3.6890998345203376e-09,
+   "exact_r": 5.679328165255259e-15
+  }
+ ],
+ "drift": [
+  {
+   "jk": [
+    13,
+    5
+   ],
+   "rank": 128,
+   "dense_vs_lowrank_F": 2.9093768726743688e-15,
+   "tail_bound": 2.101480457955481e-09,
+   "l0_diff": 6.661338147750939e-15
+  },
+  {
+   "jk": [
+    22,
+    3
+   ],
+   "rank": 128,
+   "dense_vs_lowrank_F": 3.19607336155723e-15,
+   "tail_bound": 2.2636321284752565e-09,
+   "l0_diff": 9.769962616701378e-15
+  },
+  {
+   "jk": [
+    28,
+    9
+   ],
+   "rank": 128,
+   "dense_vs_lowrank_F": 3.3141195675923334e-15,
+   "tail_bound": 2.47817050540746e-09,
+   "l0_diff": 7.105427357601002e-15
+  }
+ ],
+ "last_jk": [
+  28,
+  9
+ ],
+ "maxrss_MiB": 782.5859375,
+ "wall_s": 339.26929235458374
+}

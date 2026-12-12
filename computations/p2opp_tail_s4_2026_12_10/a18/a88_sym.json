@@ -1,0 +1,135 @@
+{
+ "central_element": 7,
+ "central_maps_b_to_minus_b": true,
+ "z": [
+  0.73,
+  0.41,
+  0.17,
+  -0.13
+ ],
+ "blocks": {
+  "(1, 1)": {
+   "b": 81,
+   "minus_b": 63,
+   "m": 1260,
+   "D_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 1.3877787807814457e-17
+   },
+   "D_minus_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 1.3877787807814457e-17
+   },
+   "rel_identity_defect": 5.272051896394684e-17,
+   "rel_sv_diff": 3.0499967121099027e-16,
+   "rel_eig_diff_matched": 3.0482189330040548e-15,
+   "norm2": 2.2750496341050463,
+   "rho": 2.258183832119503
+  },
+  "(1, -1)": {
+   "b": 80,
+   "minus_b": 64,
+   "m": 1260,
+   "D_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 1.3877787807814457e-17
+   },
+   "D_minus_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 1.3877787807814457e-17
+   },
+   "rel_identity_defect": 5.0933504409540694e-17,
+   "rel_sv_diff": 2.646207484395165e-16,
+   "rel_eig_diff_matched": 1.667614960170781e-15,
+   "norm2": 2.517315133840875,
+   "rho": 2.4713773157895567
+  },
+  "(-8, 6)": {
+   "b": 7,
+   "minus_b": 137,
+   "m": 4,
+   "D_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 0.0
+   },
+   "D_minus_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 0.0
+   },
+   "rel_identity_defect": 0.0,
+   "rel_sv_diff": 1.5904832321328078e-16,
+   "rel_eig_diff_matched": 1.2764064171562338e-15,
+   "norm2": 0.000681680982597729,
+   "rho": 0.0006805495312499794
+  },
+  "(-4, 4)": {
+   "b": 40,
+   "minus_b": 104,
+   "m": 251,
+   "D_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 3.469446951953614e-18
+   },
+   "D_minus_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 3.469446951953614e-18
+   },
+   "rel_identity_defect": 1.8093217651210605e-16,
+   "rel_sv_diff": 1.7450850619398335e-16,
+   "rel_eig_diff_matched": 3.1594648957421747e-15,
+   "norm2": 0.3777437187723255,
+   "rho": 0.36955513733896544
+  },
+  "(2, 2)": {
+   "b": 90,
+   "minus_b": 54,
+   "m": 942,
+   "D_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 6.938893903907228e-18
+   },
+   "D_minus_b": {
+    "n_harm": 85,
+    "n_q": 85,
+    "pairs_checked": 43,
+    "max_abs_imag": 0.0,
+    "max_transpose_defect": 6.938893903907228e-18
+   },
+   "rel_identity_defect": 5.954709210210585e-17,
+   "rel_sv_diff": 3.179890321970723e-16,
+   "rel_eig_diff_matched": 5.7773759418002594e-15,
+   "norm2": 1.3965551163250194,
+   "rho": 1.3904818542319313
+  }
+ },
+ "maxrss_MiB": 255.10546875,
+ "wall_s": 63.953038454055786,
+ "label": "lemma proved given (D); (D) checked on stored float data; spectra agreement rigorous* (float) numeric; U(1)-false"
+}

@@ -1,0 +1,214 @@
+{
+ "label": "rebuilt from logs/a88_split.out KID/LEAF lines (final JSON write failed: int64); nested-L4 + plain-Weyl proved; rigorous* (float); U(1)-false; ||W||^2=4.1114 (A64)",
+ "kids": [
+  {
+   "leaf": 263,
+   "tile": "7_0.10",
+   "mu": 1.243,
+   "r_in": 0.1755,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9346,
+   "certified": true
+  },
+  {
+   "leaf": 263,
+   "tile": "7_0.10",
+   "mu": 1.272,
+   "r_in": 0.1577,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9049,
+   "certified": true
+  },
+  {
+   "leaf": 263,
+   "tile": "7_0.10",
+   "mu": 1.2531,
+   "r_in": 0.1763,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9448,
+   "certified": true
+  },
+  {
+   "leaf": 263,
+   "tile": "7_0.10",
+   "mu": 1.2814,
+   "r_in": 0.1585,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9153,
+   "certified": true
+  },
+  {
+   "leaf": 272,
+   "tile": "7_0.10",
+   "mu": 1.272,
+   "r_in": 0.1565,
+   "branch_same": true,
+   "max_ub_over_mu": 0.8973,
+   "certified": true
+  },
+  {
+   "leaf": 272,
+   "tile": "7_0.10",
+   "mu": 1.2429,
+   "r_in": 0.1735,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9215,
+   "certified": true
+  },
+  {
+   "leaf": 272,
+   "tile": "7_0.10",
+   "mu": 1.2812,
+   "r_in": 0.157,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9074,
+   "certified": true
+  },
+  {
+   "leaf": 272,
+   "tile": "7_0.10",
+   "mu": 1.2521,
+   "r_in": 0.1745,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9317,
+   "certified": true
+  },
+  {
+   "leaf": 267,
+   "tile": "7_0.10",
+   "mu": 1.2324,
+   "r_in": 0.1714,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9088,
+   "certified": true
+  },
+  {
+   "leaf": 267,
+   "tile": "7_0.10",
+   "mu": 1.2625,
+   "r_in": 0.1528,
+   "branch_same": true,
+   "max_ub_over_mu": 0.8791,
+   "certified": true
+  },
+  {
+   "leaf": 267,
+   "tile": "7_0.10",
+   "mu": 1.2436,
+   "r_in": 0.171,
+   "branch_same": true,
+   "max_ub_over_mu": 0.918,
+   "certified": true
+  },
+  {
+   "leaf": 267,
+   "tile": "7_0.10",
+   "mu": 1.2716,
+   "r_in": 0.1538,
+   "branch_same": true,
+   "max_ub_over_mu": 0.8895,
+   "certified": true
+  },
+  {
+   "leaf": 268,
+   "tile": "7_0.10",
+   "mu": 1.2075,
+   "r_in": 0.237,
+   "branch_same": true,
+   "max_ub_over_mu": 1.0218,
+   "certified": false
+  },
+  {
+   "leaf": 268,
+   "tile": "7_0.10",
+   "mu": 1.1687,
+   "r_in": 0.2632,
+   "branch_same": true,
+   "max_ub_over_mu": 1.0642,
+   "certified": false
+  },
+  {
+   "leaf": 268,
+   "tile": "7_0.10",
+   "mu": 1.1994,
+   "r_in": 0.2321,
+   "branch_same": true,
+   "max_ub_over_mu": 0.9952,
+   "certified": true
+  },
+  {
+   "leaf": 268,
+   "tile": "7_0.10",
+   "mu": 1.1584,
+   "r_in": 0.2596,
+   "branch_same": true,
+   "max_ub_over_mu": 1.0386,
+   "certified": false
+  },
+  {
+   "leaf": 212,
+   "tile": "6_0.11",
+   "mu": 1.3781,
+   "r_in": 0.2771,
+   "branch_same": true,
+   "max_ub_over_mu": 1.1188,
+   "certified": false
+  },
+  {
+   "leaf": 212,
+   "tile": "6_0.11",
+   "mu": 1.3619,
+   "r_in": 0.2878,
+   "branch_same": true,
+   "max_ub_over_mu": 1.1418,
+   "certified": false
+  },
+  {
+   "leaf": 212,
+   "tile": "6_0.11",
+   "mu": 1.3304,
+   "r_in": 0.2705,
+   "branch_same": true,
+   "max_ub_over_mu": 1.1136,
+   "certified": false
+  },
+  {
+   "leaf": 212,
+   "tile": "6_0.11",
+   "mu": 1.3106,
+   "r_in": 0.2832,
+   "branch_same": true,
+   "max_ub_over_mu": 1.14,
+   "certified": false
+  }
+ ],
+ "leaves": [
+  {
+   "leaf": 263,
+   "tile": "7_0.10",
+   "certified": true
+  },
+  {
+   "leaf": 272,
+   "tile": "7_0.10",
+   "certified": true
+  },
+  {
+   "leaf": 267,
+   "tile": "7_0.10",
+   "certified": true
+  },
+  {
+   "leaf": 268,
+   "tile": "7_0.10",
+   "certified": false
+  },
+  {
+   "leaf": 212,
+   "tile": "6_0.11",
+   "certified": false
+  }
+ ],
+ "worst15_certified": 13,
+ "blocks140_timing": "lost (JSON write failure); rerun in A89"
+}
