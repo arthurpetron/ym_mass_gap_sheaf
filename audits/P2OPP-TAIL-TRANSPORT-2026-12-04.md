@@ -8595,3 +8595,24 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a130_stream_psi.py (unchanged)
 ### 4. Remaining (honest)
 - 36 of 164 nodes remain: ranks 128..163, three chunks of 12 (about 15-21 min each). Resume: run18.sh NAME a130_stream_psi.py chunk r0 r1.
 - Afterwards: K = 20 coefficient read-out, per-layer uniform-in-psi certification, A110 final. The 3D-slab (t0, t1) curvature stays NUMERIC until then; C1 at psi = pi/2 remains closed per A127. U(1)-false.
+## Addendum 135 (2026-12-13, ~11:45 PT): Batch 6 of the 9-psi streaming 2D torus-DFT accumulator: canonical ranks 128..151 folded, 152 of 164 nodes done [U(1)-false]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a130_stream_psi.py (unchanged); summary JSON: a135_stream_batch6.json. Live accumulator: /tmp/ym35/a130/acc.bin (29.71 GB, not committed). Origin was at A134 (07f091ff) when this started.
+
+### 1. What was run (rigorous* (float64) numerics)
+- Preflight: state.json had done_ranks = 0..127, pending = None, staged empty, no modes_*.bin files, no A130_* test variables.
+- Two strictly serial 12-node chunks via run18.sh (1 GiB AS, 1 thread, nice 19, python -P): [128,140), [140,152). Both exited 0.
+  - Wall times: 936.6 s and 939.3 s (total 1875.9 s); fold times 209.0 s and 201.5 s. Per node (24 nodes): mean 57.0 s, max 67.6 s.
+- Post-run check: done_ranks = 0..151 (152 unique, contiguous, no gaps or duplicates), pending = None, staged empty, no modes_*.bin left.
+
+### 2. Perron / residual / parity summary (rigorous* (float64))
+- Batch 6 (ranks 128..151, 24 nodes): min Re lam0 = 1.769382, min Perron gap = 0.956763, max |Im lam0| = 0.012928, max non-Perron |lam| = 0.81438, max eigenpair residual 7.284e-15, P0 idempotence 1.221e-15, commutator 1.333e-15, parity defect 7.297e-18 abs / 2.217e-13 rel.
+- Cumulative (ranks 0..151, 152 nodes): min Re lam0 = 1.736814, min gap = 0.941311, max |Im lam0| = 0.019162, max non-Perron |lam| = 0.81438, max residual 9.309e-15, P0 idempotence 2.22e-15, commutator 1.333e-15, parity defect 7.419e-18 abs / 2.257e-13 rel.
+- Unchanged in kind from Batches 1-5 and consistent with A123's 2D Perron isolation (margin 0.418 at rho = pi/24); node-wise numerics, not yet a certificate.
+
+### 3. Resources
+- Peak RSS 555 MiB per chunk (run18 peak 555.5 MiB), min sampled MemAvailable 9.9 GiB (10137 MiB), /tmp free 40.1-40.2 GB before and after each chunk, /workspace 2.84 GB free.
+
+### 4. Remaining (honest)
+- 12 of 164 nodes remain: ranks 152..163, one chunk of 12 (about 16 min). Resume: run18.sh NAME a130_stream_psi.py chunk 152 164.
+- Afterwards: K = 20 coefficient read-out, per-layer uniform-in-psi certification, A110 final. The 3D-slab (t0, t1) curvature stays NUMERIC until then; C1 at psi = pi/2 remains closed per A127. U(1)-false.

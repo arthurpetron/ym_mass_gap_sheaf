@@ -1,0 +1,118 @@
+{
+ "addendum": 135,
+ "tag": "U(1)-false; rigorous* (float64) numerics",
+ "ranks_batch6": [
+  128,
+  151
+ ],
+ "ranks_cumulative": [
+  0,
+  151
+ ],
+ "of": 164,
+ "batch6": {
+  "n": 24,
+  "min_re_lam0": 1.7693815228003322,
+  "min_perron_gap": 0.9567631331312872,
+  "max_abs_im_lam0": 0.012928085983699718,
+  "max_nonperron_abs_lam": 0.8143763927270089,
+  "max_eig_resid": 7.284065766110943e-15,
+  "max_P0_idempotence": 1.2212455003443992e-15,
+  "max_commutator_err": 1.3326915197518205e-15,
+  "max_parity_defect_abs": 7.29669963541196e-18,
+  "max_parity_defect_rel": 2.2166041194660713e-13,
+  "mean_node_wall_s": 57.03071203827858,
+  "max_node_wall_s": 67.59907269477844
+ },
+ "cumulative": {
+  "n": 152,
+  "min_re_lam0": 1.7368139721297913,
+  "min_perron_gap": 0.9413107327887928,
+  "max_abs_im_lam0": 0.01916218764376485,
+  "max_nonperron_abs_lam": 0.8143763927270089,
+  "max_eig_resid": 9.309309154659028e-15,
+  "max_P0_idempotence": 2.2204461445415175e-15,
+  "max_commutator_err": 1.3326915197518205e-15,
+  "max_parity_defect_abs": 7.419041554098197e-18,
+  "max_parity_defect_rel": 2.256920338844341e-13,
+  "mean_node_wall_s": 62.34297273660961,
+  "max_node_wall_s": 340.7496919631958
+ },
+ "chunks": [
+  {
+   "r0": 128,
+   "r1": 140,
+   "folded": [
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139
+   ],
+   "fold_s": 208.9640510082245,
+   "wall_s": 936.5659055709839,
+   "tmpfree_GB_start": 40.14221312,
+   "tmpfree_GB_end": 40.15710208,
+   "memavail_start": 11955,
+   "memavail_end": 11477,
+   "maxrss_MiB": 555,
+   "n_done": 140
+  },
+  {
+   "r0": 140,
+   "r1": 152,
+   "folded": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151
+   ],
+   "fold_s": 201.53639769554138,
+   "wall_s": 939.3153395652771,
+   "tmpfree_GB_start": 40.240009216,
+   "tmpfree_GB_end": 40.158875648,
+   "memavail_start": 11626,
+   "memavail_end": 11560,
+   "maxrss_MiB": 556,
+   "n_done": 152
+  }
+ ],
+ "run18": {
+  "a135_c1": {
+   "exit": "0",
+   "peak_rss_MiB": 555.44921875,
+   "min_memavail_MiB": 10514
+  },
+  "a135_c2": {
+   "exit": "0",
+   "peak_rss_MiB": 555.45703125,
+   "min_memavail_MiB": 10137
+  }
+ },
+ "state_check": {
+  "done_ranks_count": 152,
+  "unique": 152,
+  "contiguous_0_151": true,
+  "pending": null,
+  "staging_modes_files": 0
+ },
+ "acc_bytes": 29713884960,
+ "min_memavail_MiB_sampled": 10137,
+ "tmp_free_GB_after": 40.129347584,
+ "workspace_free_GB": 2.837823488
+}
