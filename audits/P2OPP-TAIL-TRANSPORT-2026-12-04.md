@@ -8294,3 +8294,29 @@ Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a125_M.py (stages lmin, M) an
 **5. Status.**
 - **C1 is unchanged:** +3.060e-7 (A122 1D midpoint) or +2.945e-7 (A118). Corners are rigorous* and the curvature sup is still numeric until the 164-node 2D DFT is complete and certified.
 - New rigorous* inputs: M(pi/24) <= 1.065e3, M(pi/32) <= 292.5, and the PSD Perron-block centres.
+
+
+## Addendum 126 (2026-12-13, ~06:25 PT): batch 2 of the A125 2D torus DFT. Canonical ranks 24-96 (72 nodes) are evaluated, so the cumulative total is 96 of 164. Perron isolation holds at every node (min Re lam0 = 1.7368, gap >= 0.9413). The streaming FFT2 + Cholesky + A110 closure script a126_dft2d_cert.py is staged but NOT run. C1 is unchanged [U(1)-false]
+
+Scripts and summary: computations/p2opp_tail_s4_2026_12_10/a18/a125_dft2d.py (unchanged, stage batch) and the new a126_dft2d_cert.py (stages coef, cert, final; not run); summary a126_dft2d_batch2.json. All jobs ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19) in three chunks of 24 nodes each: ranks 24-48, 48-72 and 72-96. Wall times were 697 s, 689 s and 699 s, about 23.6 s per node. Peak RSS was 604 MiB and MemAvailable stayed between 10.3 and 11.9 GiB. Each chunk staged at most 48 A-points (about 21 GB) in /tmp/ym35/a125/A and deleted them afterwards. /tmp went from 63 GB free to 55 GB free, and /workspace stayed at 2.7 GB free. Node data (H{p}r/i, about 120 MB per node, 11.6 GB in total) lives in /tmp/ym35/a125/nodes and is NOT committed.
+
+**1. Node diagnostics (rigorous* (float64) per node; U(1)-false).** Over all 96 completed nodes:
+- Min Re lam0 = 1.73681, and max |Im lam0| = 0.0191.
+- Min Perron gap = 0.94131, and max |other eigenvalue| = 0.8069.
+- Eigen-residual <= 9.1e-15, P0 idempotence error <= 2.2e-15, [T, P0] error <= 1.2e-15, G asymmetry <= 2.2e-19.
+- For the 72 new nodes alone: min Re lam0 = 1.73820 and gap >= 0.94230.
+These sit far inside the A123 certified isolation box at rho = pi/24 (Re lam0 >= 1.469), as expected, because every node lies on |z_j - t_j*| = pi/128.
+
+**2. Staged certification script a126_dft2d_cert.py (method proved; numbers will be rigorous* (float64); U(1)-false).**
+- Stage coef runs a streaming FFT2 over 12-row slabs, holding about 170 MB of the 324-point slab in memory at a time. It rebuilds the non-canonical points from H(conj z) = conj H(z) and writes the real coefficient files /tmp/ym35/a125/coef/C{n0}_{n1}.bin (about 19.5 GB). It records max |Im chat| as a reality check. The stage is resumable through progress.json.
+- Stage cert computes PP/PQ/QQ norms of chat_{n0 n1} for every (n0, n1) with n0 >= 2 or n1 >= 2. It uses the A115 Cholesky lemma when the weighted contribution is >= 1e-11, and the Frobenius norm (a valid op-norm upper bound) otherwise. The stage is resumable through cert.jsonl.
+- Stage final computes E_j = sum n_j(n_j - 1) a_B delta^(n_j - 2 + n_o) + err, with err = max(A125 JSON value 6.91e-5, 7.2e-5) per direction. It then forms e_B = s^2/8 (E_0 + E_1) and the A110 Schur surplus with the A118-shifted (m, Lambda).
+- The DFT index and conjugation convention was checked on the scalar holomorphic test function cos(3 z0) e^(2 z1) + z0 z1^3: a_{2,1} is reproduced to 1.8e-13 relative, with |Im| <= 3.8e-17.
+
+**3. Status.**
+- **C1 is unchanged:** surplus +3.060e-7 (A122 1D midpoint) or +2.945e-7 (A118). Corners are rigorous*, and the curvature sup stays numeric until all 164 nodes are in and certified.
+- Resume for Addendum 127, in computations/p2opp_tail_s4_2026_12_10/a18:
+  - ./run18.sh a127_b3a a125_dft2d.py batch 18 'math.pi/128' 96 130
+  - ./run18.sh a127_b3b a125_dft2d.py batch 18 'math.pi/128' 130 164
+  - then ./run18.sh a127_coef a126_dft2d_cert.py coef, ./run18.sh a127_cert a126_dft2d_cert.py cert, and ./run18.sh a127_fin a126_dft2d_cert.py final a127_dft2d_cert.json
+  - The 68 nodes remaining after batch 2 take about 2 x 16 min. coef needs about 19.5 GB on /tmp, so about 31 GB is needed once all nodes are in.
