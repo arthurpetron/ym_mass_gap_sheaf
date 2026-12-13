@@ -6895,3 +6895,50 @@ The d0^2 tails at dm (1.041e-4) and V(pi,0) (1.130e-4) reproduce A99 exactly. Sh
 ### Next (A102)
 (a) The compression route is closed (r_W = m); keep the A99 adaptive-rank (1,1) streaming plan (2.92 GB / ~6 h on the 5,929 Delta_2D points, only one |b|_inf = 2 orbit at a time). (b) Measure the 13-block (8 more blocks) third derivative at E0 and the 132-block third-derivative Frobenius tail (C_F,rest times ||D_rest||_F) to turn the numeric tile h = 0.0151 into rigorous* (float64). (c) Coarse 5-block Hessian lattice over Delta_2D (c_op ~ 30-60 s/pt) to locate the true sup of d1^2 (E0 is the max only among the t1 = 0 probes) and design a Lipschitz cover with L3 ~ 1.3e-2 (d1^3).
 
+
+## Addendum 102 (2026-12-12) -- all-145 third derivatives at E0 and all-145 tile, 5-block Hessian scan: E0 is NOT the sup (interior (3pi/4,pi/8) is larger), /tmp audit  [U(1)-false throughout]
+
+**1. All-145 third-derivative operator bounds at E0 = (3pi/4, 0) (rigorous* (float64) at the FD level; central FD h = 0.05, O(h^2); a102_d3.py, a102_cop.py, a102_d3.json, a102_cop_E0_D*_B13.json).** Coherent 13-block (|b|_inf <= 2) exact psi-Fourier c_op (A95 pipeline) and the 132-block (|b|_inf >= 3, 66 pairs) Frobenius tail times C_F,rest = 0.27959:
+
+| derivative | 5-block c_op (A101) | 13-block c_op | 13/5 | ||D_rest132||_F | C_F,rest ||.||_F | all-145 interval |
+|---|---|---|---|---|---|---|
+| d0^3 | 3.930e-3 | 5.843e-3 | 1.49 | 5.771e-4 | 1.614e-4 | [5.682e-3, 6.004e-3] |
+| d0^2 d1 | 2.903e-3 | 5.830e-3 | 2.01 | 7.372e-4 | 2.061e-4 | [5.623e-3, 6.036e-3] |
+| d0 d1^2 | 4.637e-3 | 5.260e-3 | 1.13 | 8.658e-4 | 2.421e-4 | [5.018e-3, 5.502e-3] |
+| d1^3 | 1.3414e-2 | 2.6016e-2 | 1.94 | 2.469e-3 | 6.902e-4 | [2.5325e-2, 2.6706e-2] |
+
+The |b|_inf = 2 shell matters for third derivatives (13-block is 1.1-2.0x the 5-block, unlike the Hessian where it shifted c_op by <= 7%); the 132-block tail bound is <= 4.6% of the 13-block value (2.7-4.6%). ||D||_F (13 blocks): 2.079, 1.955, 2.124, 6.973 (5-block: 2.079, 1.954, 2.123, 6.971, i.e. the shell is ||.||_F-negligible but c_op-visible).
+**FD-error check on d1^3 (h = 0.05 vs 2h = 0.10, shared nodes (0,+-2h) plus 2 extra nodes; Richardson D_R = (4 D_h - D_2h)/3 applied to all 13 blocks and the tail):** c_op(13-block): h 2.6016e-2, 2h 2.4684e-2, Richardson 2.6460e-2 -> h-level value is 1.7% below Richardson (2h is 5.1% below h; Richardson-minus-h estimate 4.4e-4); tail C_F,rest||.||_F: h 6.902e-4, 2h 6.535e-4, R 7.025e-4. All-145 d1^3 interval: h [2.5325e-2, 2.6706e-2], Richardson [2.5757e-2, 2.7162e-2]. d0^3, d0^2 d1, d0 d1^2 were checked at h only (b00 h-vs-2h, A101: 1.6-2.1% at 2h => <~0.7% at h); not Richardson-checked here.
+
+**2. All-145 local tile at E0 (h^2/4 (c_H(u) + L3(u) h/2) <= 4e-7; c_H = A101 all-145 upper bounds 1.669e-3 / 5.958e-3 / 2.230e-3 for d0^2 / d1^2 / d0d1; L3(u) = u0^3 D000 + 3 u0^2 u1 D001 + 3 u0 u1^2 D011 + u1^3 D111 with the all-145 UPPER ends above; u = (cos th, sin th), th = 0..90 deg step 5).** Worst direction th = 65 deg: **h = 0.014993** (c_H = 6.900e-3, L3 = 2.899e-2; third-derivative share of the tile bracket 3.1%; h with L3 = 0 is 0.015228). With the Richardson d1^3 + |R-h| margin: h = 0.014988. A101's numeric 5-block value reproduces as h = 0.015092 (reported 0.0151); crude sum-norm version (L3 = D000 + 3 D001 + 3 D011 + D111): all-145 h = 0.011328. Per-direction h (h-level, th = 0,15,30,45,60,75,90): 0.03015, 0.02237, 0.01820, 0.01602, 0.01509, 0.01511, 0.01610. **So the tile radius is controlled by the Hessian (c_H); the all-145 third derivatives cost only 0.65% in h (0.0151 -> 0.0150). Label: rigorous* (float64) at the FD-operator level for the local tile at E0 only (the Hessian c_H is itself an A101 rigorous* interval at E0; this is NOT a global cover).**
+
+**3. Coarse 5-block (b00 + (+-1,+-1)) Hessian scan over Delta_2D (numeric: 9-pt central FD h = 0.02, O(h^2); validated at E0 against A99's 7-pt h = 0.01: ||Y||_F relative differences d0^2 -2.7e-5, d1^2 -5.3e-4, d0d1 -7.0e-4; a102_hess.py, a102_hess_*.json, a102_cop_*_B5.json).** Sorted peak table of max(d0^2, d1^2, d0d1) (5-block c_op; 13-block in parentheses where measured, A100):
+
+| rank | point (t0, t1) | 5-block max | argmax | d0^2 | d1^2 | d0d1 | source |
+|---|---|---|---|---|---|---|---|
+| 1 | (3pi/4, pi/8) | **6.790e-3** | d1^2 | 3.989e-3 | 6.790e-3 | 2.416e-3 | A102 |
+| 2 | (7pi/8, pi/16) | 6.723e-3 | d1^2 | 5.760e-3 | 6.723e-3 | 3.052e-3 | A102 |
+| 3 | (13pi/16, 0) | 6.102e-3 | d1^2 | 3.928e-3 | 6.102e-3 | 2.774e-3 | A102 |
+| 4 | (11pi/16, 0) | 5.855e-3 | d1^2 | 2.566e-3 | 5.855e-3 | 2.948e-3 | A102 |
+| 5 | E0 = (3pi/4, 0) | 5.716e-3 (13-block 5.741e-3) | d1^2 | 1.700e-3 | 5.716e-3 | 2.111e-3 | A99/A100 |
+| 6 | (5pi/8, 0) | 5.454e-3 | d1^2 | 2.250e-3 | 5.454e-3 | 3.049e-3 | A102 |
+| 7 | (7pi/8, 0) | 5.374e-3 (5.317e-3) | d1^2 | 3.446e-3 | 5.374e-3 | 2.290e-3 | A100 |
+| 8 | (5pi/8, pi/4) | 4.360e-3 | d1^2 | 3.226e-3 | 4.360e-3 | 2.115e-3 | A102 |
+| 9 | (pi/2, 0) | 3.778e-3 (3.820e-3) | d1^2 | 8.63e-4 | 3.778e-3 | 1.197e-3 | A100 |
+| 10 | V(pi,0) | 3.722e-3 (3.642e-3) | d1^2 | -- | 3.722e-3 | 2.035e-3 | A99 |
+| 11 | (pi/4, 0) | 3.125e-3 | d0d1 | 1.848e-3 | 2.609e-3 | 3.125e-3 | A102 |
+| 12 | (pi/4, pi/4) | 3.028e-3 | d0^2 (= d1^2 to 3e-6) | 3.028e-3 | 3.025e-3 | 2.536e-3 | A102 |
+| 13 | mid = (5pi/8, pi/8) | 2.980e-3 | d1^2 | -- | 2.980e-3 | 1.536e-3 | A99 |
+| 14 | Ea = (3pi/4, pi/4) | 1.899e-3 (1.891e-3) | d0^2 = d1^2 | 1.899e-3 | 1.899e-3 | 1.573e-3 | A99 |
+| 15 | dm = (0.8054, 0.8054) | 1.496e-3 (1.456e-3) | d0d1 | -- | 1.099e-3 | 1.496e-3 | A99 |
+| 16 | I1 = (pi/2, pi/4) | 1.316e-3 | d1^2 | -- | 1.316e-3 | 9.99e-4 | A99 |
+| 17 | V_00 = (0,0) | 8.38e-4 (7.20e-4) | d0^2 = d1^2 | 8.38e-4 | 8.38e-4 | 7.72e-4 | A99 |
+
+(dm is the A100 point p_c = (0.8054, 0.8054) not (pi/2, pi/2).) **Findings (numeric, 5-block):** (i) **E0 is NOT the global sup of the Hessian**: the two off-edge probes (3pi/4, pi/8) and (7pi/8, pi/16) give d1^2 = 6.790e-3 and 6.723e-3, i.e. +18.8% and +17.6% above E0 (5.716e-3); the sup over Delta_2D is at least 6.790e-3 (5-block) and lies in the interior band t0 in ~[3pi/4, 7pi/8], t1 in ~[0, pi/8+]. A101's "E0 binding" holds only among the t1 = 0 probes (as stated there) and the A101 E0 tile is a LOCAL tile; a global cover needs c_H ~ 7e-3 or larger near that band (all-145 plausibly ~ +4%: the all-145/5-block ratio at E0 is 5.958e-3/5.716e-3 = 1.042). (ii) The t1 = 0 profile is NOT unimodal at pi/16-pi/8 resolution (3.78 -> 5.45 -> 5.86 -> 5.72 -> 6.10 -> 5.37 -> 3.72 e-3 at 1/2, 5/8, 11/16, 3/4, 13/16, 7/8, 1 times pi): the peak along the edge is ragged (sub-pi/16 structure; likely c_op/eigenvalue-branch kinks); the 1D edge maximum so far is (13pi/16, 0) = 6.102e-3, not E0. (iii) d1^2 dominates d0^2 and d0d1 at every probe with t0 >= pi/2 and t1 < pi/4; the two components cross on the t0 = t1 diagonal ((pi/4,pi/4): d0^2 = d1^2 to 3e-6 as required by symmetry; Ea likewise to 1e-14). (iv) (pi/4, 0): d0d1 (3.125e-3) is the largest component.
+
+**4. /tmp/ym35 disk audit (read-only; du -sh, df -h).** /tmp is one filesystem /dev/vdc (128G, 122-124G used, **5.8G free** after clean-up of A102 scratch; 4.3G free at the A102 peak while 1.7 GB of Y files were live); /workspace is /dev/vdb 125G, 116G used, 2.7G free. /tmp/ym35 totals ~118 GiB (134 subdirectories; everything else in /tmp is 81 MB). Top 20: grid16 19G, grid8 12G, a61 6.8G, a67 6.2G, a94 6.0G, a54 5.1G, a95 4.7G, a55 4.6G, a87 4.2G (a87/four = 4.2 GiB = the certified b00 N = 304 grid, KEPT), a68 3.5G, a76 3.4G, a47 3.0G, a46 3.0G, a99 2.7G, a79 2.1G, a62 1.7G, a43 1.7G, p3 1.6G, p2 1.5G, a70 1.5G. Nothing was deleted; only this run's own scratch /tmp/ym35/a102/{E0,E0v,<scan tags>}/Y_*.npy and B_*.tmp files were removed. **Candidate reclaim (needs approval, not done):** a99 (2.7G; Y_*.npy of the A99 5-block Hessians, referenced by the A100/A101 scripts only via symlink targets that A101/A102 no longer read), grid16 + grid8 (31G; old scans), a94/a95/a54/a55/a61/a67/a68/a76/a46/a47 (~37G of intermediate matrices). Scripts still referencing dirs: a87 (25 refs), a97 (16), a99 (10), a94 (9), a95 (8), a98 (7), a88 (7), a70 (5, the k_p11 data DATA25 default of every common module -- DO NOT delete a70). Pre-launch for the (1,1) N = 304 pass (2.92 GB adaptive-rank on Delta_2D, or 5.68 GB 11,705-orbit torus): free is 5.8G, so the 2.92 GB variant fits but the 5.68 GB one does not unless ~10 GB is reclaimed first.
+
+**Resources.** Serial, run18.sh (ulimit -v 1 GiB, 1 thread, nice 19). Peak RSS 510 MiB overall (a102_d3 ~ 450-520 MiB, cop13 <= 510 MiB, Hessian scan 351-500 MiB); MemAvailable 10.7-12.0 GiB throughout. Wall: a102_d3 2.6 min + 6 x c_op(13-block) 5.8 min + E0v 1.0 min + 8 scan points x ~2.2 min = ~32 min total.
+
+### Next (A103)
+(a) Refine the Hessian sup in the interior band t0 in [5pi/8, 7pi/8], t1 in [0, pi/4] (e.g. 8-12 points around (3pi/4, pi/8), (13pi/16, pi/16), (13pi/16, pi/8), (7pi/8, pi/8), (3pi/4, 3pi/16)) with the 5-block model (~2.2 min/pt), then certify the all-145 interval (13-block c_op + C_F,rest ||Y_rest132||_F, ~10 min/pt) at the winner; (b) take the sup c_H from (a) in place of the E0 value in the tile and recompute a global tile radius (h should drop by a factor ~sqrt(5.96/6.8) ~ 0.94 or more); (c) only then the checkpointed (1,1) N = 304 pass, after reclaiming disk.
