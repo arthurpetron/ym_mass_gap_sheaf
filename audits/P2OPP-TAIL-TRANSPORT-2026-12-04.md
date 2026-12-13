@@ -7821,3 +7821,55 @@ Cell = [3pi/4, 3pi/4 + pi/64] x [0, pi/64] x [psi_a, psi_b]; 6 distinct corners 
 2. Raise headroom in the pi/8 cells by climbing (3pi/4 + pi/64, 0) further (it went 4.58e-7 -> 8.0e-7 in 300 s; ~1.2e-6 like E0 would give ~1.6x surplus). Alternatively, split at odd j (3 + 3 new climbs).
 3. Then march the slab in t0 ([3pi/4 + pi/64, 3pi/4 + pi/32], reusing the t0 = 3pi/4 + pi/64 face: 5 new t1 = pi/64 corners + 1 t1 = 0 corner).
 
+
+## Addendum 116 (2026-12-13 PT) -- strengthened (3pi/4+pi/64, 0) witness widens the 3D-slab layers 3-5 margins ~2.6x; t0/t1 curvature at ALL FOUR corners of C1 (psi = pi/2) with Cholesky-certified block norms; sup over C1 still NUMERIC (G' is not a finite trig polynomial in the twist) [U(1)-false throughout]
+
+**0. Structural finding (proved by inspection of the code path, U(1)-false).** The A102-A107 "25-block / 120-block" decomposition is a block-key decomposition (KM.BLK keys b) of the kernel-mode operator Z, whose Hessians were 7-pt FD stencils at single points (compressed R1^3 basis); it contains NO exact (t0, t1)-Fourier coefficients of G'. The twist enters build25/texb22 through Kern(..., cut = 1e-7) (kernel eigen-cut + tau), so G'(t0, t1, pi/2) is not a finite trig polynomial in (t0, t1) (unlike psi: degree 4 in G', 12 in G~). A sup bound over a cell therefore needs an a-priori higher-derivative bound; the A102 all-145 third-derivative operator norms (e.g. ||d1^3|| <= 2.67e-2 at E0) used as full-norm Lipschitz constants give a curvature variation ~8e-4 over half a cell, >2x the PP block itself, so they cannot close C1. The requested "zero numeric input" C1 is NOT achieved in A116; what is rigorous* is listed below.
+
+**1. Witness n10t at (3pi/4 + pi/64, 0) (a110_node.py, 300 s, warm A115 n10s 7.999e-7): lambda_min = 8.4913e-07 (full eigvalsh, rigorous* (float64)); ||P_V L||_F = 1.7e-18; ||L||_op = 8.416e-03; 19 accepted steps.** Smaller gain than hoped (+6.2%), but it lifts m on every layer where this corner was the binding minimum.
+
+**2. The five stacked 3D slab cells re-evaluated with n10t (a115_cell.py unchanged, N10 = n10t; a116_cell_*.json; corner LMIs re-verified by full eigvalsh, rigorous* (float64); psi-curvature Cholesky-certified majorants; t0/t1 curvature NUMERIC stand-ins as A115).**
+
+| layer psi | rank P | m | Lambda | Schur surplus A116 | A115 | headroom m/(m-surplus) | min LMI eig | Frobenius fallbacks |
+|---|---|---|---|---|---|---|---|---|
+| [1.5708, 1.7671] | 1779 | 5.1847e-07 | 4.5931e-05 | **+2.2305e-07** | +2.2305e-07 | 1.755 | 2.58e-10 | 0 |
+| [1.7671, 1.9635] | 1781 | 6.4808e-07 | 4.7472e-05 | **+3.5270e-07** | +3.5270e-07 | 2.194 | 1.05e-08 | 0 |
+| [1.9635, 2.3562] | 1785 | 8.0667e-07 | 4.7409e-05 | **+7.3990e-08** | +2.7293e-08 | 1.101 | 1.92e-08 | 0 |
+| [2.3562, 2.7489] | 1790 | 8.0667e-07 | 4.7084e-05 | **+7.1589e-08** | +2.4879e-08 | 1.097 | 7.10e-09 | 0 |
+| [2.7489, 3.1416] | 1793 | 8.0667e-07 | 4.5214e-05 | **+7.6020e-08** | +3.0734e-08 | 1.104 | 2.07e-10 | 0 |
+
+Layers 1-2 are unchanged (their binding corner is (3pi/4 + pi/64, pi/64; psi), not n10t). Layers 3-5 (binding corner was n10s) gain x2.5-2.9 in surplus; their margin moves from ~3-4% to ~10% of m. The whole slab [3pi/4, +pi/64] x [0, pi/64] x [0, 2pi) stays closed (t0/t1 curvature numeric).
+
+**3. C1 = [3pi/4, 3pi/4 + pi/64] x [0, pi/64] at psi = pi/2 with t0/t1 curvature sampled at all four corners (a116_c1.py; 4 new builds G(3pi/4 - pi/64, 0), G(3pi/4 - pi/64, pi/64), G(3pi/4, -pi/64), G(3pi/4 + pi/64, -pi/64); centred second differences step pi/64; every PP/PQ/QQ norm Cholesky-certified (A115 lemma), rigorous* (float64) for the FD matrices).** corner lmin 00 1.2441e-06, 10 8.4913e-07, 01 5.8856e-07, 11 5.4576e-07; common P rank 1779.
+
+| sample | d0^2 PP | PQ | QQ | d1^2 PP | PQ | QQ |
+|---|---|---|---|---|---|---|
+| corner 00 | 2.762e-04 | 2.529e-04 | 1.122e-03 | 3.646e-04 | 8.430e-04 | 4.929e-03 |
+| corner 10 | 3.036e-04 | 2.823e-04 | 1.253e-03 | 3.644e-04 | 8.251e-04 | 4.930e-03 |
+| corner 01 | 2.936e-04 | 2.726e-04 | 1.169e-03 | 3.345e-04 | 7.463e-04 | 4.514e-03 |
+| corner 11 | 3.236e-04 | 3.058e-04 | 1.301e-03 | 3.311e-04 | 7.260e-04 | 4.492e-03 |
+
+Adjacent-corner differences (certified): d00|00-10: PP 2.87e-05; d00|01-11: PP 3.13e-05; d00|00-01: PP 1.98e-05; d00|10-11: PP 2.25e-05; d11|00-10: PP 1.48e-05; d11|01-11: PP 1.67e-05; d11|00-01: PP 4.70e-05; d11|10-11: PP 4.98e-05.
+
+- corner max, f = 0.9: m = 4.9118e-07, Lambda = 4.7437e-05, E = PP 2.073e-07 / PQ 3.460e-07 / QQ 1.877e-06, **surplus +2.8122e-07** (headroom 2.339).
+- corner max, f = 0.95: m = 5.1847e-07, Lambda = 4.6144e-05, E = PP 2.073e-07 / PQ 3.460e-07 / QQ 1.877e-06, **surplus +3.0842e-07** (headroom 2.468).
+- corner max + 1/2 adjacent diff, f = 0.9: m = 4.9118e-07, Lambda = 4.7437e-05, E = PP 2.195e-07 / PQ 3.718e-07 / QQ 2.003e-06, **surplus +2.6858e-07** (headroom 2.207).
+- corner max + 1/2 adjacent diff, f = 0.95: m = 5.1847e-07, Lambda = 4.6144e-05, E = PP 2.195e-07 / PQ 3.718e-07 / QQ 2.003e-06, **surplus +2.9578e-07** (headroom 2.328).
+- LMI A_c - m P - Lambda Q >= 0 re-verified by full eigvalsh at all 4 corners: min eig 4.97e-07, 3.22e-07, 6.70e-08, 2.57e-10 (rigorous* (float64)).
+
+Status: corner LMIs and every curvature block norm are rigorous* (float64); the passage from 4 corner FD samples to sup over C1 (and the O(s^2) FD truncation) is NUMERIC. C1 is closed with all-four-corner certified curvature samples, not yet with zero numeric inputs.
+
+**4. psi-variation of transported t0/t1 curvature on [pi/2, pi] (a116_psivar.py; NUMERIC FD, block norms Cholesky-certified in each psi's 4-corner P/Q basis).**
+
+| psi | rank | d1^2 PP | PQ | QQ | d0^2 PP | PQ | QQ |
+|---|---|---|---|---|---|---|---|
+| 1.5708 | 1781 | 3.352e-04 | 7.443e-04 | 4.514e-03 | 3.268e-04 | 3.078e-04 | 1.301e-03 |
+| 1.9635 | 1783 | 3.396e-04 | 7.571e-04 | 4.572e-03 | 3.272e-04 | 3.051e-04 | 1.280e-03 |
+| 2.3562 | 1786 | 3.541e-04 | 8.147e-04 | 4.777e-03 | 3.179e-04 | 2.920e-04 | 1.246e-03 |
+| 2.7489 | 1789 | 3.780e-04 | 8.749e-04 | 5.066e-03 | 3.065e-04 | 2.770e-04 | 1.215e-03 |
+| 3.1416 | 1790 | 3.889e-04 | 9.053e-04 | 5.203e-03 | 2.994e-04 | 2.685e-04 | 1.201e-03 |
+
+max/min over psi relative to psi = pi/2: d11 x1.16; d11 x1.22; d11 x1.15; d00 x1.00; d00 x1.00; d00 x1.00.
+
+**5. Recommendation for A117.** (i) A rigorous sup over C1 needs an a-priori P/Q-block bound on d^3/d^4 G' in the twist: derive it from the kernel side (Kato/Davis-Kahan perturbation of the eigen-cut projector with the explicit spectral gap at cut = 1e-7, or replace the hard cut by a smooth spectral filter so that G' becomes analytic with explicit Cauchy bounds on a complex tube - the A77 complex-strip machinery). (ii) Until then, halve the cell (s = pi/128) using the existing FD corner samples to cut the curvature term 4x. (iii) Climb n10t further / climb the binding layer-1-2 corners (3pi/4 + pi/64, pi/64; psi) to widen layers 1-2.
+
