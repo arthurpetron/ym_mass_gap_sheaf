@@ -8699,3 +8699,33 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a138_psi_cert.py (stages split
 - Layers 3-5: run the grid at h <= h* (about 210 points x 45 s, about 2.6 h serial), or sharpen the remainder. A block-certified X'' at the grid points plus a third-derivative Frobenius remainder would allow h of about 0.03-0.05. The resulting surplus is only about 1.1e-8, so a psi-split (s_psi/2, the A117 what-if gives about 6x) needs new witnesses at odd j (5pi/16 steps). Those corners do not exist yet.
 - All five layers: the A110 closure still inherits A117's psi-curvature term (certified majorant on the t1 = pi/64 edges; interior-t1 interpolation numeric per A115) and A128's delta_L corner shift. Full closure with zero numeric curvature needs that psi-term made uniform in (t0, t1) too. Layers 1-2 (t0, t1) are done.
 - U(1)-false throughout.
+
+
+## Addendum 139 (2026-12-13): layers L3-L5 certified uniformly in psi (operator-norm second-derivative bound). U(1)-false; rigorous* (float64)
+
+Script: `computations/p2opp_tail_s4_2026_12_10/a18/a139_psi_unif.py`; output `a18/a139_psi_unif.json`. Inputs read-only: A130 accumulator (acc.bin, W.bin, ev.npy), A136 norms.npz, A138 stage_split.json and the A138 endpoint rows (/tmp/ym35/a138/layer_*.jsonl), A117 cell tables.
+
+### 1. Transport generator (stage omega)
+M(dl) = Q^T u(dl)^{(x)3} Q represents left multiplication by e^{j dl} on spin <= 1 matrix coefficients, so it is a one-parameter group M(dl) = exp(dl Om) and a trig polynomial of degree <= 6. Om = M'(0) is taken exactly from a 16-point DFT. Checks: |M(0) - I| = 3.3e-15, u-fit error 7.3e-15, K leak 8.0e-16, off-grid DFT reconstruction at dl = 0.3 = 1.7e-15, group defect |M(0.3)M(0.2) - M(0.5)| = 4.1e-15, skew defect 1.9e-14, spectrum of |Om| = {0,...,6} (integer defect 2.5e-7 from sqrt of eigvalsh), omega = 6, finite-difference vs DFT 5.9e-8 (FD truncation).
+
+### 2. Lemma D2 (proved) and the interpolation remainder
+X_k(psi) = E_L^T M(dl) Wp G_k(psi) Wp^T M(dl)^T E_L with M' = M Om, so X_k'' = E_L^T M Wp (D^2 G_k) Wp^T M^T E_L, where D = d/dpsi + ad_{Om~} and Om~ = Wp^T Om Wp. With G_k = A0 + sum_m (A_m cos m psi + B_m sin m psi):
+D^2 G_k = P_0 + sum_m (P_m cos m psi + Q_m sin m psi), with P_0 = ad^2 A0, P_m = -m^2 A_m + 2m ad B_m + ad^2 A_m, and Q_m = -m^2 B_m - 2m ad A_m + ad^2 B_m. These are psi- and layer-independent matrices.
+Compression by orthonormal columns and orthogonal conjugation do not increase the operator norm, and |c P + s Q| <= sqrt(|P|^2 + |Q|^2). So for every block B and every psi, ||X_k''(psi)_B||_op <= K2op_k := ||P_0|| + sum_m sqrt(||P_m||^2 + ||Q_m||^2), with all operator norms A115-Cholesky certified (180 certificates, 0 Frobenius fallbacks).
+Between adjacent grid points a < b (h = b - a): X(psi) = lam X(a) + (1 - lam) X(b) - int g(psi,t) X''(t) dt, where g >= 0 and int g = (psi-a)(b-psi)/2 <= h^2/8. With lam common to all k, sum_k w_kj ||X_k(psi)_B|| <= max(sum_k w_kj ||X_k(a)_B||, sum_k w_kj ||X_k(b)_B||) + (h^2/8) sum_k w_kj K2op_k. The surplus is monotone in each e_B, so the per-block maxima over the two endpoints are valid. Outside S, the Lemma U bound (A138), the K = 20 tail and the 7.2e-5 aliasing are unchanged. The A117 psi-term and the A128 delta_L shift are as in A138.
+Result: sum_k w_kj K2op_k = (8.32e-4, 1.036e-2) for j = 0, 1, against A138's Frobenius/omega = 6 bound (2.79, 6.69). That is about 650x sharper. Example: K2op(0,2) = 2.33e-6, against the crude 1.1e-5 x 180-ish. h* rises from about 5.4e-3 to 0.157 (L3), 0.157 (L4) and 0.187 (L5).
+
+### 3. Per-layer results (grid psi = pi/2 + j pi/16, j in {JA, JA+2/3, JA+4/3, JB}; spacing pi/24 = 0.1309)
+| Layer | psi interval | grid | spacing / h* | remainder e per interval | min interval surplus | status |
+|---|---|---|---|---|---|---|
+| L3 | [5pi/8, 3pi/4] | 4 | 0.1309 / 0.1594 | 7.22e-9 | +4.024e-9 | certified uniformly in psi |
+| L4 | [3pi/4, 7pi/8] | 4 | 0.1309 / 0.1573 | 7.22e-9 | +4.937e-9 | certified uniformly in psi |
+| L5 | [7pi/8, pi] | 4 | 0.1309 / 0.1870 | 7.22e-9 | +8.943e-9 | certified uniformly in psi |
+Interval surpluses: L3 (4.02, 5.00, 5.69)e-9; L4 (7.74, 6.59, 4.94)e-9; L5 (9.63, 8.94, 8.97)e-9. Together with A138 (L1 +4.067e-8, L2 +6.638e-8), the transported (t0, t1)-curvature of all five layers, psi in [pi/2, pi], is now certified uniformly in psi (U(1)-false; rigorous* (float64)). The margins on L3-L5 are thin (about 5e-3 relative to m). A denser grid (for example, 8 points) would cut the remainder by about 4x if more slack is wanted.
+Runtime (my computer, run18, 1 GiB cap, 1 thread): omega 27 s; dsup for 20 k, 0.1 to 0.4 min each, about 5.5 min total; 6 new grid points (2 per layer), about 5.5 min total including bases; peak RSS 657 MiB; MemAvailable at or above 10.5 GiB throughout.
+
+### 4. Remaining (honest, no compute)
+- The A110 closure on every layer still inherits A117's psi-curvature e-term. Its majorant is certified only on the t1 = pi/64 edges; per A115 it is numeric in the interior t1. It also inherits A128's delta_L corner shift. "Zero numeric curvature" over C1 x [0, 2pi) needs that psi-term made uniform in (t0, t1). Lemma D2-style operator bounds on the exact trig structure are the natural route.
+- A psi-split (more slack on L3-L5) would need new corner witnesses at odd j. Those do not exist and were not attempted.
+- All claims are float64 rigorous* (Cholesky certificates in double precision), not arb. U(1)-false throughout.
+
