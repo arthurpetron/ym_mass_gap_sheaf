@@ -7195,3 +7195,81 @@ At A75's cost estimate of ~10 min per corner this is ~400 h (2,401 corners) to ~
 
 ### Next (A109)
 (a) The only decisive missing datum is a certified corner/pointwise lambda_min at the ridge: rebuild the E0 / (13pi/16, 0) edge node witnesses (A41 node ADMM ~4 min each plus G' rebuild) and walk a chain of warm-started witnesses to (13pi/16, pi/64), (13pi/16, pi/32) = s4 and (7pi/8, pi/32) = s1 within the 0.0335 reach per hop, with a psi fibre at each (A75: ~10 min per corner); this turns the 'assumed 1e-6' scenario into numbers. (b) Test whether a 2D Schur-decoupled chord exists: measure ||P d^2 G' P||, ||P d^2 G' Q||, ||Q d^2 G' Q|| at E0 (P = the low spectral subspace of the node matrix, rank ~1705 at I_12) in BOTH directions d0^2 and d1^2 and the mixed term; the 1D shrink is 5.79x, and the d1^2 direction (5.7e-3, 3.6x d0^2) is what drives the 2D cell size. (c) Replace the c_far scenarios by 25-block Hessians at 6-8 far-field points ((5pi/8, pi/4), (pi/2, pi/4), (pi/2, pi/2), (3pi/4, pi/4), (7pi/8, pi/8), (pi, 0)) (about 7 min each) and re-zone. (d) a87/four rebuild only after the tile-cover grid is settled.
+
+
+## Addendum 109 (2026-12-12): E0 = (3π/4, 0) G' rebuilt bit-identically, a fresh node witness gives λ_min = 7.398e-7 > 0 (not A41's 2.467e-6); 2D Schur-decoupled Hessian blocks at E0 in the full 2744-dim G' model: the d₁² direction decouples (‖P d₁² P‖ = 0.073 ‖d₁²‖), worst-direction 2D Schur cell side 0.0741 vs Weyl 0.0222 (3.34× side, 11.1× area, conjectural); but E0's own witness reaches only t₁ ≈ 0.023 off the edge (λ_min(t₁ = π/16) = −9.58e-6), because G' is odd in t₁ at first order [U(1)-false]
+
+Model throughout: full K-real G'(ψ = π/2) of mkG40 (S = 2, c0 = 0.715, n = 2744). There is no block truncation; this is the same matrix as the A41/A44 edge certificates. Scripts: a109_node.py (a copy of node41.py; only the G path, warm start and output name differ) and a109_schur.py. Results: a109_node.json, a109_schur.json, build25_a109_{c,xp,xm,yp,ym,dp,q16}.json. Scratch is /tmp/ym35/a109 (G_*.bin, node/L.bin), not committed.
+
+**1. Rebuild at E0.** All items U(1)-false.
+- G'(E0) was rebuilt with texb22 → build25 (c = 0.715) → mkG40. build25_a109_c.json matches the committed build25_g8k6.json exactly in lam0, tau, m_modes, G_fro_max = 0.008020608922070111, nk and K_leak_rel, and max|G| = 1.6850342720434758e-4 equals the A40 value. [rigorous* (float64) reproduction]
+- The A41 witness cannot be bit-reproduced: its warm start (/tmp/ym35/a40p4/Lbest*, from the A38→A39→A40 joint chain) was lost in the /tmp wipe. a109_node.py scanned the 26 surviving V⊥ witnesses on disk plus L = 0 as warm starts. The best was data27/kch0/L33_ch0_M0.bin at λ_min = −2.147e-5; the A41 warm start had been at −5.91e-6. A 420 s single-node ascent (K = 48, pool 24) then reached:
+  - **λ_min(G'_E0 + L) = 7.398382e-7 > 0** by full eigvalsh (low5: 7.398e-7, 7.560e-7, 7.627e-7, 7.633e-7, 7.636e-7).
+  - ‖P_V L‖_F = 1.35e-18, ‖L‖_op = 8.42e-3. [rigorous* (float64)]
+- This is 0.30× A41's 2.4671821e-6. With the A41 budget (240 s from a better start) the old value is not reached. Everything below uses this weaker witness, so m = f·7.398e-7.
+- Single node, P = span{w < Lc}: A ≥ m P + Λ Q holds exactly with Λ = w_r.
+  - Lc = 5e-5: rank 1810, Λ = 5.002e-5, Λ − m(0.98) = 4.93e-5.
+  - Lc = 2e-4: rank 2492, Λ = 2.008e-4.
+  - Lc = 1e-3: rank 2726, Λ = 1.023e-3.
+  - A44's I_12 rank was 1705 at Lc = 5e-5, from A_mid of the interval. [rigorous* (float64)]
+
+**2. Schur-decoupled Hessian blocks at E0.** [numeric: finite-difference stand-ins for G''(E0)]
+- Stencil step h = 0.02:
+  - d₀² and d₁² are central differences, O(h²).
+  - d₀d₁ = (G(h,h) − G(h,0) − G(0,h) + G)/h², a forward difference, O(h).
+- Operator norms (eigsh/svds, k = 1):
+
+| Lc | block | d₀² | d₁² | d₀d₁ |
+|---|---|---|---|---|
+| 5e-5 | ‖PHP‖ | 2.980e-4 | 3.701e-4 | 2.363e-4 |
+| 5e-5 | ‖PHQ‖ | 2.639e-4 | 8.405e-4 | 3.362e-4 |
+| 5e-5 | ‖QHQ‖ | 1.120e-3 | 4.941e-3 | 2.022e-3 |
+| 5e-5 | ‖H‖ (Weyl) | 1.150e-3 | 5.038e-3 | 2.060e-3 |
+| 2e-4 | PP / PQ / QQ | 7.72e-4 / 4.71e-4 / 1.110e-3 | 6.68e-4 / 9.30e-4 / 4.916e-3 | 5.96e-4 / 4.26e-4 / 2.008e-3 |
+| 1e-3 | PP / PQ / QQ | 1.004e-3 / 5.35e-4 / 8.67e-4 | 2.916e-3 / 1.788e-3 / 4.284e-3 | 1.136e-3 / 7.99e-4 / 1.689e-3 |
+
+- **Cross-check of d₀² against A44.** Use the 1D cell π/16 with c8 = (π/16)²/8.
+  - At Lc = 5e-5: E_Weyl = 5.544e-6 and E_Schur = 1.473e-6, so the shrink is **3.76×**. A44 reported 5.79×.
+  - The two figures are not the same quantity. A44 used the interval A_mid with rank 1705, π/16 node-difference stand-ins and m = 0.98 × 2.467e-6; here it is the local h = 0.02 Hessian with the node's own P and a 3.3× smaller m.
+  - Agreement is to the right order. It is not an exact reproduction.
+  - With this m, the 1D π/16 interval is not certified: surplus −7.5e-7. [numeric]
+  - The d₁² full norm 5.038e-3 lies just below the A107 certified all-145 interval [5.524e-3, 5.958e-3] at E0; that interval came from a different (FFT-certified) pipeline. [numeric cross-check]
+- **Directional scan.** H(θ) = cos²θ d₀² + 2 cosθ sinθ d₀d₁ + sin²θ d₁² over θ = 0°, 4°, …, 176°.
+  - Worst θ = 68° for ‖H‖ = 5.886e-3, and for PQ and QQ.
+  - Lc = 5e-5: max_θ ‖PHP‖ = 4.97e-4 (at 56°), max ‖PHQ‖ = 9.68e-4, max ‖QHQ‖ = 5.773e-3. So **‖PHP‖/‖H‖ = 0.0845**: the low P block sees only 8.5% of the worst-direction curvature.
+  - Lc = 2e-4: 1.147e-3 / 1.075e-3 / 5.743e-3.
+  - Lc = 1e-3: 3.345e-3 / 2.128e-3 / 4.967e-3.
+- **2D cell side.** Chord convention of A108: E_XY = (s²/4) max_θ‖X H(θ) Y‖, L3 ignored. Weyl: (s²/4) max‖H‖ = m. Schur: m = E_PP + E_PQ²/(Λ − m − E_QQ).
+  - At f = 0.98 (m = 7.250e-7):
+    - Lc = 5e-5: **s_Weyl = 0.02220 (N = 283.1) and s_Schur = 0.07409 (N = 84.8); side ratio 3.34×, area ratio 11.1×.**
+    - Lc = 2e-4: s_Schur = 0.0502 (2.26×).
+    - Lc = 1e-3: s_Schur = 0.0294 (1.33×).
+  - Direction-matched θ (worst over θ of the same-θ blocks) gives 0.07424, so pairing blocks by direction gains nothing.
+  - Both sides scale as √m. With A41's 2.467e-6 they would be about 1.83× larger.
+  - Ratio independent of f in [0.9, 0.98]: 3.34–3.35×.
+  - **Conjectural**: only the 1D Schur-Complement Decoupled Chord Theorem is proved (A43). A 2D (bilinear-cell) version also needs every cell corner to satisfy A_x ≥ m P + Λ Q with a common P (see 3).
+
+**3. Transfer off t₁ = 0 with E0's own witness.** λ_min(G'(3π/4, t₁) + L_E0) by eigh at ψ = π/2 only; off the edge Thm J does not apply, so this is not ψ-uniform. [rigorous* (float64) pointwise at ψ = π/2; numeric as to reach]
+
+| t₁ | λ_min |
+|---|---|
+| −0.02 | 4.585e-7 |
+| 0 | 7.398e-7 |
+| +0.02 | 1.527e-7 |
+| π/16 | **−9.577e-6** |
+
+- G' is **not even in t₁** at E0: ‖G(0,h) − G(0,−h)‖_F / ‖G(0,h) − G‖_F = 1.973, and ‖∂₁G'‖_op ≈ 9.58e-4.
+- Quadratic fit through the three small-t₁ points: λ_min ≈ 7.40e-7 − 7.6e-6 t₁ − 1.09e-3 t₁². This gives a zero at **t₁ ≈ +0.023** (≈ 0.93·π/128) and about −0.030 on the other side.
+- So E0's own witness does **not** reach π/64 = 0.049, π/32 or π/16. The point π/32 was not built, for time.
+- The λ_min curvature of −2.2e-3 is far larger than ‖P d₁² P‖ = 3.7e-4. It is driven by the first-order PQ coupling through ∂₁G' across the small gap. In practice the 2D cover needs its own witnesses at off-edge corners: under the decoupled lemma the cell size is set by curvature (above), while witness reach is the separate constraint. With a single witness, the reach is ~0.023 ≈ s_Weyl.
+
+**Resources.** All jobs ran serially under run18.sh (ulimit -v 1 GiB, 1 thread, nice 19).
+- 8 G' rebuilds took about 2.6 min each, the node ascent 420 s plus re-check, and a109_schur.py 43 s (run twice; the second run added q16).
+- Peak RSS was 657 MiB (the node ascent). MemAvailable stayed between 10.4 and 12.0 GiB.
+- /workspace free stayed at 2.73 GB; all scratch went to /tmp/ym35/a109, with build dirs deleted after each mkG40.
+- (π/32 skipped; the q32 build was never started.)
+
+### Next (A110)
+(a) Restore a strong E0 witness: continue the a109_node ascent from /tmp/ym35/a109/node/L.bin for about 600 s (target ≥ 2.4e-6). Every Schur side above scales as √m.
+(b) Work out and prove (or refute) a 2D Schur-decoupled chord lemma on a square cell with corner witnesses and a common P. Then test it on the cell [3π/4, 3π/4 + s] × [0, s] with s = 0.0245 (π/128), using corner witnesses warm-started from E0 (λ_min(0.02) = 1.5e-7 already positive). Check the common-P condition at the corners.
+(c) Use (b) to price the t₁ ≤ π/8 band: there, witness reach (~0.023 per hop) rather than curvature (s_Schur ≈ 0.074) sets the corner count.
