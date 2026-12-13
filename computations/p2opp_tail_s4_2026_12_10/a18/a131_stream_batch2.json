@@ -1,0 +1,96 @@
+{
+ "addendum": 131,
+ "tag": "U(1)-false; rigorous* (float64) numerics",
+ "ranks_batch2": [
+  24,
+  59
+ ],
+ "ranks_cumulative": [
+  0,
+  59
+ ],
+ "of": 164,
+ "batch2": {
+  "n": 36,
+  "min_re_lam0": 1.7382044352597823,
+  "min_perron_gap": 0.9422987221186481,
+  "max_abs_im_lam0": 0.01644489555031388,
+  "max_nonperron_abs_lam": 0.8003093978738662,
+  "max_eig_resid": 8.43540095883557e-15,
+  "max_P0_idempotence": 1.943016182312443e-15,
+  "max_commutator_err": 1.2219547806213713e-15,
+  "max_parity_defect_abs": 7.408552661434759e-18,
+  "max_parity_defect_rel": 2.1882165504202355e-13,
+  "mean_node_wall_s": 56.80685716205173,
+  "max_node_wall_s": 75.41492319107056
+ },
+ "cumulative": {
+  "n": 60,
+  "min_re_lam0": 1.7368139721297913,
+  "min_perron_gap": 0.9413107327887928,
+  "max_abs_im_lam0": 0.01644489555031388,
+  "max_nonperron_abs_lam": 0.8003093978738662,
+  "max_eig_resid": 8.43540095883557e-15,
+  "max_P0_idempotence": 2.2204461445415175e-15,
+  "max_commutator_err": 1.2219547806213713e-15,
+  "max_parity_defect_abs": 7.419041554098197e-18,
+  "max_parity_defect_rel": 2.205884532871243e-13,
+  "mean_node_wall_s": 55.88997168938319,
+  "max_node_wall_s": 75.41492319107056
+ },
+ "chunks": [
+  {
+   "r0": 24,
+   "r1": 36,
+   "fold_s": 196.72235655784607,
+   "wall_s": 930.507562160492,
+   "tmpfree_GB_start": 40.255377408,
+   "tmpfree_GB_end": 40.143945728,
+   "memavail_start": 11970,
+   "memavail_end": 11231,
+   "maxrss_MiB": 557,
+   "n_done": 36
+  },
+  {
+   "r0": 36,
+   "r1": 48,
+   "fold_s": 203.228444814682,
+   "wall_s": 922.2827396392822,
+   "tmpfree_GB_start": 40.249704448,
+   "tmpfree_GB_end": 40.25544704,
+   "memavail_start": 11417,
+   "memavail_end": 10618,
+   "maxrss_MiB": 559,
+   "n_done": 48
+  },
+  {
+   "r0": 48,
+   "r1": 60,
+   "fold_s": 217.07376265525818,
+   "wall_s": 951.6825351715088,
+   "tmpfree_GB_start": 40.25544704,
+   "tmpfree_GB_end": 40.255373312,
+   "memavail_start": 10753,
+   "memavail_end": 12281,
+   "maxrss_MiB": 558,
+   "n_done": 60
+  }
+ ],
+ "chain_wall_s_total": 2804.472836971283,
+ "per_chunk_peak_rss_MiB": [
+  557.77734375,
+  559.5234375,
+  558.5234375
+ ],
+ "min_memavail_MiB_sampled": 8802,
+ "tmp_free_GB_after": 39.31,
+ "workspace_free_GB": 2.7,
+ "acc_bytes": 29713884960,
+ "state_check": {
+  "done_ranks_count": 60,
+  "unique": 60,
+  "contiguous_0_59": true,
+  "pending": null,
+  "staging_modes_files": 0
+ }
+}
