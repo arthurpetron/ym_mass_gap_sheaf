@@ -7384,3 +7384,68 @@ The operator [[α, Z], [Z*, β]] is PSD when β > 0 and α β ≥ ‖Z‖². Thi
 (a) Turn the curvature into a certificate: bound sup over C of ‖(∂₀²G')_B‖ and ‖(∂₁²G')_B‖ in the common P. Use the Cauchy/FFT pipeline, or second differences at the cell centre and corners plus an L3 margin. The surplus of 2.4e-7 allows the stand-ins to be off by about 2.2× in E_PP.
 (b) Add the ψ fibre at the off-edge corners.
 (c) Walk the cell to the next 2–3 neighbours along t₀ and t₁ at s = π/64 (about 3 × 150 s of corner ascent each plus 3 G' builds). This tests whether (m, Λ) of about 4e-7 / 4.7e-5 persists, before trusting the 529–1089 corner count.
+
+
+## Addendum 111 (2026-12-12): second 2D Bilinear Schur cell C₂ = [3π/4, 3π/4 + π/64] × [π/64, π/32] also has positive surplus (+9.16e-8, 4 corner LMIs verified); curvature cross-check moves E_PP on C₁ by only +4.3% (headroom 2.13×); the ψ = π/2 witness at (3π/4, π/64) FAILS off ψ = π/2 (λ_min = −8.2e-6 already at ψ = π/2 ± π/16, −1.79e-4 worst), so off-edge corners need ψ-dependent witnesses [U(1)-false]
+
+Model: full K-real G' (n = 2744, S = 2, c0 = 0.715). Lemma: the A110 2D Bilinear Schur-Decoupled Chord Lemma [proved]. Scripts: a111_cell.py (CELL = 1, 2) and a111_psi.py. Witness driver: a110_node.py, unchanged. Results: a111_node_{02,12}.json, a111_cell{1,2}.json, a111_psi.json, build25_a111_{02,12,20,01}.json. Scratch is /tmp/ym35/a111.
+
+**1. Cell C₂ = [3π/4, 3π/4 + π/64] × [π/64, π/32], at ψ = π/2** [U(1)-false]
+- G' was built at (3π/4, π/32) and (3π/4 + π/64, π/32). Each witness was warm-started from the A110 corner directly below and run for 270 s.
+- Corner λ_min by full eigvalsh [rigorous* (float64)]:
+
+| corner | λ_min | source |
+|---|---|---|
+| (3π/4, π/64) | 5.886e-7 | A110 |
+| (3π/4 + π/64, π/64) | 5.458e-7 | A110 |
+| (3π/4, π/32) | −1.662e-6 → **5.289e-7** | new |
+| (3π/4 + π/64, π/32) | −1.661e-6 → **3.030e-7** | new |
+
+- Common P: the bottom part (w < 5e-5) of the corner average has rank 1772; λ_min(Ā) = 5.500e-7.
+- With m = 0.95 × 3.030e-7 = 2.878e-7, Λ = 4.607e-5 (set by the (s, 2s) corner).
+- **A_ab − m P − Λ Q ≥ 0 was re-verified by full eigvalsh at all 4 corners**, with minimum eigenvalues 2.89e-7, 2.55e-7, 2.38e-7 and 1.2e-10 (the tight one is the corner that sets Λ). [rigorous* (float64)]
+- Curvature: the maximum over the wider stand-in set below [numeric]. E_PP = 1.935e-7, E_PQ = 3.422e-7, E_QQ = 1.863e-6.
+- **2D Bilinear Schur surplus = +9.16e-8 > 0** (+9.93e-8 with the E0-only stand-ins).
+- Bilinear Weyl on the same cell: −1.616e-6.
+- The cell needs a corner minimum of about 1.96e-7/0.95; it has 3.03e-7, so 1.47× headroom. s_Schur = 0.0593, against s = π/64 = 0.0491.
+- At Lc = 2e-4 every variant fails.
+- So both stacked cells C₁ ∪ C₂ = [3π/4, 3π/4 + π/64] × [0, π/32] pass at ψ = π/2. This is conditional on the curvature stand-ins.
+
+**2. Curvature cross-check on C₁** [numeric]
+- Stand-ins, all in C₁'s common P (rank 1779):
+  - E0 central differences, h = 0.02;
+  - step-π/64 second differences: ∂₀² at (3π/4 + π/64, 0), using a new build at (3π/4 + π/32, 0), and ∂₁² at (3π/4, π/64) and (3π/4 + π/64, π/64).
+- A step-s second difference is a triangular average of ∂² over a 2s window centred inside or on C₁. It is not a sup bound.
+- ‖P∂₀²P‖: 2.759e-4 (E0) → 3.034e-4 (at (s, 0)), +10.0%. ‖P∂₀²Q‖: 2.524e-4 → 2.820e-4. ‖Q∂₀²Q‖: 1.1195e-3 → 1.2521e-3. ‖∂₀²‖: 1.1504e-3 → 1.2842e-3, +11.6%.
+- ‖P∂₁²P‖: 3.654e-4 (E0) → 3.342e-4 (at (0, s)) and 3.308e-4 (at (s, s)), −9%. ‖P∂₁²Q‖: 8.44e-4 → 7.45e-4 / 7.25e-4. ‖Q∂₁²Q‖: 4.939e-3 → 4.509e-3 / 4.488e-3.
+- On C₁, max-over-stand-ins against A110's E0 estimate: **E_PP 2.014e-7 vs 1.931e-7, ratio 1.043**; E_PQ 3.393e-7 (1.027×); E_QQ 1.865e-6 (1.022×).
+- Surplus +2.315e-7 (A110: +2.400e-7). It needs m ≥ 2.040e-7 and has m = 4.355e-7: **2.13× headroom**, consistent with A110's 2.2×.
+- The curvature is flat across the cell to about ±10% per component, well inside the headroom. A certified sup (Cauchy/FFT) is still open.
+
+**3. ψ-fibre check at (3π/4, π/64)** [rigorous* (float64) per sample; numeric as a scan]
+- Protocol context:
+  - On t₁ = 0, G' does not depend on ψ (Thm J), so the A41–A52 edge certificates needed only ψ = π/2.
+  - Off the edge, the project's fibre certificates (A72–A75: cube Q × [0, π/2]) use ψ-dependent witnesses L_ψ with a Cauchy/FFT remainder.
+  - The test here is the minimal one: does the single ψ = π/2 witness carry across ψ?
+- Setup: build25 was rerun at (3π/4, π/64), keeping the Fourier data. G'(ψ) = sym Σ_k w_k(ψ) C_k, with harmonics m ≤ 4 and m = 5..8 aliasing ≤ 9.7e-18. Gp(π/2) matches the A110 G_01.bin exactly (max|Δ| = 0).
+- λ_min(G'(ψ_j) + L_{π/2}) on ψ_j = jπ/16, j = 0..31:
+  - positive only at ψ = π/2 (5.886e-7);
+  - ψ = 7π/16 and 9π/16: −8.18e-6 / −8.20e-6;
+  - 3π/8 and 5π/8: −1.91e-5 / −1.98e-5;
+  - ψ = 0: −9.05e-5;
+  - worst at ψ = 23π/16: **−1.787e-4** (confirmed by full eigvalsh);
+  - 31 of 32 samples are negative.
+- The fall is about linear in |ψ − π/2|, roughly −8.3e-6 per π/16, because ∂_ψ G' ≠ 0 off the edge.
+- **So the t₁ > 0 witnesses do not carry across ψ.** Each off-edge corner needs a ψ-dependent witness L_ab(ψ), for example a low Fourier series in ψ, as in A72–A75.
+- The 2D Bilinear Schur lemma extends to the 3D (t₀, t₁, ψ) cell, with a trilinear interpolant and a third Peano term (s_ψ²/8) sup‖(∂_ψ² G')_B‖. That extension is not proved here.
+- A rough estimate: the fixed witness loses about 8e-6 per π/16 in ψ, more than 10× the corner λ_min. So the ψ cell side would have to be far below π/16, unless witnesses are fit per ψ node.
+
+**Resources.** All jobs ran serially under run18.sh (1 GiB, 1 thread, nice 19).
+- 5 G' builds at about 2.6 min each; 2 corner ascents of 270 s; a111_cell 35 s × 2 (peak 336 MiB); a111_psi 60 s (peak 325 MiB).
+- Overall peak RSS was 657 MiB (the ascents). MemAvailable stayed between 7.3 and 12.0 GiB.
+- /workspace free stayed at 2.73 GB; scratch is in /tmp/ym35/a111, with build dirs deleted (k01 deleted after the ψ scan).
+
+### Next (A112)
+(a) ψ-dependent corner witnesses: at (3π/4, π/64), fit L(ψ) at ψ nodes π/2 ± kπ/32 (warm-started from L_{π/2}, about 150 s each). Measure ‖P ∂_ψ² G' P‖ in the common P, to price a trilinear (t₀, t₁, ψ) Schur cell; prove the 3D lemma first (same Peano argument, three terms).
+(b) A certified sup of the P/Q curvature blocks on C₁ and C₂ (Cauchy/FFT, as in A73/A74).
+(c) Continue the ψ = π/2 column to [π/32, 3π/64] only after (a) shows the ψ cost is affordable.
