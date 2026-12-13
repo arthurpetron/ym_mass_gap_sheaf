@@ -7773,3 +7773,51 @@ Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a114_{lib,sym,gt,chord,f11,ma
 2. Use Theorem R in 3D. Extend B₁'s ψ-range to the whole of [π/2, π] at t₁ ∈ [0, π/64] × t₀ ∈ [3π/4, 3π/4 + π/64]. That takes 3 more ψ-layers (π/8 each, threshold ≥ 0.45 on the fibre) and needs witnesses at (3π/4 + π/64, π/64, ψ = 5π/8 … π) warm-started from this addendum's chain. With max(F01, F11) as the t₀-uniform ψ-majorant, this is the first full 3D slab.
 3. Re-climb the weak ψ = π/2 corner (n01, 5.9e-7, well below its neighbours' 1.2e-6) to widen I₁'s 1.15× margin.
 4. The t₁-direction (∂₁² PQ ≈ 7.5e-4) is still the binding budget. Make it rigorous with a third-difference or interval bound before growing t₁ beyond π/64.
+
+
+---
+
+## Addendum 115 (2026-12-13, 01:30 PT): Cholesky-certified psi-curvature norms; FIRST FULL 3D SLAB [3pi/4, 3pi/4 + pi/64] x [0, pi/64] x [0, 2pi) closed by 5 stacked trilinear Schur cells  [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a115_cell.py (MODE chord | cell), a115_gt.py; witness climbs with a110_node.py (unchanged). JSON: a115_chord_{2,4,6,8}.json, a115_cell_{01,12,24,46,68}.json, a115_node_10s.json, a115_node_11_{2,4,6,8}.json, a115_gt{,21,02}.json. Scratch (not committed): /tmp/ym35/a115/. All jobs strictly serial under run18.sh (1 GiB cap, 1 thread, nice 19); peak RSS 656 MiB (climbs), <= 503 MiB (cells/chords); box MemAvailable 7.6-12.0 GiB throughout. psi = pi/2 + j pi/16 below.
+
+### 1. Cholesky SPD norm certificates (removes the A113/A114 Lanczos caveat)  [U(1)-false]
+- **Lemma (proved).** For symmetric M: ||M||_2 <= mu iff mu I - M >= 0 and mu I + M >= 0; a successful Cholesky factorisation of each certifies it. For rectangular B (p x q): ||B||_2 <= mu iff mu^2 I - B^T B >= 0 on the smaller side (Gram matrix <= 965 x 965 here). Float64 Cholesky backward error is O(dim eps ||M||) ~ 6e-13 relative, far below the 1e-3 margin -> **rigorous* (float64)**. Lanczos (eigsh/svds) is used only to guess mu = (1 + 1e-3) mu_est; on a failed factorisation mu is raised x1.01; Frobenius (an exact upper bound) is the fallback, never needed. Each block norm used = min(Frobenius, certified mu).
+- psi-majorant (proved, as A113): on [dc - h, dc + h], M_B <= sum_k (2k)^2 min(hypot(a'_k, b'_k), a'_k + b'_k sin(min(2kh, pi/2))) with the dc-rotated exact Fourier coefficients (A'_k, B'_k) of Gt. Only the local-rotated form is used, so only the 16 rotated coefficient matrices per block need certifying.
+- Statistics: 80-81 Cholesky certificates per chord, 160-162 per cell; 0-4 x1.01 raises; **0 Frobenius fallbacks**; certified mu / Lanczos estimate <= 1.0212.
+- **Re-certified A114 psi-chords at (3pi/4, pi/64)** (rigorous* (float64) corners, LMI re-verified by full eigvalsh; psi-curvature now rigorous* with NO Lanczos caveat):
+
+| chord | corner lmin | rank P | M_PP / M_PQ / M_QQ (cert) | Schur surplus | A114 (Lanczos) | LMI min eig |
+|---|---|---|---|---|---|---|
+| [pi/2, 5pi/8] | 5.886e-7, 1.206e-6 | 1802 | 2.048e-5 / 5.263e-5 / 2.491e-4 | **+1.412e-7** | +1.416e-7 | 2.11e-8 |
+| [5pi/8, 3pi/4] | 1.206e-6, 1.660e-6 | 1810 | 2.514e-5 / 5.231e-5 / 2.396e-4 | **+6.374e-7** | +6.380e-7 | 4.35e-8 |
+| [3pi/4, 7pi/8] | 1.660e-6, 2.128e-6 | 1820 | 2.553e-5 / 4.661e-5 / 2.421e-4 | **+1.066e-6** | +1.066e-6 | 4.48e-8 |
+| [7pi/8, pi] | 2.128e-6, 2.449e-6 | 1825 | 2.410e-5 / 5.095e-5 / 2.504e-4 | **+1.535e-6** | +1.535e-6 | 4.39e-8 |
+
+  With Theorem R (psi -> pi - psi, proved A114) and period pi (proved A112/A113) the **whole psi-circle at (3pi/4, pi/64) is closed without Lanczos** (rigorous* (float64)).
+
+### 2. New corners (rigorous* (float64), full-eigvalsh recheck)  [U(1)-false]
+- Strengthened t1 = 0 corner (3pi/4 + pi/64, 0) (psi-independent by Thm J): lmin **4.584e-7 -> 7.999e-7** (300 s warm ascent from A110 n10). This corner bounds m in every cell of the slab.
+- (3pi/4 + pi/64, pi/64) at psi = 5pi/8, 3pi/4, 7pi/8, pi (Gt from a113/k11; the pi/16 rebuild matches A113 Gt11 exactly, max-abs 0.0): lmin **9.620e-7, 1.381e-6, 1.785e-6, 2.063e-6** (170 s each, chained warm start; the A114 (3pi/4, pi/64) witnesses were also candidates).
+- Gt at (3pi/4 + pi/32, pi/64) (a113/k21) and (3pi/4, pi/32) (a112/k02) for psi = 5pi/8..pi, used only for the numeric t0/t1 stand-ins.
+
+### 3. Five stacked 3D trilinear Schur cells  [U(1)-false]
+Cell = [3pi/4, 3pi/4 + pi/64] x [0, pi/64] x [psi_a, psi_b]; 6 distinct corners (weights 2,2,1,1,1,1); common P = span{w < 5e-5} of the weighted average; m = 0.95 min lmin; Lambda = exact Schur complement per corner; LMI A_c - m P - Lambda Q >= 0 re-verified at all 6 corners by full eigvalsh. psi-curvature = max of the Cholesky-certified majorants on the two t1 = pi/64 edges (F01 at t0 = 3pi/4, F11 at t0 = 3pi/4 + pi/64; zero on t1 = 0 by Thm J); t0/t1 curvature = second-difference stand-ins with step pi/64 at both psi endpoints (max taken).
+
+| cell (psi) | rank P | m | Lambda | E_PP / E_PQ / E_QQ | **surplus** | min LMI eig |
+|---|---|---|---|---|---|---|
+| [pi/2, 9pi/16] (B1 re-certified) | 1779 | 5.185e-7 | 4.591e-5 | 2.88e-7 / 5.56e-7 / 2.87e-6 | **+2.230e-7** (A113: +1.49e-7) | 2.6e-10 |
+| [9pi/16, 5pi/8] | 1781 | 6.481e-7 | 4.747e-5 | 2.88e-7 / 5.60e-7 / 2.87e-6 | **+3.527e-7** | 1.04e-8 |
+| [5pi/8, 3pi/4] | 1785 | 7.599e-7 | 4.742e-5 | 6.86e-7 / 1.36e-6 / 6.71e-6 | **+2.73e-8** | 2.78e-8 |
+| [3pi/4, 7pi/8] | 1790 | 7.599e-7 | 4.709e-5 | 6.94e-7 / 1.28e-6 / 6.83e-6 | **+2.49e-8** | 1.31e-8 |
+| [7pi/8, pi] | 1793 | 7.599e-7 | 4.628e-5 | 6.79e-7 / 1.38e-6 / 7.05e-6 | **+3.07e-8** | 2.2e-10 |
+
+- All five cells positive, so **[3pi/4, 3pi/4 + pi/64] x [0, pi/64] x [pi/2, pi] is closed**. With Theorem R (pi - psi) and period pi (psi + pi), both proved, this gives the **FIRST FULL 3D SLAB [3pi/4, 3pi/4 + pi/64] x [0, pi/64] x [0, 2pi)**.
+- Status (honest): corners and LMIs are **rigorous* (float64)**. The psi-curvature on the t1 = pi/64 edges is **rigorous* (float64)** (Cholesky). The interpolation of the psi-curvature into interior t1 and the t0/t1 curvature (E ~ 2.3e-7 PP of the PP budget in the pi/8 cells) are **numeric**. The full-width pi/8 cells are tight (surplus 3-4% of m) and bound by the t1 = 0 corner (3pi/4 + pi/64, 0) (m = 0.95 x 7.999e-7). Layer 1 was split at 9pi/16 using the existing corners, with no new climbs. Two LMI minima (2.6e-10, 2.2e-10) are positive but small; they still sit far above the float64 eigvalsh error (~6e-13 ||A||).
+- Numeric stand-ins (PP/PQ/QQ, cell [5pi/8, 3pi/4]): d00 <= 3.27e-4 / 3.05e-4 / 1.28e-3; d11 <= 3.53e-4 / 8.17e-4 / 4.77e-3 (d11 at t0 + pi/64 available only at psi = pi/2). **d11 QQ dominates E_QQ**.
+
+### 4. Recommendation for Addendum 116
+1. **Make the binding t1 curvature rigorous.** G'(t0, t1, psi) is a trigonometric polynomial in t1 too (the same build25 structure as psi). Build an exact t1-Fourier (or Chebyshev with a certified tail) expansion on [0, pi/64] at the two t0 edges and certify d_t1^2 blocks by the A115 Cholesky lemma. Do the same for t0 (period 2pi structure, Thm J edge). This removes the last numeric inputs of the slab.
+2. Raise headroom in the pi/8 cells by climbing (3pi/4 + pi/64, 0) further (it went 4.58e-7 -> 8.0e-7 in 300 s; ~1.2e-6 like E0 would give ~1.6x surplus). Alternatively, split at odd j (3 + 3 new climbs).
+3. Then march the slab in t0 ([3pi/4 + pi/64, 3pi/4 + pi/32], reusing the t0 = 3pi/4 + pi/64 face: 5 new t1 = pi/64 corners + 1 t1 = 0 corner).
+
