@@ -1,0 +1,106 @@
+{
+ "neg": {
+  "lam0_centre": 1.7556689528635925,
+  "s0min": 22.622055282081615,
+  "eps00": 0.1943034494052904,
+  "max_eps": 0.1978158140212104,
+  "min_mu_centre": 2.5017599457911933e-05,
+  "n_modes": 38415,
+  "n_mu_below_0p01": 34266,
+  "n_mu_below_0p05": 37566,
+  "n_mu_below_0p2": 38284,
+  "tau_over_n": 1.1454446064139941e-08,
+  "by_scale": {
+   "1": {
+    "n_possibly_negative": 36297,
+    "bound_2N": 0.025300685013438177,
+    "need_vs_tauN": 2208809.1271952647,
+    "need_vs_L4": 374135.1905410237,
+    "n_subcells": 1
+   },
+   "0.5": {
+    "n_possibly_negative": 34863,
+    "bound_2N": 0.00018118147478205456,
+    "need_vs_tauN": 15817.567586203357,
+    "need_vs_L4": 2679.23044589835,
+    "n_subcells": 4
+   },
+   "0.33333": {
+    "n_possibly_negative": 33977,
+    "bound_2N": 9.912639702007575e-06,
+    "need_vs_tauN": 865.3966893292859,
+    "need_vs_L4": 146.5836731972001,
+    "n_subcells": 9
+   },
+   "0.25": {
+    "n_possibly_negative": 33138,
+    "bound_2N": 1.250301219845333e-06,
+    "need_vs_tauN": 109.15422822231535,
+    "need_vs_L4": 18.488894070340425,
+    "n_subcells": 16
+   },
+   "0.16667": {
+    "n_possibly_negative": 31664,
+    "bound_2N": 6.660841298420577e-08,
+    "need_vs_tauN": 5.8150706381807975,
+    "need_vs_L4": 0.9849753581867349,
+    "n_subcells": 36
+   },
+   "0.11111": {
+    "n_possibly_negative": 29829,
+    "bound_2N": 3.4815439386480537e-09,
+    "need_vs_tauN": 0.3039469494336884,
+    "need_vs_L4": 0.051483511382051164,
+    "n_subcells": 81
+   },
+   "0.08333": {
+    "n_possibly_negative": 28107,
+    "bound_2N": 4.2313385189560184e-10,
+    "need_vs_tauN": 0.036940577442700885,
+    "need_vs_L4": 0.006257113758747405,
+    "n_subcells": 144
+   },
+   "0.05556": {
+    "n_possibly_negative": 25510,
+    "bound_2N": 2.1207984310772e-11,
+    "need_vs_tauN": 0.0018515067592109183,
+    "need_vs_L4": 0.00031361416684517915,
+    "n_subcells": 324
+   },
+   "0.03704": {
+    "n_possibly_negative": 22953,
+    "bound_2N": 1.0287608049395852e-12,
+    "need_vs_tauN": 8.981323052891164e-05,
+    "need_vs_L4": 1.5212853706244538e-05,
+    "n_subcells": 729
+   }
+  },
+  "note": "scale=1 is a rigorous* (float64) whole-cell bound; scale<1 rows assume the centre spectrum in every subcell (projection only)"
+ },
+ "resources": {
+  "neg": {
+   "maxrss_MiB": 78,
+   "memavail_MiB": 11986,
+   "wall_s": 0.08
+  },
+  "pvI": {
+   "maxrss_MiB": 79,
+   "memavail_MiB": 11977,
+   "wall_s": 0.0
+  },
+  "sub": {
+   "maxrss_MiB": 211,
+   "memavail_MiB": 11949,
+   "wall_s": 46.06
+  }
+ },
+ "pvI": {
+  "Pi1_shape": [
+   196,
+   196
+  ],
+  "Pi1_I_defect": 2.220446049250313e-16,
+  "Pi1_sym": 0.0,
+  "Pi1_idem": 1.1102230246251565e-16
+ }
+}

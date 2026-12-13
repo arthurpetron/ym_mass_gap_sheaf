@@ -1,0 +1,62 @@
+{
+ "flint_version": "0.9.0",
+ "arb_mat_methods": [
+  "charpoly",
+  "chop",
+  "contains",
+  "convert",
+  "dct",
+  "det",
+  "eig",
+  "entries",
+  "exp",
+  "hilbert",
+  "inv",
+  "mid",
+  "ncols",
+  "nrows",
+  "overlaps",
+  "pascal",
+  "repr",
+  "solve",
+  "stirling",
+  "str",
+  "table",
+  "tolist",
+  "trace",
+  "transpose"
+ ],
+ "100": {
+  "t_float_chol": 0.00018095970153808594,
+  "t_arb_convert": 0.002393007278442383,
+  "t_arb_matmul": 0.005469322204589844,
+  "t_arb_fro": 0.002797365188598633,
+  "E_fro_upper": NaN,
+  "fro_str": "nan",
+  "lam_min_lb": NaN,
+  "certified": false,
+  "maxrss_MiB": 48
+ },
+ "400": {
+  "t_float_chol": 0.0026481151580810547,
+  "t_arb_convert": 0.038820505142211914,
+  "t_arb_matmul": 0.171797513961792,
+  "t_arb_fro": 0.04206514358520508,
+  "E_fro_upper": NaN,
+  "fro_str": "nan",
+  "lam_min_lb": NaN,
+  "certified": false,
+  "maxrss_MiB": 110
+ },
+ "800": {
+  "t_float_chol": 0.013569831848144531,
+  "t_arb_convert": 0.15503191947937012,
+  "t_arb_matmul": 0.8955821990966797,
+  "t_arb_fro": 0.17501258850097656,
+  "E_fro_upper": NaN,
+  "fro_str": "nan",
+  "lam_min_lb": NaN,
+  "certified": false,
+  "maxrss_MiB": 307
+ }
+}
