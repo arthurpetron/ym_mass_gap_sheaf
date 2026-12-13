@@ -1,0 +1,88 @@
+{
+ "addendum": 136,
+ "tag": "U(1)-false; rigorous* (float64) numerics",
+ "ranks_batch7": [
+  152,
+  163
+ ],
+ "ranks_cumulative": [
+  0,
+  163
+ ],
+ "of": 164,
+ "batch7": {
+  "n": 12,
+  "min_re_lam0": 1.7737635549502884,
+  "min_perron_gap": 0.9588748239644478,
+  "max_abs_im_lam0": 0.007190125595886502,
+  "max_nonperron_abs_lam": 0.8149718162610516,
+  "max_eig_resid": 5.7724017787408235e-15,
+  "max_P0_idempotence": 1.332269003786336e-15,
+  "max_commutator_err": 7.771561172376096e-16,
+  "max_parity_defect_abs": 7.279928329256742e-18,
+  "max_parity_defect_rel": 2.1770322515405566e-13,
+  "mean_node_wall_s": 60.6573214729627,
+  "max_node_wall_s": 68.96677708625793
+ },
+ "cumulative": {
+  "n": 164,
+  "min_re_lam0": 1.7368139721297913,
+  "min_perron_gap": 0.9413107327887928,
+  "max_abs_im_lam0": 0.01916218764376485,
+  "max_nonperron_abs_lam": 0.8149718162610516,
+  "max_eig_resid": 9.309309154659028e-15,
+  "max_P0_idempotence": 2.2204461445415175e-15,
+  "max_commutator_err": 1.3326915197518205e-15,
+  "max_parity_defect_abs": 7.419041554098197e-18,
+  "max_parity_defect_rel": 2.256920338844341e-13,
+  "mean_node_wall_s": 65.75523222219654,
+  "max_node_wall_s": 344.3813820083936
+ },
+ "chunks": [
+  {
+   "r0": 152,
+   "r1": 164,
+   "folded": [
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163
+   ],
+   "fold_s": 205.0355474948883,
+   "wall_s": 934.7448055744171,
+   "tmpfree_GB_start": 40.193261568,
+   "tmpfree_GB_end": 40.254816256,
+   "memavail_start": 11955,
+   "memavail_end": 11064,
+   "maxrss_MiB": 562,
+   "n_done": 164
+  }
+ ],
+ "run18": {
+  "a136_c1": {
+   "exit": "0",
+   "peak_rss_MiB": 561.90234375,
+   "min_memavail_MiB": 9421
+  }
+ },
+ "state_check": {
+  "done_ranks_count": 164,
+  "unique": 164,
+  "contiguous_0_163": true,
+  "pending": null,
+  "staged_empty": true,
+  "staging_modes_files": 0
+ },
+ "acc_bytes": 29713884960,
+ "min_memavail_MiB_sampled": 9421,
+ "tmp_free_GB_after": 40.254816256,
+ "workspace_free_GB": 2.837233664
+}
