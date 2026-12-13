@@ -8005,3 +8005,40 @@ T_b(t) = sum_k e^{i k.t} T_{b,k},  T_{b,k} = Kh^1/2 (M_{b,k} + M_{b,-k}^*)/2 Kh^
 1. **Sharpen the Perron isolation certificate on the complex polydisc** (pseudospectral / resolvent route): cover |w_j| <= R (target R = 3pi/64 to pi/16) by sub-polydiscs of radius r. At each sub-centre z_j assemble T_00(z_j) exactly (about 3.3 s), certify sigma_min(zeta - T_00(z_j)) on the circle |zeta - lam0(t*)| = gap/2 (Cholesky on (zeta - T)^*(zeta - T) - sigma^2 at sampled zeta, plus a zeta-Lipschitz term), and add the per-sub-polydisc Fourier drift eps(r), which is small for r ~ pi/256. This replaces the 10x-loose global triangle bound by exact local data.
 2. Run the exact Fourier-norm pass on all 145 blocks, which closes the C1 sign condition for every block (rigorous*).
 3. Then run the streaming complex G'_poly evaluator on an N x N torus with the Taylor-coefficient bound of sec. 4.
+
+
+## Addendum 120 (2026-12-13, ~03:55 PT): Perron isolation for the complex Perron block is certified rigorous* at R = pi/16 along each coordinate, in the one-variable (Cauchy-lemma) geometry. The polydisc, R'', the 145-block sign pass and the complex G'_poly DFT are NOT done, so C1 is not yet closed with zero numeric curvature [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a120_tk.py and a120_iso.py; summaries a120_tk.json, a120_iso_d0_pi16.json, a120_iso_d1_pi16.json. Scratch (Fourier matrices, 1.5 GB) is in /tmp/ym35/a120/Tk and is not committed. Every job ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19). Peak RSS was 804 MiB (tk) and about 187 MiB (iso). MemAvailable stayed 11.2-12.3 GiB.
+
+**1. Exact Fourier representation of the Perron block, with no crude tail (rigorous* (float64)).** All 85 coefficients T_k of T_00(z) = sum_k e^(ik.z) T_k were assembled exactly from texb22 (43 are stored, using T_-k = T_k^*). The reconstruction error at t* is ||sum_k e^(ik.t*) T_k - T_00(t*)||_2 = 4.2e-16. Other values: sum_k ||T_k|| = 5.3817, sum_k |k_j| ||T_k|| = 3.9583 (j = 0, 1). The A119 crude tail (C ||Ptw_k|| for 44 frequencies, 0.061 at pi/64) is gone, and every drift bound below uses the exact norms of all 85 frequencies.
+
+**2. Numerical-range / block-triangular isolation certificate (proved lemma + rigorous* (float64) evaluation).**
+- Setup at a sub-cell centre z_c. Let A = T_00(z_c), let v be its right Perron vector (power iteration), and set Q = 1 - vv^*, a00 = v^*Av, f = QAv, g = QA^*v, and lq = lam_max(Q Herm(A) Q).
+- In the basis (v, Q), A = A_tri + f v^* with A_tri block upper triangular. spec(A_QQ) lies in W(A_QQ), which lies in {Re <= lq}.
+- For Re zeta = c in (lq, Re a00): ||(zeta - A_tri)^-1|| <= 1/al + 1/be + ||g||/(al be), where al = Re a00 - c and be = c - lq. This holds uniformly on the whole line, so no zeta sampling is needed.
+- Local Fourier drift on the sub-cell: eps = sum_k ||T_k|| e^(-k_j Im z_c) (e^(|k_j| r + |k_o| h) - 1).
+- If ||f|| + eps < 1/bound, then no eigenvalue of T_00(z) lies on Re zeta = c anywhere on the sub-cell.
+- At the real centre exactly one eigenvalue lies to the right of the line (lam0 = 1.756 against lam1 = 0.805). The half-planes are nested and agree on overlaps, and the region is connected. So the Riesz projector P0(z) (contour: the line closed by a rectangle outside ||A||) and s0(z) = lam0(z)^7 with Re lam0 > c >= 1.166 are **holomorphic, and s0 does not vanish, on the whole region (proved, given the cover)**.
+- Conjugate symmetry T(conj z_j, t_o real) = T(z_j, t_o)^* halves the cover to Im z_j >= 0.
+- Unlike the A119 Bauer-Fike bound, this certificate uses the fact that the first-order complex perturbation is anti-Hermitian. That perturbation moves W(A_QQ) only vertically, and the Hermitian part changes only at second order in Im z.
+
+**3. Result at R = pi/16 (rigorous* (float64)). The region is the one the A117 Even-Symmetrized Cauchy lemma needs for d_j^2:** z_j ranges over the stadium {x + w : x in C1-range_j, |w| <= pi/16} and the other coordinate is real in its C1-range. Initial squares have side pi/128 (disc radius pi/(128 sqrt 2)) and there is a single real cell of half-width pi/128 in the other coordinate.
+- direction 0: 128 initial cells, 130 evaluated (1 refined 2x2), certified=True, min margin 5.020e-04, min Re a00 1.6091, max lq 0.8928, line c >= 1.1664, max eps 0.1764, max ||f|| 3.5e-15, max ||g|| 0.2635, peak RSS 187 MiB, 325 s
+- direction 1: 128 initial cells, 164 evaluated (10 refined 2x2), certified=True, min margin 2.482e-03, min Re a00 1.7348, max lq 0.8230, line c >= 1.2766, max eps 0.1749, max ||f|| 3.9e-15, max ||g|| 0.3322, peak RSS 187 MiB, 379 s
+- **So the certified one-variable analyticity radius goes from 0.999 pi/64 (A119) to pi/16 (x4) in both directions.** The margins are thin (min about 5e-4 in direction 0 and 2.5e-3 in direction 1, against an eps of at most 0.177). This is still positive, and float64 rounding is about 1e-13.
+- What this does NOT give:
+  - (i) The 2-polydisc |z0|, |z1| <= R. That is 4 real dimensions. At the r about 0.017 needed for eps < 0.18, it is about 10^5 cells, or about 3 days at 2.5 s per cell. The maximum-principle reduction (an analytic hypersurface V_zeta that meets the closed polydisc must meet its 3-dimensional boundary; proved) still leaves about 10^4 cells per face.
+  - (ii) The outer radius R'' > R.
+  - (iii) An a-priori bound M(R'') on ||G'_poly||.
+- Recommendation: run the curvature step in the one-variable form, Even-Symmetrized Cauchy (A117), or a 1D Taylor DFT in z_j at fixed real t_o, which needs only this one-variable isolation. Do not use the 2D torus DFT.
+
+**4. Not run in A120 (honest status).**
+- Step 2: the sign certificate for the other 144 blocks (the Perron block is done, A119).
+- Step 3: the streaming 145-block complex G'_poly evaluator and DFT. One real G' build costs minutes, so an N x N torus with N >= 8 is hours. A crude M(R'') through ||T_b||^7 also forces N >= ~40 unless sharper per-block norms are available, and those come from Step 2.
+- **The C1 status is unchanged from A118: surplus +2.945e-7, corners rigorous*, curvature sup numeric.**
+
+**5. Recommendation for A121.**
+- (a) Run the per-block exact Fourier-norm pass for all 145 blocks. It gives the sign condition on C1 and, at the same time, the per-block sup ||T_b(z)|| on the R-stadium, which is the M bound.
+- (b) Use the 1D Cauchy curvature: at each real t_o on a small mesh of the C1 range, sample G'_poly(PP, PQ, QQ) on the circle |z_j - t_j| = R with the 1D Taylor DFT plus the aliasing tail from (a). Add the t_o-Lipschitz term from the exact Fourier d_o bound. Plug the result into the A110 chord lemma with the A118 (m, Lambda) shifted by 1.27e-9.
+- (c) If the margins need room, refine to side pi/256 (eps about 0.09, margin about 0.09).
