@@ -8474,3 +8474,34 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a129_dft2d_psi.py (stages test
 - Still to come after that: per-layer uniform-in-psi certification (sub-grid + Bernstein on the degree-12 transported polynomial, Cholesky block norms in each layer's E_L basis), then the A110/A112 closure of the five layers.
 - Status: the 3D slab's (t0, t1) curvature remains NUMERIC. C1 at psi = pi/2 remains closed per A127. U(1)-false.
 
+
+
+## Addendum 130 (2026-12-13, ~08:12 PT): resumable streaming U'(pi)-parity-split 9-psi 2D torus-DFT accumulator (K = 20) written, unit-tested (crash/resume/duplicate-fold), and Batch 1 run: 24 of 164 torus nodes folded [U(1)-false throughout]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a130_stream_psi.py (stages init / chunk / dupcheck / verify); JSON a130_test.json, a130_stream_batch1.json. Live accumulators: /tmp/ym35/a130/acc.bin (29.714 GB, posix_fallocate'd, layout [k][Lacc], Lacc = 16,959,980) + state.json (not committed). All jobs were strictly serial under run18.sh (1 GiB cap, 1 thread, nice 19).
+
+### 1. Design as implemented (proved bookkeeping; rigorous* (float64) numbers)
+- The parity basis W = diag(W1, W2) is the eigenbasis of the real orthogonal involution U'(pi). It is block-diagonal in K, with K off-blocks of 3.0e-16. Checks: W orthogonality 3.0e-15, W^T U W - diag(+-1) = 8.7e-15, n+ = 1480, n- = 1264. W is folded into the K-real basis (Q -> Q W), so G' comes out of the A129 evaluator already in the parity basis. Check on a real node: Q W route vs explicit W^T G W gives 9.5e-20 on entries of 1.2e-4.
+- Per node: one F_b, then 9 psi-samples (PP/MM packed + PM full), then psi-modes through the exact 9 x 9 trig matrix (order A0, cos2, cos4, sin2, sin4 | cos1, cos3, sin1, sin3). Even modes are kept on PP+MM and odd modes on PM. The wrong-parity parts are measured and discarded as the parity defect.
+- Fold: acc[k] += (f/N^2)(cos th Re + sin th Im), with th = 2 pi k.m_p/N and f = 2 (f = 1 for self-conjugate nodes). This is the A125/A126 real-part fft2/N^2 convention. The fold runs over 259 element slabs of 65,536. Each summed slab goes to a write-ahead journal before it is written into acc, and replaying the journal is idempotent. state.json tracks done_ranks, staged and pending (next_slab, journal_slab), and fold() refuses any rank already in done_ranks.
+
+### 2. Unit test (a130_test.json; /tmp/ym35/a130_test, deleted afterwards)
+- Setup: 2 real torus nodes (canonical ranks 0, 1) and a 6-k subset ((0,0), (1,1), (2,0), (0,2), (5,7), (17,3)). Sequence: chunk [0,1); then chunk [0,2) with a crash injected after journaling slab 3, with 3 of the 6 k-rows written; then a rerun.
+  - The rerun skipped node 0 (already done), replayed the slab-3 journal and finished the fold.
+  - dupcheck 0 was refused ("refusing to fold already-folded ranks [0]").
+- Independent direct check (rigorous* (float64)): on 3196 raw full-matrix entries (random plus diagonal), the psi-mode + DFT path was mapped through an explicit packing formula and compared with the streamed accumulator over 87,096 values. **Max-abs error 3.2e-22 on values up to 1.09e-6 (relative 2.9e-16).** The wrong-parity direct values are <= 4.1e-22.
+- Peak RSS 706-732 MiB in test mode (which keeps the extra Q, W and entry arrays). MemAvailable >= 11.2 GiB.
+
+### 3. Batch 1 (a130_stream_batch1.json): canonical ranks 0..23 folded, 24 of 164 nodes
+- Two serial 12-node chunks:
+  - [0,12): wall 840 s, fold 151 s.
+  - [12,24): wall 859 s, fold 163 s.
+  - Per node: 54.5 s mean (F_b 17.6 s + 9 psi 36.1 s), plus pass1 of about 34 s per chunk (22-24 points).
+- Perron (rigorous* (float64), all 24 nodes): min Re lam0 = 1.73681, min gap = 0.94131, max |Im lam0| = 6.8e-3, max non-Perron |lam| = 0.7961. Max residual 6.8e-15, P0 idempotence 2.2e-15, commutator 8.2e-16. This matches A126/A127 (Re lam0 >= 1.73681, gap >= 0.94131).
+- Parity defect (U'(pi)-parity theorem, A129): max wrong-parity Frobenius 7.4e-18 absolute, 2.2e-13 relative to the right-parity mode norm.
+- Resources: peak RSS 635 MiB (run18 peak; chunk maxrss 622 MiB), min MemAvailable 10.4 GiB. /tmp: accumulators 29.71 GB, 38 GB free after Batch 1 (40.2 GB free at chunk start/end, including about 0.5 GB transient). /workspace 2.7 GB free (untouched).
+
+### 4. Remaining (honest)
+- 140 of 164 nodes remain: ranks 24..163, about 12 chunks of 12 at about 14.5 min each, roughly 2.9 h serial. Resume with: run18.sh NAME a130_stream_psi.py chunk r0 r1.
+- After that: the K = 20 coefficient read-out, per-layer uniform-in-psi certification (sub-grid + Bernstein on the degree-12 transported polynomial, Cholesky in each layer's E_L basis), then the A110/A112 closure of the five psi-layers.
+- The 3D-slab (t0, t1) curvature remains NUMERIC until then. C1 at psi = pi/2 remains closed per A127. U(1)-false.

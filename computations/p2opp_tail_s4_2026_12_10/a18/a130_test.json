@@ -1,0 +1,176 @@
+{
+ "desc": "A130 unit test: 2 real torus nodes (canonical ranks 0,1), test k-subset, chunk [0,1) then chunk [0,2) with injected crash after journaling slab 3 (half the k-rows written), resume, duplicate-fold attempt, independent direct check on 3196 raw full-matrix entries x 9 psi-modes x 6 k",
+ "klist": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   17,
+   3
+  ]
+ ],
+ "init": {
+  "fit": {
+   "fit_err": 6.775999547977531e-15,
+   "u_imag": 1.2490009027033011e-15
+  },
+  "K_offblock": 2.983724378680108e-16,
+  "U_orth": 7.771561172376096e-15,
+  "U_invol": 7.438494264988549e-15,
+  "eig_dev": 9.2148511043888e-15,
+  "W_orth": 2.9976021664879227e-15,
+  "WtUW_diag_defect": 8.659739592076221e-15
+ },
+ "n_plus": 1480,
+ "n_minus": 1264,
+ "Lacc": 16959980,
+ "nodes": [
+  {
+   "rank": 0,
+   "p": 0,
+   "m": [
+    0,
+    0
+   ],
+   "perron": {
+    "lam0": [
+     1.7383515288552003,
+     -4.8214548552474276e-17
+    ],
+    "gap_to_rest": 0.9436345847726518,
+    "max_abs_other": 0.7947169440825484,
+    "resid": 1.5676990267144576e-15,
+    "proj_idem_err": 8.326924152573533e-16,
+    "commute_err": 3.331391796911832e-16
+   },
+   "re_lam0": 1.7383515288552003,
+   "abs_im_lam0": 4.8214548552474276e-17,
+   "parity_defect_abs": 7.390006632210468e-18,
+   "parity_defect_rel": 2.1794807642164438e-13,
+   "parity_defect_entry_max": 8.665845317430061e-20,
+   "mode_fro": {
+    "A0": 0.005808400579057151,
+    "cos2": 0.0007287872260650486,
+    "cos4": 5.14256234677498e-06,
+    "sin2": 0.0007279822738836273,
+    "sin4": 5.1423975254262154e-06,
+    "cos1": 0.0031530089716934094,
+    "cos3": 9.093508299828974e-05,
+    "sin1": 0.0030591109767987143,
+    "sin3": 9.09354644339363e-05
+   },
+   "fstage_s": 17.80902361869812,
+   "psi9_s": 47.07962346076965,
+   "wall_s": 65.58437299728394,
+   "rot_vs_Qw": 9.486769009248164e-20,
+   "rot_ref": 0.00011607288772060965,
+   "pass1_share_s": 25.80289053916931
+  },
+  {
+   "rank": 1,
+   "p": 1,
+   "m": [
+    0,
+    1
+   ],
+   "perron": {
+    "lam0": [
+     1.7382306533903324,
+     0.00045293372535619523
+    ],
+    "gap_to_rest": 0.9434522385320011,
+    "max_abs_other": 0.7947786968372321,
+    "resid": 5.5467840208824425e-15,
+    "proj_idem_err": 5.551423858049641e-16,
+    "commute_err": 5.081999660983148e-16
+   },
+   "re_lam0": 1.7382306533903324,
+   "abs_im_lam0": 0.00045293372535619523,
+   "parity_defect_abs": 7.396953016802004e-18,
+   "parity_defect_rel": 2.1133700736056747e-13,
+   "parity_defect_entry_max": 6.183392568061024e-20,
+   "mode_fro": {
+    "A0": 0.005809714252753161,
+    "cos2": 0.0007290700000194888,
+    "cos4": 5.144975547422485e-06,
+    "sin2": 0.0007282566641705918,
+    "sin4": 5.144818755361513e-06,
+    "cos1": 0.0031525772872712447,
+    "cos3": 9.09765849503074e-05,
+    "sin1": 0.0030614708380570757,
+    "sin3": 9.097679452886725e-05
+   },
+   "fstage_s": 17.601527214050293,
+   "psi9_s": 41.702378273010254,
+   "wall_s": 59.96752405166626,
+   "rot_vs_Qw": 1.0842021724855044e-19,
+   "rot_ref": 0.00011610428024409681,
+   "pass1_share_s": 27.306164741516113
+  }
+ ],
+ "crash_state_after_injection": {
+  "done_ranks": [
+   0
+  ],
+  "staged": [
+   "1"
+  ],
+  "pending": {
+   "ranks": [
+    1
+   ],
+   "next_slab": 3,
+   "journal_slab": 3
+  }
+ },
+ "dupcheck": {
+  "rank": 0,
+  "refused": true,
+  "msg": "refusing to fold already-folded ranks [0]",
+  "done_ranks": [
+   0,
+   1
+  ]
+ },
+ "verify": {
+  "stream_vs_direct_maxabs": 3.1763735522036263e-22,
+  "direct_absmax": 1.0937905503402754e-06,
+  "rel": 2.904005297189178e-16,
+  "n_checked": 87096,
+  "wrong_parity_direct_maxabs": 4.0783067830762607e-22,
+  "folded_ranks": [
+   0,
+   1
+  ]
+ },
+ "final_done_ranks": [
+  0,
+  1
+ ],
+ "run18_res": {
+  "a130_t_init": "exit=0 end 2026-12-13T07:37:37-08:00 peakRSS_KiB=313772 memavail_MiB=11947",
+  "a130_t_c1": "exit=0 end 2026-12-13T07:39:13-08:00 peakRSS_KiB=706440 memavail_MiB=11525",
+  "a130_t_c2crash": "exit=3 end 2026-12-13T07:40:51-08:00 peakRSS_KiB=732312 memavail_MiB=11835",
+  "a130_t_c2": "exit=0 end 2026-12-13T07:40:57-08:00 peakRSS_KiB=287192 memavail_MiB=11707",
+  "a130_t_dup": "exit=0 end 2026-12-13T07:40:59-08:00 peakRSS_KiB=1112 memavail_MiB=11701",
+  "a130_t_ver": "exit=0 end 2026-12-13T07:41:01-08:00 peakRSS_KiB=1248 memavail_MiB=11754"
+ },
+ "tags": "rigorous* (float64); U(1)-false"
+}
