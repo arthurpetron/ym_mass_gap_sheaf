@@ -1,0 +1,29 @@
+{
+ "twist": [
+  2.356194490192345,
+  0.04908738521234057
+ ],
+ "s0": 55.5875180601508,
+ "lam_min_T": 2.508282744447139e-05,
+ "lam1_T_nonperron": 1.3146606382336852,
+ "lam0_T": 1.775343805210301,
+ "counts": {
+  "kept_pos": 162,
+  "kept_neg": 0,
+  "drop_pos": 38253,
+  "drop_neg": 0,
+  "neg_above_half_cut": 0
+ },
+ "max_neg_ratio": 0.0,
+ "perron_block": "(0, 0)",
+ "Dprime_lmin": -9.087491563953628e-10,
+ "Dprime_lmax": 1.63052829968799e-10,
+ "Dprime_Kleak": 8.320808845678834e-24,
+ "Nprime_lmax": 0.0,
+ "Nprime_lmin": 0.0,
+ "tau": 3.143140654741388e-05,
+ "tau_over_n": 1.145459422281847e-08,
+ "validity_margin": 1.145459422281847e-08,
+ "maxrss_MiB": 539.93359375,
+ "wall_s": 163.6782464981079
+}

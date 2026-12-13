@@ -7923,3 +7923,50 @@ max/min over psi relative to psi = pi/2: d11 x1.16; d11 x1.22; d11 x1.15; d00 x1
 1. **Replace the hard cut by a smooth filter.** Use s -> s * phi(|s|/(cut s0)) with an entire or Gevrey filter phi (e.g. phi(x) = (1 + erf(a log x))/2, or a polynomial-in-T smooth step), and keep the tau tail bound valid by a filter-weighted tail. Then G' is real-analytic in (t0, t1) with Kato-free Cauchy bounds: the filter is applied to T(theta), whose analytic continuation to |Im theta| <= R comes from the A77 complex-strip machinery. Cost: one rebuild of the 4 C1 corners plus a complex-shift build (theta + i R) to measure M_R directly (complex texb22). Section 5 shows R >= pi/32 suffices at the cell centre.
 2. **Cheaper interim (rigorous* path without analyticity):** use a piecewise decomposition G' = G'_smooth + sum over crossing modes of +-x_k x_k^*. The jump norms ||x_k||^2 <= 2.1e-8 are computable at every crossing, and crossing curves can be located by a 1D ratio scan, since the kernel eigenvalues are smooth in theta. Add the jump norms to E_PP and E_QQ, and bound the smooth part's d^4 by FD (scale above) as a NUMERIC stopgap.
 3. Keep marching the slab: with psi-matched d1^2 the layers 3-5 bottleneck is the psi-curvature term, so the next slab in t0 should use s_psi = pi/16 on [5pi/8, pi] (3 extra psi-corners per t1 = pi/64 face), which gives about 6x the surplus.
+
+
+---
+
+## Addendum 118 (2026-12-13, ~03:10 PT): the hard cut is removable. G'_poly = polynomial in T_b(t) is a holomorphic lower bound; corner LMIs carry over; first complex-twist probe [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a118_spec.py, a118_cx.py; summaries a118_spec_{00,10,01,11}.json, a118_cx.json. Scratch: /tmp/ym35/a118 (D'_ab, not committed). Strictly serial run18 jobs (1 GiB cap, 1 thread, nice 19). Peak RSS 540 MiB for spec, 546 MiB for cx (the first cx attempt with 3 blocks hit the cap and exited cleanly; rerun on the Perron block only). MemAvailable stayed 10.6-11.9 GiB.
+
+**1. What cut = 1e-7 actually does (proved from the code).** build25.py line 29 calls Kern([(t0,t1)]*7, cut=1e-7) and then mode_tensor(K, 1.0). kern.Kern (static ex model, kern.py l.28-33) diagonalises each Hermitian charge block T_b(t) = ex_block(key, t) (texb22: T_ex = Kh^1/2 sym(M_ex(t)) Kh^1/2), sets s = lam^7, and keeps mode k iff |s_k| >= cut s0. common.mode_tensor gives column sqrt(|s_k|/s0) Kh v_k weight -1, with the Perron column Kh v_0 weight +c. build25.Gk then subtracts the scalar tail tau/n I before P_V, with tau = (cut + 1e-8) NORM2 = 3.1431e-5 (NORM2 = 285.74). So
+G'_hard(t) = P_V[c x0x0^* - sum_{k kept} |r_k| x_k x_k^* - (tau/n) I] in the K-real basis, where r_k = lam_k^7/s0 and x_k = Phi_psi(Kh v_k sqrt|r_k|).
+- **Verdict: Case B in form, Case A in substance.** The cut is an eigen-cut on the matrices T_b(t), so a fixed index set S of modes is not well defined across C1: eigenvectors cross, the rank runs 163/165/163/161, and A117 found no gap. Freezing indices is therefore not holomorphic. But every mode term is a rank-one NSD term whose weight is a spectral function of T_b, so a spectral-calculus filter fixes the problem exactly. Because T_b turns out to be PSD (section 2), the filter can be the identity polynomial lam^7:
+  **G'_poly(t) := P_V[c Phi Kh P0 Kh Phi^* - Phi Kh T_b(t)^7 (1 - P0) Kh Phi^* / s0(t) - (tau/n) I]** (block-diagonal over b; P0 is the Perron Riesz projector of T_00 and s0 = lam0^7).
+  The twist enters M_ex only through phases exp(i t0 (2a-t)) exp(i t1 (2b-t)) with t <= 6 (mgap.pair). So every entry of T_b(t) := Kh^1/2 (M(t) + M(conj t)^*)/2 Kh^1/2 is a trigonometric polynomial, entire in (t0, t1), and T^7 is entire. Only P0 and 1/s0 need the Perron eigenvalue to stay isolated (Kato-Riesz). **G'_poly is holomorphic on any complex polydisk where lam0 stays isolated (proved).** There are no crossings and no hard indicator.
+- **Validity (proved, given the per-point sign condition).** Pre-P_V, G'_true - G'_poly = (tau/n) I - 2 sum_{lam_k<0} |r_k| x_k x_k^*. If T_b(t) >= 0 this is (tau/n) I. So G'_poly <= G'_true holds under exactly the same P_V tail step as the existing hard-cut bound, and is no weaker than it. More generally the condition is that every negative mode has |r_k| < cut/2.
+
+**2. Corners of C1 (psi = pi/2), exact all-mode spectra (rigorous* (float64) eigh/eigvalsh).**
+
+| corner | kept (>= cut, non-Perron) | dropped (all > 0) | negative modes | lam_min(T) | lam1 (non-Perron, all blocks) | lam0 | lam_min(D') | lam_max(D') | N' = 2 sum_neg |
+|---|---|---|---|---|---|---|---|---|---|
+| (3pi/4, 0) | 162 | 38253 | **0** | n/r | n/r | 1.7753 | -8.010e-10 | +1.58e-10 | 0 |
+| (3pi/4+pi/64, 0) | 164 | 38251 | **0** | n/r | n/r | (s0 json) | -7.738e-10 | +1.63e-10 | 0 |
+| (3pi/4, pi/64) | 162 | 38253 | **0** | 2.508e-5 | 1.3147 | 1.7753 | -9.087e-10 | +1.63e-10 | 0 |
+| (3pi/4+pi/64, pi/64) | 160 | 38255 | **0** | 2.496e-5 | 1.2830 | 1.7384 | **-1.269e-9** | +1.96e-10 | 0 |
+
+(n/r: the lam_min recorder was added after the first two corners ran. The negative-mode count of 0 there is exact.) D' := G'_poly - G'_hard = P_V[-sum_{dropped} r_k x_k x_k^*] in the K-real basis (K-leak ~1e-23). Its small positive part shows that P_V is a linear projection on matrix space, not a congruence; the A117 'contraction' wording should be read in Frobenius norm. **||G'_poly - G'_hard|| <= 1.27e-9 at all four corners**, about 22x below A117's per-mode jump bound 2.8e-8, because all ~38,250 sub-cut modes enter with their true tiny weights instead of jumping. All 38,415 non-Perron eigenvalues are positive at every corner, so the validity condition of section 1 holds at the corners with the full tail margin tau/n = 1.145e-8.
+
+**3. Corner LMIs and C1 surplus for G'_poly (rigorous* (float64) at the corners; curvature envelope numeric as in A116).** A_ab is affine in G' (A = G' + sym(L)), so A^poly_ab = A_ab + D'_ab. With delta := max_ab(-lam_min D'_ab) = 1.269e-9, the A116 corner LMIs A_ab - mP - Lambda Q >= 0 (verified margins 4.97e-7, 3.22e-7, 6.70e-8, 2.57e-10) give A^poly_ab - (m - delta)P - (Lambda - delta)Q >= 0 by Weyl (proved). The Schur surplus depends only on m and Lambda - m, so it drops by exactly delta: **C1 surplus for G'_poly = 2.958e-7 - 1.27e-9 = +2.945e-7** (A116 envelope model). The same A110/A116 witnesses apply with no re-climb. FD-curvature changes from D' are at most ~1e-9 (numeric). The nominal LMI at corner 11 (2.6e-10) alone would not survive delta; the (m - delta) shift is what makes it rigorous.
+
+**4. First complex-twist probe (a118_cx.py; Perron block (0,0), 1468 x 1468; centre (3pi/4, 0); t0 -> t0 + i eta; numeric float64).**
+
+| eta | ||T(t) - T(c)||_2 | rel. | top |eig| T(t) (Perron, next two) | ||T^7(t) - T^7(c)|| / s0 | ||T^7(t)|| / s0 | non-Hermiticity |
+|---|---|---|---|---|---|---|
+| pi/64 | 0.05914 | 3.33% | 1.77377, 0.81486, 0.53402 | 0.1528 | 1.00031 | 0.118 |
+| pi/32 | 0.11853 | 6.68% | 1.77305, 0.81478, 0.53379 | 0.3051 | 1.00126 | 0.237 |
+
+- ||dT/dt0|| is about 1.21 and the response is linear in eta. The in-block Perron gap is 1.774 - 0.815 = 0.96, so by Kato-Riesz (perturbation < gap/2) P0 and s0 stay holomorphic for |Im t0| <~ 0.39 (about 2 pi/16). **R = pi/16 is inside the analyticity polydisk for the Perron block (numeric).** The T^7 change is first order (0.153 to 0.305). H(zeta) removes that linear term, so the remaining sup ||H|| is O(R^2); it is not yet measured on G'.
+- Interior sign condition (numeric): lam_min(T_b) >= 2.5e-5 at the corners, and keeping all negative modes below cut/2 only needs lam_min(T_b(t)) > -(cut s0/2)^{1/7} = -0.161. With ||dT|| ~ 1.21 and distance <= pi/64*sqrt2 = 0.069 from a corner, the drift is <= 0.084 < 0.161. This was checked only on the Perron block; the other 144 blocks are needed for a full statement.
+
+**5. Cauchy route with G'_poly: what R closes C1 (projection: numeric/conjectural, nothing new proved here).** Polydisk centre (3pi/4 + pi/128, pi/128), delta = pi/128 per coordinate. Cauchy factor kappa = (R/(R-delta))^3, times A117 FD2(pi/64) (E_PP 1.930e-7, E_PQ 3.30e-7, E_QQ 1.823e-6):
+- R = pi/32: kappa = 2.370, surplus +4.9e-8 (A117 proxy; barely). R = pi/16: kappa = 1.493, surplus **+2.25e-7**. R = pi/8: kappa = 1.214, surplus +2.80e-7 (but outside the measured analyticity margin).
+- Closing needs kappa <~ 2.6, i.e. R >~ 3.6 delta = 0.088 (about 0.9 pi/32), if sup_{|zeta|=R} ||H||_B is about the real proxy (R^2/2)||FD2||. The 4th-order term is about 1.4 R^2 relative (A117 d4 scale), about 5% at R = pi/16.
+- **Circle discretization (for A119).** G'_poly(t0 + R e^{i theta}) has entries that are trig polynomials of degree <= 6 x 7 = 42 per T-factor product, divided by the analytic s0. Sampling theta on N >= 2(42 + margin) points plus a Bernstein bound on the 2-torus gives a rigorous sup. Alternatively, apply the A115 Cholesky norm certificate at each node and bound between nodes via ||d_theta H|| <= R sup ||d H||.
+
+**6. Recommendation for Addendum 119.**
+1. Assemble the complex G'_poly(t) for **all 145 blocks** on the 2-torus |z0 - c0| = |z1 - c1| = pi/16 around the C1 centre. Use T(t) = Kh^1/2 (M(t) + M(conj t)^*)/2 Kh^1/2 (two texb22 passes per node, about 1 min each), T^7 by repeated products per block, P0 and s0 from the Perron block, then Phi, P_V and the K-real basis applied complex-linearly. Start with 8 + 8 axis nodes and Cholesky-certify sup ||H||_B; then the torus, with the Bernstein discretization bound above. Target: C1 closed with zero numeric curvature inputs (surplus about +2.2e-7 at R = pi/16).
+2. Make the sign condition rigorous on C1: record lam_min over all blocks at the corners and bound ||dT_b|| per block (trig-poly coefficients times frequency <= 6), so that lam_min(T_b(t)) > -0.161 on C1. A cheap upgrade: prove T_ex >= 0 structurally (M_ex = compression of a product of positive pair kernels), which would remove the condition altogether.
+3. Optionally drop the tail tau entirely when T_b >= 0: then G'_true = G'_poly + (tau/n)P_V(I) exactly, which gains about 1.1e-8 at every LMI.
