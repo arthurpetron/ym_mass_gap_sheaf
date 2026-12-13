@@ -6942,3 +6942,39 @@ The |b|_inf = 2 shell matters for third derivatives (13-block is 1.1-2.0x the 5-
 
 ### Next (A103)
 (a) Refine the Hessian sup in the interior band t0 in [5pi/8, 7pi/8], t1 in [0, pi/4] (e.g. 8-12 points around (3pi/4, pi/8), (13pi/16, pi/16), (13pi/16, pi/8), (7pi/8, pi/8), (3pi/4, 3pi/16)) with the 5-block model (~2.2 min/pt), then certify the all-145 interval (13-block c_op + C_F,rest ||Y_rest132||_F, ~10 min/pt) at the winner; (b) take the sup c_H from (a) in place of the E0 value in the tile and recompute a global tile radius (h should drop by a factor ~sqrt(5.96/6.8) ~ 0.94 or more); (c) only then the checkpointed (1,1) N = 304 pass, after reclaiming disk.
+
+---
+
+## Addendum 103 (2026-12-12 PT) -- interior peak-band zoom (6 new 5-block Hessian probes, 23 probes total) and all-145 interval at the 5-block winner p* = (13pi/16, pi/16): the 5-block ranking does NOT carry over to the 13-/145-block model [U(1)-false]
+
+All items U(1)-false. Labels: 5-block c_op = numeric (FD h = 0.02, 9-point; Frobenius norms agree with the h = 0.01 7-point stencil to 0.1% at p*: F5 1.27589/1.84156/1.00398 vs 1.27601/1.84247/1.00459); 13-block c_op and the 132-block tail = rigorous* (float64) (FD h = 0.01 7-point stencil, C_F,rest = 0.27959); tile numeric in L3.
+
+**1. Six interior probes (5-block model b00 + (+-1,+-1), max over d0^2, d1^2, d0d1; numeric).**
+| probe (t0, t1) | d0^2 | d1^2 | d0d1 | max |
+|---|---|---|---|---|
+| 1 (13pi/16, pi/16) | 4.613e-3 | 7.071e-3 | 2.713e-3 | 7.071e-3 |
+| 2 (13pi/16, pi/8) | 5.179e-3 | 6.831e-3 | 2.492e-3 | 6.831e-3 |
+| 3 (7pi/8, pi/8) [anti-diag] | 6.545e-3 | 6.534e-3 | 2.731e-3 | 6.545e-3 |
+| 4 (3pi/4, 3pi/16) | 4.213e-3 | 5.486e-3 | 2.228e-3 | 5.486e-3 |
+| 5 (13pi/16, 3pi/16) [anti-diag] | 5.437e-3 | 5.425e-3 | 2.307e-3 | 5.437e-3 |
+| 6 (11pi/16, pi/8) | 3.262e-3 | 6.533e-3 | 2.408e-3 | 6.533e-3 |
+(At the anti-diagonal points 3 and 5 the Frobenius norms of d0^2 Z and d1^2 Z agree to 1e-13 as symmetry requires; the c_op values differ by 0.18% (point 3) and 0.22% (point 5), i.e. that is the numerical noise level of the c_op pipeline at these points.)
+
+**2. Ranking of all 23 probes (5-block max, numeric).** (13pi/16, pi/16) 7.071e-3 [winner p*]; (13pi/16, pi/8) 6.831e-3; (3pi/4, pi/8) 6.790e-3; (7pi/8, pi/16) 6.723e-3; (7pi/8, pi/8) 6.545e-3; (11pi/16, pi/8) 6.533e-3; (13pi/16, 0) 6.102e-3; (11pi/16, 0) 5.855e-3; E0 = (3pi/4, 0) 5.716e-3; (3pi/4, 3pi/16) 5.486e-3; (5pi/8, 0) 5.454e-3; (13pi/16, 3pi/16) 5.437e-3; (7pi/8, 0) 5.374e-3; (5pi/8, pi/4) 4.360e-3; (pi/2, 0) 3.778e-3; V(pi,0) 3.722e-3; (pi/4, 0) 3.125e-3; (pi/4, pi/4) 3.028e-3; mid 2.980e-3; Ea 1.899e-3; dm 1.496e-3; I1 1.316e-3; V_00 8.383e-4. The 5-block surface is a ridge of height 6.5-7.1e-3 on t0 in [11pi/16, 7pi/8], t1 in [pi/16, pi/8]; it decays to 5.4-5.5e-3 by t1 = 3pi/16. Probes 1 and 2 are both above the A102 values, so p* is a grid maximum, not a proved continuous supremum (grid spacing pi/16).
+
+**3. All-145 interval at p* = (13pi/16, pi/16) (rigorous* float64; coherent 13-block c_op +- C_F,rest ||Y_rest132||_F).**
+| component | c_op 13-block | ||Y_{|b|inf>=3}||_F | tail = 0.27959 x F | all-145 interval |
+|---|---|---|---|---|
+| d0^2 | 2.2912e-3 | 2.9356e-4 | 8.208e-5 | [2.2091e-3, 2.3732e-3] |
+| d1^2 | 5.4336e-3 | 6.1997e-4 | 1.7334e-4 | [5.2602e-3, 5.6069e-3] |
+| d0d1 | 2.4997e-3 | 3.8305e-4 | 1.0710e-4 | [2.3926e-3, 2.6068e-3] |
+132-block tail by shell (Frobenius, d1^2): |b|inf=3 6.20e-4, 4 2.0e-6, 5 1.5e-9, 6 1.8e-13, 7 2.0e-18, 8 6.4e-25 (so |b|inf = 3 carries all of it). The block Frobenius norms F13 are 1.27623 / 1.84305 / 1.00498 (d0^2, d1^2, d0d1) vs F5 1.27601 / 1.84247 / 1.00459, i.e. the shell-2 blocks add only 0.03-0.05% in Frobenius norm yet change c_op drastically.
+
+**4. KEY FINDING: shell-2 (|b|inf = 2) interferes destructively with the 5-block value at p*, and E0 stays the all-145 candidate.** At p* the 5-block d1^2 is 7.071e-3 but the coherent 13-block value is 5.434e-3 (a 23% drop; certified all-145 hi 5.607e-3 < 7.071e-3). At E0 (A100/A101) the same 5- to 13-block step is +0.4% (5.716e-3 -> 5.741e-3, all-145 [5.524e-3, 5.958e-3]). Hence the 5-block ranking of Section 2 is NOT the all-145 ranking: the all-145 d1^2 interval at p* [5.260e-3, 5.607e-3] and at E0 [5.524e-3, 5.958e-3] overlap, the E0 hi is 3.5e-4 above the p* hi and the p* hi is below the E0 midpoint (5.741e-3), so p* is NOT shown to exceed E0 and the best certified all-145 supremum candidate remains E0 (hi 5.958e-3). The 5-block model is therefore a good predictor of the 145-block Hessian on the t1 = 0 edge (A100/A101: <= 7% shell-2 effect) but not in the interior t1 >= pi/16 (shell-2 correction -23% at p*).
+
+**5. Tile radius at p* (numeric in L3).** h^2/4 (c_H + L3 h/2) <= 4e-7 with c_H(theta) = u0^2 d0^2_hi + u1^2 d1^2_hi + 2 u0u1 d0d1_hi from Section 3 and L3 = the A102 all-145 third-derivative upper bounds AT E0 (D000 6.004e-3, D001 6.036e-3, D011 5.502e-3, D111 2.671e-2; NOT re-measured at p*): worst direction theta = 60 deg, c_H = 7.056e-3, L3 = 2.821e-2, **h = 0.014840** (L3 = 0 would give 0.015058; third-derivative share 2.9%; crude sum-norm bound 0.010863). For comparison A102 E0 all-145 tile h = 0.01499, so the interior tile is only 1.0% smaller (the larger d0d1 raises c_H at theta = 60 deg although the d1^2 interval is lower). L3 at p* is an open assumption.
+
+**Resources.** Serial run18.sh (ulimit -v 1 GiB, 1 thread, nice 19). Peak RSS 512 MiB overall (a103_y_pstar 345 MiB, 13-block c_op 461-486 MiB, 5-block probes <= 504 MiB); MemAvailable 11.7-11.9 GiB at the job ends (lowest sample 3.3 GiB while another process on the box held page cache). Wall: 6 x (Hessian + 3 c_op) = 17.7 min (probe 4 slowest, 3.3 min, Hessian 195 s), a103_y_pstar 4.6 min, 3 x c_op(13-block) 3.2 min = ~26 min. The box restarted after the chain finished (/tmp/ym35 cleared, incl. a87/four and a70 scratch: not deleted by this run); all A103 JSON outputs were intact in the worktree.
+
+### Next (A104)
+(a) The 5-block surrogate fails inside the band, so run the coherent 13-block (+ 132-block tail) at the other high 5-block points before using any of them: (3pi/4, pi/8) [6.790e-3], (13pi/16, pi/8) [6.831e-3], (7pi/8, pi/16) [6.723e-3] and (13pi/16, 0) [6.102e-3] (~5 min/pt each, serial) to decide whether the all-145 sup is E0 or an interior point; (b) re-measure L3 (the third-derivative c_op) at the winner instead of borrowing E0's; (c) /tmp was wiped by the restart: re-check that the a87/four (certified b00 N = 304 grid) and a70 (k_p11 DATA25) data are restorable before the (1,1) N = 304 pass.
