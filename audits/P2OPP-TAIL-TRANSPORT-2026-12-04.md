@@ -8243,3 +8243,54 @@ Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a124_pv.py, a124_norm.py, a12
 - (b) Optionally, run the cb-norm SDP for Pi1 (14^2 Choi). It is only relevant if chain O becomes competitive.
 - (c) Then fix (rho, R, N) and run the 2D DFT in resumable passes of about 40 min (node outputs under /tmp/ym35/a125/), Cholesky-certify chat_n, and close C1 through the A110 lemma with the A118-shifted (m, Lambda).
 
+
+
+## Addendum 125 (2026-12-13, ~05:45 PT): the exact spectral split of the Perron block, F_00 = c P0 - (T Q)^7 / lam0^7, together with a proved contour bound on the Q-part, cuts the a-priori bound to M(pi/32) <= 292 (was 1.27e3) and M(pi/24) <= 1.06e3 (was 3.27e3). The 2D torus grid is locked at (rho, R, N) = (pi/24, pi/128, 18): 164 distinct nodes, certified aliasing + truncation error <= 7.2e-5 per direction. A resumable 2D node evaluator (a125_dft2d.py) reproduces A122 to 5.0e-17. Batch 1 = 24 of 164 nodes is done. C1 is unchanged until all nodes are in [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a125_M.py (stages lmin, M) and a125_dft2d.py (stages check, batch); summaries a125_lmin.json, a125_M.json, a125_dft2d_batch1.json. Inputs read in place: /tmp/ym35/a120/Tk and /tmp/ym35/a121/Tk (read-only), a120_tk.json, a121_blocks.json, a123_iso_rho{32,24}.json, a123_M_rho{32,24}.json, /tmp/ym35/a124/norm.jsonl, /tmp/ym35/a122/E.bin. All jobs ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19). Peak RSS: lmin 199 MiB, M under 1 MiB, check 590 MiB, batch 1 600 MiB. MemAvailable stayed 8.1-11.9 GiB (the low end is page cache from staged A-files). Node data lives under /tmp/ym35/a125/nodes and is NOT committed.
+
+**1. Exact spectral split of the Perron block (proved; U(1)-false).**
+- Read off a122_dft1d.py: F_00(z) = (c + 1) P0(z) - T_00(z)^7 / s0(z), with s0 = lam0^7 and P0 the Riesz projector, so T P0 = P0 T = lam0 P0 and P0^2 = P0. Hence T^7 = lam0^7 P0 + (T Q)^7 with Q = 1 - P0, and
+  **F_00 = c P0 - (T Q)^7 / lam0^7** (c = 0.715).
+- Frobenius norms:
+  - ||c P0||_F = c ||P0||_2, because P0 has rank one. No sqrt(1468) factor.
+  - ||(TQ)^7||_F <= sqrt(1467) ||(TQ)^7||_2, because the rank is at most 1467.
+- **Contour lemma (proved).** Take an A123 cell with real centre t_c, where A = T(t_c) is Hermitian with spectrum {lam0} u [lmin, lam1]. On the cell, ||T(z) - A|| <= eps = r(||D0|| + ||D1||) + s2 + e3, using the A123 Taylor data.
+  - Let Gamma be the circle with centre (lmin + lam1)/2 and radius hw + eta, where hw = (lam1 - lmin)/2 and eps < eta <= (lam0 - lam1)/2.
+  - Bauer-Fike (A is normal) puts spec T(z) within eps of spec A. So exactly one eigenvalue, A123's lam0(z), lies outside Gamma, and on Gamma ||(zeta - T)^-1|| <= 1/(eta - eps).
+  - Then (TQ)^7 = (2 pi i)^-1 oint zeta^7 (zeta - T)^-1 dzeta, so ||(TQ)^7||_2 <= rad (|ctr| + rad)^7 / (eta - eps).
+  - Finally |lam0(z)| >= Re lam0 >= L (A123). eta is optimised per cell.
+- **Inputs (rigorous* (float64)).** lmin, lam1 and lam0 come from an exact eigvalsh of the 85-term Fourier sum at all 32 A123 centres (Hermiticity error <= 4e-17; lam0 matches A123 to 1e-9).
+  - **lmin is about +2.5e-5 > 0 at every centre**, so T_00(t_c) is PSD on the whole real box.
+  - lam1 lies in [0.763, 0.845] and lam0 in [1.684, 1.840].
+- Cell results:
+  - pi/32: eps <= 0.255, eta about 0.38-0.40, worst ||(TQ)^7||/L^7 <= 0.884.
+  - pi/24: eps <= 0.366, worst ratio <= 3.63.
+- The Perron-block Frobenius bound falls from 304 to **34.7** at pi/32, and from 764 to **140.2** at pi/24.
+
+**2. Tightened M (each chain step proved; numbers rigorous* (float64); U(1)-false).**
+- The A123/A124 Frobenius chain is used, with the A124 per-block Taylor norms for the other 144 blocks.
+- **M(pi/32) <= 292.5** (A124: 1.27e3; 4.4x better), with sqrt(sum m F^2) = 71.1.
+- **M(pi/24) <= 1.065e3** (A124: 3.27e3; 3.1x better), with sqrt(sum m F^2) = 258.9.
+- The Perron block is no longer dominant. It is now on par with each of the four blocks (+-1, -+1) and (+-1, +-1), which contribute 32.6/29.4 at pi/32 and 112.8/102.0 at pi/24 (sqrt(m) times the op bound).
+- So the next factor in M has to come from Frobenius (eigenvalue-spread) bounds on those four blocks, not from the Perron block.
+
+**3. Locked 2D torus design (A123 error formula, proved; U(1)-false).**
+- With the new M:
+  - rho = pi/24, R = delta = pi/128, **N = 18**: err = 7.17e-5 per direction, 164 distinct nodes.
+  - N = 20 at R = 1.25 delta: err 8.5e-6, 202 nodes.
+  - rho = pi/32 needs N = 22-24.
+- **Locked (rho, R, N) = (pi/24, pi/128, 18).** The error enters the A110 chord lemma as E_B += (s^2/8)(err_0 + err_1) <= 3.01e-4 x 1.43e-4 = **4.3e-8** in each of PP/PQ/QQ.
+- Against the A122 1D curvature surplus +3.060e-7 (2.45x headroom), that leaves a projected margin of about +2.6e-7. This projection is numeric until the 2D Taylor coefficients are certified.
+
+**4. Resumable 2D node evaluator a125_dft2d.py (rigorous* (float64) node outputs; U(1)-false).**
+- node() is copied verbatim from a122_dft1d.py. Torus point p = m0 N + m1, with z_j = t_j* + R exp(2 pi i m_j / N).
+- **Conjugate symmetry** F(conj z) = F(z)^* (Hermitian Fourier pairs): only the canonical points p <= conj(p) are evaluated, which gives N^2/2 + 2 = 164 nodes.
+- **Disk constraint (new catch).** The pass1 A-files are 456 MB per torus point, so the full N = 18 grid (324 points, about 148 GB) cannot be staged at once. Each batch therefore stages only its nodes plus their conjugates, at about 40 s per 46 points. It writes H{p}r/H{p}i (60 MB each) and a nodes.jsonl manifest to /tmp/ym35/a125/nodes, then deletes its A-files. Resuming skips the nodes already in the manifest.
+- **Check:** A122 node 2 (complex z0 on the pi/16 circle), re-evaluated through this code path, matches the A122 H2r/H2i to **5.0e-17 / 7.9e-18** (reference sizes 8.3e-4 / 1.3e-5). Wall time 23.2 s per node.
+- **Batch 1 (canonical ranks 0-24, 24 nodes):** 24 nodes (p = 0-9 and 18-31) were evaluated in 789 s wall (mean 27.3 s per node). Across them: min Re lam0 = 1.7368, Perron gap >= 0.9413, max |other eigenvalue| <= 0.7961, eigen-residual <= 6.8e-15, P0 idempotence error <= 2.2e-15, [T, P0] error <= 8.2e-16, G asymmetry <= 2.2e-19 (all rigorous* (float64) node diagnostics). A-files were deleted after the batch. The manifest is in a125_dft2d_batch1.json.
+- Resume command for Addendum 126: cd computations/p2opp_tail_s4_2026_12_10/a18 && ./run18.sh a125_b2 a125_dft2d.py batch 18 'math.pi/128' 24 164. That is about 140 nodes, roughly 77 (about 32.9 s per node including staging) min, and it can be split into passes. After it, the 2D DFT coefficients chat_n (N x N), their Cholesky-certified ||.||_B norms and the sec. 3 error term are to be plugged into the A110 lemma with the A118-shifted (m, Lambda).
+
+**5. Status.**
+- **C1 is unchanged:** +3.060e-7 (A122 1D midpoint) or +2.945e-7 (A118). Corners are rigorous* and the curvature sup is still numeric until the 164-node 2D DFT is complete and certified.
+- New rigorous* inputs: M(pi/24) <= 1.065e3, M(pi/32) <= 292.5, and the PSD Perron-block centres.
