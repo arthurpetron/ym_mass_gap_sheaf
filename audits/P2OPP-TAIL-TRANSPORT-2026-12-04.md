@@ -8320,3 +8320,25 @@ These sit far inside the A123 certified isolation box at rho = pi/24 (Re lam0 >=
   - ./run18.sh a127_b3b a125_dft2d.py batch 18 'math.pi/128' 130 164
   - then ./run18.sh a127_coef a126_dft2d_cert.py coef, ./run18.sh a127_cert a126_dft2d_cert.py cert, and ./run18.sh a127_fin a126_dft2d_cert.py final a127_dft2d_cert.json
   - The 68 nodes remaining after batch 2 take about 2 x 16 min. coef needs about 19.5 GB on /tmp, so about 31 GB is needed once all nodes are in.
+
+
+## Addendum 127 (2026-12-13, ~07:05 PT): batch 3 of the A125 2D torus DFT. Canonical ranks 96-164 (68 nodes) are evaluated, so all 164 of 164 canonical nodes are in, with no gaps or duplicate records. The coef/cert/final certification is running now; C1 is unchanged in this addendum [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a125_dft2d.py and a126_dft2d_cert.py, both unchanged. Summary: a127_dft2d_batch3.json. Three serial run18 chunks (1 GiB cap, 1 thread, nice 19), ranks 96-119, 119-142 and 142-164:
+- Wall time 06:27-06:59 PT.
+- Peak RSS 604, 604 and 591 MiB.
+- MemAvailable min 10.4 GiB.
+- /tmp free went from 55 G to 47 G; /workspace free stayed at 2.7 G throughout.
+
+**1. Node diagnostics (rigorous* (float64) per node; U(1)-false).** Over all 164 nodes:
+- Min Re lam0 = 1.73681, and max |Im lam0| = 0.0192.
+- Min Perron gap = 0.94131, and max |other eigenvalue| = 0.8150.
+- Eigen-residual <= 9.3e-15, P0 idempotence error <= 2.2e-15, [T, P0] error <= 1.3e-15, G asymmetry <= 2.2e-19.
+- For the 68 new nodes alone: min Re lam0 = 1.75854 and gap >= 0.95195.
+Every node sits well inside the A123 certified isolation box at rho = pi/24 (Re lam0 >= 1.469).
+
+**2. Status.**
+- The torus data for the zero-numeric-curvature closure of C1 is now complete.
+- a126_dft2d_cert.py stage coef started at 06:59 PT. Stages cert and final follow strictly serially in the same chain, and their result (a127_dft2d_cert.json) goes into Addendum 128.
+- **C1 is unchanged until then:** +3.060e-7 (A122 1D midpoint) or +2.945e-7 (A118). Corners are rigorous*, and the curvature sup stays numeric.
+
