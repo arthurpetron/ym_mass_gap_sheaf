@@ -8138,3 +8138,61 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a122_dft1d.py (stages basis | 
 2. Run a 2-variable DFT on the torus |z_j - t_j*| = pi/16 x |z_o - t_o*| = pi/64, at 16 x 8 nodes with conjugate symmetry (about 65 nodes, about 25 min). The Cauchy factor (R_o/(R_o - delta))^k then absorbs the spectator sup.
 3. Bound the aliasing tail with an a-priori M on a slightly larger polydisc (R'' = 1.2 R). Either (a) use the A121 stadium norms with the measured Perron margin replacing c^7, or (b) take M = max ||G(z)|| over a second, coarser node ring plus a Lipschitz/Bernstein bound.
 4. Then C1 closes with zero numeric curvature inputs. With the current 2.45x headroom, the margin is ample.
+
+## Addendum 123 (2026-12-13, ~05:20 PT): 2-variable Perron isolation is certified on the closed polydisc |z_j - t_j*| <= pi/32 (both coordinates complex) with only 16 real-centred cells (min margin 0.418), and a fully rigorous* a-priori bound M(pi/32) <= 7.54e4 on ||G'_poly||_B is in place. That M is too crude for a short 2D torus DFT (N = 26-28, about 340-394 nodes), so the 2D curvature pass was NOT run and C1 is still not closed with zero numeric curvature inputs [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a123_iso.py and a123_M.py; summaries a123_iso_rho32.json, a123_iso_rho24.json, a123_M_rho32.json, a123_M_rho24.json. Inputs read in place (not copied): /tmp/ym35/a120/Tk (Perron-block Fourier coefficients), a121_blocks.json, /tmp/ym35/a122/E.bin. All jobs ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19). Peak RSS was 461 MiB (iso) and 261 MiB (M). MemAvailable stayed 10.4-11.9 GiB. Wall time was 178 s + 173 s (iso) and under 1 min (M).
+
+**1. New isolation lemma: real-centred second-order Taylor cells (proved lemma + rigorous* (float64) evaluation; U(1)-false).**
+- Cover the closed polydisc-box |Re w_j| <= rho, |Im w_j| <= rho (w = z - t*, which contains the polydisc |w_j| <= rho) by cells with REAL centres t_c on a 4 x 4 grid of half-width h = rho/4 in (Re w_0, Re w_1). Each cell carries the full imaginary range, so |z_j - t_cj| <= r = sqrt(h^2 + rho^2).
+- At t_c: A = T_00(t_c) is Hermitian, with top eigenpair (lam0, v) and second eigenvalue lam1. Dj = d_j T(t_c) and Djl = d_j d_l T(t_c) are Hermitian, computed as exact sums over all 85 Fourier coefficients.
+- Expansion: T(t_c + u) = A + sum u_j Dj + 1/2 sum u_j u_l Djl + R3, with ||R3|| <= e3 = sum_k ||T_k|| (e^{|k|_1 r} - 1 - |k|_1 r - (|k|_1 r)^2/2).
+- **Key point:** Im(u_j) Dj is anti-Hermitian, so it drops out of Re of the (v, v) entry and of Re W(T_QQ). Only the real half-width h enters the diagonal shifts. The imaginary range enters only the off-diagonal coupling ||Q Dj v||, and that coupling enters squared.
+- Define:
+  - mu0' = lam0 - h sum|v^H Dj v| - s2 - e3
+  - mu1' = lam1 + h sum ||Dj|| + s2 + e3
+  - beta = r (||Q D0 v|| + ||Q D1 v||) + s2 + e3
+  - s2 = r^2/2 (||D00|| + 2||D01|| + ||D11||)
+- Lemma (Schur complement on Re zeta = (mu0' + mu1')/2): if g' = mu0' - mu1' > 2 beta, no eigenvalue crosses the line anywhere in the cell. The cell contains its Hermitian centre and is convex, so exactly one simple eigenvalue lies to the right of the line on the whole cell. On overlaps that eigenvalue is the unique max-Re eigenvalue, so lam0(z), P0(z) and s0 = lam0^7 are **holomorphic and s0 is non-vanishing on the whole closed polydisc (proved, given the cover)**. This is a full 4-real-dimensional cover, with no boundary or Hartogs reduction.
+- By-products:
+  - Re lam0 >= mu1' + X+, with X+ = (g' + sqrt(g'^2 - 4 beta^2))/2 (larger root, by continuity from the Hermitian centre).
+  - ||P0|| <= (1 + (beta/X+)^2)/(1 - (beta/X+)^2), using the right/left eigenvector Q-components ||x||, ||y|| <= beta/X+.
+
+**2. Results (rigorous* (float64); U(1)-false).**
+- **rho = pi/32 (= 4 delta): certified = True** on 16 cells. Results: min margin g' - 2 beta = 0.418; max beta 0.193; e3 = 0.0117; s2 about 0.020; **Re lam0 >= 1.605; ||P0|| <= 1.136**; ||T_00(z)|| <= 2.073. Centre data: lam0 in [1.81, 1.82], lam1 about 0.83, ||D0|| = 1.23, ||D1|| = 0.96-0.98, ||Q D0 v|| = 0.71, ||Q D1 v|| = 0.89.
+- **rho = pi/24: certified = True** on 16 cells, with min margin 0.157, Re lam0 >= 1.469 and ||P0|| <= 1.585.
+- rho = pi/16 FAILS at h = rho/4: beta = 0.51 against g' = 0.49. A smaller h cannot fix this, because beta is dominated by r ||Q Dj v|| with r >= rho.
+- **What this resolves:** this replaces A120's estimate of about 10^5 cells for the 2-polydisc with 16 cells, because the imaginary directions are absorbed analytically instead of being cell-covered.
+
+**3. A-priori bound M(rho) (each step proved; numbers rigorous* (float64); U(1)-false).**
+- The chain from G to M:
+  - ||H_B|| <= ||G||_op, since E has orthonormal columns (checked to 8.3e-13).
+  - G = sym(D^* Q^T PV(M) Q D) with D = diag(1, i) unitary and Q orthogonal (checked to 3.1e-15). So ||G||_op <= ||PV(M)||_op <= ||PV(M)||_F <= ||M||_F.
+  - PV = Pi1 (x) Pi1 (x) Pi1 on leg pairs. Pi1 is symmetric (0.0) and idempotent (1.1e-16), so PV is a Frobenius-orthogonal projector. An op-norm contraction of PV is NOT claimed or used.
+- The bound on M:
+  - ||S F S^H||_F <= ||S||^2 ||F||_F, with ||S||^2 = max_row sum |y|^2 = **4.111** (one nonzero per column). Note that this is not small: the tiny ||c_0|| = 1.4e-3 comes from cancellation inside PV and the sym map, not from S.
+  - ||F||_F^2 <= sum_b m_b ||F_b||^2.
+  - ||F_b|| <= (||T_b(z)||/Re lam0)^7, and the Perron block adds (c + 1)||P0||.
+  - ||T_b(z)|| <= ||T_b(centres)|| + (S0 + S1)(e^{12(rho + delta)} - 1)/12, with S_j from A121.
+- **M(pi/32) = 7.54e4.** The largest contributors are blocks (+-1, -+1) and (+-1, +-1), with m = 1260, ||T_b|| <= 3.56 and ||F_b|| <= 263; sqrt(sum m F^2) = 1.83e4.
+- **M(pi/24) = 1.46e6.** It is worse, because T^7 grows faster than q improves.
+- The true size is ||G'(z)|| about 2e-3 on the A122 circles, so the crude chain loses about 4e7. The losses break down as:
+  - (i) about 196x from the Frobenius step sqrt(sum m_b) = sqrt(38416);
+  - (ii) about 40x from (3.56/2.07)^7 in the crude per-block Fourier drift, against the real-centred Taylor norm bound that sec. 1 gives for the Perron block (2.07);
+  - (iii) ||S||^2 and the unexploited PV/sym cancellation, the remaining 1e4-1e5.
+
+**4. 2D torus-DFT design (proved error formula; U(1)-false).**
+- The bound: sup_{C1} ||d_0^2 H_B|| <= sum_{n in [0,N)^2, n0 >= 2} n0(n0-1) ||chat_n||_B R^{-|n|} delta^{|n|-2} + M Err(N).
+- The error term: Err = [(1 - q^N)^{-2} - 1] sum_in n0(n0-1) x^{|n|}/delta^2 + sum_out n0(n0-1) x^{|n|}/delta^2, with q = R/rho and x = delta/rho. The formula for d_1^2 is symmetric.
+- Tolerance: the PP budget is about 1e-5 in E (the A110 chord lemma tolerates about 1e-4 in E_PP and much more in PQ/QQ, since PQ enters squared over about 4.4e-5).
+- **With M(pi/32) = 7.54e4 and R = delta: N = 26 gives err 4.0e-5, N = 28 gives 3.1e-6, N = 30 gives 2.4e-7. That is 340/394/452 distinct nodes with conjugate symmetry, or about 2.2-3.0 h at 23.5 s per node.** This does not fit a single run, so the 2D DFT was NOT run.
+- Each factor of 10 removed from M saves about 1.7 orders of N at q = 1/4. With the two fixes in sec. 5 (M about 10-100), N is about 18-20, which is 164-202 nodes or about 65-80 min.
+
+**5. Status and recommendation for Addendum 124.**
+- **C1 status is unchanged:** surplus +3.060e-7 (A122 1D midpoint-spectator; 2.45x headroom) or +2.945e-7 (A118). Corners are rigorous* and the curvature sup is still numeric.
+- New rigorous* inputs now in hand: 2-polydisc Perron holomorphy at rho = pi/32, Re lam0 >= 1.605, ||P0|| <= 1.136, and a finite M(pi/32).
+- Next steps:
+  - (a) **Op-norm contraction of PV:** decide whether Pi1 is a Haar twirl or a conditional expectation (completely positive and unital). If so, ||PV(X)||_op <= ||X||_op, which removes the 196x Frobenius loss (proof plus a cheap numerical check of Pi1's Kraus/CP structure).
+  - (b) **Per-block real-centred Taylor norm bounds** ||T_b(z)|| <= ||T_b(t_c)|| + r sum||d_j T_b|| + s2 + e3, at least for the 8 blocks with m >= 1172 that dominate sqrt(sum m F^2). This is the same machinery as a123_iso, with Hermitian eigvalsh norms.
+  - (c) Then rerun a123_M and launch the 2D torus DFT at R = delta inside rho = pi/32 with N from the design table (target err <= 1e-5), split into node passes of about 40 min, then Cholesky-certify the chat_n and plug into the A110 lemma with the A118-shifted (m, Lambda).
+  - (d) Alternative to (c) if M stays large: replace the a-priori M by a two-ring bootstrap (a coarse DFT at R'' = pi/32 using M_crude at a slightly larger certified radius such as pi/28) to obtain a tight M(pi/32) from node data.
