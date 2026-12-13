@@ -8638,3 +8638,25 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a130_stream_psi.py (unchanged)
 ### 4. Remaining (honest)
 - The accumulation stage is complete. Still to do: (i) K = 20 coefficient read-out (accumulator layout: acc[k][5 even modes packed (+,+)/(-,-) | 4 odd modes (+,-)] in the U'(pi) eigenbasis, real part of fft2/N^2) with the K = 20 Cauchy tail (1.15e-9 in e) and the A125 aliasing+truncation term (<= 7.2e-5 per direction); (ii) per-layer uniform-in-psi Cholesky certification (sub-grid + Bernstein on the degree-12 transported trig polynomial); (iii) the A110 final step for the five psi-layers (layers 3-5 have the thinnest margins, about 7e-8; splitting them in psi gives about 6x more surplus).
 - The 3D-slab (t0, t1) curvature stays NUMERIC until (ii) and (iii). C1 at psi = pi/2 remains closed per A127. U(1)-false.
+
+## Addendum 137 (2026-12-13, ~12:10 PT): K = 20 coefficient read-out of the completed 164-node 9-psi accumulator (layout verified, norm table, K = 20 Cauchy tail, psi = pi/2 reproduction of A127) [U(1)-false; rigorous* (float64)]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a136_readout.py (stages norms / tail / pi2 / summary; acc.bin opened read-only); summary JSON: a136_readout.json. Scratch /tmp/ym35/a136 (norms.npz, 219 k x 9 modes x (Frobenius, max-abs), 200 KB, not committed). All runs strictly serial under run18.sh (1 GiB AS, 1 thread, nice 19, python -P): peak RSS 298 MiB (norms), 486 MiB (pi2, all 219 k), 450 MiB (spectral check); MemAvailable >= 10.6 GiB. acc.bin, a120/Tk, a121/Tk untouched.
+
+### 1. Coefficient store (the read-out does not duplicate the 29.7 GB)
+- acc[k][Lacc], k over the 219 pairs of state.json klist, Lacc = 5 Ld + 4 Lpm; modes A0, cos2, cos4, sin2, sin4 (packed upper triangles of the (+,+) then (-,-) blocks of the U'(pi) eigenbasis) and cos1, cos3, sin1, sin3 (full (+,-) block, n+ x n- = 1480 x 1264). Entries = real part of fft2/N^2 of G'_poly(z, psi) over the 324 grid points. G'(z, psi) = A0 + sum_m cos_m cos(m psi) + sin_m sin(m psi) is exact (A128). Accessors: read_k, mode_seg in a136_readout.py. norms: n_nonfinite = 0.
+- Largest Frobenius norm per mode is at k = (0, 0) for every mode: A0 6.72e-3, cos1 3.12e-3, sin1 3.07e-3, cos2/sin2 1.03e-3, cos3/sin3 9.1e-5, cos4/sin4 7.3e-6.
+
+### 2. K = 20 tail (rigorous* (float64) + proved bound)
+- Recomputed: E_j^tail = sum over grid pairs with k0 + k1 > 20 of k_j (k_j - 1) M rho^-|k| delta^(|k|-2) = 1.9122e-6 per direction; e-cost s^2/8 (E_0 + E_1) = 1.1519e-9 (A129: 1.15e-9). Beyond-grid aliasing + truncation 7.2e-5 per direction is unchanged from A127.
+- With the A127 per-pair certified a (all 320 pairs parsed from the a127 cert log; E2D from the log reproduces a127_dft2d_cert.json to 0.0) and the K = 20 truncation + tail: e = (2.5938e-7, 4.0502e-7, 2.0276e-6) for (PP, PQ, QQ) vs A127 (2.5822e-7, 4.0387e-7, 2.0264e-6); psi = pi/2 surplus 2.5406e-7 vs A127 2.5523e-7. The K = 20 cut costs 1.2e-9 in surplus, as predicted.
+
+### 3. Reproduction of A127 at psi = pi/2 (A0 - cos2 + cos4 + sin1 - sin3, rotate with W, project H = E^T G E, symmetrize, A126 conventions; rank r = 1779)
+- The A125 coefficient files were deleted after A127, so the reference is a127_dft2d_cert.json and the a127_cert.out log (per-key cR and how).
+- max|coef| at k = (0, 0): 8.135753696659807e-4 vs A127 max_abs_coef 8.13575369665981e-4, difference -2.2e-19 (relative 2.7e-16). Symmetry defect max 1.4e-19.
+- Spectral norms of the PP/PQ/QQ blocks (eigvalsh / svd) for k = (0,2), (2,0), (1,2), (2,1), (2,2), (0,3), (3,0), (1,3): A127 certified cR / spectral = 1.0009999999 to 1.0010000000 for all 24 blocks (the Cholesky certificate adds exactly the 1.001 factor), i.e. the read-out reproduces the A127 block norms to about 1e-10 relative.
+- All 130 blocks (of the 219 k, the ones A127 certified by Cholesky) satisfy cR <= Frobenius norm (read-out). The 515 A127 'frob' blocks among the 219 k (all have k0 + k1 >= 9) are at the float64 noise floor: max |cR| 1.8e-16; read-out vs A127 differ by at most 6.2e-18 absolute (relative O(1) at that floor, so not a reproduction in relative terms), weighted by the E-weights the total difference is 5.5e-11 in E, about 1.7e-14 in e. Not material.
+- Honest limits: the full 219-k Cholesky certification at psi = pi/2 was not re-run; only Frobenius norms (all 219 k) and spectral norms (8 k) were compared.
+
+### 4. Remaining (honest)
+- Per-layer uniform-in-psi Cholesky certification (sub-grid + Bernstein on the degree-12 transported trig polynomial, in each layer's E_L basis) and the A110 final step for the five psi-layers. Layers 3-5 have the thinnest margins (about 7e-8); splitting them in psi gives about 6x more surplus. The 3D-slab (t0, t1) curvature stays NUMERIC until then. C1 at psi = pi/2 remains closed per A127. U(1)-false.
