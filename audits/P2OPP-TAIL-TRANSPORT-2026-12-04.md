@@ -7557,3 +7557,122 @@ G′(x) + L(x) ⪰ (m − E_PP − E_PQ² / (Λ − m − E_QQ)) I.
 2. Try to identify the U for ψ ↦ −ψ (candidates: the A28 R1 (j-conjugation) / K combined with the t₁-reflection). That would halve N_ψ.
 3. Close the first genuine 3D trilinear cell [3π/4, +π/64] × [0, π/64] × [π/2, π/2 + π/16]. It reuses the 4 A110 corners at ψ = π/2 (t₁ = 0 corners are ψ-transported exactly by Thm J). It needs 2 new transported corners at (3π/4 + π/64, π/64, π/2 + π/16) and (3π/4, π/64, ·) (the latter is already built: L̃₊). Then add ∂₀²G̃ and ∂₁²G̃ in the transported frame.
 4. Extend the ψ-chain at (3π/4, π/64) around [0, π) in steps of π/8–π/16 with fresh transported ascents, especially near π/4, where the transported L01 is at −4.7e-7.
+
+
+## Addendum 113 (2026-12-13): first 3D (t₀, t₁, ψ) cell B₁ closed; exact Fourier ψ-structure of the transported frame with rigorous* ψ-curvature majorants; explicit ψ ↦ π − ψ conjugation found [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a113_prep.py, a113_cell.py (MODE = cell | chordp), a113_sym.py (+ JSON a113_prep.json, a113_cell.json, a113_chordp.json, a113_sym.json, a113_node_11p.json, build25_a113_10/11/21.json). Scratch /tmp/ym35/a113 (binaries not committed). All runs serial via run18.sh (1 GiB AS cap, 1 thread, nice 19).
+
+### 1. Theorem-J exactness and corner reuse (a113_prep.json) [U(1)-false]
+- Fresh builds: k10 = (3π/4 + π/64, 0), k11 = (3π/4 + π/64, π/64), k21 = (3π/4 + π/32, π/64). Each reproduces the A110 matrix at ψ = π/2 exactly: max|Δ| = 0.0 vs G_10 and vs G_11. Recomputing Gt01(π/2 + π/16) also matches A112 exactly (0.0).
+- **Thm J at t₁ = 0, t₀ = 3π/4 + π/64 (numeric, full matrix).** ‖G̃(π/2 + δ) − G′(π/2)‖_max = 1.08e-18 (6.3e-15 rel) at δ = π/16 and 8.1e-19 (4.7e-15 rel) at δ = π/3. At t₀ = 3π/4 I did not rebuild; Theorem J is proved for every t₀ (A28), and A112 checked it numerically at data27/kc00. So the two t₁ = 0 corners at ψ = π/2 + π/16 reuse the ψ = π/2 matrices and witnesses (L00 at 1.2441e-6, L10 at 4.584e-7).
+- **The one new corner (3π/4 + π/64, π/64, π/2 + π/16).** The witness warm-started from L11 in the transported frame begins at λ_min = −3.95e-8 and reaches λ_min = **6.822e-7** after a 160 s ascent (rigorous* float64, full eigvalsh). ‖P_V L‖_F = 1.6e-18. Peak RSS 656 MiB.
+
+### 2. Exact Fourier structure of the transported family at (3π/4, π/64) (a113_prep.json) [U(1)-false]
+- **Period π (proved + numeric).** U′(π)G′(ψ)U′(π)ᵀ = G′(ψ + π) (A112), and U′(2π) = I because e^{j2π} = 1 and the group law holds. Together these give G̃(ψ + π) = G̃(ψ). Direct check: 5.8e-19 max-abs at ψ = π/2 + 0.3.
+- **DFT on 32 equispaced samples per period (numeric, structural).** Write G̃(π/2 + δ) = A₀ + Σ_k (A_k cos 2kδ + B_k sin 2kδ).
+  - Frobenius norms of (A_k, B_k) for k = 0..6: 8.0e-3, 3.2e-4, 2.98e-6, 2.32e-8, 2.24e-10, 1.27e-12, 3.1e-15.
+  - k ≥ 7: ≤ 5.2e-18 (float floor). Alias tail over k = 9..16: 1.0e-17. Off-grid reconstruction at δ = 0.123: 2.8e-15 relative.
+  - So G̃ is a trigonometric polynomial of degree 12 in ψ (A112's bound was ≤ 16), and its harmonics fall off by about 100× per step.
+- **Block-norm inequality (proved).** For symmetric C, S and any linear block map M ↦ M_B:
+  ‖(C cos θ + S sin θ)_B‖ ≤ |cos θ| ‖C_B‖ + |sin θ| ‖S_B‖ ≤ √(‖C_B‖² + ‖S_B‖²).
+  The first step is the triangle inequality. The second is Cauchy–Schwarz in ℝ² with cos² θ + sin² θ = 1. If |τ| ≤ h and 2kh ≤ π/2, then |cos 2kτ| ≤ 1 and |sin 2kτ| ≤ sin 2kh.
+- **Resulting majorants (all rigorous* float64 on the fibre, modulo Lanczos norm convergence).** Here ∂_ψ² G̃ = −Σ (2k)² (A_k cos 2kδ + B_k sin 2kδ).
+  - Global: sup_ψ ‖(∂_ψ² G̃)_B‖ ≤ Σ (2k)² √(‖(A_k)_B‖² + ‖(B_k)_B‖²).
+  - Interval-localized on [δc − h, δc + h]: apply the same bound to the rotated coefficients, i.e. Σ (2k)² min(√(a′² + b′²), a′ + b′ sin(min(2kh, π/2))).
+  - Taylor: ‖(∂_ψ² G̃(δc))_B‖ + h Σ (2k)³ √(a² + b²).
+  - The script uses the minimum of the three.
+- **Values on δ ∈ [0, π/16] (B₁'s common P, rank 1779 at Lc = 5e-5).**
+
+| Block | Global CS | Local rotated | Taylor | Value at centre |
+|---|---|---|---|---|
+| full | 2.506e-4 | **2.258e-4** | 2.346e-4 | 1.839e-4 |
+| PP | 2.253e-5 | **1.682e-5** | 1.720e-5 | 1.255e-5 |
+| PQ | 5.217e-5 | **4.790e-5** | 5.047e-5 | 3.986e-5 |
+| QQ | 2.439e-4 | **2.182e-4** | 2.265e-4 | 1.771e-4 |
+
+  The cruder triangle-sum global bound is 3.53e-4 (full) and 3.14e-5 (PP). In the chord P (rank 1800) the values are almost the same: PP 1.709e-5, PQ 4.884e-5, QQ 2.179e-4. The rigorous PP majorant is only 1.3× the A112 FD value (1.27e-5).
+
+### 3. Re-evaluated A112 ψ-chord [π/2, π/2 + π/16] at (3π/4, π/64) with rigorous ψ-curvature (a113_chordp.json) [U(1)-false]
+- Corners: L01 at 5.886e-7 and L̃₊ at 9.476e-7. Common P rank 1800, m = 5.591e-7, Λ = 4.987e-5.
+- Corner LMIs (full eigvalsh): 2.60e-8 and 4.76e-8, both > 0.
+- E_PP = 8.23e-8, E_PQ = 2.35e-7, E_QQ = 1.05e-6.
+- **Schur surplus = +4.756e-7** (A112 had +4.97e-7 with numeric curvature) versus **Weyl −5.29e-7**.
+- s_ψ threshold = 0.4885. With the ψ-curvature doubled the surplus is still +3.90e-7.
+- **Status:** rigorous* (float64), corner LMIs plus a Fourier majorant, on this fibre and interval.
+- The mirror chord [π/2 − π/16, π/2] was not re-run this time. §5 maps it onto the + chord once [U_−, P_V] = 0 is checked (A114).
+
+### 4. FIRST 3D cell B₁ = [3π/4, 3π/4 + π/64] × [0, π/64] × [π/2, π/2 + π/16] — closed (a113_cell.json) [U(1)-false]
+- **Corners.** 8 corners, 6 distinct; the t₁ = 0 pairs are identical by Thm J. Their λ_min values (rigorous* float64) are:
+
+| Corner | λ_min |
+|---|---|
+| 000 | 1.2441e-6 |
+| 100 | 4.584e-7 |
+| 010 | 5.886e-7 |
+| 011 | 9.476e-7 |
+| 110 | 5.458e-7 |
+| 111 | 6.822e-7 |
+
+- **Common P.** Rank 1779 at Lc = 5e-5, taken from the 8-corner-weighted average. m = 0.95 × 4.584e-7 = 4.355e-7, Λ = 4.748e-5 (exact Schur complements).
+- **Corner LMIs** A_c − mP − ΛQ, min eigenvalues by full eigvalsh, all > 0 (rigorous* float64):
+
+| Corner | Min eigenvalue |
+|---|---|
+| 000 | 3.54e-8 |
+| 100 | 1.84e-8 |
+| 010 | 1.48e-7 |
+| 011 | 4.85e-7 |
+| 110 | 6.93e-8 |
+| 111 | 2.23e-7 |
+
+- **t₀ / t₁ curvature (numeric stand-ins, transported frame, step π/64).** Six second differences; I took the max over them per block.
+  - ∂₀² at t₁ = 0, and at t₁ = π/64 for ψ = π/2 and π/2 + π/16: PP 3.03–3.24e-4, full 1.28–1.32e-3.
+  - ∂₁² at t₀ = 3π/4 for both ψ, and at t₀ = 3π/4 + π/64 for ψ = π/2: PP 3.31–3.36e-4, PQ 7.3–7.5e-4, full 4.56–4.60e-3.
+  - All of these move by less than 1% between ψ = π/2 and π/2 + π/16.
+- **ψ curvature.** I used the §2 rigorous* fibre majorant at t₁ = π/64. Over the rest of the cell it is a numeric stand-in: it is exactly 0 at t₁ = 0 (Thm J), A112 measured it as O(t₁), and its t₀-variation is unmeasured. I therefore also report the case where it is doubled.
+- **Errors.** E_PP = 2.80e-7, E_PQ = 5.48e-7, E_QQ = 2.81e-6, E_full = 2.87e-6.
+- **3D Trilinear Schur surplus at s_ψ = π/16 = +1.489e-7** (1.52× headroom), versus **3D trilinear Weyl −2.438e-6**.
+  - With the ψ-curvature doubled: +6.06e-8.
+  - At f = 0.8: +8.0e-8.
+  - Predicted for s_ψ = π/32: +2.13e-7.
+  - **s_ψ threshold = 0.321** (≈ π/9.8). It is 0.227 with ψ-curvature doubled. So s_ψ = π/16 closes B₁ outright.
+- **Status.** Closed, with rigorous* float64 corner LMIs, a rigorous* float64 ψ-majorant on the t₁ = π/64 fibre, and numeric t₀/t₁ stand-ins. It is not a continuum certificate.
+- **Error budget.** In this cell the binding error is the t₁-direction (E_PQ from ∂₁², PQ 7.5e-4), not ψ. The ψ-term is ≈ 5.3e-7 of E_full's 2.87e-6.
+
+### 5. ψ ↦ π − ψ (equivalently ψ ↦ −ψ): explicit conjugation found (a113_sym.json) [U(1)-false]
+- **Geometry.** The pinned link is q(ψ) = sin ψ + j cos ψ, so q(π − ψ) = q(ψ)⁻¹ = i q(ψ) i⁻¹ = Ad_i q(ψ), and q(−ψ) = −Ad_i q(ψ).
+- **Search (numeric).** Candidates: 64 link maps q ↦ ±a q^{±1} b with a, b ∈ {1, i, j, k}, three-factor tensor products, 6 permutations, with and without complex conjugation.
+  - Stage 1: 1536 tests. Stage 2: 8192 mixed-factor tests.
+  - **Best:** U_− = (Ad_i)^{⊗3}, i.e. f ↦ f(i⁻¹ g i) on each free link, with identity permutation and no conjugation. It realizes ψ ↦ π − ψ with relative probe defect **7.5e-15** at ψ₀ = π/3, 1.1 and 2.3, at the generic off-edge point (3π/4, π/64).
+  - (−Ad_i)^{⊗3} realizes ψ ↦ −ψ (8.0e-15). The Ad_k variants work with complex conjugation.
+  - The identity gives defects 0.95 and 0.62. Every other candidate is ≥ 0.31.
+- **Why it should hold for all (t₀, t₁, ψ) (proof sketch, conjectural until the last check is done).**
+  - Ad_i is a Haar-preserving automorphism of SU(2) and fixes i.
+  - In the A28 construction, the t₀/t₁ twists are inserted along the i-generator, so they are invariant under Ad_i.
+  - Applying Ad_i to every link maps the ψ-integrand to the (π − ψ)-integrand.
+  - [Ad_u ⊗ Ad_u, Pi1] = 0 holds for every u by A28's argument for the gauge maps, so [U_−, P_V] = 0 should follow.
+  - **Still to check in A114:** K-reality of U_−, explicit [U_−, P_V] = 0, and a full-matrix verification at several (t₀, t₁).
+- **Consequence once it is checked.** Combined with ψ ↦ ψ + π (A112), the fundamental ψ-domain shrinks from [0, π) to **[π/2, π]** (equivalently [0, π/2]), a quarter of the circle. Each ψ-chord at π/2 − δ is then the U_−-image of the chord at π/2 + δ, so the mirror chords (and A112's chordm) come for free.
+
+| Item | Status | Tag |
+|---|---|---|
+| Thm J exact at t₀ = 3π/4 + π/64 (≤ 6.3e-15 rel); builds reproduce A110 corners exactly | numeric | U(1)-false |
+| New corner (3π/4+π/64, π/64, π/2+π/16): λ_min 6.822e-7 | rigorous* (float64) | U(1)-false |
+| G̃ period π (defect 5.8e-19); degree-12 trig polynomial, alias tail 1.0e-17 | proved (period) + numeric (structural) | U(1)-false |
+| ‖C cos θ + S sin θ‖_B ≤ ‖C_B‖ \|cos θ\| + ‖S_B‖ \|sin θ\| ≤ √(‖C_B‖² + ‖S_B‖²) | proved | U(1)-false |
+| ψ-curvature majorants on [π/2, π/2+π/16]: full 2.26e-4, PP 1.68e-5, PQ 4.79e-5, QQ 2.18e-4 | rigorous* (float64; Lanczos norms) on fibre (3π/4, π/64) | U(1)-false |
+| ψ-chord [π/2, π/2+π/16]: Schur +4.756e-7 vs Weyl −5.29e-7, LMIs > 0 | rigorous* (float64) on fibre | U(1)-false |
+| 3D cell B₁: 6 corner LMIs > 0 (min 1.84e-8); Trilinear Schur +1.489e-7 vs Weyl −2.44e-6; s_ψ* = 0.321 | rigorous* corners/ψ-fibre + numeric t₀/t₁ stand-ins | U(1)-false |
+| U_− = (Ad_i)^{⊗3}: G′(π − ψ) = U_− G′(ψ) U_−* (probe defect 7.5e-15) | numeric (proof sketch) / conjectural for all (t₀, t₁) | U(1)-false |
+| Fundamental ψ-domain [π/2, π] | conjectural (pending [U_−, P_V], K-reality) | U(1)-false |
+
+**Peak RSS / memory.**
+- Runs: texb/build ≈ 550–570 MiB; a113_prep 447 MiB (its first attempt failed at the FFT stage because 50 memmaps exceeded the 1 GiB address-space cap, so I rewrote the FFT to use chunked file I/O); node 656 MiB; cell 433 MiB; sym 598 MiB; chord 433 MiB.
+- MemAvailable stayed at 10.7–12.0 GiB. All runs were strictly serial.
+
+**Recommendation for Addendum 114.**
+1. Promote U_− to proved: check its K-real form, [U_−, P_V] = 0, and a full-matrix defect at (3π/4, π/32), (3π/4 + π/64, π/64) and data27 points. Then cut ψ to [π/2, π].
+2. Fourier-majorize ∂_ψ²G̃ at t₁ = π/64, t₀ = 3π/4 + π/64 (the k11 build is cached) and at t₁ = π/32, to replace the ψ-stand-in over the cell's t₀ range and test O(t₁).
+3. Make the t₀/t₁ curvature rigorous the same way. In t₀, t₁ the entries are not trig polynomials, so use a third-difference/Taylor bound, or interval arb on the 2×2-twist kernel. The t₁-direction (∂₁² PQ ≈ 7.5e-4) is now the binding budget.
+4. Grow the ψ-chain on [π/2, π] at (3π/4, π/64) with s_ψ = π/8–π/10 (threshold 0.32–0.49), and add the B₁ neighbours [π/2 + π/16, π/2 + π/8] and t₁ ∈ [π/64, π/32].
