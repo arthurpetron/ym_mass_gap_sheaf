@@ -8081,3 +8081,60 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a121_blocks.py; summary a121_b
 3. Sample N = 16-32 nodes per direction at the spectator midpoint, using conjugate symmetry. Take Taylor coefficients by DFT, and Cholesky-certify sum n(n-1) ||a_{n,B}|| delta^{n-2}.
 4. Certify the small t_o-disc Perron isolation, so that the spectator enters through a 2-variable Taylor bound instead of a Lipschitz mesh.
 
+
+## Addendum 122 (2026-12-13, ~04:55 PT): first live 145-block complex G'_poly Taylor DFT on |z_j - t_j*| = pi/16. The holomorphic evaluator reproduces the real build to 5e-17; the DFT coefficients decay geometrically (about 0.2-0.3 per order) down to the 1e-15 floor; the 1D midpoint-spectator curvature puts C1 at +3.060e-7 (2.45x headroom). The aliasing tail and the 2D spectator are not yet certified [U(1)-false]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a122_dft1d.py (stages basis | pass1 | pass2 | dft); summary a122_dft1d.json. Inputs: the A120/A121 Fourier coefficients in /tmp/ym35/a120/Tk and /tmp/ym35/a121/Tk, read in place and not copied. Scratch (node sums A_i, projected node values H_i, E) is in /tmp/ym35/a122 and is not committed. All jobs ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19). Peak RSS was 613 MiB (pass2), 532 MiB (dft) and 201 MiB (pass1). MemAvailable stayed at 11.4-12.0 GiB. Total wall time was about 11 min.
+
+**1. Evaluator (construction proved; evaluation rigorous* (float64); U(1)-false).**
+- T_b(z) = A_b(z) + A_b(conj z)^H - T_{b,0}^H, where A_b(z) = sum over the 43 stored half-frequencies of e^{ik.z} T_{b,k}. This uses T_{b,-k} = T_{b,k}^H (A119-A121). The expression is entire in z, since z -> A_b(conj z)^H is holomorphic.
+- G'_poly(z) = sym U^H P_V[ S F(z) S^H - tau/n I ] U. Here U = Q diag(1, i), which is the complex-LINEAR form of the build25 K-real map, and S = Phi Kh has one nonzero per column (the psi = pi/2 contraction), so S F S^H is a scatter of cost m^2.
+  - F_b = -T_b^7 / s0 for b != (0,0).
+  - F_00 = (c + 1) P0 - T_00^7 / s0. This is the identity c P0 - T^7 (1 - P0)/s0 with T^7 P0 = lam0^7 P0.
+  - P0 = v vl^H / (vl^H v) is the biorthogonal Riesz projector (left and right eigenvectors from zgeev), s0 = lam0(z)^7, c = 0.715, tau = (1e-7 + 1e-8) NORM2.
+- Holomorphy is structural: there is no Hermitian v v^* and no |.| anywhere. The only non-polynomial input is the isolated Perron pair (A120).
+- **Real-point self-check at (3pi/4, 0):** compared against G_00 (A110) + D'_00 (A118), ||diff||_2 = 5.0e-17 and max|diff| = 4.6e-18, against max|G| = 1.7e-4 (relative 2.7e-14). The imaginary part at the real point is 9.1e-20, the K-asymmetry is 2e-19, and lam0 = 1.77401 (= s0^{1/7}, 55.2965).
+- **One complex node takes 22-24 s** (145 blocks, T^7, Perron zgeev, P_V, K-real map, E-projection). pass1 builds all 33 node sums A_i in one streaming read of the coefficients (17.7 GB), in 44-49 s.
+
+**2. 1D complex-circle Taylor DFT, N = 16, R = pi/16, spectator at the C1 midpoint (rigorous* (float64) for the node values and the certified DFT-coefficient norms; U(1)-false).**
+- The nodes are z_j = t_j* + R e^{2 pi i m/16}, with the other coordinate at t_o*, for m = 0..8. That is 9 evaluations per direction; m = 9..15 come from G(conj z) = conj G(z).
+- Perron at all 19 nodes (numeric eig, consistent with the A120 certificate): min Re lam0 = 1.620, min distance to the rest of the spectrum 0.887, max |other eig| <= 0.89, eigen-residual <= 5.5e-15, and P0 idempotent and commuting with T to 1e-15.
+- The DFT coefficients c_n = (1/N) sum_m G(z_m) e^{-2 pi i n m/N} have imaginary part <= 4.7e-19 for all n. This is a consistency check on conjugate symmetry and holomorphy.
+- **Negative-mode note:** for a holomorphic F, c_{N-k} collects a_{N-k} R^{N-k} + a_{2N-k} R^{2N-k} + ...; a nonzero negative mode would add to the same slot. The direct holomorphy and aliasing diagnostic is therefore the size of the top slots: ||c_15||_QQ = 5.8e-15 (dir 0) and 2.0e-12 (dir 1), against ||c_0|| = 1.4e-3. Any anti-holomorphic or aliasing content is <= 2e-12 in absolute terms.
+- PP/PQ/QQ operator norms of every c_n were certified by the A115 Cholesky SPD lemma: 160 factorizations, 0 raises, 0 Frobenius fallbacks, max mu/estimate 1.001.
+
+**Certified ||c_n||_B = ||a_n||_B R^n**, with columns PP / PQ / QQ:
+
+| n | dir 0 | dir 1 |
+|---|---|---|
+| 2 | 5.8e-6 / 5.3e-6 / 2.3e-5 | 6.8e-6 / 1.5e-5 / 9.2e-5 |
+| 4 | 8.1e-8 / 1.2e-7 / 6.9e-7 | 3.7e-7 / 7.8e-7 / 5.0e-6 |
+| 6 | 3.6e-9 / 3.3e-9 / 2.2e-8 | 1.8e-8 / 3.9e-8 / 2.5e-7 |
+| 8 | 8.5e-11 / 1.3e-10 / 9.1e-10 | 1.0e-9 / 2.3e-9 / 1.4e-8 |
+| 12 | 1.2e-13 / 1.8e-13 / 1.3e-12 | 6.7e-12 / 1.4e-11 / 6.2e-11 |
+| 15 | 8e-16 / 1.1e-15 / 5.8e-15 | 1.6e-13 / 3.1e-13 / 2.0e-12 |
+
+- The geometric decay is about 0.13-0.25 per order in dir 0 and about 0.3 in dir 1. This points to an analyticity radius of roughly 0.6-1.5 >> R (numeric reading). Dir 0 hits the float floor (about 1e-15) by n = 13. The a_n themselves stay about flat at 3e-5 to 1e-2: that is the floor divided by R^n and is harmless after the delta^{n-2} weighting.
+
+**3. 1D curvature and C1 Schur surplus (midpoint-spectator; U(1)-false).**
+- E_j^{(1D)} = sum_{n=2}^{15} n(n-1) ||a_{n,B}|| delta^{n-2}, with delta = pi/128:
+  - dir 0: PP 3.140e-4, PQ 2.953e-4, QQ 1.291e-3.
+  - dir 1: PP 3.778e-4, PQ 8.621e-4, QQ 5.105e-3.
+  - Truncating at n <= 8 changes nothing to 4 digits.
+- These were plugged into the A110 2D Bilinear Schur-Decoupled Chord Lemma, e_B = (pi/64)^2/8 (E_0 + E_1), with the A118-shifted m = 5.1720e-7 and Lambda = 4.61428e-5:
+  - e = PP 2.084e-7, PQ 3.486e-7, QQ 1.926e-6.
+  - **C1 surplus = +3.060e-7 (headroom 2.45x).** This is up from the A118 numeric-curvature +2.945e-7.
+- **Status:**
+  - The 1D slice coefficients are rigorous* (float64).
+  - The curvature sup over C1 is still NOT certified, for two reasons. (i) The DFT aliasing tail sum_{l>=1} a_{n+lN} R^{n+lN} needs an M-bound on a larger circle; numerically it is <= 2e-12, but that is not proved. (ii) The sup over the spectator coordinate t_o in [t_o* - delta, t_o* + delta] is not covered by midpoint slices.
+  - So C1 is **not yet closed with zero numeric inputs**. What changed is that the curvature is now measured from a holomorphic Taylor expansion, not from finite differences.
+
+**4. Step 3 (R_o = pi/64 spectator-disc Perron isolation) was NOT run** in A122. The time went to the N = 16 pass. Pointers for A123:
+- The 19 nodes show Perron isolation with a large margin: gap >= 0.887 and Re lam0 >= 1.62, against the A120 line threshold of about 1.166.
+- At 22-24 s per node, a full 2D polydisc DFT (16 x 16 nodes per direction-pair, about 2 x 81 distinct nodes) costs about 1 h.
+
+**5. Recommendation for Addendum 123.**
+1. Certify the spectator disc: run the A120 vertical-line isolation with |Im z_o| <= pi/64 while z_j is in its pi/16 disc, using the stored Tk.
+2. Run a 2-variable DFT on the torus |z_j - t_j*| = pi/16 x |z_o - t_o*| = pi/64, at 16 x 8 nodes with conjugate symmetry (about 65 nodes, about 25 min). The Cauchy factor (R_o/(R_o - delta))^k then absorbs the spectator sup.
+3. Bound the aliasing tail with an a-priori M on a slightly larger polydisc (R'' = 1.2 R). Either (a) use the A121 stadium norms with the measured Perron margin replacing c^7, or (b) take M = max ||G(z)|| over a second, coarser node ring plus a Lipschitz/Bernstein bound.
+4. Then C1 closes with zero numeric curvature inputs. With the current 2.45x headroom, the margin is ample.
