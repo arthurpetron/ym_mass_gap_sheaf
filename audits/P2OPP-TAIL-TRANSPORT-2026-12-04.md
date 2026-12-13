@@ -8342,3 +8342,40 @@ Every node sits well inside the A123 certified isolation box at rho = pi/24 (Re 
 - a126_dft2d_cert.py stage coef started at 06:59 PT. Stages cert and final follow strictly serially in the same chain, and their result (a127_dft2d_cert.json) goes into Addendum 128.
 - **C1 is unchanged until then:** +3.060e-7 (A122 1D midpoint) or +2.945e-7 (A118). Corners are rigorous*, and the curvature sup stays numeric.
 
+
+
+### Addendum 127, continued (2026-12-13, ~07:05 PT): the certification chain finished. **C1 is closed with zero numeric curvature inputs: Schur surplus +2.552e-7, 1.97x headroom, rigorous* (float64)** [U(1)-false]
+
+Result file: a127_dft2d_cert.json. Run details:
+- coef: 06:59-07:01 PT, 104 s, peak RSS 383 MiB. Max |Im chat| = 4.3e-20 (real Taylor coefficients at a real centre, as expected). Coefficient symmetry error <= 2.1e-20.
+- cert: 07:01-07:03 PT, 123 s, peak RSS 313 MiB, MemAvailable >= 10.4 GiB. /tmp free was 29 G after coef.
+
+**1. Taylor-coefficient norms (rigorous* (float64); U(1)-false).**
+- 320 coefficients (n0 >= 2 or n1 >= 2), giving 960 block norms.
+- 144 block norms are certified by the A115 Cholesky lemma: 248 factorizations, 0 raises, 0 Frobenius fallbacks, max mu/est = 1.001.
+- 816 block norms use the Frobenius bound, each below the 1e-11 weighted threshold, with a total weighted contribution of 1.46e-9. That total is included in the E values below.
+
+**2. Certified 2D curvature sup over the polydisc |u_j| <= delta = pi/128 (A125 aliasing + truncation err = 7.2e-5 per direction included; proved + rigorous*).**
+
+| | PP | PQ | QQ |
+|---|---|---|---|
+| E_0 | 3.978e-4 | 3.824e-4 | 1.441e-3 |
+| E_1 | 4.595e-4 | 9.585e-4 | 5.287e-3 |
+| e_B = s^2/8 (E_0 + E_1) | 2.582e-7 | 4.039e-7 | 2.026e-6 |
+
+**3. A110 2D Bilinear Schur-Decoupled Chord Lemma on C1 = [3pi/4, 3pi/4 + pi/64] x [0, pi/64], psi = pi/2.**
+- Inputs: A118-shifted m = 5.172e-7 and Lambda = 4.6143e-5.
+- **Surplus = m - e_PP - e_PQ^2 / (Lambda - m - e_QQ) = +2.552e-7, headroom 1.97x.**
+
+**4. Every input is proved or rigorous* (float64):**
+- Corners: rigorous*.
+- 145-block sign condition (A121): rigorous*.
+- 2D Perron isolation at rho = pi/24 (A123): rigorous*.
+- M(pi/24) <= 1.065e3 (A125): rigorous*.
+- Taylor norms: Cholesky or Frobenius certified, rigorous*.
+- Aliasing + truncation: proved, with rigorous* constants.
+- Holomorphy of G'_poly (A118): proved.
+- Chord lemma: proved.
+
+**No numeric curvature input remains.** What keeps this at rigorous* rather than rigorous (arb): float64 FFT and BLAS roundoff (about 1e-16 relative) is not separately bounded, and the per-node evaluations are float64.
+
