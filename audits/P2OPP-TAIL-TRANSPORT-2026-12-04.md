@@ -7873,3 +7873,53 @@ max/min over psi relative to psi = pi/2: d11 x1.16; d11 x1.22; d11 x1.15; d00 x1
 
 **5. Recommendation for A117.** (i) A rigorous sup over C1 needs an a-priori P/Q-block bound on d^3/d^4 G' in the twist: derive it from the kernel side (Kato/Davis-Kahan perturbation of the eigen-cut projector with the explicit spectral gap at cut = 1e-7, or replace the hard cut by a smooth spectral filter so that G' becomes analytic with explicit Cauchy bounds on a complex tube - the A77 complex-strip machinery). (ii) Until then, halve the cell (s = pi/128) using the existing FD corner samples to cut the curvature term 4x. (iii) Climb n10t further / climb the binding layer-1-2 corners (3pi/4 + pi/64, pi/64; psi) to widen layers 1-2.
 
+
+
+## Addendum 117 (2026-12-13 PT) -- 3D slab layers 1-5 re-closed with TRUE psi-matched d1^2 at BOTH t0 edges (all five still close); the hard kernel eigen-cut cut = 1e-7 has NO spectral gap and the kept rank CHANGES inside C1, so G'(t0, t1) is only piecewise-analytic in the twist: the Kato/Cauchy route needs a smooth spectral filter first [U(1)-false throughout]
+
+**1. New psi-cache k12 = (3pi/4 + pi/64, pi/32)** (texb22 + build25, 163 kept modes; scratch only). Transported G~12(psi) assembled at psi = pi/2 + j pi/16, j = 0, 1, 2, 4, 6, 8 (a117_gt.py); j = 0 agrees with A111's G_12.bin to 8.7e-19 (max |G| 1.69e-4).
+
+**2. Slab layers re-checked with psi-matched d1^2 at t0 = 3pi/4 AND t0 = 3pi/4 + pi/64** (a117_cell.py = a115_cell.py with d11|t0=s,psi_j = (G'(3pi/4+pi/64, 0) + G~(3pi/4+pi/64, pi/32; psi_j) - 2 G~(3pi/4+pi/64, pi/64; psi_j)) / s^2 at both psi endpoints of each layer; E uses the max over both t0 edges and both psi endpoints; every stand-in block norm now Cholesky-certified (A115 lemma, 0 Frobenius fallbacks); corners and LMIs rigorous* (float64) as before; t0/t1 curvature still NUMERIC (FD stand-ins)).
+
+| layer psi | rank | m | Lambda | surplus A117 (psi-matched, both edges) | same script, A116 d11 model | s_psi/2 what-if | s_1/2 what-if | min LMI eig |
+|---|---|---|---|---|---|---|---|---|
+| [pi/2, 9pi/16] | 1779 | 5.1847e-07 | 4.5931e-05 | **+2.2285e-07** | +2.2285e-07 | +2.94e-07 | +3.03e-07 | 2.58e-10 |
+| [9pi/16, 5pi/8] | 1781 | 6.4808e-07 | 4.7472e-05 | **+3.5231e-07** | +3.5249e-07 | +4.23e-07 | +4.33e-07 | 1.05e-08 |
+| [5pi/8, 3pi/4] | 1785 | 8.0667e-07 | 4.7409e-05 | **+7.2447e-08** | +7.3760e-08 | +4.72e-07 | +1.66e-07 | 1.92e-08 |
+| [3pi/4, 7pi/8] | 1790 | 8.0667e-07 | 4.7084e-05 | **+7.0334e-08** | +7.1354e-08 | +4.66e-07 | +1.69e-07 | 7.10e-09 |
+| [7pi/8, pi] | 1793 | 8.0667e-07 | 4.5214e-05 | **+7.5072e-08** | +7.5776e-08 | +4.66e-07 | +1.79e-07 | 2.07e-10 |
+
+- **Honest verdict: all five layers STILL CLOSE** with psi-matched d1^2 on both t0 edges; layers 3-5 lose only 1.0-1.8% of their surplus (margin ~9% of m). No layer turns negative, so no split is needed. The what-if columns keep m and Lambda fixed; realizing them needs new corner climbs (odd j, or t1 = pi/128).
+- psi-matched d1^2 at t0 = 3pi/4 + pi/64 (PP / PQ / QQ): j=0 3.310e-4 / 7.262e-4 / 4.492e-3; j=2 3.39e-4 / 7.45e-4 / 4.59e-3; j=4 3.58e-4 / 8.12e-4 / 4.83e-3; j=6 3.81e-4 / 8.69e-4 / 5.10e-3; j=8 **3.917e-4 / 8.906e-4 / 5.224e-3**. These are within -2.5%..+1.1% of the t0 = 3pi/4 values at the same psi. The A116 model (t0 + pi/64 only at psi = pi/2) underestimated d11 QQ at psi = pi by 14%, but the binding max was already the t0 = 3pi/4 row at matched psi (QQ 5.203e-3 vs 5.224e-3), so the surplus barely moves.
+- In layers 3-5 the psi-curvature term dominates E. Halving s_psi gives about 6x the surplus; halving s_1 gives about 2.3x.
+
+**3. Exact spectrum around the hard cut (a117_gap.py; famsdp/kern.Kern keeps a mode iff |s| >= cut s0 with s = lam^7, lam = eigenvalue of the ex-model T-block; re-run at cut 1e-10 to see both sides; texb22 per point; NUMERIC float64 eigh).** Code path: build25.py line 29, Kern(..., cut=1e-7) -> kern.py line 32, keep = |s| >= cut * s0; tau = (cut + 1e-8) NORM2 is a constant diagonal shift (not twist-dependent).
+
+| point (t0, t1) | kept rank | lam_+ = min kept ratio | lam_- = max dropped ratio | log10(lam_+/lam_-) | # ratios in [1e-8, 1e-6) |
+|---|---|---|---|---|---|
+| (3pi/4, 0) | 163 | 1.0411e-07 | 9.9760e-08 (pair, keys (+-2,0)) | 0.0186 | 185 |
+| (3pi/4+pi/64, 0) | **165** | 1.0451e-07 | 8.7829e-08 | 0.0755 | 187 |
+| (3pi/4, pi/64) | 163 | 1.0046e-07 | 9.8075e-08 | 0.0104 | 181 |
+| (3pi/4+pi/64, pi/64) | **161** | 1.0369e-07 | 9.8429e-08 | 0.0226 | 185 |
+| (3pi/4-pi/32, 0) | 161 | 1.0226e-07 | 8.2579e-08 | 0.0928 | 166 |
+
+- **Question A: no.** The kept rank is NOT constant on C1 (163, 165, 163, 161 at the four corners; m_modes in the build25 jsons agree). Along t1 = 0 the pair (+-2,0) moves from 9.976e-8 (dropped) at 3pi/4 to 1.155e-7 (kept) at 3pi/4 + pi/64, so it crosses the cut inside C1. Between (3pi/4+pi/64, 0) and (3pi/4+pi/64, pi/64) four modes leave.
+- **Question B: no usable gap.** The kernel spectrum is quasi-continuous through the cut: about 180-190 ratios per two decades around 1e-7, i.e. a mean log10 spacing of ~0.01. The relative gap around 1e-7 is only 1.024-1.19x at the corners and closes along the edges. Kato-Riesz analyticity of the hard-cut G' therefore FAILS on any polydisk containing C1. G'(t0, t1) is piecewise analytic with jump discontinuities on the crossing curves, and its true second derivative contains delta terms there, so neither a finite-sample FD envelope nor a Cauchy bound is valid across a crossing without an extra jump term. This is the precise mechanism behind A116's "G' is not a trig polynomial in the twist."
+- **Size of the jumps (NUMERIC).** Adding or dropping mode k changes the pre-P_V G by exactly -x_k x_k^* (mode_tensor columns are sqrt(|s|/s0)-weighted), and P_V and the K-real change of basis are contractions/isometries, so ||jump of G'|| <= ||x_k||^2. At psi = pi/2, for all modes with ratio in [5e-8, 2e-7] at the 5 points, ||x_k||^2 <= 2.06e-8, and ||x_k||^2 / ratio ~ 0.03-0.2. The (+-2,0) pair crossing inside C1 has ||x||^2 = 1.39e-8 each, so its jump is at most 2.8e-8 (~5% of m = 5.18e-7, ~9% of the C1 surplus +2.96e-7). A crossing therefore cannot flip C1 by itself, but every cell must account for it.
+
+**4. Even-Symmetrized Cauchy Curvature Lemma (proved).** Let F be holomorphic on a neighbourhood of the closed disk |z - z*| <= R with values in symmetric matrices, let B be a fixed block compression (X -> P X P, P X Q or Q X Q with fixed P, Q), and let H(u) = F(z* + u) - F(z*) - u F'(z*). (i) For |u| <= delta < R: (F'')_B(z* + u) = (2/2 pi i) oint_{|zeta|=R} H_B(zeta) / (zeta - u)^3 d zeta, because the affine part integrates to 0 against (zeta - u)^-3. Hence ||(F'')_B(z* + u)|| <= 2R sup_{|zeta|=R} ||H_B(zeta)|| / (R - delta)^3. (ii) At the centre, H''(0) = (1/2 pi i) oint (H(zeta) + H(-zeta)) / zeta^3 d zeta, so ||(F'')_B(z*)|| <= sup_{|zeta|=R} ||(F(z* + zeta) + F(z* - zeta) - 2F(z*))_B|| / R^2. On the real axis this integrand is exactly the second difference FD2(R). The Cauchy bound at the centre is therefore FD2(R) maximized over the complex circle, and its tightness is the ratio of the complex-circle maximum to the real value. (iii) Taylor version: ||a_n||_B <= M_R / R^n gives sup_{|u|<=delta} ||F''_B|| <= sum n(n-1) M_R delta^(n-2) / R^n = 2 M_R / (R^2 (1 - delta/R)^3), the same bound as (i). The lemma needs F holomorphic on the whole disk. By section 3 the hard-cut G' is not, so the lemma applies only after the cut is replaced by a smooth (entire) spectral filter, or to the smooth part of a piecewise decomposition with the jumps of section 3 added separately.
+
+**5. Real-axis tightness of the Cauchy route on C1 (a117_cauchy.py; centre c = (3pi/4, 0); new builds G'(3pi/4 - pi/32, 0), G'(3pi/4, -pi/32); C1 common P/Q basis rank as A116; block norms Cholesky-certified for the FD matrices; NUMERIC as a statement about the sup).**
+
+| direction | FD2(pi/64) PP / PQ / QQ | FD2(pi/32) PP / PQ / QQ | ratio 2s/s | Richardson PP / QQ | 4th-derivative scale PP / QQ |
+|---|---|---|---|---|---|
+| d0^2 | 2.762e-4 / 2.529e-4 / 1.122e-3 | 2.769e-4 / 2.537e-4 / 1.126e-3 | 1.002-1.004 | 2.760e-4 / 1.120e-3 | 1.26e-3 / 1.08e-2 |
+| d1^2 | 3.646e-4 / 8.430e-4 / 4.929e-3 | 3.609e-4 / 8.347e-4 / 4.879e-3 | 0.990 | 3.659e-4 / 4.946e-3 | 6.35e-3 / 8.46e-2 |
+
+- The curvature is extremely flat in r (+-1% between pi/64 and pi/32), even though a mode pair crosses the cut on the t0 segment. The jump there (<= 2.8e-8) is ~2% of s^2 ||d0^2||_PP, consistent with section 3. The FD truncation is negligible: s^2/12 times the 4th-derivative scale is <= 1.3e-6 relative to the PP block.
+- C1 surplus (A116 m = 5.1847e-07, Lambda = 4.6144e-05) with E built from: FD2(pi/64) **+3.230e-07**; FD2(pi/32) +3.239e-07; Richardson +3.226e-07; Cauchy real-axis proxy (R/(R-delta))^3 FD2(R) with R = pi/32, delta = pi/128 (centre of C1) **+4.85e-08** (barely); R = pi/32, delta = pi/64 (corner centre) **-1.239e-06**; R = pi/64, delta = pi/128 **-1.250e-06**. The proxy uses real points only, so it is a lower estimate of the true Cauchy bound, and it needs a disk free of crossings, which section 3 rules out for the hard cut. A cell-centred Cauchy bound needs R >= ~4 delta, i.e. analyticity on a disk of radius >= pi/32 around each cell centre. The r = pi/16 probes were not run in A117 (time budget).
+
+**6. Recommendation for Addendum 118 (concrete).**
+1. **Replace the hard cut by a smooth filter.** Use s -> s * phi(|s|/(cut s0)) with an entire or Gevrey filter phi (e.g. phi(x) = (1 + erf(a log x))/2, or a polynomial-in-T smooth step), and keep the tau tail bound valid by a filter-weighted tail. Then G' is real-analytic in (t0, t1) with Kato-free Cauchy bounds: the filter is applied to T(theta), whose analytic continuation to |Im theta| <= R comes from the A77 complex-strip machinery. Cost: one rebuild of the 4 C1 corners plus a complex-shift build (theta + i R) to measure M_R directly (complex texb22). Section 5 shows R >= pi/32 suffices at the cell centre.
+2. **Cheaper interim (rigorous* path without analyticity):** use a piecewise decomposition G' = G'_smooth + sum over crossing modes of +-x_k x_k^*. The jump norms ||x_k||^2 <= 2.1e-8 are computable at every crossing, and crossing curves can be located by a 1D ratio scan, since the kernel eigenvalues are smooth in theta. Add the jump norms to E_PP and E_QQ, and bound the smooth part's d^4 by FD (scale above) as a NUMERIC stopgap.
+3. Keep marching the slab: with psi-matched d1^2 the layers 3-5 bottleneck is the psi-curvature term, so the next slab in t0 should use s_psi = pi/16 on [5pi/8, pi] (3 extra psi-corners per t1 = pi/64 face), which gives about 6x the surplus.
