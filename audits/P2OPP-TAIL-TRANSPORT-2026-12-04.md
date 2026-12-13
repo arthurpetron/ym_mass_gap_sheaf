@@ -6978,3 +6978,48 @@ All items U(1)-false. Labels: 5-block c_op = numeric (FD h = 0.02, 9-point; Frob
 
 ### Next (A104)
 (a) The 5-block surrogate fails inside the band, so run the coherent 13-block (+ 132-block tail) at the other high 5-block points before using any of them: (3pi/4, pi/8) [6.790e-3], (13pi/16, pi/8) [6.831e-3], (7pi/8, pi/16) [6.723e-3] and (13pi/16, 0) [6.102e-3] (~5 min/pt each, serial) to decide whether the all-145 sup is E0 or an interior point; (b) re-measure L3 (the third-derivative c_op) at the winner instead of borrowing E0's; (c) /tmp was wiped by the restart: re-check that the a87/four (certified b00 N = 304 grid) and a70 (k_p11 DATA25) data are restorable before the (1,1) N = 304 pass.
+
+---
+
+## Addendum 104 (2026-12-12 PT) -- all-145 Hessian intervals at four more probes (13-block c_op +- C_F,rest tail): E0 stays the d1^2 supremum candidate, but the worst-directional c_H is larger at (7pi/8, pi/16); all-145 third derivatives and tile radius there; cache-loss audit and rebuild [U(1)-false]
+
+All items U(1)-false. Labels: all-145 intervals = rigorous* (float64) (coherent 13-block c_op, FD h = 0.01 7-point stencil, plus C_F,rest = 0.27959 times the Frobenius norm of the 132 blocks |b|inf >= 3); third derivatives = rigorous* (float64) at FD level (h = 0.05, with a 2h / Richardson check), numeric in the h -> 0 limit; tile = numeric in L3.
+
+**1. All-145 Hessian intervals at the four probes (rigorous* (float64)).** Component c_op values are for d0^2, d1^2, d0d1; 5-block = A102/A103 numeric.
+| probe (t0, t1) | 5-block max | d0^2 all-145 | d1^2 all-145 | d0d1 all-145 | worst-directional c_H (hi) |
+|---|---|---|---|---|---|
+| r2 (13pi/16, pi/8) | 6.831e-3 | [2.2229e-3, 2.4278e-3] | [2.9606e-3, 3.2377e-3] | [2.3210e-3, 2.5414e-3] | 5.406e-3 @ 50 deg |
+| r3 (3pi/4, pi/8) | 6.790e-3 | [1.6852e-3, 1.8876e-3] | [2.8321e-3, 3.1500e-3] | [1.7814e-3, 1.9813e-3] | 4.598e-3 @ 54 deg |
+| r4 (7pi/8, pi/16) | 6.723e-3 | [3.3843e-3, 3.5726e-3] | [5.1682e-3, 5.4572e-3] | [2.6457e-3, 2.8736e-3] | **7.539e-3 @ 54 deg** |
+| r5 (13pi/16, 0) | 6.102e-3 | [2.2205e-3, 2.3684e-3] | [5.5240e-3, 5.9118e-3] | [2.2813e-3, 2.4902e-3] | 7.196e-3 @ 63 deg |
+Underlying numbers (13-block c_op / F_{|b|inf>=3} / tail = 0.27959 F): r2 d0^2 2.3253e-3 / 3.665e-4 / 1.025e-4, d1^2 3.0992e-3 / 4.954e-4 / 1.385e-4, d0d1 2.4312e-3 / 3.942e-4 / 1.102e-4; r3 d0^2 1.7864e-3 / 3.621e-4 / 1.012e-4, d1^2 2.9911e-3 / 5.684e-4 / 1.589e-4, d0d1 1.8813e-3 / 3.575e-4 / 9.996e-5; r4 d0^2 3.4784e-3 / 3.366e-4 / 9.412e-5, d1^2 5.3127e-3 / 5.168e-4 / 1.445e-4, d0d1 2.7597e-3 / 4.075e-4 / 1.139e-4; r5 d0^2 2.2945e-3 / 2.645e-4 / 7.395e-5, d1^2 5.7179e-3 / 6.935e-4 / 1.939e-4, d0d1 2.3857e-3 / 3.736e-4 / 1.045e-4. The tail is carried entirely by the |b|inf = 3 shell (|b|inf = 4: 1.7e-6 to 2.2e-6 in d1^2; |b|inf >= 5 < 1.6e-9) at every probe.
+Shell-2 destroys the 5-block value much more in the interior: 5-block -> 13-block d1^2 is 6.831e-3 -> 3.099e-3 (-55%) at r2, 6.790e-3 -> 2.991e-3 (-56%) at r3, 6.723e-3 -> 5.313e-3 (-21%) at r4, 6.102e-3 -> 5.718e-3 (-6%) at r5 (A103: -23% at p*, A100: +0.4% at E0).
+
+**2. 8-point all-145 ranking (A100-A104, rigorous* (float64)); d1^2 hi, d1^2 interval, worst-directional c_H (hi).**
+| rank | point | d1^2 all-145 | c_H worst |
+|---|---|---|---|
+| 1 | E0 (3pi/4, 0) | [5.5240e-3, 5.9577e-3] | 6.907e-3 @ 67 deg |
+| 2 | r5 (13pi/16, 0) | [5.5240e-3, 5.9118e-3] | 7.196e-3 @ 63 deg |
+| 3 | p* (13pi/16, pi/16) | [5.2602e-3, 5.6069e-3] | 7.058e-3 @ 61 deg |
+| 4 | (7pi/8, 0) | [5.1565e-3, 5.4780e-3] | 7.125e-3 @ 56 deg |
+| 5 | r4 (7pi/8, pi/16) | [5.1682e-3, 5.4572e-3] | **7.539e-3 @ 54 deg** |
+| 6 | (pi/2, 0) | [3.6285e-3, 4.0119e-3] | 4.377e-3 @ 72 deg |
+| 7 | r2 (13pi/16, pi/8) | [2.9606e-3, 3.2377e-3] | 5.406e-3 @ 50 deg |
+| 8 | r3 (3pi/4, pi/8) | [2.8321e-3, 3.1500e-3] | 4.598e-3 @ 54 deg |
+(V(pi,0) hi <= 3.755e-3 and dm, Ea, V_00 lower, from A100.) **No probe strictly beats E0 in all-145 d1^2**: E0 has the largest hi (5.9577e-3, 4.6e-5 above r5) and, for the lower endpoint, r5's 5.523973e-3 is 3.0e-8 BELOW E0's 5.524004e-3 (a coincidence to 5 digits, from different c13 and tail: 5.7179e-3 - 1.939e-4 vs 5.7409e-3 - 2.169e-4), so d1^2 on the t1 = 0 edge is flat between 3pi/4 and 13pi/16 at the 4e-5 level and a certified strict ordering E0 > r5 is NOT obtained (r5 hi < E0 hi, but E0 lo is not above r5 hi). **By the worst-directional c_H, r4 is the new leader**: 7.539e-3 vs E0 6.907e-3 (+9.1%), because its d0^2 (3.4e-3-3.6e-3) and d0d1 are both larger. Hence the tile-limiting point is not the d1^2 peak.
+
+**3. Third-derivative scale and tile at r4 = (7pi/8, pi/16) (rigorous* (float64) FD-level; numeric in L3).** All-145 D upper = 13-block c_op + 0.27959 ||d^3 Z_{|b|inf>=3}||_F, FD h = 0.05, same recipe as A102:
+| component | 13-block c_op | tail | all-145 hi | A102 E0 all-145 hi | ratio r4/E0 |
+|---|---|---|---|---|---|
+| D000 = d0^3 | 1.1659e-2 | 3.613e-4 | 1.2020e-2 | 6.004e-3 | 2.00 |
+| D001 = d0^2 d1 | 8.727e-3 | 2.339e-4 | 8.961e-3 | 6.036e-3 | 1.48 |
+| D011 = d0 d1^2 | 7.192e-3 | 2.807e-4 | 7.473e-3 | 5.502e-3 | 1.36 |
+| D111 = d1^3 | 2.0724e-2 | 5.398e-4 | 2.1264e-2 | 2.671e-2 | 0.80 |
+D111 FD check: h-level 2.0724e-2, 2h 1.9999e-2, Richardson 2.0971e-2 (Richardson vs h 1.18%, 2h vs h 3.5%). L3(theta) is the triangle-inequality sum of the four D's. Tile rule h^2/4 (c_H + L3 h/2) <= 4e-7 with c_H the all-145 Hessian upper bounds of Section 1: worst direction theta = 54 deg, c_H = 7.539e-3, L3 = 2.984e-2, **h = 0.014365** (L3 = 0 would give 0.014568; third-derivative share 2.76%; Richardson D111 gives 0.014364). Comparison tile radii (same rule, E0 L3 borrowed): E0 0.014984, p* 0.014837, r5 0.014697, r4 0.014385 (own L3: 0.014365, so borrowing E0's L3 changes the radius by only 0.14%). The binding tile in this addendum is therefore r4 with **h = 0.014365**, 4.1% below A102's 0.01499 (the E0 value); the 3rd-derivative term stays a ~3% correction, so the Hessian (c_H) still controls h.
+
+**4. Cache-loss audit (read-only) and rebuild.** The box restart wiped /tmp (incl. /tmp/ym35/a87/four, a70, a61/Aq2d, a56/p11). Searched the whole box ("find / -xdev" for k_p11*, four, a70, a70p11*; and /workspace, /cursor/stores/store-99fbbf54-84af-4e08-8946-b3bf4aaf3131 (empty, 0 bytes)): **no copy of a87/four or a70/k_p11 exists anywhere** (only the committed JSONs/scripts); the worktree data18/ (7.4 GB, uncommitted) survived. Every A99+ script (a99_common, a95_common) defaults to DATA25 = /tmp/ym35/a70/k_p11 and a62_common reads /tmp/ym35/a61/Aq2d, so the Hessian pipeline could not run until these were rebuilt. **Rebuilt (same commands as chain56b.sh / chain70a.sh / a61_harm.py, serial run18.sh, same code)**: (i) /tmp/ym35/a56/p11 texb22 (A18DATA, TA = -pi/4, TB = 0): 54 s; (ii) /tmp/ym35/a70/k_p11 build25.py 0.715: 117 s, **bit-identical** to the committed build25_a70p11.json (lam0, tau, G_fro_max, K_leak_rel and all 9 nk values equal exactly); (iii) /tmp/ym35/a61/Aq2d via a61_harm.py (SVD = 0, GRID = 0): 64 s, 6.95 GB, rep (1,1) total Frobenius norm 2.2632004074651 vs committed 2.263200407470162 (relative 2e-12). The tracked a61_harm.json and build25_a70p11.json that those scripts overwrite were restored with git checkout (no committed file changed). **NOT rebuilt (not needed by A104): /tmp/ym35/a87/four = the certified b00 N = 304 Delta_2D Fourier grid** (4.2 GiB, 5929 points, rank-128 factors, 1.10 s/pt): rebuild = a87_four_pilot.py with the a88-a93_four_run.py batch drivers (checkpointed JSONL, resumable) = **about 1.83 h serial**, then a94_fft_full.py (qck.npz) for the fft2; needs ~4.2 GiB of /tmp (114 GB free now). Durable-cache note: /workspace has only 2.7 GB free (98% full), so /workspace/ym35_persist cannot hold Aq2d (6.95 GB) or a87/four (4.2 GiB) without first freeing >= 12 GB there; the smaller k_p11 (518 MB) could be persisted. No /workspace/ym35_persist directory was created and none of the scripts' /tmp paths were changed in this addendum.
+
+**Resources.** Serial run18.sh (ulimit -v 1 GiB, 1 thread, nice 19). Peak RSS 594 MiB overall (the k_p11 build25 rebuild; a61_harm rebuild 583 MiB; a104_y 352-356 MiB; 13-block c_op <= 464 MiB; a104_d3 365 MiB); MemAvailable 10.7-13.0 GiB at job ends (lowest sample 10.4 GiB). Wall: rebuild 4.0 min; four probes 28.2 min (y ~4.2-4.6 min + 3 x c_op(13-block) ~2.7 min each); d3 at r4 3.4 min + 6 x c_op 5.2 min = 8.6 min; ~41 min total (the rebuild and the r4 third-derivative step were added to the planned ~25 min).
+
+### Next (A105)
+(a) The 8-point certified ranking has two different leaders (E0 for d1^2, r4 (7pi/8, pi/16) for the worst directional c_H); refine around r4 in the t0 in [3pi/4, 15pi/16], t1 in [0, pi/8] band: 13-block + tail at (7pi/8, pi/32), (15pi/16, pi/16), (7pi/8, 3pi/32), (13pi/16, pi/32) and at (15pi/16, 0) (about 7.5 min each) to locate the true sup of the directional c_H; (b) re-measure L3 at the new leader only if its c_H exceeds 7.539e-3 by more than 1%, otherwise adopt h = 0.01436 as the global tile (U(1)-false, numeric in L3); (c) with the tile fixed, rebuild a87/four (1.83 h, resumable) before the (1,1) N = 304 pass, or decide to stream it.
