@@ -7273,3 +7273,114 @@ Model throughout: full K-real G'(ψ = π/2) of mkG40 (S = 2, c0 = 0.715, n = 274
 (a) Restore a strong E0 witness: continue the a109_node ascent from /tmp/ym35/a109/node/L.bin for about 600 s (target ≥ 2.4e-6). Every Schur side above scales as √m.
 (b) Work out and prove (or refute) a 2D Schur-decoupled chord lemma on a square cell with corner witnesses and a common P. Then test it on the cell [3π/4, 3π/4 + s] × [0, s] with s = 0.0245 (π/128), using corner witnesses warm-started from E0 (λ_min(0.02) = 1.5e-7 already positive). Check the common-P condition at the corners.
 (c) Use (b) to price the t₁ ≤ π/8 band: there, witness reach (~0.023 per hop) rather than curvature (s_Schur ≈ 0.074) sets the corner count.
+
+
+## Addendum 110 (2026-12-12): 2D Bilinear Schur-Decoupled Chord Lemma (proved; it has no ∂₀∂₁ term), and a live test on the cell [3π/4, 3π/4 + π/64] × [0, π/64] [U(1)-false]
+
+### 1. The 2D Bilinear Schur-Decoupled Chord Lemma [proved, U(1)-false]
+
+**Setting.** Let C = [t₀, t₀ + s] × [t₁, t₁ + s], with t(u, v) = (t₀ + s u, t₁ + s v) for (u, v) ∈ [0, 1]². Let F(u, v) = G'(t(u, v)) be a real-symmetric, C² matrix function on C. We have four corner witnesses L_ab (a, b ∈ {0, 1}). The corner matrices A_ab = G'(t_ab) + L_ab satisfy
+
+  A_ab ≥ m P + Λ Q,
+
+for one common orthogonal projector P, with Q = I − P and Λ > m > 0. The bilinear weights are w₀₀ = (1−u)(1−v), w₁₀ = u(1−v), w₀₁ = (1−u)v and w₁₁ = uv. Set L(u, v) = Σ w_ab L_ab and A(u, v) = F(u, v) + L(u, v). For X, Y ∈ {P, Q} define
+
+  E_XY = (s²/8) (sup_C ‖X ∂₀²G' Y‖ + sup_C ‖X ∂₁²G' Y‖).
+
+**Claim.** If Λ − m − E_QQ > 0, then on all of C
+
+  A(u, v) ≥ μ I, where μ = m − E_PP − E_PQ² / (Λ − m − E_QQ).
+
+**Proof.**
+(i) *Interpolation split.* Let I_u (I_v) be linear interpolation in u (v) between the values at u = 0, 1 (v = 0, 1). The tensor interpolant is I = I_u I_v, with I[F](u, v) = Σ w_ab F_ab. L is bilinear, so I[L] = L. Hence
+
+  A = I[F] + L + R = Σ w_ab A_ab + R, where R = F − I[F].
+
+The weights satisfy w_ab ≥ 0 and Σ w_ab = 1, so Σ w_ab A_ab ≥ m P + Λ Q.
+
+(ii) *Error decomposition.* R = (F − I_u F) + I_u (F − I_v F). This is an identity, because I_u I_v = I.
+
+(iii) *1D Peano kernel.* For a C² function g on [0, 1], with values in symmetric matrices,
+
+  g(u) − (1−u) g(0) − u g(1) = −∫₀¹ k(u, τ) g''(τ) dτ.
+
+Here k(u, τ) = τ(1−u) for τ ≤ u and u(1−τ) for τ ≥ u. So k ≥ 0 and ∫₀¹ k(u, τ) dτ = u(1−u)/2 ≤ 1/8.
+
+For any fixed contractions X, Y ∈ {P, Q}, X(·)Y passes through the integral. This gives
+
+  ‖X (g − I g) Y‖ ≤ (1/8) sup ‖X g'' Y‖.
+
+(iv) *First term.* At fixed v, apply (iii) with g(u) = F(u, v), so g'' = s² ∂₀²G'. Then ‖X (F − I_u F) Y‖ ≤ (s²/8) sup_C ‖X ∂₀²G' Y‖.
+
+(v) *Second term.* I_u (F − I_v F)(u, v) = (1−u) e(0, v) + u e(1, v), where e(a, ·) = F(a, ·) − I_v F(a, ·) is the 1D interpolation error along the edge u = a, which lies in C. Applying (iii) in v (with g'' = s² ∂₁²G') gives ‖X e(a, v) Y‖ ≤ (s²/8) sup_C ‖X ∂₁²G' Y‖. A convex combination does not increase this bound.
+
+(vi) *Block bounds.* Together, (iv) and (v) give ‖X R Y‖ ≤ E_XY. No ∂₀∂₁ term appears: the mixed derivative never enters (ii)–(v). Equivalently, I reproduces uv exactly.
+
+(vii) *Block lower bound.* P R P and Q R Q are Hermitian, so P R P ≥ −E_PP P and Q R Q ≥ −E_QQ Q. Write Z = P R Q, with ‖Z‖ ≤ E_PQ. Then
+
+  A − μ I ≥ (m − E_PP − μ) P + (Λ − E_QQ − μ) Q + Z + Z*.
+
+Set α = m − E_PP − μ = E_PQ² / (Λ − m − E_QQ) ≥ 0 and β = Λ − E_QQ − μ = (Λ − m − E_QQ) + α ≥ Λ − m − E_QQ > 0.
+
+The operator [[α, Z], [Z*, β]] is PSD when β > 0 and α β ≥ ‖Z‖². This holds, because α β ≥ α (Λ − m − E_QQ) = E_PQ² ≥ ‖Z‖². ∎
+
+**Remarks.**
+- With P = I the lemma reduces to the bilinear Weyl chord: A ≥ m − (s²/8)(sup ‖∂₀²G'‖ + sup ‖∂₁²G'‖).
+- A109 used (s²/4) max_θ ‖H(θ)‖. The bilinear constant is never larger, since (s²/8)(‖H₀₀‖ + ‖H₁₁‖) ≤ (s²/8)(2 max_θ ‖H(θ)‖).
+- Off t₁ = 0, G' depends on ψ (Thm J only covers the edge). Every number below is for ψ = π/2 only; it is not a ψ-uniform certificate.
+
+### 2. E0 witness strengthened [rigorous* (float64), U(1)-false]
+- a110_node.py is a copy of a109_node.py; the only change is the scratch directory (env NODEDIR).
+- The ascent continued from the A109 witness for 540 s: **λ_min(G'_E0 + L) = 1.2441e-6** by full eigvalsh, up from 7.398e-7, with 33 accepted steps and ‖P_V L‖_F = 1.5e-18.
+- That is short of the 2.0e-6–2.4e-6 target (0.50× A41).
+- Saved at /tmp/ym35/a110/n00/L.bin. a110_node_00.json.
+
+### 3. Live 2D Bilinear Schur cell test, C = [3π/4, 3π/4 + π/64] × [0, π/64] (s = π/64 = 0.04909), ψ = π/2 only [U(1)-false]
+**Corners** [rigorous* (float64)]
+- G' was rebuilt at the 3 new corners (build25_a110_{10,01,11}.json).
+- Corner witnesses were warm-started from the E0 witness. Full-eigvalsh λ_min:
+
+| corner | start → final λ_min | ascent |
+|---|---|---|
+| 00 = E0 | 1.2441e-6 | — |
+| 10 = (3π/4 + s, 0) | −1.167e-6 → **4.584e-7** | 144 s |
+| 01 = (3π/4, s) | −7.56e-7 → **5.886e-7** | 146 s |
+| 11 = (3π/4 + s, s) | −2.802e-6 → 7.54e-8 → **5.458e-7** | 148 s + 230 s (first pass in a110_node_11a.json / a110_cell_a.json) |
+
+**Common P and the corner LMI** [rigorous* (float64)]
+- P = span{w < 5e-5} of Ā = ¼ Σ A_ab has rank 1779; λ_min(Ā) = 7.571e-7.
+- With m = 0.95 × min λ_min = 4.3552e-7, the exact Schur-complement Λ_ab are 4.759e-5 (00), 5.123e-5 (10), 4.830e-5 (01) and a smaller value at 11. Λ = m + 0.999 min(Λ_ab − m) = **4.7462e-5**.
+- The LMI A_ab − m P − Λ Q ≥ 0 was **re-verified in the original basis by full eigvalsh at all 4 corners**. The minimum eigenvalues are 3.45e-8, 1.92e-8, 1.49e-7 and 7.12e-8, all > 0.
+
+**Curvature** [numeric stand-ins]
+- The stand-ins are the A109 finite-difference Hessians at E0 (h = 0.02), taken in the common P. A sup over C is not measured, and the cell-wide sup is not bounded.
+  - ‖P∂₀²P‖ = 2.759e-4, ‖P∂₀²Q‖ = 2.525e-4, ‖Q∂₀²Q‖ = 1.1195e-3, ‖∂₀²‖ = 1.1504e-3.
+  - ‖P∂₁²P‖ = 3.654e-4, ‖P∂₁²Q‖ = 8.445e-4, ‖Q∂₁²Q‖ = 4.9388e-3, ‖∂₁²‖ = 5.0378e-3.
+- With s²/8 = 3.012e-4: **E_PP = 1.931e-7, E_PQ = 3.304e-7, E_QQ = 1.825e-6**, and Weyl E = 1.864e-6.
+
+**Result.** [the corners and the lemma are rigorous* / proved; the curvature is numeric]
+- **2D Bilinear Schur surplus = m − E_PP − E_PQ²/(Λ − m − E_QQ) = 4.355e-7 − 1.931e-7 − 2.4e-9 = +2.400e-7 > 0.**
+- Bilinear Weyl on the same cell: **−1.428e-6 (fails)**.
+- So the cell is certified at ψ = π/2, conditional only on the curvature stand-ins. It needs a corner minimum of about 2.1e-7, versus about 1.96e-6 for Weyl: a 9.5× smaller requirement.
+- Other settings:
+  - f = 0.8 and 0.9 give +1.71e-7 and +2.17e-7.
+  - Lc = 2e-4 gives +2.19e-8.
+  - Lc = 1e-3 fails, because E_PP grows to 1.18e-6.
+- **s_Schur** (largest side with surplus ≥ 0 at these m, Λ and blocks) = **0.07267, N_Schur = 2π/s = 86.5**. s_Weyl (bilinear) = 0.02373, N = 264.8. Ratio 3.06× in side, 9.4× in area.
+- **Corner counts on Δ_2D:**
+  - spacing π/M has Σ_{j ≤ M/2} (M − 2j + 1) corners;
+  - at s_Schur that is M = 44, **529 corners**;
+  - at s = π/64, 1089 corners;
+  - versus 2,401–11,881 for the A108 Weyl covers.
+  - This is a model count: it assumes every cell keeps (m, Λ) of this size with corner witnesses of about 4e-7. Only this one cell is tested.
+- Off t₁ = 0, everything is at ψ = π/2 only; a ψ fibre is still needed.
+
+**Resources.** All jobs ran serially under run18.sh (1 GiB, 1 thread, nice 19).
+- Peak RSS was 657 MiB (node ascents); a110_cell.py peaked at 425 MiB and took 36 s.
+- MemAvailable stayed between 7.2 and 11.9 GiB.
+- /workspace free stayed at 2.73 GB; scratch is in /tmp/ym35/a110, and build dirs were deleted.
+
+### Next (A111)
+(a) Turn the curvature into a certificate: bound sup over C of ‖(∂₀²G')_B‖ and ‖(∂₁²G')_B‖ in the common P. Use the Cauchy/FFT pipeline, or second differences at the cell centre and corners plus an L3 margin. The surplus of 2.4e-7 allows the stand-ins to be off by about 2.2× in E_PP.
+(b) Add the ψ fibre at the off-edge corners.
+(c) Walk the cell to the next 2–3 neighbours along t₀ and t₁ at s = π/64 (about 3 × 150 s of corner ascent each plus 3 G' builds). This tests whether (m, Λ) of about 4e-7 / 4.7e-5 persists, before trusting the 529–1089 corner count.
