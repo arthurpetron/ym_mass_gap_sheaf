@@ -8379,3 +8379,58 @@ Result file: a127_dft2d_cert.json. Run details:
 
 **No numeric curvature input remains.** What keeps this at rigorous* rather than rigorous (arb): float64 FFT and BLAS roundoff (about 1e-16 relative) is not separately bounded, and the per-node evaluations are float64.
 
+
+
+## Addendum 128 (2026-12-13, ~07:20 PT): exact psi-structure of G'_poly; A121 sign, A123 Perron isolation and A125 envelope are uniform in psi; A118 corner shift audited on every psi-layer of the 3D slab (all five layers carry over). The (t0, t1) curvature over the slab is NOT yet certified (multi-psi DFT designed, not run) [U(1)-false throughout]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a128_psi.py, a128_corner.py; summaries a128_psi.json, a128_corner_{c00,c10,c01,c11}.json. Scratch /tmp/ym35/a128 (staged N_b, deleted after each corner). Step 0: the finished psi = pi/2 scratch /tmp/ym35/a125/{nodes,coef} (~38 GB) was deleted. The T_b Fourier caches /tmp/ym35/a120/Tk and a121/Tk and /tmp/ym35/a127 were kept. /tmp free went from 29 GB to 66 GB; /workspace was untouched (2.7 GB free). Jobs ran strictly serially under run18.sh (1 GiB cap, 1 thread, nice 19). Peak RSS was 494 MiB and the lowest MemAvailable at a job end was 10,878 MiB.
+
+### 1. psi-structure theorem (proved from the code path; numeric checks rigorous* (float64))
+- **Where psi enters.** In a125_dft2d.node (and build25.Gk) psi appears in exactly one place: the S0-leg feature vector ph(psi) = phis_q((sin psi, 0, cos psi, 0)), through S_b(psi) with entries kh[I] ph(psi)[ix_S0]. The following are all psi-free: T_b(t) for all 145 blocks including (0,0) (exact Fourier sums over the 85 twist frequencies, A119/A121), P0, s0 = lam0^7, F_00 = (c+1) P0 - T^7/s0, F_b = -T_b^7/s0, tau, P_V, the K-real basis Q, and E.
+- **Degree of ph.** ph(psi) is a trig polynomial of degree 0 (spin 0, 1 entry), 1 (spin 1/2, 4 entries) and 2 (spin 1, 9 entries). In a 64-point FFT, every frequency with |f| >= 3 is <= 2.0e-16, and sum_a |ph_a(psi)|^2 = 14 to 7e-15.
+- **Theorem (proved).** For every complex twist z in the A123 isolation polydisc,
+  G'_poly(z, psi) = P_V-K-real[ sum_b S_b(psi) F_b(z) S_b(psi)^* ] - tau/n P_V(I) = A_0(z) + sum_{m=1..4} (A_m(z) cos m psi + B_m(z) sin m psi).
+  This is an exact trig polynomial of degree d_psi = 4 in psi. Its coefficients are holomorphic in z and are fixed linear images of the same F_b(z), so each node's F_b is computed once for all psi.
+- **Check (real twist, build25 k01 = (3pi/4, pi/64)).** The aliasing norms for m = 5..8 are <= 9.7e-18 and the off-grid reconstruction error is 1.96e-15 relative.
+- **All nine modes are present** (Frobenius norms): A0 6.64e-3, cos/sin 1 4.40e-3/4.27e-3, cos/sin 2 1.02e-3, cos/sin 3 1.29e-4, cos/sin 4 7.33e-6. So G' itself has no period-pi reduction in psi. The A112-A115 symmetries act through U'(pi) and U_- conjugation, not as an identity on G'.
+
+### 2. Uniformity in psi of A121, A123 and A125
+- **A121 sign condition** (lam_min(T_b(t)) > -0.161 on C1 for all 145 blocks, worst -0.0988): **proved uniform for all psi in [0, 2pi)**, because T_b does not depend on psi. The validity statement G'_poly <= G'_true (A118: the pre-P_V difference is tau/n I - 2 sum_{lam<0} |r| x x^*, with every negative mode below cut/2) therefore holds at every (t, psi) in C1 x [0, 2pi). x_k(psi) enters only through the psi-free sign of r_k.
+- **A123 2-variable Perron isolation** on |Re w_j|, |Im w_j| <= pi/24 (min margin 0.418) is a statement about T_00 only, so it is **proved uniform in psi**. P0(z) and s0(z) are psi-free.
+- **A125 envelope.** M = S2(psi) sqrt(sum_b m_b ||F_b||^2) + tau/sqrt(n). Only S2(psi) = max_{b,row} sum |kh ph(psi)|^2 depends on psi. Each row is a degree-4 trig polynomial (sum of c_{row,a} |ph_a|^2). The maximum over a 4096-point grid is 4.111429, attained at psi ~ 0; at psi = pi/2 the value is 4.111429, which equals A123's S2. Bernstein (factor 1/(1 - 4 pi/4096) = 1.00308) gives **sup_psi S2 <= 4.12408 (rigorous* (float64))**. Hence **M(pi/24) <= 1.0678e3 and M(pi/32) <= 293.4 for all psi** (A125: 1.0645e3 / 292.5).
+  - In the transported frame the envelope is the same: U'(psi - pi/2) is real orthogonal and commutes with the block structure used in the M chain. ||Gt|| = ||G'||, and the Frobenius chain is invariant.
+- Consequence: the A125 aliasing and truncation error of the (pi/24, pi/128, 18) torus grid grows by at most 0.3% at any psi, from 7.17e-5 to <= 7.20e-5 per direction. That still fits under the 7.2e-5 already used in A126 final.
+
+### 3. A118 shifted-corner audit on every psi-layer of the 3D slab (rigorous* (float64) at the corners)
+D'(t, psi) = G'_poly - G'_hard = P_V[-sum_{dropped} r_k x_k(psi) x_k(psi)^*] (K-real basis) was computed exactly at the 4 slab corners. Method: T_b(t) is the exact Fourier sum; eigh is applied per block; the dropped set |r| < 1e-7 is psi-free; N_b = V diag(-r) V^* is staged once and then contracted per psi. Lam_min/lam_max come from full eigvalsh. The K-leak is <= 9.5e-24 and the asymmetry is <= 1e-25. At every corner the negative-mode count over all 38,415 non-Perron modes is 0, and lam_min(T) >= 2.4954e-5.
+
+| corner (t0, t1) | psi = pi/2 + j pi/16, j = 0 / 1 / 2 / 4 / 6 / 8: lam_min(D') | lam_max(D') range |
+|---|---|---|
+| (3pi/4, 0) | -8.0098e-10 at j = 0, 4, 8 (identical to all digits: Theorem J) | 1.581e-10 |
+| (3pi/4 + pi/64, 0) | -7.7380e-10 at j = 0, 4, 8 (identical: Theorem J) | 1.633e-10 |
+| (3pi/4, pi/64) | -9.0875e-10 / -9.4808e-10 / -9.8200e-10 / -9.7536e-10 / -9.0868e-10 / -9.0999e-10 | 1.63-1.69e-10 |
+| (3pi/4 + pi/64, pi/64) | **-1.2689e-9** / -1.2426e-9 / -1.1688e-9 / -1.0685e-9 / -1.0278e-9 / -9.3606e-10 | 1.77-1.96e-10 |
+
+- The psi = pi/2 values reproduce A118 exactly (-9.087e-10, -1.269e-9, -8.010e-10, -7.738e-10). **Over the whole slab, the maximum corner shift delta = 1.2689e-9 is still at (3pi/4 + pi/64, pi/64, pi/2).**
+- Lam_min(Gt + L) is invariant under the orthogonal transport U'. So by Weyl, every A117 layer LMI A_c - mP - Lambda Q >= 0 gives A_c^poly - (m - delta_L) P - (Lambda - delta_L) Q >= 0, and the Schur surplus drops by exactly delta_L, the layer's maximum corner shift. **All five layers carry over to G'_poly**, with corners rigorous* (float64):
+
+| layer psi | delta_L | A117 surplus | G'_poly surplus |
+|---|---|---|---|
+| [pi/2, 9pi/16] | 1.2689e-9 | +2.2285e-7 | **+2.2158e-7** |
+| [9pi/16, 5pi/8] | 1.2426e-9 | +3.5231e-7 | **+3.5107e-7** |
+| [5pi/8, 3pi/4] | 1.1688e-9 | +7.2447e-8 | **+7.1278e-8** |
+| [3pi/4, 7pi/8] | 1.0685e-9 | +7.0334e-8 | **+6.9266e-8** |
+| [7pi/8, pi] | 1.0278e-9 | +7.5072e-8 | **+7.4044e-8** |
+
+- With Theorem R and the A112-A114 psi-symmetries, the slab [3pi/4, 3pi/4 + pi/64] x [0, pi/64] x [0, 2pi) stays closed for G'_poly, with the same status as A117: corners and LMIs rigorous*, psi-curvature Cholesky-certified, (t0, t1) curvature NUMERIC.
+- Interior caveat (numeric): the A117 cell curvature was measured on G'_hard. Writing G'_poly = G'_hard + D' and using G'_poly + L >= G'_hard + L - sup_cell ||D'||_op, the cost is sup_cell ||D'||. The 24 corner samples show ||D'|| <= 1.27e-9 with smooth psi variation, but this is not a certified sup. The margin is 54x against the smallest layer surplus (6.93e-8).
+
+### 4. (t0, t1) curvature over the slab: design (NOT run in A128; C1 at psi = pi/2 stays closed per A127)
+- Because of the theorem in section 1, each torus node needs F_b(z) only once: the pw7 / Perron part, about 30 s per node in A125-A127. Each psi-sample then costs one S N S^* contraction plus P_V plus the K-real basis. In a128_corner the same pass (plus eigvalsh) measured about 5 s per psi, against about 30 s per node.
+- The transported family Gt(z, psi) = U'(psi - pi/2) G'_poly(z, psi) U'^T has (t0, t1)-Taylor coefficients a_n(psi) that are exact trig polynomials in psi. A sup over a psi-layer of ||(E_L^T a_n(psi) E_L)_B|| needs their psi-Fourier coefficients: 9 for G' times the U' degree (A116: Gt has degree 12, so 25 real coefficients per n).
+- Disk is the binding constraint. One psi-sample of the 164-node grid takes 20 GB, plus 19.5 GB of coefficients. Staging F_b for all nodes would take 456 MB x 164 = 75 GB, which is more than the 66 GB free on /tmp. **Plan for A129:** sweep psi-samples one at a time, ordered by layer endpoints first (j = 0, 2, 4, 6, 8, i.e. 5 sweeps). Each sweep reruns pw7 (about 164 x 35 s ~ 1.6 h) and then a126_dft2d_cert in that layer's E_L basis, after which its scratch is deleted. Combine with a psi-Lipschitz term taken from the Cholesky-certified A115 psi-majorants, so that sampled endpoints bound each layer.
+  - A cheaper first target is the binding layers 3-5 (psi = 5pi/8 .. pi; surplus about 7e-8, where the psi-curvature already dominates E). For those, halving s_psi (A117 what-if: about 6x surplus) leaves room for a crude psi-Lipschitz bound.
+
+### 5. Status
+Items in sections 1-2 are proved (structure) or rigorous* (float64) (S2 sup, M). Section 3 is rigorous* (float64) at the corners. The slab interior remains numeric in (t0, t1). U(1)-false.
+
