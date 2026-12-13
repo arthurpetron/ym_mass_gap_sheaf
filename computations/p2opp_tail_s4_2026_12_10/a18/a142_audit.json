@@ -89,9 +89,9 @@
    "wall_s": 0.0
   },
   "sub": {
-   "maxrss_MiB": 211,
-   "memavail_MiB": 11949,
-   "wall_s": 46.06
+   "maxrss_MiB": 210,
+   "memavail_MiB": 11884,
+   "wall_s": 1553.26
   }
  },
  "pvI": {
