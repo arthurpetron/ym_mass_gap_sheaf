@@ -7023,3 +7023,47 @@ D111 FD check: h-level 2.0724e-2, 2h 1.9999e-2, Richardson 2.0971e-2 (Richardson
 
 ### Next (A105)
 (a) The 8-point certified ranking has two different leaders (E0 for d1^2, r4 (7pi/8, pi/16) for the worst directional c_H); refine around r4 in the t0 in [3pi/4, 15pi/16], t1 in [0, pi/8] band: 13-block + tail at (7pi/8, pi/32), (15pi/16, pi/16), (7pi/8, 3pi/32), (13pi/16, pi/32) and at (15pi/16, 0) (about 7.5 min each) to locate the true sup of the directional c_H; (b) re-measure L3 at the new leader only if its c_H exceeds 7.539e-3 by more than 1%, otherwise adopt h = 0.01436 as the global tile (U(1)-false, numeric in L3); (c) with the tile fixed, rebuild a87/four (1.83 h, resumable) before the (1,1) N = 304 pass, or decide to stream it.
+
+---
+
+## Addendum 105 (2026-12-12 PT) -- all-145 Hessian intervals at the five pi/32 neighbours of r4 = (7pi/8, pi/16): r4 stays the worst-directional c_H leader; s4 = (13pi/16, pi/32) becomes the new d1^2 upper-bound leader; global tile h = 0.01435 (L3 componentwise max of E0, r4) [U(1)-false]
+
+All items U(1)-false. Labels: all-145 intervals = rigorous* (float64) (coherent 13-block c_op, FD h = 0.01 7-point stencil, plus C_F,rest = 0.27959 times the Frobenius norm of the 132 blocks |b|inf >= 3); tile = numeric in L3 (L3 not re-measured in this addendum; borrowed as the componentwise max of the all-145 third-derivative upper bounds measured at E0 (A102) and r4 (A104): D000 1.2020e-2, D001 8.961e-3, D011 7.473e-3, D111 2.671e-2). Scripts (a18/): a105_y.py, a105_cop.py, a105_final.py (+ a105_y_s[1-5].json, a105_cop_s[1-5]_{Y0,Y1,Y01}_B13.json, a105_final.json). The five probe sets were computed serially before this entry; none was rerun for the analysis.
+
+**1. All-145 Hessian intervals at the five neighbours (rigorous* (float64)).**
+| probe (t0, t1) | d0^2 all-145 | d1^2 all-145 | d0d1 all-145 | worst-directional c_H (hi) |
+|---|---|---|---|---|
+| s1 (7pi/8, pi/32) | [3.3552e-3, 3.5309e-3] | [5.3854e-3, 5.6982e-3] | [2.4725e-3, 2.6961e-3] | 7.5203e-3 @ 56 deg |
+| s2 (15pi/16, pi/16) | [4.7002e-3, 4.9342e-3] | [4.7002e-3, 4.9342e-3] | [2.3606e-3, 2.5855e-3] | 7.5197e-3 @ 45 deg |
+| s3 (7pi/8, 3pi/32) | [3.3229e-3, 3.5298e-3] | [4.3299e-3, 4.5875e-3] | [2.7128e-3, 2.9443e-3] | 7.0500e-3 @ 50 deg |
+| s4 (13pi/16, pi/32) | [2.2125e-3, 2.3646e-3] | [5.6605e-3, 6.0370e-3] | [2.3679e-3, 2.5783e-3] | 7.3660e-3 @ 63 deg |
+| s5 (15pi/16, 0) | [3.9660e-3, 4.1755e-3] | [4.3692e-3, 4.6248e-3] | [2.0794e-3, 2.2982e-3] | 6.7092e-3 @ 48 deg |
+Underlying numbers (13-block c_op / F_{|b|inf>=3} / tail = 0.27959 F): s1 d0^2 3.4431e-3 / 3.143e-4 / 8.788e-5, d1^2 5.5418e-3 / 5.594e-4 / 1.564e-4, d0d1 2.5843e-3 / 3.998e-4 / 1.118e-4; s2 d0^2 4.8172e-3 / 4.184e-4 / 1.170e-4, d1^2 4.8172e-3 / 4.184e-4 / 1.170e-4, d0d1 2.4731e-3 / 4.022e-4 / 1.125e-4; s3 d0^2 3.4263e-3 / 3.700e-4 / 1.034e-4, d1^2 4.4587e-3 / 4.607e-4 / 1.288e-4, d0d1 2.8285e-3 / 4.140e-4 / 1.158e-4; s4 d0^2 2.2885e-3 / 2.720e-4 / 7.605e-5, d1^2 5.8487e-3 / 6.733e-4 / 1.882e-4, d0d1 2.4731e-3 / 3.763e-4 / 1.052e-4; s5 d0^2 4.0707e-3 / 3.747e-4 / 1.048e-4, d1^2 4.4970e-3 / 4.572e-4 / 1.278e-4, d0d1 2.1888e-3 / 3.913e-4 / 1.094e-4. As before the tail is carried by the |b|inf = 3 shell (|b|inf = 4: 0.9e-6 to 2.2e-6; |b|inf >= 5 <= 1.6e-9) at every probe. s2 lies on the anti-diagonal edge t0 + t1 = pi and has d0^2 = d1^2 (13-block c_op equal to 1.5e-11 relative), consistent with the anti-diagonal symmetry noted in A103; worst direction there theta = 45 deg, as expected.
+
+**2. Merged 13-point all-145 landscape (A100-A105; rigorous* (float64) intervals), ranked by worst-directional c_H (hi).**
+| rank | point | d1^2 all-145 | worst c_H (hi) | vs r4 | tile h (global L3) |
+|---|---|---|---|---|---|
+| 1 | r4 (7pi/8, pi/16) | [5.1682e-3, 5.4572e-3] | **7.5391e-3 @ 54 deg** | 0 | **0.014346** |
+| 2 | s1 (7pi/8, pi/32) | [5.3854e-3, 5.6982e-3] | 7.5203e-3 @ 56 deg | -0.25% | 0.014362 |
+| 3 | s2 (15pi/16, pi/16) | [4.7002e-3, 4.9342e-3] | 7.5197e-3 @ 45 deg | -0.26% | 0.014374 |
+| 4 | s4 (13pi/16, pi/32) | **[5.6605e-3, 6.0370e-3]** | 7.3660e-3 @ 63 deg | -2.30% | 0.014504 |
+| 5 | r5 (13pi/16, 0) | [5.5240e-3, 5.9118e-3] | 7.1961e-3 @ 63 deg | -4.55% | 0.014666 |
+| 6 | (7pi/8, 0) | [5.1565e-3, 5.4780e-3] | 7.1254e-3 @ 56 deg | -5.49% | 0.014736 |
+| 7 | p* (13pi/16, pi/16) | [5.2602e-3, 5.6069e-3] | 7.0576e-3 @ 61 deg | -6.39% | 0.014802 |
+| 8 | s3 (7pi/8, 3pi/32) | [4.3299e-3, 4.5875e-3] | 7.0500e-3 @ 50 deg | -6.49% | 0.014817 |
+| 9 | E0 (3pi/4, 0) | [5.5240e-3, 5.9577e-3] | 6.9072e-3 @ 67 deg | -8.38% | 0.014957 |
+| 10 | s5 (15pi/16, 0) | [4.3692e-3, 4.6248e-3] | 6.7092e-3 @ 48 deg | -11.01% | 0.015172 |
+| 11 | r2 (13pi/16, pi/8) | [2.9606e-3, 3.2377e-3] | 5.4059e-3 @ 50 deg | -28.30% | 0.016790 |
+| 12 | r3 (3pi/4, pi/8) | [2.8321e-3, 3.1500e-3] | 4.5982e-3 @ 54 deg | -39.01% | 0.018081 |
+| 13 | (pi/2, 0) | [3.6285e-3, 4.0119e-3] | 4.3775e-3 @ 72 deg | -41.94% | 0.018502 |
+(A100 V(pi,0), dm, Ea, V_00 are lower; V(pi,0) hi <= 3.755e-3.) Findings:
+(i) **r4 = (7pi/8, pi/16) stays the worst-directional c_H leader** (7.5391e-3). Its nearest neighbours s1 (7.5203e-3) and s2 (7.5197e-3) are 0.25-0.26% below it, so the c_H surface is a flat plateau of width ~pi/32 around r4, but no probe exceeds r4. The pre-set L3 trigger (a new probe exceeding 7.5391e-3 by more than 1%, i.e. > 7.6145e-3) was NOT met, so no third-derivative re-measurement was run.
+(ii) **New d1^2 upper-bound leader: s4 = (13pi/16, pi/32)**, d1^2 in [5.6605e-3, 6.0370e-3], whose hi is 7.9e-5 (1.3%) above E0's hi 5.9577e-3 and whose lo 5.6605e-3 is above E0's lo 5.5240e-3. However s4's lo is NOT above E0's hi, so **s4 > E0 in d1^2 is not strictly certified**; the two intervals overlap on [5.6605e-3, 5.9577e-3]. s4 sits between r5 (13pi/16, 0) and p* (13pi/16, pi/16), so the all-145 d1^2 ridge runs along t0 ~ 13pi/16 at small t1 ~ pi/32, not on the t1 = 0 edge.
+(iii) Directional vs axial: the points with the largest c_H (r4, s1, s2) are not the points with the largest d1^2 (s4, E0, r5), because c_H mixes in d0^2 and d0d1.
+
+**3. Tile radius (numeric in L3).** Tile rule h^2/4 (c_H(theta) + L3(theta) h/2) <= 4e-7, worst over theta on a 1-degree grid, with the global L3 above. The tightest tile over the 13-point landscape is still at r4: **h = 0.014346** (theta 54 deg, third-derivative share 3.0%), followed by s1 0.014362 and s2 0.014374. For comparison, A104's r4 value with r4's own L3 is 0.014365 (Richardson 0.014364); the 0.13% difference is only the more conservative global L3 (E0's D111 2.671e-2 > r4's 2.126e-2). Adopted global tile radius from the sampled landscape: **h = 0.01435** (numeric in L3; sampled points only, not a proved continuous supremum, and L3 is measured only at E0 and r4).
+
+**Resources.** Serial run18.sh (ulimit -v 1 GiB, 1 thread, nice 19), all 20 probe jobs exit 0, chain 20:00:23-20:53:03 PT (52.7 min). Peak RSS 476,252 KiB = 465 MiB (a105_cop_s1_Y0; a105_y 336-356 MiB). MemAvailable at job ends 5.3-13.0 GiB; lowest periodic sample 4.0 GiB (during a105_y_s4; other processes on the machine fluctuated). a105_final.py: 2 s, peak RSS < 1 MiB.
+
+### Next (A106)
+(a) s4 = (13pi/16, pi/32) is the new d1^2 hi leader but overlaps E0; certify the all-145 Hessian at the pi/64 neighbours of s4, e.g. (13pi/16, pi/64), (13pi/16, 3pi/64), (25pi/32, pi/32), (27pi/32, pi/32), to locate the all-145 d1^2 maximum, and check whether a tighter tail (the C_F,rest bound is 3-4% of the 13-block value) or a coherent |b|inf = 3 evaluation could separate s4 from E0; (b) since s1 and s2 are within 0.3% of r4 in c_H, measure L3 directly at s1 (or s2) only if a bound argument cannot show the borrowed L3 is safe there; otherwise keep h = 0.01435; (c) then rebuild a87/four (1.83 h, resumable) before the (1,1) N = 304 pass.
