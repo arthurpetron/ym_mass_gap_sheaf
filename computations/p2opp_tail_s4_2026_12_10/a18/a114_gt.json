@@ -1,0 +1,12 @@
+{
+ "files": {
+  "2": "/tmp/ym35/a114/Gt01_+0.392699.bin",
+  "4": "/tmp/ym35/a114/Gt01_+0.785398.bin",
+  "6": "/tmp/ym35/a114/Gt01_+1.178097.bin",
+  "8": "/tmp/ym35/a114/Gt01_+1.570796.bin"
+ },
+ "check_pi16_vs_A112_maxabs": 0.0,
+ "maxrss_MiB": 388.75,
+ "wall_s": 15.27979063987732,
+ "memavail_end_MiB": 11859
+}

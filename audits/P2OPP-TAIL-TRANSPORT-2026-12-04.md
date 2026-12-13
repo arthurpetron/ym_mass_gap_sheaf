@@ -7676,3 +7676,100 @@ Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a113_prep.py, a113_cell.py (M
 2. Fourier-majorize ∂_ψ²G̃ at t₁ = π/64, t₀ = 3π/4 + π/64 (the k11 build is cached) and at t₁ = π/32, to replace the ψ-stand-in over the cell's t₀ range and test O(t₁).
 3. Make the t₀/t₁ curvature rigorous the same way. In t₀, t₁ the entries are not trig polynomials, so use a third-difference/Taylor bound, or interval arb on the 2×2-twist kernel. The t₁-direction (∂₁² PQ ≈ 7.5e-4) is now the binding budget.
 4. Grow the ψ-chain on [π/2, π] at (3π/4, π/64) with s_ψ = π/8–π/10 (threshold 0.32–0.49), and add the B₁ neighbours [π/2 + π/16, π/2 + π/8] and t₁ ∈ [π/64, π/32].
+
+
+---
+
+## Addendum 114 (2026-12-13, 00:33–01:15 PT): U₋ = (Ad_i)^{⊗3} proved (fundamental ψ-domain [π/2, π] for every (t₀, t₁)); the whole ψ-circle closed at (3π/4, π/64); t₀-flatness of the ψ-curvature majorant [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a114_{lib,sym,gt,chord,f11,maj}.py, with JSON summaries a114_*.json. Scratch is /tmp/ym35/a114, and no binaries are committed. Every run went through run18.sh (1 GiB address-space cap, 1 thread, nice 19) and was strictly serial.
+
+### 1. Theorem R (ψ ↦ π − ψ reflection). Proved, with full-matrix rigorous* (float64) verification [U(1)-false: uses the SU(2) element i and its torus]
+**Statement.** Let U₋ = (Ad_i)^{⊗3} act on the three free links by f ↦ f(i g i⁻¹), and let M₋ be its K-real form. Then for every twist (t₀, t₁) ∈ ℝ² and every ψ:
+  (a) M₋ is real orthogonal, symmetric and involutive (M₋² = I, because Ad_{i²} = Ad_{−1} = id). It commutes with K and with P_V = Π1^{⊗3}, so it maps V⊥ onto itself.
+  (b) G′(t₀, t₁, π − ψ) = M₋ G′(t₀, t₁, ψ) M₋ᵀ.
+  (c) M₋ U′(δ) = U′(−δ) M₋, so in the gauge-transported frame G̃(t₀, t₁, π/2 − d) = M₋ G̃(t₀, t₁, π/2 + d) M₋ᵀ. In other words Ũ₋ = U₋, with no extra gauge factor and no sign.
+
+**Proof.**
+- *Pinned link.* q(ψ) = sin ψ + j cos ψ. Since i j i⁻¹ = −j, Ad_i q(ψ) = sin ψ − j cos ψ = sin(π − ψ) + j cos(π − ψ) = q(π − ψ).
+- *Ad_i is an automorphism of SU(2) that preserves Haar measure.* So substituting z ↦ Ad_i z on all three free links leaves the integration measure unchanged.
+- *Base plaquettes.* These are class functions (character series) of z_a z_b⁻¹, and Ad_i(z_a z_b⁻¹) = Ad_i z_a (Ad_i z_b)⁻¹, so they are Ad_i-invariant. The truncation Π and K_h depend only on spin and weight labels. Ad_i preserves every spin-t space and acts on the weight basis Y^t_{ab} by e^{iπ/2(2a−t)} e^{−iπ/2(2b−t)} = (−1)^{a−b}. That is a real signed diagonal, so Π and K_h commute with Ad_i.
+- *Twists.* By Theorem M (A25), the twist is multiplication by the torus elements e^{i t₀}, e^{i t₁}, which commute with i. So Ad_i(e^{i t₀} z e^{i t₁}) = e^{i t₀} Ad_i(z) e^{i t₁}, and f_tw(t₀, t₁) commutes with (Ad_i)^{⊗}.
+- *Conclusion for (b).* The transfer operator T_ex(t₀, t₁) commutes with Ad_i on every link. The Gram G(ψ) is built from T's spectral data and from evaluation of the link-0 features at q(ψ). Hence G(π − ψ) = U₋ G(ψ) U₋*, which gives (b) after passing to the K-real form.
+- *Reality and K.* On the 14 per-link features (spin 0, ½, 1), u₋ is the real signed diagonal (−1)^{a−b}, so it is orthogonal and involutive. K = g1 ∘ conj, and g1 sends (a, b) ↦ (t − a, t − b), which preserves (−1)^{a−b}, so [u₋, K] = 0. Therefore the K off-blocks of Qᵀ u₋^{⊗3} Q vanish and M₋ is real.
+- *P_V.* Π1 is the orthogonal projector onto the span of per-link products φ_aφ_b. That span is invariant under any automorphism-induced map, since (φ_a∘σ)(φ_b∘σ) = (φ_aφ_b)∘σ. An orthogonal map that leaves a subspace invariant commutes with its orthogonal projector, so [u₋⊗u₋, Π1] = 0 and [M₋, P_V] = 0.
+- *(c).* Ad_i(e^{jδ} g) = e^{−jδ} Ad_i(g). Then G̃(π/2 − d) = U′(−d) G′(π/2 − d) U′(−d)ᵀ = U′(−d) M₋ G′(π/2 + d) M₋ᵀ U′(−d)ᵀ = M₋ U′(d) G′(π/2 + d) U′(d)ᵀ M₋ᵀ = M₋ G̃(π/2 + d) M₋ᵀ. ∎
+
+**Corollary (proved).** Let f(d) = G̃(π/2 + d). It has period π (A113) and satisfies f(−d) = M₋ f(d) M₋ᵀ. So f(π/2 + x) = f(x − π/2) = M₋ f(π/2 − x) M₋ᵀ. With λ_min unchanged, and witnesses carried along as M₋ L̃ M₋ᵀ ∈ V⊥, positivity on d ∈ [0, π/2] (ψ ∈ [π/2, π]) implies positivity on the whole circle. Together with ψ + π, this cuts the fundamental ψ-domain by 4× for **every** (t₀, t₁).
+
+**Full-matrix verification (a114_sym.json, rigorous* float64).**
+- **u₋ (14 × 14).** It is diag(+1, +1, −1, −1, +1, +1, −1, +1, −1, +1, −1, +1, −1, +1): off-diagonal 1.0e-15, imaginary part 1.2e-15, fit error 6.6e-15, ‖u₋ᵀu₋ − I‖_max = ‖u₋² − I‖_max = 4.7e-15.
+- **M₋ (K-real, 2744²).** K off-block leakage 2.8e-16 before zeroing. ‖M₋ᵀM₋ − I‖_max 7.2e-15, ‖M₋² − I‖_max 7.3e-15, ‖M₋ − M₋ᵀ‖_max 1.5e-15. M₋ is not diagonal in the Q basis (off-diagonal up to 0.47).
+- **Defect ‖G′(π − ψ) − M₋G′(ψ)M₋ᵀ‖_F / ‖G′‖_F at ψ ∈ {π/3, 1.1}.**
+  - (3π/4, π/64): 5.22e-15 and 5.28e-15
+  - (3π/4 + π/64, π/64): 5.58e-15 and 5.64e-15
+  - (3π/4, π/32): 5.31e-15 and 5.36e-15
+  - (3π/4 + π/32, π/64): 5.32e-15 and 5.38e-15
+  - (3π/4 + π/64, 0): 5.53e-15 and 5.59e-15
+  - For contrast, ‖G′(π − ψ) − G′(ψ)‖_F / ‖G′‖_F ≥ 0.53. Every defect is below 1e-13, and since the Frobenius norm bounds the spectral norm, the spectral defect is too.
+- **Intertwining.** ‖M₋U′(δ) − U′(−δ)M₋‖_max is 1.4e-15 at δ = 0.3 and 2.4e-15 at δ = 1.1.
+- **Transported frame.** At (3π/4, π/64), ‖G̃(π/2 − d) − M₋G̃(π/2 + d)M₋ᵀ‖_F / ‖G̃‖_F is 9.7e-15 at d = 0.3 and 8.3e-15 at d = 0.7 (max-abs 1.5e-18).
+- **[M₋, P_V].** ‖P_V(M₋XM₋ᵀ) − M₋P_V(X)M₋ᵀ‖_F / ‖P_V X‖_F is 4.6e-15 for two random symmetric K-real X. For the A110 witness, ‖P_V L‖_F = 1.5e-18 and ‖P_V(M₋LM₋ᵀ)‖_F = 1.2e-17 (‖L‖_F = 1.29e-2).
+
+### 2. The whole ψ-circle at (3π/4, π/64), closed with four π/8 chords on [π/2, π] (rigorous* float64; ψ-norms by Lanczos) [U(1)-false]
+- **Corners.** G̃(π/2 + d) at d = jπ/16, j = 2, 4, 6, 8, built from k01 (a114_gt.json). The d = π/16 rebuild matches A112 to 0.0 max-abs.
+- **Witnesses.** Each was warm-started from the previous endpoint, starting from A112's np at d = π/16, with a 170 s ascent each (a114_node_j.json). λ_min of G̃ + L, re-checked by full eigvalsh:
+
+| ψ | d | warm start λ_min | final λ_min (rigorous* float64) | ‖P_V L‖_F |
+|---|---|---|---|---|
+| π/2 | 0 | (A110 n01) | 5.886e-7 | — |
+| 5π/8 | π/8 | 5.850e-7 | **1.206e-6** | 1.6e-18 |
+| 3π/4 | π/4 | 3.848e-7 | **1.660e-6** | 1.6e-18 |
+| 7π/8 | 3π/8 | 1.007e-6 | **2.128e-6** | 1.6e-18 |
+| π | π/2 | 1.019e-6 | **2.449e-6** | 1.7e-18 |
+
+- **Chords (a114_chord_j.json).** Width s_ψ = π/8. The ψ-curvature majorant is the exact Fourier majorant localized to each interval. The block split is P = span{w < 5e-5} of the corner average, at m = 0.95 · min corner λ_min. Both endpoint LMIs A_c − mP − ΛQ ≥ 0 were re-verified by full eigvalsh.
+
+| interval (ψ) | rank P | M_PP / M_PQ / M_QQ / M_full (Lanczos) | Schur surplus | bilinear Weyl | s_ψ threshold | LMI min eig (a, b) |
+|---|---|---|---|---|---|---|
+| I₁ [π/2, 5π/8] | 1802 | 2.05e-5 / 5.26e-5 / 2.44e-4 / 2.51e-4 | **+1.416e-7** | −4.27e-6 | 0.450 | 2.1e-8, 4.5e-8 |
+| I₂ [5π/8, 3π/4] | 1810 | 2.51e-5 / 5.23e-5 / 2.39e-4 / 2.48e-4 | **+6.380e-7** | −3.63e-6 | 0.572 | 5.3e-8, 4.3e-8 |
+| I₃ [3π/4, 7π/8] | 1820 | 2.55e-5 / 4.66e-5 / 2.42e-4 / 2.48e-4 | **+1.066e-6** | −3.20e-6 | 0.661 | 7.6e-8, 4.5e-8 |
+| I₄ [7π/8, π] | 1825 | 2.41e-5 / 5.09e-5 / 2.44e-4 / 2.51e-4 | **+1.535e-6** | −2.81e-6 | 0.738 | 5.8e-8, 4.4e-8 |
+
+- **No bisection needed.** All four intervals are positive. The tightest is I₁: the width threshold there is 0.450 against a width of 0.393, a 1.15× margin, and it is bound by the weak ψ = π/2 corner (A110 n01, 5.9e-7). Re-climbing n01 would widen that margin.
+- **Where A112's dips went.** The −1.3e-7 dip at ±π/8 and the −4.7e-7 dip at ±π/4 came from the single transported witness. They are gone, because each node gets its own witness.
+- **Exactness of the Fourier input (proved).** G̃ has period π and trig degree ≤ 16 in d (G′ has degree 4; U′(d) has degree ≤ 6 on spin ≤ 1 features, applied on both sides). So the 32-sample DFT is exact up to rounding. The alias tail is 1.0e-17 at k01 and 1.03e-17 at k11.
+- **Honest caveat.** The block operator norms entering M_B are Lanczos estimates (eigsh/svds, tol 1e-10). The Frobenius upper bound, which needs no convergence assumption, is too loose to close: the surplus with Frobenius-only majorants is −6.8e-6 to −5.8e-6. The chord certificates are therefore rigorous* (float64) **modulo Lanczos norm convergence**.
+- **Conclusion (rigorous* float64 modulo Lanczos).** By the 1D Schur-decoupled chord lemma, G̃(3π/4, π/64, ψ) + L̃(ψ) > 0 on ψ ∈ [π/2, π], with L̃ piecewise linear in ψ and in V⊥.
+  - Theorem R (with L̃ ↦ M₋L̃M₋ᵀ) extends this to [0, π/2].
+  - Period π extends it to [π, 2π).
+  - Undoing the gauge, L(ψ) = U′(ψ − π/2)ᵀ L̃(ψ) U′(ψ − π/2) ∈ V⊥, so **G′(3π/4, π/64, ψ) + L(ψ) > 0 for all ψ ∈ [0, 2π)**. This is the first off-edge point whose entire ψ-fibre is closed, using 5 witnesses.
+
+### 3. How the ψ-curvature majorant varies with t₀ (a114_f11.json, a114_maj.json; rigorous* float64 modulo Lanczos) [U(1)-false]
+- **Fourier coefficients at k11.** I computed the exact Fourier coefficients at k11 = (3π/4 + π/64, π/64): alias tail 1.03e-17, off-grid reconstruction 2.8e-15 relative. The harmonics decay fast: ‖A_k, B_k‖_F = 3.4e-4, 3.2e-6, 2.4e-8, 3.4e-10 for k = 1–4.
+- **Comparison in B₁'s basis.** In B₁'s own P/Q basis (rebuilt, rank 1779, identical to A113) and on ψ ∈ [π/2, π/2 + π/16], the two t₀ values compare as follows (PP / PQ / QQ / full):
+  - t₀ = 3π/4: 1.682e-5 / 4.790e-5 / 2.182e-4 / 2.258e-4. This reproduces A113 exactly.
+  - t₀ = 3π/4 + π/64: 1.853e-5 / 4.958e-5 / 2.312e-4 / 2.388e-4.
+  - Ratios: ×1.10 / ×1.035 / ×1.06 / ×1.057. The whole-circle CS majorants change by ×1.04–1.07.
+- **Reading.** The ψ-curvature is flat in t₀ to about 10% over one π/64 step. A rigorous t₀-uniform ψ-majorant on B₁ can take max(F01, F11) × (1 + O(s)), and B₁'s ψ-term (≈ 5.3e-7 of E_full) grows by at most ~6%. B₁'s surplus stays positive (+1.49e-7 − ~3e-8).
+
+| Item | Status | Tag |
+|---|---|---|
+| Theorem R: G′(t₀,t₁,π−ψ) = M₋G′(t₀,t₁,ψ)M₋ᵀ for all (t₀,t₁,ψ); M₋ real orthogonal involution, [M₋,K] = [M₋,P_V] = 0; transported Ũ₋ = U₋ | proved + rigorous* (float64) full-matrix (defects ≤ 9.7e-15) | U(1)-false |
+| Fundamental ψ-domain [π/2, π] for every (t₀, t₁) | proved (Theorem R + A112/A113 period π) | U(1)-false |
+| Witnesses at ψ = 5π/8, 3π/4, 7π/8, π on (3π/4, π/64): λ_min 1.206e-6, 1.660e-6, 2.128e-6, 2.449e-6 | rigorous* (float64) | U(1)-false |
+| Four π/8 ψ-chords on [π/2, π]: Schur +1.42e-7, +6.38e-7, +1.07e-6, +1.54e-6 (Weyl all < −2.8e-6); LMIs verified | rigorous* (float64), Lanczos norms | U(1)-false |
+| G′(3π/4, π/64, ψ) + L(ψ) > 0 for all ψ ∈ [0, 2π) | rigorous* (float64) modulo Lanczos norm convergence | U(1)-false |
+| Frobenius-only majorants fail to close the chords (−6.8e-6) | rigorous* (negative result) | U(1)-false |
+| ψ-majorant t₀-variation over π/64: ×1.035–1.10 per block | rigorous* (float64; Lanczos) | U(1)-false |
+
+**Peak RSS / memory.**
+- Peak RSS per run: sym 619 MiB; gt 389 MiB; node 656 MiB each (box-wide peak 656 MiB); chord 443–444 MiB; f11 393 MiB; maj 436 MiB.
+- MemAvailable stayed at 10.8–12.0 GiB. All runs were strictly serial on my computer.
+
+**Recommendation for Addendum 115.**
+1. Remove the Lanczos caveat: certify the dominant block norms (M_QQ, M_PQ, whose top-k ≤ 4 harmonics carry more than 99% of the weight) with a power-iteration upper bound, e.g. ‖X‖ ≤ (tr X^{2p})^{1/2p} for p = 4–8 via chunked matmuls, or a Gershgorin/Schur-test bound in the E-basis.
+2. Use Theorem R in 3D. Extend B₁'s ψ-range to the whole of [π/2, π] at t₁ ∈ [0, π/64] × t₀ ∈ [3π/4, 3π/4 + π/64]. That takes 3 more ψ-layers (π/8 each, threshold ≥ 0.45 on the fibre) and needs witnesses at (3π/4 + π/64, π/64, ψ = 5π/8 … π) warm-started from this addendum's chain. With max(F01, F11) as the t₀-uniform ψ-majorant, this is the first full 3D slab.
+3. Re-climb the weak ψ = π/2 corner (n01, 5.9e-7, well below its neighbours' 1.2e-6) to widen I₁'s 1.15× margin.
+4. The t₁-direction (∂₁² PQ ≈ 7.5e-4) is still the binding budget. Make it rigorous with a third-difference or interval bound before growing t₁ beyond π/64.
