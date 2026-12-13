@@ -1,0 +1,6 @@
+{
+ "stream_vs_fft2_maxabs": 1.4641066137244252e-15,
+ "ref_imag_max": 4.8765982095931976e-17,
+ "ref_absmax": 0.28419098396372,
+ "n_canonical": 164
+}

@@ -8434,3 +8434,43 @@ D'(t, psi) = G'_poly - G'_hard = P_V[-sum_{dropped} r_k x_k(psi) x_k(psi)^*] (K-
 ### 5. Status
 Items in sections 1-2 are proved (structure) or rigorous* (float64) (S2 sup, M). Section 3 is rigorous* (float64) at the corners. The slab interior remains numeric in (t0, t1). U(1)-false.
 
+
+
+## Addendum 129 (2026-12-13, ~07:35 PT): 3D chord-lemma curvature requirement, disk-safe multi-psi DFT design (U'(pi)-parity halving, NOT the Cauchy-K shortcut), and a one-F_b-per-node 9-psi evaluator unit-tested on a complex node. Batch 1 of the multi-psi DFT was NOT run; the slab interior (t0, t1) curvature is still numeric [U(1)-false throughout]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a129_dft2d_psi.py (stages test / parity / dftcheck); JSON a129_test.json, a129_parity.json, a129_dftcheck.json. Scratch /tmp/ym35/a129 (deleted after the run). All jobs strictly serial under run18.sh (1 GiB cap, 1 thread, nice 19): peak RSS 497 MiB (test), 400 MiB (parity); MemAvailable >= 11,581 MiB throughout. /tmp 64-65 GB free; /workspace 2.7 GB free (untouched).
+
+### 1. What the 3D trilinear lemma needs in (t0, t1) (re-read of A112 section 1; proved)
+- E_B = (s0^2/8) sup_X ||(d0^2 Gt)_B|| + (s1^2/8) sup_X ||(d1^2 Gt)_B|| + (s_psi^2/8) sup_X ||(d_psi^2 Gt)_B||, the sup over the WHOLE cell X = C1 x [psi_a, psi_b]. So the (t0, t1) curvature must be bounded uniformly over psi in each layer, not only at the layer endpoints (A115-A117 used endpoint FD stand-ins: numeric).
+- Gt(z, psi) = U'(psi - pi/2) G'_poly(z, psi) U'(psi - pi/2)^T with U' real orthogonal and twist-free, so d_t^2 Gt = U' (d_t^2 G'_poly) U'^T and the (t0, t1)-Taylor coefficients of Gt at psi are U' a_k(psi) U'^T. Since a_k(psi) is an exact degree-4 trig polynomial (A128), the nine psi-samples psi_r = 2 pi r/9 of every a_k determine a_k(psi) for ALL psi exactly (Dirichlet-kernel interpolation). The layer-uniform sup is then a sup of a finite trig polynomial (degree 12 after transport, A116) and can be certified by a sub-grid + Bernstein bound in A130+. **Requirement: the 2D Taylor coefficients a_k^(r), k = (k0, k1), of G'_poly at the 9 psi_r, real symmetric (real centre), from ONE F_b(z_p) evaluation per torus node.** No mixed d_psi d_t^2 term is needed (the lemma has no mixed terms).
+
+### 2. Disk: the proposed Cauchy-K truncation does NOT work; the U'(pi)-parity split does (rigorous* (float64) numbers)
+- **Cauchy tail is weighted by k_j(k_j - 1)/delta^2, not by M alone.** The omitted pairs k0 + k1 > K contribute E_j^tail = sum k_j(k_j-1) M rho^-|k| delta^(|k|-2), with M = 1.0678e3 (A128, uniform in psi), rho = pi/24, delta = pi/128 (r = 3/16), M/delta^2 = 1.773e6. Within the 18 x 18 grid:
+
+| K | pairs kept | E^tail per direction | e-cost s^2/8 (E0 + E1) | 9 psi, packed | 9 psi, parity split |
+|---|---|---|---|---|---|
+| 12 | 91 | 5.96e-1 | 3.6e-4 | 24.7 GB | 12.3 GB |
+| 14 | 120 | 3.19e-2 | 1.9e-5 | 32.5 GB | 16.3 GB |
+| 17 | 171 | 2.92e-4 | 1.8e-7 | 46.4 GB | 23.2 GB |
+| **20** | **219** | **1.91e-6** | **1.15e-9** | 59.4 GB | **29.7 GB** |
+| 22 | 246 | 6.6e-8 | 4e-11 | 66.7 GB | 33.4 GB |
+| 34 (all) | 324 | 0 | 0 | 87.9 GB | 44.0 GB |
+
+  K = 12-14 would cost 2e-5 to 4e-4 in e, against layer surpluses of 7e-8 to 3.5e-7, so it is not usable. The useful cut is K = 20, which adds 1.2e-9 to e on top of the A125 beyond-grid aliasing and truncation term (<= 7.2e-5 per direction, about 4.3e-8 in e, already paid in A127). Aliasing inside the kept pairs is a factor (R/rho)^18 = 8e-14, which is negligible.
+- **Packed symmetric storage** (n(n+1)/2 float64 = 30.13 MB per matrix, n = 2744) halves A127's 60.2 MB. That alone is not enough: 59.4 GB at K = 20, against 64 GB free.
+- **U'(pi)-parity theorem (proved + checked).** A112 proved G'(psi + pi) = U'(pi) G'(psi) U'(pi)^T, with U'(pi) a real orthogonal involution (h = -1 is central). Both sides are holomorphic in z, so the identity holds on the whole polydisc. Split G' = Ev + Od into even (m = 0, 2, 4: 5 real modes) and odd (m = 1, 3: 4 real modes) psi-modes. Then U Ev U^T = Ev and U Od U^T = -Od. **In the U'(pi) eigenbasis, even modes live only in the (+,+) and (-,-) blocks and odd modes only in the (+,-) block.** Dimensions: n+ = 1480 and n- = 1264, matching the spin count 10^3 + 3*10*4^2 = 1480 (spin 0 and 1 even, spin 1/2 odd). Storage per k: 5 x 15.16 MB + 4 x 14.97 MB = 135.7 MB against 271 MB packed. **Chosen design: K = 20 (219 pairs), parity split, 29.7 GB of real accumulators**, plus about 11 GB of per-chunk A-file staging (12 nodes) and 3.3 GB of per-chunk node modes. That is about 44 GB peak on /tmp, leaving about 20 GB margin.
+  - The basis change costs nothing. U'(pi) has zero K-mixing blocks (kop), so its eigenbasis W = diag(W1, W2) respects the npl split. Folding W into the K-real basis (Q -> Q diag(W1, W2)) puts G' directly into the parity basis inside the existing Q^T P Q products.
+- **Streaming instead of node files.** Each canonical pair (p, conj p) contributes the real matrix (2/N^2)(Gr cos theta + Gi sin theta), with theta = 2 pi k.m_p/N. Self-conjugate p contribute (1/N^2) Gr cos theta. So accumulators stay real, and no raw node file is kept beyond its chunk.
+
+### 3. Unit tests (rigorous* (float64) checks)
+- **Streaming DFT check** (dftcheck: 18 x 18 grid of random 5 x 5 matrices with H(conj z) = conj H(z), 164 canonical points). The pair-accumulated real DFT matches numpy fft2 to **1.46e-15** max-abs on O(0.28) entries.
+- **One F_b per node, A122 node 2 (complex z).** Perron: lam0 = 1.6269 - 0.0479i, gap 0.8908, residual 1.8e-15, P0 idempotence 2.4e-15. Timings: pass1 28 s (2 points), F_b stage 17.3 s (455.7 MB scratch), **3.83 s per psi-sample**, so about 80 s per node for all psi against about 75 s per node per single psi in A125-A127.
+  - Direct psi = pi/2 evaluation through the new staged-F path, E-projected, vs A122 H2: max-abs difference **5.0e-17 (re) / 7.9e-18 (im)** on entries <= 8.3e-4 / 1.3e-5. This is the A125/A127 code path to roundoff.
+  - **Complex-z degree-4 psi check (closes the A128 open note):** 9-sample trig interpolation vs direct evaluation, max-abs **1.5e-19 / 2.6e-20 at psi = pi/2** and **1.9e-19 / 2.9e-20 at psi = 0.37** (off-grid), on entries ~1.9e-4 / 7e-6, i.e. about 1e-15 relative.
+- **Parity check at the same complex node.** For U'(pi): orthogonality 7.8e-15, involution 7.4e-15, eigenvalues within 1.0e-14 of +-1, n+ = 1480, n- = 1264. For all 18 mode matrices (9 psi-modes x re/im), ||U X U^T -+ X||_F <= **3.6e-17** absolute and <= 2.6e-12 relative (worst on the 7e-6-size m = 4 modes). Mode Frobenius norms at this node: A0 7.27e-3, cos1/sin1 4.65e-3/4.57e-3, m = 2 1.06e-3, m = 3 1.29e-4, m = 4 7.13e-6 (re). All nine modes are present, so the halving comes only from the parity blocks.
+
+### 4. Not done in A129 (honest)
+- The batched streaming accumulator (K = 20, parity basis, 12-node chunks, checkpoint after every chunk) is designed but not written or run. **0 of 164 nodes** of the multi-psi DFT exist. Estimated cost is about 164 x 80 s = 3.6 h of node work, about 14 chunks, plus a 29.7 GB accumulator read-modify-write per chunk.
+- Still to come after that: per-layer uniform-in-psi certification (sub-grid + Bernstein on the degree-12 transported polynomial, Cholesky block norms in each layer's E_L basis), then the A110/A112 closure of the five layers.
+- Status: the 3D slab's (t0, t1) curvature remains NUMERIC. C1 at psi = pi/2 remains closed per A127. U(1)-false.
+
