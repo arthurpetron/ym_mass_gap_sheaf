@@ -8660,3 +8660,42 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a136_readout.py (stages norms 
 
 ### 4. Remaining (honest)
 - Per-layer uniform-in-psi Cholesky certification (sub-grid + Bernstein on the degree-12 transported trig polynomial, in each layer's E_L basis) and the A110 final step for the five psi-layers. Layers 3-5 have the thinnest margins (about 7e-8); splitting them in psi gives about 6x more surplus. The 3D-slab (t0, t1) curvature stays NUMERIC until then. C1 at psi = pi/2 remains closed per A127. U(1)-false.
+
+## Addendum 138 (2026-12-13, ~12:40 PT): per-layer uniform-in-psi certification of the transported (t0, t1)-Taylor coefficient blocks over C1 x [pi/2, pi] -- layers 1-2 certified uniformly in psi; layers 3-5 certified only at their psi endpoints (interior grid of ~63-74 points pending) [U(1)-false; rigorous* (float64)]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a138_psi_cert.py (stages split / pi2 / layer / final / summary); JSON a138_psi_cert.json. Scratch /tmp/ym35/a138 (not committed). Inputs opened read-only: /tmp/ym35/a130/{acc.bin, W.bin, ev.npy, state.json}, /tmp/ym35/a136/norms.npz, /tmp/ym35/a122/E.*, the A110-A117 corner/witness files (layer bases only). All runs strictly serial under run18.sh (1 GiB AS, 1 thread, nice 19, python -P). Peak RSS 601 MiB; MemAvailable >= 9.0 GiB throughout. Wall time about 25 min.
+
+### 1. Lemma U (proved; basis- and psi-free) and the refined set S
+- For every psi, every orthogonal transport U'(psi - pi/2), every orthonormal E_L and every block B: ||(E_L^T U' a_k(psi) U'^T E_L)_B||_op <= ||a_k(psi)||_F <= F_k := ||A0_k||_F + sum_{m=1..4} sqrt(||cos_m,k||_F^2 + ||sin_m,k||_F^2). This follows because compression and orthogonal conjugation do not raise the norm, op <= Frobenius, and Cauchy-Schwarz bounds the (cos, sin) pair.
+- Refined set S = {k : weighted F_k contribution >= 1e-7}: 20 pairs, (0,2..6), (1,2..5), (2,0..4), (3,0..2), (4,0..1), (5,0). Every k outside S is bounded by Lemma U, uniformly over the whole slab and every layer: E_j^U = 2.81e-7 / 1.30e-7 (j = 0 / 1), which costs **1.24e-10 in e** (rigorous* (float64)).
+- The K = 20 tail (+1.9122e-6 per direction) and the A125 aliasing+truncation term (7.2e-5 per direction) are kept exactly as in A126/A127/A137.
+
+### 2. Validation at psi = pi/2 (layer-1 basis, a122 E, rank 1779, U' = I)
+- The 20 S-blocks were Cholesky-certified (A115 lemma, 100 Cholesky, 0 raises, 0 Frobenius fallbacks). The max relative difference of cR vs the A127 log is 5.3e-7 (Lanczos-seeded 1.001 margin).
+- (a) With the A127 log values outside S: surplus 2.552348282418847e-7 vs A127 2.5523482824161867e-7, **discrepancy 2.7e-19**.
+- (b) With Lemma U outside S, the K = 20 tail and aliasing: surplus **2.53937e-7**, vs A137's 2.5406e-7 (-1.23e-10, the Lemma-U cost). e = (2.5950e-7, 4.0514e-7, 2.0277e-6).
+
+### 3. Per-layer method (rigorous* (float64))
+- E_L is the A117 layer basis rebuilt exactly as a116_lib.basis (6 corners, LC = 5e-5). Ranks are 1779 / 1781 / 1785 / 1790 / 1793, identical to A116/A117.
+- The transport is M = kop(u_left(dl)) (a114_lib). The defect from orthogonality is <= 7.3e-15 and the K-leak is <= 8e-16. Generator norm omega = ||M^T M'||_op = 6.0000 (finite difference; the three-link spin-1 bound is 3 x 2 = 6).
+- At each grid psi, for k in S: E_L^T M G'_k(psi) M^T E_L is formed from the accumulator (exact degree-4 psi-reconstruction), and its PP/PQ/QQ blocks are Cholesky-certified. Outside S, Lemma U applies.
+- Between grid points: X(psi) minus its linear interpolant is bounded by (h^2/8) sup||X''||, with Gt'' = U'(a'' + 2[Om, a'] + [Om, [Om, a]])U'^T. So ||X''_B|| <= ||a''||_F + 4 omega ||a'||_F + 4 omega^2 ||a||_F, with ||a^(p)||_F <= sum_m m^p sqrt(||cos_m||^2 + ||sin_m||^2) from norms.npz (proved bound). This gives K2_j = sum_{k in S} w_kj (...) = 2.790 / 6.693. The linear interpolant is a convex combination, so it is bounded by the grid max.
+- The A110 surplus uses the A117 psi-curvature e-term (s_psi^2/8 x certified majorant, same status as A117) and the A117 m, Lambda shifted by the A128 delta_L.
+
+### 4. Results
+
+| layer (psi) | rank | grid points (max spacing) | h* (max allowed) | e_tt at grid max PP / PQ / QQ | interp remainder in e | surplus | status |
+|---|---|---|---|---|---|---|---|
+| L1 [pi/2, 9pi/16] | 1779 | 12 (1.785e-2) | 2.070e-2 | 2.5974e-7 / 4.0530e-7 / 2.0277e-6 | 1.138e-7 | **+4.067e-8** | **certified uniformly in psi** |
+| L2 [9pi/16, 5pi/8] | 1781 | 9 (2.454e-2) | 2.794e-2 | 2.5987e-7 / 4.0682e-7 / 2.0252e-6 | 2.151e-7 | **+6.638e-8** | **certified uniformly in psi** |
+| L3 [5pi/8, 3pi/4] | 1785 | 2 (endpoints, 3.927e-1) | 5.476e-3 | 2.6071e-7 / 4.1155e-7 / 2.0316e-6 | 5.506e-5 (endpoints only) | +1.150e-8 at the grid points only | **PENDING**: needs about 73 grid points |
+| L4 [3pi/4, 7pi/8] | 1790 | 2 (3.927e-1) | 5.402e-3 | 2.6536e-7 / 4.1785e-7 / 2.0773e-6 | 5.506e-5 | +1.115e-8 at the grid points only | **PENDING**: needs about 74 grid points |
+| L5 [7pi/8, pi] | 1793 | 2 (3.927e-1) | 6.422e-3 | 2.6835e-7 / 4.2212e-7 / 2.1108e-6 | 5.506e-5 | +1.590e-8 at the grid points only | **PENDING**: needs about 63 grid points |
+
+- With endpoints only, layers 3-5 FAIL. The remainder of 5.5e-5 in e exceeds the Schur denominator, which is a deficit of order 5.5e-5, more than 3000 times the grid-point surplus. This is a failure of the crude Frobenius second-derivative bound, not of the layers. At the grid points, the certified e_tt (about 2.6e-7 PP, which includes the 4.3e-8 aliasing term) leaves only 1.1-1.6e-8 of surplus. A117's numeric FD stand-ins gave 7.0-7.5e-8.
+- Layers 1-2: the (t0, t1) curvature is certified uniformly in psi on the whole layer (rigorous* (float64)). Their A110 surplus drops from 2.23e-7 / 3.52e-7 (A117) to 4.07e-8 / 6.64e-8, but stays positive.
+
+### 5. Remaining for the A110 final step (honest)
+- Layers 3-5: run the grid at h <= h* (about 210 points x 45 s, about 2.6 h serial), or sharpen the remainder. A block-certified X'' at the grid points plus a third-derivative Frobenius remainder would allow h of about 0.03-0.05. The resulting surplus is only about 1.1e-8, so a psi-split (s_psi/2, the A117 what-if gives about 6x) needs new witnesses at odd j (5pi/16 steps). Those corners do not exist yet.
+- All five layers: the A110 closure still inherits A117's psi-curvature term (certified majorant on the t1 = pi/64 edges; interior-t1 interpolation numeric per A115) and A128's delta_L corner shift. Full closure with zero numeric curvature needs that psi-term made uniform in (t0, t1) too. Layers 1-2 (t0, t1) are done.
+- U(1)-false throughout.
