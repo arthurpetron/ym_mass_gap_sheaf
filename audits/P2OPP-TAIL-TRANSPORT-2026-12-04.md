@@ -7449,3 +7449,111 @@ Model: full K-real G' (n = 2744, S = 2, c0 = 0.715). Lemma: the A110 2D Bilinear
 (a) ψ-dependent corner witnesses: at (3π/4, π/64), fit L(ψ) at ψ nodes π/2 ± kπ/32 (warm-started from L_{π/2}, about 150 s each). Measure ‖P ∂_ψ² G' P‖ in the common P, to price a trilinear (t₀, t₁, ψ) Schur cell; prove the 3D lemma first (same Peano argument, three terms).
 (b) A certified sup of the P/Q curvature blocks on C₁ and C₂ (Cauchy/FFT, as in A73/A74).
 (c) Continue the ψ = π/2 column to [π/32, 3π/64] only after (a) shows the ψ cost is affordable.
+
+## Addendum 112 (2026-12-12/13): 3D Trilinear Schur-Decoupled Chord Lemma; exact ψ-structure at (3π/4, π/64); gauge-transported ψ-frame; first live ψ-chord [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a112_psi.py, a112_gauge.py, a112_chord.py (+ JSON a112_psi.json, a112_gauge.json, a112_node_*.json, a112_chord.json, build25_a112_01/02.json). Scratch /tmp/ym35/a112 (binaries not committed). Box runs serial via run18.sh (1 GiB AS cap, 1 thread, nice 19).
+
+### 1. 3D Trilinear Schur-Decoupled Chord Lemma — proved, U(1)-false
+
+**Setting.** Box X = [t₀, t₀+s₀] × [t₁, t₁+s₁] × [ψ, ψ+s_ψ], coordinates rescaled to (u, v, w) ∈ [0,1]³, φ₀(z) = 1 − z, φ₁(z) = z. G′ : X → Sym(n) is C² (here real-analytic; in ψ an exact trigonometric polynomial, §2). Eight corner witnesses L_abc ∈ V⊥ (a, b, c ∈ {0,1}) with one common orthogonal projector P, Q = I − P, and
+A_abc = G′_abc + L_abc ⪰ m P + Λ Q,  Λ > m > 0.
+Put L(x) = Σ φ_a(u) φ_b(v) φ_c(w) L_abc (in V⊥, a linear subspace) and, for B ∈ {PP, PQ, QQ}, M_B = P M P, P M Q, Q M Q.
+
+**Claim.** For every x ∈ X, ‖(G′(x) − T G′(x))_B‖ ≤ E_B := (s₀²/8) sup_X ‖(∂₀² G′)_B‖ + (s₁²/8) sup_X ‖(∂₁² G′)_B‖ + (s_ψ²/8) sup_X ‖(∂_ψ² G′)_B‖, where T is trilinear interpolation at the corners; hence, if Λ − m > E_QQ,
+G′(x) + L(x) ⪰ (m − E_PP − E_PQ² / (Λ − m − E_QQ)) I.
+
+**Proof.**
+1. T = T₀ T₁ T_ψ, where T_i is 1D linear interpolation in coordinate i acting on matrix-valued functions; the T_i commute, each is a convex combination of point evaluations (φ ≥ 0, φ₀ + φ₁ = 1), so ‖(T_i h)_B(x)‖ ≤ sup ‖h_B‖, and T_i commutes with ∂_j² for j ≠ i and with the (linear, x-independent) block maps M ↦ M_B.
+2. Telescoping: I − T₀T₁T_ψ = (I − T₀) + T₀(I − T₁) + T₀T₁(I − T_ψ).
+3. 1D Peano kernel: for g ∈ C²([a, a+s]; Sym(n)), g(z) − (T g)(z) = −∫ K(z, y) g″(y) dy with K ≥ 0 and ∫ K(z, y) dy = (z − a)(a + s − z)/2 ≤ s²/8. Applying the block map under the integral: ‖(g − T g)_B(z)‖ ≤ (s²/8) sup ‖(g″)_B‖.
+4. Combine 1–3: ‖((I − T₀)G′)_B‖ ≤ (s₀²/8) sup‖(∂₀²G′)_B‖; ‖(T₀(I − T₁)G′)_B‖ ≤ sup‖((I − T₁)G′)_B‖ ≤ (s₁²/8) sup‖(∂₁²G′)_B‖; likewise the ψ term. This is E_B.
+5. Why no first or mixed derivatives appear: T reproduces every function in span{1, u, v, w, uv, uw, vw, uvw} exactly. So the affine part (all three first derivatives) and every mixed monomial (∂₀∂₁, ∂₀∂_ψ, ∂₁∂_ψ, and ∂₀∂₁∂_ψ) are annihilated by I − T; only the pure second derivatives survive, through the Peano kernels of step 3. The witnesses L_abc never enter E_B (L is trilinear, so (I − T)L = 0): the corners are fully decoupled, as in A41 and A110.
+6. G′ + L = T(G′ + L) + (I − T)G′ = Σ φφφ A_abc + R with Σ φφφ A_abc ⪰ mP + ΛQ (convex combination) and ‖R_B‖ ≤ E_B. For y = p + q (p = Py, q = Qy): ⟨y, (mP + ΛQ + R) y⟩ ≥ (m − E_PP)|p|² − 2E_PQ|p||q| + (Λ − E_QQ)|q|². With μ = m − E_PP − δ and δ = E_PQ²/(Λ − m − E_QQ), the 2×2 form minus μ I has diagonal entries δ ≥ 0 and Λ − E_QQ − μ ≥ Λ − m − E_QQ > 0, and determinant ≥ δ(Λ − m − E_QQ) − E_PQ² = 0. So the form is ⪰ μ|y|². ∎
+
+**Specialisations.**
+- s₀ = s₁ = 0: 1D ψ-chord. Two witnesses L(ψ), L(ψ + s_ψ) with common P give E_B = (s_ψ²/8) sup‖(∂_ψ² G′)_B‖. This is the A41 decoupled chord made Schur-aware.
+- s_ψ = 0 recovers the A110 2D bilinear lemma. With s₁ = s_ψ = 0 we get the 1D t₀-chord.
+- **Gauge-transported version (proved, from Theorem J's structure; U(1)-false):** let U′(δ) be the real orthogonal K-real form of U(δ) = (f ↦ f(e^{jδ}g))^{⊗3}. Then [U′, P_V] = 0, so U′ maps V⊥ to itself, and U′ does not depend on (t₀, t₁). Apply the lemma to G̃(t₀, t₁, ψ) = U′(ψ − π/2) G′ U′(ψ − π/2)ᵀ with trilinear L̃. The multiplier L(x) = U′(ψ − π/2)ᵀ L̃(x) U′(ψ − π/2) ∈ V⊥ satisfies λ_min(G′ + L) = λ_min(G̃ + L̃), so the same bound holds with ∂² G̃ in place of ∂² G′. At t₁ ≡ 0 (mod π), Theorem J gives ∂_ψ G̃ ≡ 0. The ψ-curvature that has to be paid for is then only the part that the gauge does not remove.
+- **Pricing of 3D covers.** A tensor grid with N₀ × N₁ × N_ψ cells needs (N₀+1)(N₁+1)(N_ψ+1) corner witnesses (on a periodic ψ-circle, N_ψ instead of N_ψ+1). A cell closes iff m − E_PP − E_PQ²/(Λ − m − E_QQ) > 0 with E_B summed over the three directions. Each direction therefore costs only its P-compressed curvature (E_PP, and E_PQ² damped by Λ − m), not its Weyl norm.
+
+### 2. Exact ψ-structure of G′(3π/4, π/64, ψ) (a112_psi.py → a112_psi.json; fresh builds build25_a112_01/02.json) [U(1)-false]
+
+- **Rebuild consistency.** G′(π/2) from the fresh build matches A110 G_01.bin exactly (max|Δ| = 0.0), and the same holds for A111 G_02 at (3π/4, π/32).
+- **Harmonic spectrum: a degree-4 trigonometric polynomial, exact to float precision (numeric, structural).** G′(ψ) = C₀ + Σ_{m≤4}(cos mψ C_m^c + sin mψ C_m^s). The build's aliasing check at m = 5..8 is ≤ 1e-17 (Frobenius) and off-grid reconstruction is 2.0e-15 relative. Operator norms: ‖C₀‖ = 6.53e-4. For m = 1..4, cos terms are 6.67e-4, 1.64e-4, 2.10e-5, 1.21e-6 and sin terms are 6.35e-4, 1.60e-4, 2.09e-5, 1.20e-6 (ratios ≈ 4.1, 7.8, 17.4). There is no m ≥ 5 content to remove.
+- **ψ-symmetries.** All checks are at ψ₀ ∈ {0.37, 1.234}.
+  - **ψ ↦ ψ + π: exact conjugation, proved + numeric.** G′(ψ + π) = U′(π) G′(ψ) U′(π)ᵀ with defect 8.7e-19 (max-abs). U′(π) is the Theorem-J gauge operator at h = e^{jπ} = −1. It is not diagonal (largest off-diagonal entry 0.42), and G′(ψ+π) ≠ G′(ψ) (difference 9.1e-5). Proof: the Theorem J argument goes through for every t₁ because h = −1 is central, so it commutes with the t₁ insertion (step 4 of A28 needs only [h, e^{i t₁ X}] = 0). The fundamental ψ-domain is therefore **[0, π)**, i.e. one circle of length π.
+  - **ψ ↦ −ψ and ψ ↦ π − ψ: spectral equality only, conjectural symmetry.** Spectra agree to 1.5–2.3e-14 relative, which is a necessary condition for a conjugation. No U was identified, so I am not claiming this symmetry. If it holds, the domain would shrink to [π/2, π].
+  - **ψ ↦ ψ + π/2 and ψ ↦ π/2 − ψ: no symmetry (rigorous* float64).** The spectra differ by 4.6–4.9e-5 (3.2–3.5% relative), which rules out every unitary, orthogonal or signed-permutation conjugation for these maps.
+- **Untransported ψ-derivatives (exact differentiation of the polynomial; norms by Lanczos), in the P/Q basis of A01 = G_01 + L01 (P rank 1798 at Lc = 5e-5).**
+  - ‖∂_ψ² G′‖ at ψ = 0, π/4, π/2, 3π/4, π, 3π/2: 1.491e-3, 1.459e-3, **1.425e-3**, 1.459e-3, 1.491e-3, 1.425e-3.
+  - ‖P ∂_ψ² G′ P‖ at the same points: 4.78e-4, 3.76e-4, **1.61e-4**, 3.40e-4, 4.81e-4, 1.12e-3. At π/2, ‖P∂²P‖/‖∂²‖ = 0.113 (8.8× compression), with PQ 2.44e-4 and QQ 1.40e-3. The compression is local: at 3π/2 the P of ψ = π/2 sees 1.12e-3.
+  - ‖∂_ψ G′(π/2)‖ = 8.44e-4 (PP 9.5e-5).
+  - Global Cauchy–Schwarz majorants (rigorous* float64): sup_ψ‖∂_ψ²G′‖ ≤ 2.128e-3, PP ≤ 1.369e-3, PQ ≤ 8.73e-4, QQ ≤ 2.071e-3.
+  - **t₁-scaling: O(1).** At (3π/4, π/32), ‖∂_ψ²G′(π/2)‖ = 1.374e-3 (PP 1.54e-4), essentially unchanged. The raw ψ-curvature is the Theorem-J gauge orbit, not a t₁-effect.
+- **Untransported 1D ψ-chord prediction (global majorant, at the A01 witness): fails at useful steps (numeric).** s_Schur = 0.052–0.057 vs s_Weyl = 0.042–0.046. At s = π/16 the surplus is −6.5e-6; only π/64 closes (+1.2e-7). Together with A111's fixed-witness scan (−8.2e-6 at ±π/16), this rules out the untransported route as practical.
+
+### 3. Gauge-transported ψ-frame (a112_gauge.py → a112_gauge.json) [U(1)-false]
+
+- **Construction checks (numeric).** U′(δ) = Qᵀ (u ⊗ u ⊗ u) Q with u = fit of f ↦ f(e^{jδ}g):
+  - fit error ≤ 7.1e-15; imaginary part of u ≤ 1.4e-15; K-mixing block ≤ 8.2e-16; orthogonality defect ≤ 8.2e-15.
+  - Full-matrix Theorem-J defect at t₁ = 0 (data27/kc00): ‖G̃(ψ) − G′(π/2)‖ ≤ 9.9e-19 (6.4e-15 relative) at two ψ.
+- **Transported curvature at (3π/4, π/64) (FD, numeric; the steps π/64 and π/32 agree to 0.2%).**
+  - ‖∂_ψ² G̃(π/2)‖ = 1.84e-4, which is **7.7× below** the untransported 1.425e-3.
+  - **‖P ∂_ψ² G̃ P‖ = 1.27e-5**, i.e. **112× below** the untransported full norm and 14.5× below the transported full norm. PQ 4.0e-5, QQ 1.78e-4.
+  - At π/2 ± π/32: PP 1.26e-5 / 1.29e-5.
+  - ‖∂_ψ G̃(π/2)‖ = 7.7e-5 (vs 8.44e-4 untransported).
+- **t₁-scaling: O(t₁) (numeric).** At (3π/4, π/32): ‖∂_ψ²G̃‖ = 3.58e-4 (ratio 1.94 vs π/64), PP 2.50e-5 (ratio 1.97), ‖∂_ψG̃‖ = 1.51e-4 (ratio 1.96). This is linear in t₁, as expected since Theorem J makes G̃ exactly ψ-constant at t₁ = 0.
+- **The single A110 witness L01, transported, i.e. L(ψ) = U′(ψ−π/2)ᵀ L01 U′(ψ−π/2) (rigorous* float64 per point; numeric as a scan).** λ_min(G′(ψ) + L(ψ)) at π/2 + δ:
+  - δ = ±π/64: 5.72e-7 / 5.79e-7
+  - δ = ±π/32: 5.15e-7 / 5.38e-7
+  - δ = ±π/16: 2.82e-7 / 3.43e-7
+  - δ = ±π/8: −1.27e-7 / −4.8e-8
+  - δ = ±π/4: −4.58e-7 / −4.70e-7
+  - δ = ±π/2: +6.59e-8 (both)
+  - δ = π: 5.886e-7 (= the δ = 0 value, consistent with the exact U′(π) symmetry)
+
+  Compare A111's untransported −8.2e-6 at ±π/16 and −1.79e-4 worst. At (3π/4, π/32), the transported L02 gives 3.71e-7 / 3.97e-7 at ±π/64 and 1.00e-7 / 1.77e-7 at ±π/32.
+
+### 4. First live 1D ψ-chords at (3π/4, π/64): [π/2 − π/16, π/2] and [π/2, π/2 + π/16] — closed (a112_chord.py → a112_chord_p/m.json; a112_node_p/m.json) [U(1)-false]
+
+- **Step choice.** s_ψ = π/16, the largest of {π/16, π/32, π/64} where the transported L01 is already ≥ −1.5e-6 at both endpoints; it is in fact positive there.
+- **Endpoint witnesses (rigorous* float64, full eigvalsh).** Each was warm-started from L01 in the transported frame and run through 180 s of the A41 ascent.
+  - λ_min(G̃(π/2 + π/16) + L̃₊) = **9.476e-7**
+  - λ_min(G̃(π/2 − π/16) + L̃₋) = **1.0427e-6**
+  - ‖P_V L̃‖_F ≤ 1.6e-18 for both, so L̃ ∈ V⊥, and therefore so is the transported L(ψ).
+  - Center corner: L01 at 5.886e-7.
+  - Peak RSS 657 MiB per ascent.
+- **Common P and corner LMIs (rigorous* float64).**
+  - P has rank 1800 (+ interval) and 1798 (− interval) at Lc = 5e-5.
+  - m = 0.95 × 5.886e-7 = 5.591e-7; Λ = 4.987e-5 / 4.994e-5 (exact Schur complement).
+  - Full eigvalsh of A_j − mP − ΛQ: min eigenvalues 2.60e-8 and 4.76e-8 (+), 2.45e-8 and 4.82e-8 (−). All are > 0.
+- **Curvature stand-ins (numeric).** FD ∂_ψ²G̃ at π/2 with step π/16 (a triangular average over the whole cell pair) and with step π/64, both projected into each cell's P. Then E_PP = 6.13e-8, E_PQ = 1.92e-7, E_QQ = 8.56e-7, E_full = 8.88e-7.
+- **1D Schur surplus = +4.970e-7 on both intervals** (+4.09e-7 at f = 0.8), whereas **ψ-Weyl fails at −3.29e-7**.
+  - s_Schur = 0.561 (≈ π/5.6) vs s_Weyl = 0.156.
+  - That is 3.6× in step; it is ~10× over the untransported Schur step 0.055.
+  - With Lc = 2e-4, the surplus is +3.2e-7 and s_Schur = 0.30.
+- **Status.** The interval [π/2 − π/16, π/2 + π/16] at (3π/4, π/64) is closed, conditional on the curvature stand-ins. It is a rigorous* float64 corner LMI plus numeric curvature, not a continuum certificate.
+- **Upgrade path.** In the transported frame G̃ is again a trigonometric polynomial in ψ: the U′ entries have frequency ≤ 6 per side and G′ has degree 4, so the degree is ≤ 16. That means sup‖(∂_ψ²G̃)_B‖ can be made rigorous through a Cauchy–Schwarz majorant over its harmonics, exactly as in §2.
+- **N_ψ.** The fundamental domain is [0, π) (proved, §2). At s = π/16 that is 16 cells per (t₀, t₁) point (8 if the conjectural ψ ↦ π − ψ symmetry is found). At the measured s_Schur ≈ 0.56 it would be ⌈π/0.56⌉ = 6, but that is conjectural: the curvature was measured only near π/2, and the transported L01 dips to −4.7e-7 at π/4, so the off-π/2 corners need their own ascents.
+- **Combined 3D (t₀, t₁, ψ) budget (conjectural).** Take 529 (t₀, t₁) corners at s = 0.0727 (A110) times N_ψ. With ∂_ψ²G̃ = O(t₁) we get s_ψ ∝ t₁^{−1/2}, giving about 6 ψ-cells near t₁ = π/64, about 9 at π/32, and about 30–35 at t₁ ~ π/2 if the scaling stays linear. That is ~10⁴ corner witnesses in total. The untransported route would need ≥ 60 ψ-cells everywhere (s ≤ 0.055).
+
+| Item | Status | Tag |
+|---|---|---|
+| 3D Trilinear Schur-Decoupled Chord Lemma (no first or mixed derivatives; E_B = Σ s_i²/8 sup‖(∂_i²G′)_B‖); gauge-transported corollary | proved | U(1)-false |
+| G′(ψ) at (3π/4, π/64) is a degree-4 trig polynomial (alias ≤ 1e-17) | numeric (structural) | U(1)-false |
+| G′(ψ+π) = U′(π)G′(ψ)U′(π)ᵀ for all t₁ (defect 8.7e-19); fundamental ψ-domain [0, π) | proved (central-gauge argument) + numeric | U(1)-false |
+| ψ ↦ −ψ, π − ψ: equal spectra (2e-14 rel), U not found | conjectural | U(1)-false |
+| ψ ↦ ψ ± π/2: spectra differ 3.3% ⇒ no conjugation symmetry | rigorous* (float64) | U(1)-false |
+| Untransported ‖∂_ψ²G′(π/2)‖ = 1.425e-3 (PP 1.61e-4, 8.8×), O(1) in t₁; global majorant 2.13e-3 | rigorous* (float64) majorant / numeric | U(1)-false |
+| Transported ‖∂_ψ²G̃(π/2)‖ = 1.84e-4, PP 1.27e-5 (112× below untransported); both O(t₁) | numeric (FD) | U(1)-false |
+| ψ-chords [π/2 ∓ π/16, π/2] at (3π/4, π/64): endpoint λ_min 9.48e-7 / 1.04e-6; LMIs > 0; Schur surplus +4.97e-7 vs Weyl −3.29e-7 | rigorous* (float64) corners + numeric curvature | U(1)-false |
+| s_Schur,ψ ≈ 0.56, N_ψ ≈ 6 on [0, π) near t₁ = π/64; 3D budget ~10⁴ corners | conjectural | U(1)-false |
+
+**Peak RSS / memory.** builds 556–560 MiB, a112_psi 311 MiB, a112_gauge 508 MiB (first attempt hit the 1 GiB AS cap from a matrix cache; rerun streamed Gt to /tmp), ascents 657 MiB, chords 318–334 MiB. MemAvailable stayed at 10.8–11.9 GiB throughout. Strictly serial.
+
+**Recommendation for Addendum 113.**
+1. Make the ψ-curvature rigorous in the transported frame. Fourier-fit G̃(ψ) (degree ≤ 16, 33 samples, alias check at 17–20), take block Cauchy–Schwarz majorants of ∂_ψ²G̃ in each cell's P, and re-close the two π/16 chords with rigorous* float64 curvature.
+2. Try to identify the U for ψ ↦ −ψ (candidates: the A28 R1 (j-conjugation) / K combined with the t₁-reflection). That would halve N_ψ.
+3. Close the first genuine 3D trilinear cell [3π/4, +π/64] × [0, π/64] × [π/2, π/2 + π/16]. It reuses the 4 A110 corners at ψ = π/2 (t₁ = 0 corners are ψ-transported exactly by Thm J). It needs 2 new transported corners at (3π/4 + π/64, π/64, π/2 + π/16) and (3π/4, π/64, ·) (the latter is already built: L̃₊). Then add ∂₀²G̃ and ∂₁²G̃ in the transported frame.
+4. Extend the ψ-chain at (3π/4, π/64) around [0, π) in steps of π/8–π/16 with fresh transported ascents, especially near π/4, where the transported L01 is at −4.7e-7.
