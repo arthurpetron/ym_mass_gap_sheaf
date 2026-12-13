@@ -8196,3 +8196,50 @@ Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a123_iso.py and a123_M.py; su
   - (b) **Per-block real-centred Taylor norm bounds** ||T_b(z)|| <= ||T_b(t_c)|| + r sum||d_j T_b|| + s2 + e3, at least for the 8 blocks with m >= 1172 that dominate sqrt(sum m F^2). This is the same machinery as a123_iso, with Hermitian eigvalsh norms.
   - (c) Then rerun a123_M and launch the 2D torus DFT at R = delta inside rho = pi/32 with N from the design table (target err <= 1e-5), split into node passes of about 40 min, then Cholesky-certify the chat_n and plug into the A110 lemma with the A118-shifted (m, Lambda).
   - (d) Alternative to (c) if M stays large: replace the a-priori M by a two-ring bootstrap (a coarse DFT at R'' = pi/32 using M_crude at a slightly larger certified radius such as pi/28) to obtain a tight M(pi/32) from node data.
+
+## Addendum 124 (2026-12-13, ~05:25 PT): Pi1 is NOT completely positive (Choi min eigenvalue -1.186), so the hoped-for op-norm contraction of PV is false as a structural claim; a proved Haagerup bound gives ||PV||_{op->op} <= 94.6 only. Per-block real-centred Taylor norms on the 20 dominant non-Perron blocks collapse the a-priori bound to M(pi/32) <= 1.27e3 (was 7.54e4, 59x) and M(pi/24) <= 3.27e3 (was 1.46e6, 447x). The best 2D torus DFT is now N = 20 at R = 1.25 delta inside rho = pi/24 (202 distinct nodes, about 79 min, err 9.7e-6). That is still more than one run, so the DFT was NOT run and C1 is unchanged [U(1)-false]
+
+Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a124_pv.py, a124_norm.py, a124_M.py; summaries a124_pv.json, a124_norm.json (copy of the per-block jsonl), a124_M.json. Inputs read in place: data18/basis.npz (Pi1), /tmp/ym35/a121/Tk (Fourier coefficients for the 144 non-Perron blocks, read-only), a121_blocks.json, a123_iso_rho{32,24}.json, a123_M_rho{32,24}.json. All jobs ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19). Peak RSS was 2.5 MiB (pv), 278 MiB (norm) and 1.8 MiB (M). MemAvailable stayed 10.7-12.1 GiB. Wall time was under 1 min (pv), 95 s (norm) and under 1 min (M).
+
+**1. Structure of Pi1 and PV (U(1)-false).**
+- Pi1 (196 x 196, real symmetric, idempotent, rank 55) is the Hilbert-Schmidt orthogonal projector onto span{Y_m} in M_14. It is unital (Pi1(I) = I, error 2.2e-16), trace-preserving (2.2e-16) and Hermiticity-preserving (1.1e-15) (rigorous* (float64)).
+- **It is NOT completely positive.** The Choi matrix J = sum E_ij (x) Pi1(E_ij) has 95 negative eigenvalues, the smallest -1.186 (rigorous* (float64); this is far above roundoff). So Pi1 is not a Haar twirl or a conditional expectation, and the claim ||PV(X)||_op <= ||X||_op does NOT follow. It is not claimed. This also explains A118's lambda_max(G'_poly - G'_hard) = +1.96e-10 > 0: PV need not map negative semidefinite drops to negative semidefinite ones.
+- A sampled sup of ||Pi1(X)||_op / ||X||_op over 2000 random X was 0.847. That is numeric only, a lower estimate of the op->op norm.
+- **Proved bound (Choi split + Haagerup):**
+  - J = J+ - J- gives Pi1 = Phi+ - Phi- with Phi+ and Phi- both CP, and Phi+(I) - Phi-(I) = I.
+  - Writing Pi1(X) = sum C_i X D_i^* with Kraus rows C = (A, B) and D = (A, -B) gives ||Pi1||_cb <= ||Phi+(I) + Phi-(I)|| = **4.556** (rigorous* (float64)), with ||Phi-(I)|| = 1.778.
+  - PV = Pi1 (x) Pi1 (x) Pi1 factors as a composition of three maps of the form id (x) Pi1 (x) id. So **||PV||_{op->op} <= ||Pi1||_cb^3 = 94.6** (proved chain, rigorous* number). This is only 2.1x better than the Frobenius factor sqrt(38416) = 196. An optimal cb-norm SDP could be tighter; that has not been done.
+
+**2. Per-block real-centred Taylor norm bounds (proved lemma + rigorous* (float64) evaluation; U(1)-false).**
+- Setup: one cell centred at the real point t*, with h = rho, so |u_j| <= r = sqrt(2) rho on the polydisc-box. From the exact 85-term Fourier sums at t*, the bound is ||T_b(t* + u)|| <= ||A|| + r(||D0|| + ||D1||) + s2 + e3.
+  - s2 = r^2/2 (||D00|| + 2||D01|| + ||D11||).
+  - e3 = sum_k nb_k (e^{|k|_1 r} - 1 - |k|_1 r - (|k|_1 r)^2/2).
+  - nb_k = min(Frobenius, sqrt(||.||_1 ||.||_inf)) >= ||T_k||_op.
+  - All Hermitian norms come from eigvalsh. All 20 blocks have 85 coefficients (checked).
+- Coverage: the 20 non-Perron blocks whose A123 crude bound gave F_b > 1 at pi/24. The other 124 blocks keep the A123 crude bound, which is at most 0.74 at pi/24 and at most 0.043 at pi/32. The Perron block keeps the a123_iso bound (2.073 at pi/32, 2.206 at pi/24).
+- Results:
+  - Blocks (+-1, -+1): ||A|| = 1.288 and ||T_b|| <= **1.586** at pi/32 (1.732 at pi/24), against the A123 crude 3.56. F_b <= 0.918 (was 263).
+  - Blocks (+-1, +-1): 1.562 / 1.708.
+  - Blocks (0, +-2) and (+-2, 0): <= 0.98 / 1.07.
+  - Blocks (+-2, +-2): <= 0.98 / 1.07.
+  - At pi/32: e3 <= 0.030 and s2 <= 0.029.
+- **The Perron block now dominates everything:** F_00 <= (c + 1)||P0|| + (T00/L)^7 = 1.948 + 5.98 = 7.93 at pi/32, and 19.9 at pi/24.
+
+**3. Tightened M (each chain step proved; numbers rigorous* (float64); U(1)-false).**
+- Two chains are evaluated and the smaller is taken: (F) the A123 Frobenius chain and (O) the op chain with ||PV|| <= 94.6.
+- **M(pi/32) <= 1.274e3** (F; O gives 3.08e3). sqrt(sum m F^2) = 310. The A123 value was 7.54e4.
+- **M(pi/24) <= 3.267e3** (F; O gives 7.76e3). The A123 value was 1.46e6.
+
+**4. 2D torus-DFT design with the new M (A123 error formula, proved; U(1)-false).**
+- At rho = pi/24, R = delta to 1.25 delta, the error is 4.8e-3 at N = 16, 2.1e-4 at N = 18, **9.2e-6 to 9.7e-6 at N = 20 (202 nodes, about 79 min)**, and 3.9e-7 at N = 22 (244 nodes).
+- At rho = pi/32 the target needs N = 24 (290 nodes).
+- So rho = pi/24 is now the better ring, the reverse of A123.
+- The tolerance target of about 1e-5 needs **202 distinct nodes**, which is above the roughly 90-node single-run budget. The DFT was NOT started in this addendum, because the node grid depends on the final (rho, R, N), and a further cut to M (sec. 5a) could lower N to 16-18 and invalidate an N = 20 grid. No node data exists yet.
+- The two-ring bootstrap was not run either. Its payoff is now small, because M is already O(1e3) and the coarse ring itself needs M(pi/24)-controlled aliasing.
+
+**5. Status and recommendation for Addendum 125.**
+- **C1 is unchanged:** surplus +3.060e-7 (A122) or +2.945e-7 (A118). Corners are rigorous* and the curvature sup is still numeric.
+- (a) **Cut the Perron-block term,** which is now 98% of sum m F^2. F_00 is T_00^7/s0 minus a multiple of the rank-one P0. Its Frobenius norm should therefore be bounded through the spectral split T^7/s0 = P0 + (Q-part)^7/lam0^7 (rank-one P0 enters Frobenius at op size), not through sqrt(1468) ||T_00/L||^7. The Q-part ratio is about lam1/lam0, roughly 0.46-0.6, so this could bring sqrt(sum m F^2) from 310 down to about 40-60 and M(pi/24) down to about 3e2. That would give N = 18 (164 nodes) or less.
+- (b) Optionally, run the cb-norm SDP for Pi1 (14^2 Choi). It is only relevant if chain O becomes competitive.
+- (c) Then fix (rho, R, N) and run the 2D DFT in resumable passes of about 40 min (node outputs under /tmp/ym35/a125/), Cholesky-certify chat_n, and close C1 through the A110 lemma with the A118-shifted (m, Lambda).
+
