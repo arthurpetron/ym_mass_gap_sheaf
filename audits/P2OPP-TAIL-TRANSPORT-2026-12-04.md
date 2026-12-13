@@ -8042,3 +8042,42 @@ Scripts: computations/p2opp_tail_s4_2026_12_10/a18/a120_tk.py and a120_iso.py; s
 - (a) Run the per-block exact Fourier-norm pass for all 145 blocks. It gives the sign condition on C1 and, at the same time, the per-block sup ||T_b(z)|| on the R-stadium, which is the M bound.
 - (b) Use the 1D Cauchy curvature: at each real t_o on a small mesh of the C1 range, sample G'_poly(PP, PQ, QQ) on the circle |z_j - t_j| = R with the 1D Taylor DFT plus the aliasing tail from (a). Add the t_o-Lipschitz term from the exact Fourier d_o bound. Plug the result into the A110 chord lemma with the A118 (m, Lambda) shifted by 1.27e-9.
 - (c) If the margins need room, refine to side pi/256 (eps about 0.09, margin about 0.09).
+
+
+## Addendum 121 (2026-12-13, ~04:30 PT): exact per-block Fourier pass over ALL 145 charge blocks. The sign condition lam_min(T_b) > -0.161 now holds on all of C1 for every block (rigorous*), and per-block stadium M-bounds at R = pi/16 are recorded. The streaming complex G'_poly 1D Cauchy/DFT curvature pass was NOT run, so C1 is not yet closed with zero numeric curvature inputs [U(1)-false]
+
+Script: computations/p2opp_tail_s4_2026_12_10/a18/a121_blocks.py; summary a121_blocks.json. The Fourier coefficients of all 144 non-Perron blocks (about 19 GB raw complex128) are in /tmp/ym35/a121/Tk and are not committed. Every job ran strictly serially under run18 (1 GiB cap, 1 thread, nice 19). Peak RSS was 839 MiB. The first pass hit the 1 GiB virtual cap at the first m = 1172 block (9 sub-cell accumulators) and exited cleanly; it was resumed from blocks.jsonl with 2x2 sub-cells for m > 1000. MemAvailable stayed 10.9-11.7 GiB. Total wall time was about 30 min across the resumed passes (one 1260-block per pass after allocator creep near the cap).
+
+**1. Method (proved lemma + rigorous* (float64) evaluation; U(1)-false).** T_b(z) = sum_k e^{ik.z} T_{b,k} over the same 85 frequencies for every block (A119 structure, proved). Each T_{b,k} = kh (M_k + M_{-k}^*)/2 kh was assembled exactly from texb22 Mex_block with Ptw replaced by its k-th Fourier component.
+- 2-norms are bounded by nb_k = min(||T_k||_F, sqrt(||T_k||_1 ||T_k||_inf)). This is an upper bound and cheap at m = 1260. Exact SVDs for 43 x 144 blocks would cost about 1e13 flops. The Perron block uses the exact A120 2-norms.
+- Sign condition per block: on a sub-cell of half-width h, |e^{ik.t} - e^{ik.t_c}| <= |k.(t - t_c)|. By Weyl, lam_min(T_b(t)) >= lam_min(T_b(t_c)) - h (S_0 + S_1), with S_j = sum_{85 k} |k_j| nb_k. T_b(t_c) is the exact Fourier sum, and eigvalsh is applied to it.
+- Sub-cells: 3x3 (h = pi/384) for m <= 1000; 2x2 (h = pi/256) for the 8 blocks with m in {1172, 1260}; A119's 3x3 for the Perron block.
+- Recon check: the Fourier sum at the C1 centre agrees with direct texb22 T_b(t*) to max 8.87e-16 (2-norm for m <= 1000, Frobenius above).
+
+**2. Result: the sign condition holds on ALL of C1 for ALL 145 blocks (rigorous* (float64); U(1)-false).**
+- all_sign_ok = True.
+- The worst certified lower bound is -0.0988, in block (1, -1) (m = 1260, drift 0.0989, centre lam_min 5.96e-05). The threshold is -0.161.
+- Across the non-Perron blocks, the centre lam_min values are all positive (min 3.17e-05). The largest drift is 0.0989. Largest-block lower bounds: (-2, 0) -0.0702, (0, -2) -0.0702, (0, 2) -0.0702, (2, 0) -0.0702, (-1, -1) -0.0988, (-1, 1) -0.0988, (1, -1) -0.0988, (1, 1) -0.0988, (0, 0) -0.0730.
+- **Consequence (proved, given these rigorous* inputs):** every negative mode of every T_b(t), t in C1, has |r_k| < cut/2. By A118 sec. 1, **G'_poly <= G'_true holds on all of C1**, not just at the 4 corners. This closes A118 recommendation 2 and A120 step 2.
+
+**3. Stadium M-bounds at R = pi/16 (rigorous* (float64); U(1)-false).** With z_j complex and the other coordinate o real, |e^{ik.z}| <= e^{|k_j| R}. So sup ||T_b(z)|| <= Mst_j = sum_k e^{|k_j|R} nb_k and sup ||d_o T_b(z)|| <= Dst_j = sum_k |k_o| e^{|k_j|R} nb_k.
+- Over all blocks: max Mst_0 = 6.526, max Mst_1 = 6.526, max Dst_0 = 5.098, max Dst_1 = 5.098.
+- Perron block: Mst = 6.276 / 6.276 (exact norms), against the real lam0 = 1.756.
+- For the G'_poly a-priori bound: ||T_b^7|| / |s0| <= Mst^7 / c^7 with c >= 1.166 (A120 line). At the max this is (6.53/1.166)^7 = 1.72e+05. That is far too crude to serve as the aliasing constant of a short DFT (see sec. 5).
+
+**4. Orbit structure (numeric observation, not used in any proof).** Grouping blocks by (m, sum_k nb_k), equal to 1e-9, gives 25 classes of sizes [1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]. This is consistent with the b -> -b / D4-type equivalences. Since it is unproved, all 145 blocks were computed explicitly and no orbit reduction enters the certificate.
+
+**5. Not run in A121 (honest status), and the bottleneck.**
+- Step 2 was not run: the streaming complex 145-block G'_poly evaluator, the 1D circle samples at R = pi/16, and the Cholesky-certified ||H_B||. The run budget went to the 145-block pass.
+- **The C1 status is unchanged:** surplus +2.945e-7, corners rigorous*, curvature sup numeric.
+- Two points are recorded for A122:
+  - (a) The even-symmetrized circle values H_j(z) = (F(t*+z) + F(t*-z))/2 - F(t*) bound F'' only at the centre (A117 lemma (ii)). The sup over |u| <= delta needs lemma (i) or (iii), i.e. the odd coefficients too. So the N = 8 -> 3-evaluation reduction does not apply. Conjugate symmetry alone gives N/2 + 1 evaluations.
+  - (b) The crude a-priori constants are too loose to control a geometric-DFT aliasing tail together with a spectator-coordinate Lipschitz term. With the sec. 3 bounds, sup ||d_o F|| is in the 1e3-1e4 range, against curvature of about 3e-4. A spectator Lipschitz mesh would need h_o ~ 1e-10.
+  - The spectator dependence must therefore enter analytically: either a small complex disc in t_o (2-variable isolation with radius ~pi/64 in t_o only, about 1.6e3 A120-type cells per direction), or exact d_o-differentiated node values (d_o T from the stored Fourier coefficients) inside the same DFT.
+
+**6. Recommendation for Addendum 122.**
+1. Build a121_cauchy1d.py on the stored /tmp/ym35/a121/Tk coefficients. T_b(z) is then a cheap Fourier sum, so the cost per node is dominated by T^7 (sum m^3 = 2.8e10) and the E-projection (about 1-2 min).
+2. Verify it against G_00 + D'_00 at (3pi/4, 0).
+3. Sample N = 16-32 nodes per direction at the spectator midpoint, using conjugate symmetry. Take Taylor coefficients by DFT, and Cholesky-certify sum n(n-1) ||a_{n,B}|| delta^{n-2}.
+4. Certify the small t_o-disc Perron isolation, so that the spectator enters through a 2-variable Taylor bound instead of a Lipschitz mesh.
+
