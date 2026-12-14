@@ -8892,3 +8892,25 @@ Script: computations/p2opp_tail_s4_2026_12_10/a18/a144_arb_corners.py (stages ru
 ### 3. Status
 U(1)-false. PARTIAL: 33/252 corner blocks rigorous (arb), all pass; the job continues (ETA ~17:20 PT for all 252 at the measured ~38 s per block). Remaining after it: arb upgrade of the non-corner A140 inputs (K4op/K2op dsup certificates, A138/A139 (t0, t1) grid blocks, A142 subcell eigvalsh) before any layer surplus can be called rigorous (arb).
 
+
+## Addendum 145 (2026-12-13, ~21:35-21:55 PT): arb upgrade of the A140 corner certificates -- FINAL: all 252/252 corner blocks certified in arb, all pass; per-layer surpluses with every corner block in arb [U(1)-false; status per item]
+
+Files: computations/p2opp_tail_s4_2026_12_10/a18/a144_arb_corners.json (final summary written by the job at 21:35:40 PT, partial = false), script a144_arb_corners.py (unchanged since A144). Journal /tmp/ym35/a144/journal.jsonl; errors /tmp/ym35/a144/errors.jsonl never created. Driver exit 0 at 21:35:41 PT (elapsed 25202.7 s wall, including stalls). Method exactly as in A144 section 1.
+
+### 1. Independent re-check of the journal (this addendum)
+- 252 lines, 252 distinct keys, 0 lines with pass = false, max excess_over_A140 = 0.0 (no arb bound exceeds the A140 float value it replaces).
+- Per layer and block: L1 12 PP + 12 PQ + 12 QQ = 36; L2 36; L3, L4, L5 20 + 20 + 20 = 60 each.
+- Worst arb_ub / A140 mu = 0.9990019985010173 at 2_4|3.5|1_-1|PQ; min 0.9990019980020146; max arb_ub / float op norm = 1.0000010004995183; max ||E||_F = 3.57e-18. Peak child RSS 756 MiB; minimum MemAvailable 3857 MiB.
+- Stalls: several multi-minute to ~2 h pauses during the run (consistent with VM suspend), none produced an error or a changed result.
+
+### 2. Result (rigorous (arb) per corner block, given the regenerated binary64 block as exact input; U(1)-false)
+All 252 A140 corner blocks (84 corners x PP, PQ, QQ; layers L1-L5) are now rigorous (arb), and every one satisfies arb_ub <= the A140 value. Per-layer A140 surplus recomputed by a140 stage_final with all corner blocks replaced by their arb bounds, other inputs as in A140:
+  - L1: 1.5840946e-7 (36/36 corners arb) vs 1.5833517e-7 A140 float (+7.43e-11)
+  - L2: 2.8493728e-7 (36/36) vs 2.8486009e-7 (+7.72e-11)
+  - L3: 5.8173363e-8 (60/60) vs 5.7768667e-8 (+4.05e-10)
+  - L4: 5.6570237e-8 (60/60) vs 5.6171171e-8 (+3.99e-10)
+  - L5: 6.9045423e-8 (60/60) vs 6.8656398e-8 (+3.89e-10)
+All five layers remain closed (positive surplus).
+
+### 3. Status
+U(1)-false. Corner blocks: rigorous (arb), complete. Every layer surplus is still rigorous* (float64), NOT rigorous (arb), because the non-corner inputs are float64 certificates: K4op (sum 1.107e-3), REST (2.97e-6), ERR_psi (1.41e-7), the (t0, t1) Eg grid blocks of A138/A139, and the m/Lam shifts; the A142 subcell eigenvalue bounds behind the G'_poly <= G'_smooth transfer, M(pi/24), the A123 isolation and delta_L are likewise float64. Next (A146): arb upgrade of these non-corner inputs, starting with the ones that dominate the layer surplus budget.
