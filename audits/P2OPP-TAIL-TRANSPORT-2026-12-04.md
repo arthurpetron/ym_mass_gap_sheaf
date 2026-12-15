@@ -8989,3 +8989,40 @@ U(1)-false. The whole layer surplus remains **rigorous* (float64)**, because the
 ### 5. Correction
 The header of Addendum 146 gives "~00:30 PT"; Addendum 146 was committed at 00:18:09 PT on 2026-12-15, so it should read **~00:17 PT**.
 
+
+## Addendum 148 (2026-12-15, ~08:40 PT): the 195 outside-S REST terms made rigorous (Lemma R); recombination with the A147 M and err (a149) -- all five layers close in arb with every A140 non-corner input except m/Lam and delta_L in rigorous form [U(1)-false; status per item]
+
+Files: computations/p2opp_tail_s4_2026_12_10/a18/a149_recombine.py (moved from scratch, unchanged) + a149_recombine.json (its result); a150_rest_cert.py (stages orth | basis JA JB | combine) + a150_rest.json. Scratch /tmp/ym35/a149, /tmp/ym35/a150. Inputs read-only: /tmp/ym35/a130 (acc.bin, W.bin), a139/Omt.bin, the A110-A116 layer-basis witnesses, the A146 and A148 journals. All runs serial via run18.sh (1 GiB AS, 1 thread, nice 19).
+
+### 1. What "REST" is, and what was float64 about it
+REST is the k-not-in-AFF part of the A140 psi-curvature majorant pm_B: REST = sum_{k in KL \ AFF} sup_psi ||(X_k'')_B||, X_k(psi) = E_L^T M(dl) W_P G_k(psi) W_P^T M(dl)^T E_L. For the 20 A139 k it is the CHOL-certified K2op_k (arb, A146). For the other 195 k, A146 used the crude D2 bound der(2) + 24 der(1) + 144 der(0) from the exact max|entry| of the stored modes. Its arithmetic was already in arb, but two inputs were float64: the generator norm omega = 6 (A138: finite difference / float spectrum), and the norm-1 compressions (W, E_L, M assumed orthogonal). Note: the "~430x headroom" quoted for this work belongs to the outside-S Lemma-U term EU, not to REST; the REST headroom is measured in sec. 3.
+
+### 2. Lemma R (proved) and its certified constants
+Let M(dl) = exp(dl Om) be the exact transport (left translation by e^{j dl} on the spin <= 1 link features, threefold tensor, K-real basis). It is orthogonal, and **||Om||_op <= 6**: on spin l the generator of h -> e^{j dl} h has eigenvalues 2 i m with |m| <= l <= 1, so its norm is <= 2 per link, and the three links commute, giving <= 6 (proved).
+With V = W_P G_k W_P^T, X_k = E^T M V M^T E and X_k'' = E^T M (V'' + 2(Om V' + V' Om^T) + Om^2 V + 2 Om V Om^T + V Om^T Om^T) M^T E, so for every block B
+  ||(X_k'')_B||_op <= ||E_L||^2 ||W||^2 (||G_k''|| + 4 w ||G_k'|| + 4 w^2 ||G_k||), w = 6,
+  ||G_k^(p)||_op <= sum_{m=0..4} m^p h_m, h_0 = ||A0||, h_m = sqrt(||C_m||^2 + ||S_m||^2) (Cauchy-Schwarz on each (cos m psi, sin m psi) pair),
+  ||Y||_op <= sqrt(#stored entries) max|y| (even modes are block-diagonal and stored as blocks; odd modes [[0,B],[B^T,0]] have ||.||_op = ||B||_op <= ||B||_F).
+This is A146's maxabs-crudeD2 formula times FAC = ||W||^2 max_L ||E_L||^2. The proof uses only ||M|| = 1 and ||Om|| <= 6 of the exact transport. Stored binary64 data (acc.bin modes, W, the layer witnesses that define E_L) are exact inputs (A143-A148 convention).
+Certified constants (verified binary64 + arb, ||X||_2^2 <= 1 + ||X^T X - I||_F with the a147_vf rounding bound):
+- ||W||^2 <= 1 + 1.6738e-9.
+- ||E_L||^2 <= 1 + 1.6797e-9 / 1.6785e-9 / 1.6797e-9 / 1.6783e-9 / 1.6785e-9 (L1..L5; square 2744 x 2744 eigenbases, ranks 1779 / 1781 / 1785 / 1790 / 1793 as in A116/A117).
+- **FAC <= 1.0000000033536.** FAC also multiplies every other mode-space bound in the recombination (K2op inside REST and K2_tt, K4op, the Lemma-U EU and lemmaU-arb rows), which the earlier combines had taken at norm 1.
+- Consistency check on the stored generator: ||Omt||_op <= 6.0000000051 (Gram + Cholesky, verified binary64 + arb); Omt is exactly skew (max |Omt + Omt^T| = 0). Lemma R does not use Omt.
+Result: **REST_195 <= 4.5290e-8** (rigorous (verified binary64 + arb); A140's float Frobenius value was 2.5e-9); REST total (20 K2op + 195 Lemma R, times FAC) = 3.15128e-6. U(1)-false.
+
+### 3. Recombination with A147 inputs (a149 column B) and Lemma R (a150 combine)
+Inputs: A146 + A148 journals (1747 keys); ERR_psi and TAIL20 at M = 719.99543 (ERR_psi 9.5002e-8, TAIL20 1.28937e-6 per direction); aliasing ERR = 4.67487e-5 per direction (A147); REST_195 by Lemma R; FAC on all mode-space bounds.
+Per-layer arb surplus (lower endpoints):
+  - L1 1.5760834e-7 (A148 with M = 1.0678e3: 1.4132e-7)
+  - L2 1.3765916e-7 (1.2124e-7)
+  - L3 5.4262610e-8 (3.6748e-8)
+  - L4 5.2541881e-8 (3.5095e-8)
+  - L5 6.4792863e-8 (4.7179e-8)
+**All five close.** The FAC factor moves them by <= 4e-16 relative to a149 B (1.5760833769e-7 etc.).
+For reference, a149 (same code base, no FAC): column A (ERR_psi/TAIL20 at M = 719.995 only) gives L1..L5 = 1.4194e-7 / 1.2186e-7 / 3.8088e-8 / 3.6430e-8 / 4.8527e-8; column B = the values above to 1e-16.
+Headroom on REST_195: x10 gives L3 4.59e-8, L4 4.42e-8, L5 5.64e-8 (all close); x100 fails L3-L5 (-3.8e-8 / -3.9e-8 / -2.8e-8). dS/dREST_195 is about 0.0205 on L3-L5, so the layers absorb roughly 58x the Lemma-R value.
+
+### 4. Status
+U(1)-false. Now rigorous (arb or verified binary64 + arb, stored binary64 data as exact inputs) inside the surplus formula: all 252 corner blocks, K2op, K4op, all Eg rows, the Lemma-U terms, REST (20 + 195), ERR_psi, TAIL20, the aliasing ERR and M(pi/24). The whole layer surplus remains **rigorous* (float64)** because of corner lambda_min / LMI m, Lambda (A116/A117) and delta_L (A128), and, outside the surplus, the A142 subcell bounds and the A123 isolation. Convention gap, unchanged: grid blocks, K2op/K4op and Omt are regenerated in binary64 from stored data with the float transport kop(u_left(dl)) (fit error 7.3e-15), and these binary64 values are taken as exact.
+
