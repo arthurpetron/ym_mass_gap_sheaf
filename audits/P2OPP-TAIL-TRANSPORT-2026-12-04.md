@@ -8914,3 +8914,41 @@ All five layers remain closed (positive surplus).
 
 ### 3. Status
 U(1)-false. Corner blocks: rigorous (arb), complete. Every layer surplus is still rigorous* (float64), NOT rigorous (arb), because the non-corner inputs are float64 certificates: K4op (sum 1.107e-3), REST (2.97e-6), ERR_psi (1.41e-7), the (t0, t1) Eg grid blocks of A138/A139, and the m/Lam shifts; the A142 subcell eigenvalue bounds behind the G'_poly <= G'_smooth transfer, M(pi/24), the A123 isolation and delta_L are likewise float64. Next (A146): arb upgrade of these non-corner inputs, starting with the ones that dominate the layer surplus budget.
+
+## Addendum 146 (2026-12-15, ~00:30 PT): arb (python-flint, prec 53) certification of the NON-corner inputs of the A140/A145 layer surpluses -- FINAL: all certificates pass; L2-L5 close in arb, L1 FAILS in arb by 5.04e-9 [U(1)-false; status per item]
+
+Files: computations/p2opp_tail_s4_2026_12_10/a18/a146_arb_inputs.py (driver + certificates), a146_budget.py (budget that chose which inputs need op-norm quality), a146_probe.py (cost probe), a146_arb_inputs.json (final summary, final = true, generated 2026-12-14T16:35:42-0800). Journal /tmp/ym35/a146/journal.jsonl (1567 lines = 1567 target keys, 139 tasks); /tmp/ym35/a146/errors.jsonl never created. Driver start 2026-12-13 22:08 PT, "driver done" 2026-12-14 16:35:41 PT (65278.9 s wall, including several multi-hour VM stalls that produced no error and no changed result). Peak child RSS 752 MiB; minimum MemAvailable 4565 MiB.
+
+### 1. What was certified, and how (each certificate a proved lemma; "rigorous (arb)" = given the regenerated binary64 matrices as exact inputs, exactly as A143-A145)
+- CHOL: lam_min(A) >= s - ||E||_F with A - sI = L L^T + E, L the float Cholesky factor, E enclosed block-wise in arb (A built exactly in arb from the binary64 entries), ||E||_F^2 bounded by the outward-rounded upper endpoint of sum (|mid| + rad)^2. Symmetric X: A = mu I -+ X (both sides). Rectangular PQ: A = mu^2 I - X^T X with the Gram matrix formed in arb.
+- FRO: ||X||_op <= ||X||_F, ||X||_F^2 = sum_i (X X^T)_ii enclosed by arb_mat products of 8-row strips.
+- MAXABS: ||A||_F <= sqrt(#entries) max|a_ij| (exact for binary64 data); used for the crude D2 / Lemma-U bound of the 195 outside-S modes.
+- Lemma U (arb): from the arb Frobenius bounds of the 9 raw modes of each S mode, used for the S rows that get no CHOL/FRO row certificate.
+- Journal: 1 maxabs scan; 396 FRO (dsup matrices; max arb/float = 1 + 6e-14); 81 CHOL dsup matrices (K2op for TIGHT_K2 = (0,2), (2,0), (1,2), (0,3), (2,1); K4op for all of AFF): **81/81 pass**, max arb_ub/mu_float = 0.999002, max arb_ub/float op norm = 1.000001; 378 row CHOL certificates of the (t0, t1) Eg grid (A138/A139 rows (0,2), (2,0) in every layer, plus MID5 = (0,3), (3,0), (2,1), (1,2), (0,4) in L3-L5): **378/378 pass** (rows_chol_fail = []), max arb_ub/cR_float = 0.999002, max arb_ub/float op = 1.000001; 711 row FRO certificates (remaining MID_ROWS), arb_ub/cR_float between 3.1 and 14.2 (median 6.5) -- valid but loose.
+- Exact scalars: ERR_psi = 1.40894e-7 and TAIL20 = 1.91222e-6 per direction recomputed from exact rationals (q = 3/16) in arb; they agree with the A140 floats to 1e-16 relative (both still use M = 1.0678e3, see sec. 3).
+- K4_sum_ub = 1.10614e-3 (arb, all CHOL); REST_ub = 3.1513e-6 (arb: 20 K2op + 195 maxabs-crude-D2) vs 2.9697e-6 mixed; outside-S Lemma-U term EU_ub = (4.817e-6, 2.513e-6) arb vs (2.81e-7, 1.30e-7) float.
+
+### 2. Per-layer surplus (a140 Schur surplus, recombined by a146 combine final; lower endpoints)
+"arb" = best arb bound for every input (CHOL < FRO < Lemma U), no float input anywhere in the surplus formula (n_dsup_matrices_float = 0, row sources contain no "float"). "mixed" = arb CHOL where available, A140 float certificate elsewhere (A144/A145 convention).
+  - L1: arb **-5.042447e-9 (FAILS)** | mixed 1.586362e-7   (worst psi interval j = [0.5455, 0.6364]; row-value sources arb: row-chol 144, row-fro 648, lemmaU-arb 648)
+  - L2: arb 1.212447e-7 | mixed 2.851641e-7   (row-chol 108, row-fro 486, lemmaU-arb 486)
+  - L3: arb 3.674803e-8 | mixed 5.850707e-8   (row-chol 168, lemmaU-arb 216, row-fro 96)
+  - L4: arb 3.509481e-8 | mixed 5.690573e-8   (same counts)
+  - L5: arb 4.717891e-8 | mixed 6.938992e-8   (same counts)
+(Source counts are row-value uses, counted once per direction j = 0, 1.) The mixed column reproduces A145 to within the K2op/K4op CHOL gains.
+**L2-L5 close with all these inputs in arb. L1 does not close in arb.**
+
+### 3. Why L1 fails (from a146_arb_inputs.json and the journal)
+- At the worst interval, e_PP(arb) = 5.058e-7 vs 3.494e-7 mixed (+1.564e-7); e_PQ = 8.305e-7 vs 6.254e-7, which raises e_PQ^2/den by ~7e-9; e_QQ = 3.539e-6 vs 2.958e-6. The m shift is 5.172e-7, so the +1.56e-7 in e_PP alone consumes the whole mixed surplus 1.586e-7.
+- Almost all of the +1.53e-7 in e_PP comes from Eg rows that in L1/L2 are certified only by FRO (by design, row_plan gives CHOL to MID5 only on L3-L5): weighted contributions (arb FRO / float) (0,3) 5.62e-8 / 7.3e-9, (3,0) 3.90e-8 / 4.5e-9, (1,2) 3.11e-8 / 2.4e-9, (2,1) 2.54e-8 / 3.2e-9, (0,4) 6.0e-9 / 5.4e-10; then (1,3) FRO 2.8e-9 and the Lemma-U row (0,5) 2.2e-9. The arb outside-S EU term costs only ~2.1e-9 and REST ~1e-9.
+- So the deficit is Frobenius looseness (||X||_F / ||X||_op ~ 6-14 on these rows), not a failed certificate. Moving the MID5 rows of L1 onto CHOL (as in L3-L5) is expected (numeric) to restore most of the mixed surplus; that is OPEN until run.
+
+### 4. Status
+U(1)-false. Every A146 certificate: rigorous (arb), all pass. Layer surpluses: L2-L5 close with all A140 non-corner inputs and all corner blocks in arb; L1 fails in arb (-5.04e-9) and closes only in mixed mode (1.586e-7, rigorous* (float64)). The whole surplus remains **rigorous* (float64)** in every layer, because these inputs are float64 by design: corner lambda_min / LMI m, Lambda (A116/A117); delta_L (A128); the aliasing/truncation ERR = 7.2e-5 (A125); M(pi/24) <= 1.0678e3 (inside ERR, ERR_psi, TAIL20); the 195 outside-S REST terms (maxabs over float-generated modes); and, outside the surplus, the A142 subcell bounds (G'_poly <= G'_smooth transfer) and the A123 Perron isolation.
+
+### 5. A147 (new, committed with this addendum; NOT yet run in full): rigorous ERR and the M(pi/24) chain
+Files a18/a147_proofs.md, a147_err.py, a147_vf.py, a147_M_cert.py, a147_selftest.py.
+- Aliasing + truncation error: the A125 formula is proved (Cauchy on the distinguished boundary + exact DFT aliasing), and with q = x = 3/16 exactly the constant is **Err = 6.4929138e-8 per unit M, rigorous (arb)** (a147_err.py, prec 200, check passed). Hence err <= 7.2e-5 per direction **whenever M <= 1108.90** (3.7% above the 1.0678e3 in use); with M = 1.0678e3 itself rigorous* (float64), err stays rigorous* for now. U(1)-false.
+- M(pi/24): the chain (S2 exact as a quadratic in cos 2psi, removing the A128 factor 1.00308; polydisc rather than box Taylor bounds for the non-Perron blocks; Perron isolation with the float eigenvector and the anti-Hermitian part of the stored T_0 accounted for, closing two unstated A123 assumptions; verified-binary64 Cholesky) is proved, but its **numbers are not yet computed**; M(pi/24) <= 1.0678e3 remains rigorous* (float64). Projection M ~ 7.2e2 is numeric. a147_selftest.py passes.
+- Correction (harmless): the A125 text's "7.17e-5 per direction" is the R = 1.25 delta row of a125_M.json; the grid actually used (R = delta) gives 6.91e-5. A126 uses 7.2e-5, so downstream is unaffected (just 4% conservative).
+
