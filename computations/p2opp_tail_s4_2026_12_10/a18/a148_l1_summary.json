@@ -1,0 +1,227 @@
+{
+ "addendum": 148,
+ "source": "/tmp/ym35/a148/summary.json + combine metadata",
+ "summary": {
+  "arb": {
+   "L1": {
+    "surplus": 1.4132297332976047e-07,
+    "worst": [
+     0.454545454545,
+     0.545454545455
+    ],
+    "e_ub": {
+     "PP": 3.660911139414172e-07,
+     "PQ": 6.443281598378939e-07,
+     "QQ": 2.992912427859772e-06
+    },
+    "sources": {
+     "row-chol": 504,
+     "lemmaU-arb": 648,
+     "row-fro": 288
+    },
+    "closes": true
+   },
+   "L2": {
+    "surplus": 1.2124473750642567e-07,
+    "worst": [
+     1,
+     1.125
+    ],
+    "e_ub": {
+     "PP": 5.096290372786007e-07,
+     "PQ": 8.313821906167673e-07,
+     "QQ": 3.523207897781196e-06
+    },
+    "sources": {
+     "row-chol": 108,
+     "row-fro": 486,
+     "lemmaU-arb": 486
+    },
+    "closes": true
+   },
+   "L3": {
+    "surplus": 3.674803348038133e-08,
+    "worst": [
+     2,
+     2.6666666666666665
+    ],
+    "e_ub": {
+     "PP": 7.283594436899376e-07,
+     "PQ": 1.286626429070258e-06,
+     "QQ": 5.6244448396769415e-06
+    },
+    "sources": {
+     "row-chol": 168,
+     "lemmaU-arb": 216,
+     "row-fro": 96
+    },
+    "closes": true
+   },
+   "L4": {
+    "surplus": 3.5094814172780717e-08,
+    "worst": [
+     5.333333333333333,
+     6
+    ],
+    "e_ub": {
+     "PP": 7.355273028058294e-07,
+     "PQ": 1.1894571011185233e-06,
+     "QQ": 5.835112197697112e-06
+    },
+    "sources": {
+     "row-chol": 168,
+     "lemmaU-arb": 216,
+     "row-fro": 96
+    },
+    "closes": true
+   },
+   "L5": {
+    "surplus": 4.717890899542189e-08,
+    "worst": [
+     6.666666666666667,
+     7.333333333333333
+    ],
+    "e_ub": {
+     "PP": 7.131787988935823e-07,
+     "PQ": 1.3190586167384588e-06,
+     "QQ": 5.989058807706494e-06
+    },
+    "sources": {
+     "row-chol": 168,
+     "lemmaU-arb": 216,
+     "row-fro": 96
+    },
+    "closes": true
+   }
+  },
+  "mixed": {
+   "L1": {
+    "surplus": 1.5865531182633012e-07,
+    "worst": [
+     0.545454545455,
+     0.636363636364
+    ],
+    "e_ub": {
+     "PP": 3.4933308540503897e-07,
+     "PQ": 6.253952867121948e-07,
+     "QQ": 2.9578978919595665e-06
+    },
+    "sources": {
+     "row-chol": 504,
+     "float": 936
+    },
+    "closes": true
+   },
+   "L2": {
+    "surplus": 2.851640853695599e-07,
+    "worst": [
+     1,
+     1.125
+    ],
+    "e_ub": {
+     "PP": 3.5273998233842795e-07,
+     "PQ": 6.260641554340793e-07,
+     "QQ": 2.9437699103110987e-06
+    },
+    "sources": {
+     "row-chol": 108,
+     "float": 972
+    },
+    "closes": true
+   },
+   "L3": {
+    "surplus": 5.850706927885723e-08,
+    "worst": [
+     2,
+     2.6666666666666665
+    ],
+    "e_ub": {
+     "PP": 7.080333067445259e-07,
+     "PQ": 1.2641832754878513e-06,
+     "QQ": 5.586757177685381e-06
+    },
+    "sources": {
+     "row-chol": 168,
+     "float": 312
+    },
+    "closes": true
+   },
+   "L4": {
+    "surplus": 5.6905734360203767e-08,
+    "worst": [
+     5.333333333333333,
+     6
+    ],
+    "e_ub": {
+     "PP": 7.15050586315938e-07,
+     "PQ": 1.1670918602520411e-06,
+     "QQ": 5.797869113998949e-06
+    },
+    "sources": {
+     "row-chol": 168,
+     "float": 312
+    },
+    "closes": true
+   },
+   "L5": {
+    "surplus": 6.93899199942949e-08,
+    "worst": [
+     6.666666666666667,
+     7.333333333333333
+    ],
+    "e_ub": {
+     "PP": 6.925351813207865e-07,
+     "PQ": 1.2966619296791515e-06,
+     "QQ": 5.951704196611183e-06
+    },
+    "sources": {
+     "row-chol": 168,
+     "float": 312
+    },
+    "closes": true
+   }
+  },
+  "a148_rows": {
+   "n": 180,
+   "n_pass": 180,
+   "max_arb_over_cR": 0.9990019985010181,
+   "max_arb_over_op": 1.0000010004995197
+  },
+  "tag": "U(1)-false; rows rigorous (arb) given regenerated binary64 blocks; layer surplus rigorous* (float64) overall (A146 sec. 4 inherited inputs)"
+ },
+ "full_combine": {
+  "n_journal": 1747,
+  "target": {
+   "n_tasks": 139,
+   "n_keys": 1567
+  },
+  "scalars": {
+   "ERR_psi_exact_ub": 1.4089368876196188e-07,
+   "ERR_psi_float_A140": 1.4089368876196177e-07,
+   "TAIL20_exact_ub": {
+    "0": 1.912218715927526e-06,
+    "1": 1.912218715927526e-06
+   },
+   "TAIL20_float": 1.9122e-06,
+   "M_input": 1067.8,
+   "q": "3/16 = (pi/128)/(pi/24) exactly",
+   "note_wfac": "s^2/8 * w_kj = k_j (k_j - 1) / 2 exactly since s = 2R"
+  },
+  "generated": "2026-12-15T01:02:29-0800"
+ },
+ "REST_ub": {
+  "arb": 3.151276652598556e-06,
+  "mixed": 2.96969840981458e-06
+ },
+ "EU_ub": {
+  "arb": {
+   "0": 4.817399713298515e-06,
+   "1": 2.5132048799666314e-06
+  },
+  "mixed": {
+   "0": 2.811765350217328e-07,
+   "1": 1.3043287230121188e-07
+  }
+ },
+ "note": "rows_chol / chol lists of the full /tmp/ym35/a148/combine.json omitted (A146 rows unchanged; the 180 new A148 row certificates are in /tmp/ym35/a148/journal.jsonl, summarised in summary.a148_rows). U(1)-false."
+}

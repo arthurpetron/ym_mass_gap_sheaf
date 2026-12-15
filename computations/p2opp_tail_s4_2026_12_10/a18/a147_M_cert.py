@@ -100,11 +100,12 @@ def stage_perron(i0=0, i1=16):
             zz = arb(0)
             for vi, yi in zip(v, y):
                 zr = arb(float(yi.real)) - aa * arb(float(vi.real)); zi = arb(float(yi.imag)) - aa * arb(float(vi.imag)); zz += zr * zr + zi * zi
-            a[nm] = aa; q[nm] = up((zz.sqrt() + arb(ey)) / snu)              # ||Q~ X v^|| for the float X
+            a[nm] = aa; q[nm] = up((arb(max(up(zz), 0.0)).sqrt() + arb(ey)) / snu)   # A147 fix: zz's ball can dip below 0 when the residual ~ its radius; sqrt of its upper endpoint is a valid upper bound              # ||Q~ X v^|| for the float X
         # lambda_max(Q~ A Q~) via C = mu1p I - A + alpha v v^H >= 0
         mu1p = lam1f + 1e-7; alpha = lam0f - lam1f + 0.5
-        C = alpha * np.outer(v, v.conj()); C -= A; C[np.diag_indices(nn)] += mu1p; assert_herm(C)
-        dC = up(2 * gamA(4) * (arb(alpha) * arb(fro_ub(v)) ** 2 + arb(fro_ub(A)) + arb(mu1p) * arb(nn).sqrt()) * SAFE)
+        C = alpha * np.outer(v, v.conj()); C -= A; C[np.diag_indices(nn)] += mu1p
+        C, exC = herm_sym(C)   # A147 fix (2026-12-15): fl(alpha v v^H) is not bitwise Hermitian; exact symmetrisation keeps each entry inside the entrywise envelope of the exact Hermitian C, + u ||C||_F
+        dC = up((2 * gamA(4) * (arb(alpha) * arb(fro_ub(v)) ** 2 + arb(fro_ub(A)) + arb(mu1p) * arb(nn).sqrt()) + arb(exC)) * SAFE)
         rc = lam_min_lb(C, 1.0, lf=1e-7); del C
         lamQ_hi = up(arb(mu1p) - arb(rc['lb']) + arb(dC) + arb(dl['A']))            # >= lambda_max(Q~ A_ex Q~) >= lambda_1(A_ex)  (interlacing)
         rl = lam_min_lb(A, max(lam0f, 1.0), lf=lminf); lmin_lo = lo(arb(rl['lb']) - arb(dl['A']))

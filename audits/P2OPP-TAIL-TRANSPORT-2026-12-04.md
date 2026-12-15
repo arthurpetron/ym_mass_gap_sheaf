@@ -8952,3 +8952,40 @@ Files a18/a147_proofs.md, a147_err.py, a147_vf.py, a147_M_cert.py, a147_selftest
 - M(pi/24): the chain (S2 exact as a quadratic in cos 2psi, removing the A128 factor 1.00308; polydisc rather than box Taylor bounds for the non-Perron blocks; Perron isolation with the float eigenvector and the anti-Hermitian part of the stored T_0 accounted for, closing two unstated A123 assumptions; verified-binary64 Cholesky) is proved, but its **numbers are not yet computed**; M(pi/24) <= 1.0678e3 remains rigorous* (float64). Projection M ~ 7.2e2 is numeric. a147_selftest.py passes.
 - Correction (harmless): the A125 text's "7.17e-5 per direction" is the R = 1.25 delta row of a125_M.json; the grid actually used (R = delta) gives 6.91e-5. A126 uses 7.2e-5, so downstream is unaffected (just 4% conservative).
 
+
+## Addendum 147 (2026-12-15, ~01:05 PT): A147 rigorous M(pi/24) <= 719.995 and err <= 4.675e-5; A148 L1 tightening closes L1 in arb, so all five layers close in arb [U(1)-false; status per item]
+
+Files: computations/p2opp_tail_s4_2026_12_10/a18/a147_M_cert.py (with the two fixes of sec. 2; the version committed in A146 did not complete the Perron stage), a147_M.json (output of assemble, 2026-12-15 00:36 PT), a148_l1_tighten.py, a148_l1_summary.json (copy of /tmp/ym35/a148/summary.json plus combine metadata). Scratch /tmp/ym35/a147/, /tmp/ym35/a148/. All runs strictly serial via run18.sh (1 GiB AS, 1 thread, nice 19).
+
+### 1. A147: M(pi/24) certificate (chain and lemmas: a147_proofs.md sec. 2)
+- Stages (PT, 2026-12-15): tk 00:19:00-00:20:18 (42 Gram certificates for the Perron coefficients; peak RSS 324 MiB); perron 00:27:38-00:32:03 after the fixes (16 A123 cells; peak RSS 495 MiB); blocks 00:32:03-00:36:35 (144 non-Perron blocks, polydisc Taylor vs entire bound; peak RSS 334 MiB); s2 2 s; orth 2 s; assemble 2 s; a147_err.py 2 s. Minimum MemAvailable 10422 MiB.
+- Result: **M(pi/24) <= M_pi24_ub = 719.99543**, versus 1.0678e3 used so far (32.6% lower; the numeric projection was ~7.2e2).
+  - L = min over cells of Re lam0 lower bound = 1.46876; P0_ub = 1.58486; TQ7_ub = 53.52; F00 Frobenius ub = 140.151; sqrt(sum_b m_b ||F_b||^2) ub = 175.120.
+  - S2 sup ub = 4.11142889 (exact quadratic in cos 2psi; the A128 factor 1.00308 is removed).
+  - Orthogonality factor ||E||^2 ||Q||^2 ||Pi1||^3 <= 1.0000000034.
+  - Largest block contributions: (0,0) 140.15; (1,-1) and (-1,1) 55.13 each; (1,1) and (-1,-1) 49.63 each.
+- Perron isolation: all 16 cells ok; minimum margin (g - 2 beta) lower bound = 0.15716 (NC = 4 A123 cells sufficed; NC = 6 not needed).
+- Tag: **rigorous (verified binary64 + arb)**, with the stored binary64 data (Tk for all blocks, kh, Pi1, Q, E) taken as exact inputs, as in A143-A146. U(1)-false.
+- **err (aliasing + truncation) <= 719.99543 * 6.4929138e-8 = 4.67487e-5 per direction**, versus 7.2e-5 in use. Tag: rigorous (verified binary64 + arb), U(1)-false.
+
+### 2. Two fixes in a147_M_cert.py (Perron stage) and why the bounds stay rigorous
+- (i) The Cholesky certificate for lambda_max(Q~ A Q~) uses C = mu1p I - A + alpha v v^H. The float rank-one product fl(alpha v v^H) is not bitwise Hermitian (C_ij and conj(C_ji) can differ by rounding), so assert_herm(C) failed. Fix: C, exC = herm_sym(C), i.e. replace C by the exactly Hermitian 0.5 (C + C^H). Each exact entry of C_exact = mu1p I - A + alpha v v^H is Hermitian, and the float entry C_ij differs from it by the rounding accounted for in dC. Averaging C_ij with conj(C_ji) keeps the averaged entry within the same entrywise error envelope (a convex combination), and the averaging itself rounds by at most u times the entry, so ||symmetrisation||_F <= u ||C||_F. exC bounds that term and is added to dC. Cholesky is then applied to an exactly Hermitian matrix, as the verified-binary64 lemma requires.
+- (ii) The residual zz = sum |y_i - aa v_i|^2 is accumulated as an arb ball. When the residual is comparable to its radius the ball can extend below 0, and zz.sqrt() returned NaN, so ok = false with margin NaN. Fix: q = up((sqrt(max(up(zz), 0)) + ey) / sqrt(nu)). up(zz) is a valid upper bound on the exact zz, which is >= 0, so sqrt of max(up(zz), 0) is a valid upper bound on sqrt(zz). Only the upper bound is used, so beta can only be larger.
+- The failed attempts are kept in /tmp/ym35/a147/perron_nan_try1.jsonl (4 cells, all NaN); perron.jsonl holds the 16 successful cells.
+
+### 3. A148: L1 tightening
+- a148_l1_tighten.py imports a146_arb_inputs unchanged, restricts row_plan to CHOL on MID5 = (0,3), (3,0), (2,1), (1,2), (0,4) for L1, and certifies them at all 12 L1 psi-grid points (journal /tmp/ym35/a148/journal.jsonl, 180 lines). It recombines with the a146 combine code on the merged journal (A146 1567 + A148 180 = 1747 keys); /tmp/ym35/a146 is only read.
+- Run 00:37:36-01:02:30 PT; child peak RSS 750 MiB; minimum MemAvailable 10230 MiB.
+- **180/180 pass**; max arb_ub/cR_float = 0.999002; max arb_ub/float op norm = 1.000001. Rigorous (arb) given the regenerated binary64 blocks, U(1)-false.
+- Per-layer surplus in arb mode (lower endpoints):
+  - L1: **-5.042447e-9 (A146) -> +1.413230e-7 (A148)**, worst interval j = [0.4545, 0.5455]; row sources row-chol 504, lemmaU-arb 648, row-fro 288. Mixed L1 1.586553e-7.
+  - L2 1.212447e-7; L3 3.674803e-8; L4 3.509481e-8; L5 4.717891e-8 (unchanged from A146).
+- **All five layers now close with all corner blocks and all A146/A148 non-corner inputs in arb.**
+
+### 4. Status
+U(1)-false. The whole layer surplus remains **rigorous* (float64)**, because these inputs are still float64: corner lambda_min / LMI m, Lambda (A116/A117); delta_L (A128); the 195 outside-S REST terms (maxabs-crude D2); and, outside the surplus, the A142 subcell bounds and the A123 Perron isolation. ERR = 7.2e-5 and M <= 1.0678e3 are now superseded by the rigorous (verified binary64 + arb) values of sec. 1, but the surplus formulas have not been recombined with them.
+- ERR_psi (1.4089e-7) and TAIL20 (1.9122e-6) in the A146/A148 recombination still use M = 1.0678e3. Since both are linear in M and increasing, this is conservative given M <= 719.995.
+
+### 5. Correction
+The header of Addendum 146 gives "~00:30 PT"; Addendum 146 was committed at 00:18:09 PT on 2026-12-15, so it should read **~00:17 PT**.
+
