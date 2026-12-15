@@ -9026,3 +9026,54 @@ Headroom on REST_195: x10 gives L3 4.59e-8, L4 4.42e-8, L5 5.64e-8 (all close); 
 ### 4. Status
 U(1)-false. Now rigorous (arb or verified binary64 + arb, stored binary64 data as exact inputs) inside the surplus formula: all 252 corner blocks, K2op, K4op, all Eg rows, the Lemma-U terms, REST (20 + 195), ERR_psi, TAIL20, the aliasing ERR and M(pi/24). The whole layer surplus remains **rigorous* (float64)** because of corner lambda_min / LMI m, Lambda (A116/A117) and delta_L (A128), and, outside the surplus, the A142 subcell bounds and the A123 isolation. Convention gap, unchanged: grid blocks, K2op/K4op and Omt are regenerated in binary64 from stored data with the float transport kop(u_left(dl)) (fit error 7.3e-15), and these binary64 values are taken as exact.
 
+
+
+## Addendum 149 (2026-12-15, ~09:10 PT): the 30 A117 layer-corner LMIs re-certified directly on G'_poly (no spectral cut, verified Cholesky); m/Lambda (A116/A117) and delta_L (A128) are now rigorous together; recombined, all five layers close [U(1)-false; status per item]
+
+Files: computations/p2opp_tail_s4_2026_12_10/a18/a151_lmi_poly.py (stages phtest | tcorner TAG | assemble CN | lmi CN L | run | combine), a151_lmi_poly.json (per-layer certified m, Lambda and the recombined surpluses), a151_lmi_rows.json (all 30 LMI rows, per-corner assembly budgets, Perron data), a151_deltaL_plan.md (the plan, route 1). Scratch /tmp/ym35/a151 (F_TAG.bin deleted after use; A_CN.bin 60 MB each kept for re-checks). Read-only inputs: A120/A121 T_k caches, data18/basis.npz (Q, Pi1), kern kh/BLK, the A110-A116 witnesses and G'_hard files (for the layer bases E_L only), a117_cell_*.json, a140 LAY delta_L, /tmp/ym35/a147/s2.json, a150_rest.json (E_L orthogonality). All runs serial via run18.sh (1 GiB AS, 1 thread, nice 19). Runs 08:48-09:08 PT.
+
+### 1. Statement (proved; numbers rigorous (verified binary64 + arb))
+For each layer L in {L1..L5} with A117 best (m, Lambda), A128 delta_L and ETA = 1e-9, put m' = m - delta_L - ETA and Lambda' = Lambda - delta_L - ETA (the binary64 numbers so defined, taken exactly). For each of the six A117 corners c of L (000, 100, 01|JA, 01|JB, 11|JA, 11|JB; 30 LMIs, 14 distinct corner matrices):
+  Z_c = A_c - Lambda' I + (Lambda' - m') E_r E_r^T >= 0,   A_c = Gt_poly(c) + (L_c + L_c^T)/2,
+where Gt_poly(c) is G'_poly (a122/a125 node definition: F_b = -T_b^7/s0, F_00 = (c+1) P0 - T_00^7/s0, Riesz Perron projector P0, s0 = lam0^7, tau/n shift, P_V, Q^T . Q, K-real) at the EXACT corner t and the EXACT psi = pi/2 + j pi/16, transported by the binary64 kop(u_left(j pi/16)) for j >= 1; E_r = first r columns of the A117 layer basis E_L. Consequently E_L^T A_c E_L >= diag(m'' I_r, Lambda'' I) with m'' = m' - kappa, Lambda'' = Lambda' - kappa, kappa = Lambda' dE + (Lambda' - m')(2 dE + dE^2), dE = the A150 bound on ||E_L^T E_L - I||_F. This replaces the float chain "LMI on G'_hard (A116/A117, rigorous* float64) minus delta_L = sup ||G'_poly - G'_hard|| (A128, rigorous* float64)": delta_L is no longer an input bound; it only enters as part of the chosen shift.
+Proof ingredients (each in the a151 docstring and the plan): (1) Fourier sum at the binary64 corner with the a147 build bound, plus |e^{ik.t} - e^{ik.t~}| <= |k.(t - t~)| to the exact corner, plus the anti-Hermitian part of the stored T_0. (2) T^7 via T2, T4, T6, T7 with propagated product rounding cdot(m)||X||_F||Y||_F, ||T~||_2 by herm_op_ub, and ||A^7 - B^7|| <= 7 max^6 ||A - B||. (3) Perron: Rayleigh quotient and residual in arb, lambda_1(T~) <= certified lambda_max(Q~ T~ Q~), Davis-Kahan sin theta <= res/gap, Kato-Temple for lam0(T~), then Riesz contour (radius gap/2) and Bauer-Fike to the exact non-Hermitian T; s0 and 1/s0 as acb balls. (4) Assembly: S2 = ||S||^2 <= 4.1114289 (A147), feature rounding against an arb evaluation of the same Peter-Weyl formula with fastphi's calibration 'P' (max |phi~ - phi| <= 1.24e-15 over j = 0..8), sparse-product and accumulation rounding by cdot, PV by ((p + c196 a)^3 - p^3)||X||_F, Q and the transport by two-sided products with ||Q||^2, ||M_tr||^2 <= 1 + 1.674e-9 (orth_dev), symmetrisations. (5) LMI: Z~ formed in binary64 with its rounding, ||P~ - E_r E_r^T||_F <= 5.9e-10 (times Lambda' - m'), then verified Cholesky lambda_min(Z~) >= lb (a147_vf.lam_min_lb); pass iff lb - eps > 0.
+
+### 2. Self-test (before the run)
+- Assembled G'_poly at c00, psi = pi/2 (j = 0) against the independent float pipeline G_00 (A110) + D'_00 (A118): max |diff| = 2.3e-18, ||diff||_F = 1.1e-16 (||G||_F about 1.5e-2). The first attempt showed a 2.3e-4 mismatch; the cause was the staging order of the Perron block in F_TAG.bin (written first, read at its key index). This was fixed before any certified run, and all results below come from the fixed code.
+- Peter-Weyl features: arb vs fastphi binary64, max 1.24e-15 (j = 3).
+- Perron blocks at all four t-corners: gap lam0 - lambda_1 >= 0.9416, residual <= 1.59e-12, ||T - T~||_F <= 1.48e-13; per t-corner ||F_exact - F~||_F <= 1.357e-11 summed over the 145 blocks.
+- The LMI floats track the A117 G'_hard values: lambda_min(Z) is about ver_hard + delta_L + ETA - ||D'_c||, as expected.
+
+### 3. Numbers
+Total budget per corner: eps_A (G'_poly + witness) is 1.118e-10 to 1.130e-10, and the LMI eps is 1.119e-10 to 1.130e-10. That is about 20x below the thinnest float slack. Every one of the 30 LMIs passes. Minimum certified margin (lb - eps) per layer, with the corner where it occurs:
+  - L1 2.4364e-9 (11|0; G'_hard slack at (m, Lambda) was 2.58e-10)
+  - L2 1.2632e-8 (11|1)
+  - L3 2.1276e-8 (100)
+  - L4 9.0826e-9 (100)
+  - L5 2.1527e-9 (100; G'_hard slack was 2.07e-10)
+Certified corner constants (m'' / Lambda'', kappa about 2.3e-13):
+  - L1 5.16200778e-7 / 4.59288689e-5
+  - L2 6.45836285e-7 / 4.74696330e-5
+  - L3 8.04505136e-7 / 4.74065203e-5
+  - L4 8.04605437e-7 / 4.70818112e-5
+  - L5 8.04646147e-7 / 4.52120526e-5
+
+### 4. Recombination (a150 combine with mm = m'', LL = Lambda'' in place of m - delta_L, Lambda - delta_L; everything else as A148)
+Per-layer arb surplus (lower endpoints):
+  - L1 1.5660811e-7 (A148: 1.5760834e-7)
+  - L2 1.3665893e-7 (1.3765916e-7)
+  - L3 5.3262374e-8 (5.4262610e-8)
+  - L4 5.1541647e-8 (5.2541881e-8)
+  - L5 6.3792638e-8 (6.4792863e-8)
+**All five close.** The cost is ETA + kappa = 1.0002e-9 per layer. REST_195 stress: x10 still closes (L3 4.49e-8 min); x100 fails L3-L5, as in A148.
+
+### 5. Status
+U(1)-false. Inside the layer surplus formula, every input is now rigorous: arb, or verified binary64 + arb, with stored binary64 data as exact inputs. That covers the corner m/Lambda LMIs together with the G'_poly - G'_hard gap (this addendum), the corner blocks, K2op, K4op, the Eg rows, Lemma U, REST, ERR_psi, TAIL20, the aliasing ERR and M(pi/24). **The per-layer surplus is therefore rigorous (verified binary64 + arb)**, under the stated convention.
+Still float64 outside the surplus: the A142 subcell bounds and the A123 isolation.
+Convention gaps, stated explicitly:
+- The binary64 transport kop(u_left(dl)) is taken as exact (as in A143-A148).
+- The witnesses L_c, the layer bases E_L (eigh output, with orthogonality certified), Q, Pi1, kh and T_k are exact stored inputs.
+- c = 0.715 and tau are the binary64 constants of the a122 definition.
+Not re-examined here: whether the non-corner A140 terms, which are built from the stored G' modes, refer to G'_poly or G'_hard. A151 changes only the corner inputs, so this question is the same as in A140-A148 and is flagged for review.
+Resources: peak in-process RSS 679 MiB (assemble), MemAvailable >= 10.7 GiB throughout; wall time about 20 min.
+
