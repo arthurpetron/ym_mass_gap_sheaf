@@ -1,0 +1,65 @@
+{
+ "addendum": 153,
+ "tag": "U(1)-false; C-acc bound rigorous (verified binary64 + arb), conditional on bitwise reproduction of the a130 float path (checked: 164/164 Perron diagnostics)",
+ "Lambda9_ub": 2.364183893436406,
+ "Lambda2d": {
+  "lam_max_G_ub": 0.008382868465173008,
+  "G_diag_max": 0.0061347355586038824,
+  "G_diag_min": 0.0061347355586038824,
+  "NK": 219,
+  "factor_ub": 1.354934756315925
+ },
+ "S_k_max": 1.2700058114179291,
+ "eps_node_max": 5.567039419366331e-10,
+ "eps_node_rms": 5.507424588437287e-10,
+ "ePsiF_max": 1.1004410662055567e-10,
+ "erm_max": 1.8914008714299521e-10,
+ "modeR_max": 1.1099141445508244e-12,
+ "eF_tot_max": 2.6765416433822946e-11,
+ "rho_max": 2.176839797341685e-12,
+ "rho_left_max": 2.176584955065986e-12,
+ "s_min": 0.9331693562687902,
+ "node_fro_ub_max": 19.502009959765203,
+ "dQW": 3.199131519197959e-14,
+ "dQW_crude": 7.713123303153599e-10,
+ "node_part_ub": 1.3514620793350254e-08,
+ "fold_ub": 1.296935344305636e-09,
+ "delta_acc_ub": 1.4811570949212053e-08,
+ "delta_acc_sum_k_route": 1.5391722428161083e-07,
+ "FAC": 1.0000000033535776,
+ "DACC_added_to_e_B": 2.9623141997767663e-08,
+ "surplus_base_A151": {
+  "L1": 1.566081078719469e-07,
+  "L2": 1.3665892711452865e-07,
+  "L3": 5.326237427546479e-08,
+  "L4": 5.15416467817788e-08,
+  "L5": 6.379263841107e-08
+ },
+ "surplus_with_C_acc": {
+  "L1": 1.2607964918301113e-07,
+  "L2": 1.0588873298020591e-07,
+  "L3": 2.1752343116687168e-08,
+  "L4": 2.015293777338647e-08,
+  "L5": 3.210314215337002e-08
+ },
+ "impact": {
+  "L1": 3.052845868893577e-08,
+  "L2": 3.077019413432274e-08,
+  "L3": 3.1510031158777625e-08,
+  "L4": 3.138870900839233e-08,
+  "L5": 3.1689496257699986e-08
+ },
+ "zero_injection_reproduces_A151": false,
+ "closes": {
+  "L1": true,
+  "L2": true,
+  "L3": true,
+  "L4": true,
+  "L5": true
+ },
+ "wall_node_s_max": 28.7,
+ "rss_node_MiB_max": 390,
+ "generated": "2026-12-15T12:19:37-0800",
+ "zero_injection_max_rel_diff": 4.365268489907155e-15,
+ "zero_injection_note": "flag false only because its tolerance (1e-15 rel) was tighter than the arb lower-bound rounding of the recombination; actual max relative difference recorded here"
+}
