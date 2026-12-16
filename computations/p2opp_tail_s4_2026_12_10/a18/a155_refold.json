@@ -1,0 +1,57 @@
+{
+ "addendum": 154,
+ "tag": "U(1)-false; bitwise reproduction (exact byte comparison), no numerics claimed beyond equality",
+ "method": "a155_refold.py: original a130_stream_psi.py re-executed in /tmp/ym35/a155/pP (P=0 slabs 0..129, P=1 slabs 130..258), all 164 nodes per pass, same 14 chunk ranges; node fields and acc.bin slabs compared byte-for-byte with /tmp/ym35/a130",
+ "node_fields": [
+  "perron",
+  "re_lam0",
+  "abs_im_lam0",
+  "mode_fro",
+  "parity_defect_abs",
+  "parity_defect_rel",
+  "parity_defect_entry_max"
+ ],
+ "node_values_compared_per_pass": 3444,
+ "pass0": {
+  "pass_": 0,
+  "slabs": [
+   0,
+   129
+  ],
+  "n_slabs": 130,
+  "k_rows": 219,
+  "bytes_compared": 14926479360,
+  "n_float64_compared": 1865809920,
+  "acc_bitwise_equal": true,
+  "differing_slab_k": [],
+  "n_differing": 0,
+  "sha256_of_compared_a130_bytes": "efa3f9208a9bf520d4867eb49c1fe21e4e084ff8e2ca772f913d73ee440a26d2",
+  "nodes_checked": 164,
+  "node_mismatches": [],
+  "generated": "2026-12-16T12:24:38-0800"
+ },
+ "pass0_nodes_equal": "164/164",
+ "pass1": {
+  "pass_": 1,
+  "slabs": [
+   130,
+   258
+  ],
+  "n_slabs": 129,
+  "k_rows": 219,
+  "bytes_compared": 14787405600,
+  "n_float64_compared": 1848425700,
+  "acc_bitwise_equal": true,
+  "differing_slab_k": [],
+  "n_differing": 0,
+  "sha256_of_compared_a130_bytes": "c233af5caba5a289c3e4bcba25c46d298287d063a40374d712514a8cd59beda5",
+  "nodes_checked": 164,
+  "node_mismatches": [],
+  "generated": "2026-12-16T15:41:43-0800"
+ },
+ "pass1_nodes_equal": "164/164",
+ "acc_bytes_total_compared": 29713884960,
+ "acc_bin_size": 29713884960,
+ "acc_full_coverage": true,
+ "acc_bitwise_equal": true
+}
