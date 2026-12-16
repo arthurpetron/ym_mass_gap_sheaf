@@ -68316,3 +68316,21 @@ claimed by these checks.
 - **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`,
   no `omega`/`simpa`; axioms ⊆ `{propext, Quot.sound}`.
 - **U(1) tag**: U(1)-true (Cauchy–Schwarz; group-blind).
+
+#### Plumb-C1Surplus: statement layer of the C1 surplus chain (2026-12-16)
+
+- **files**: `lean/YMGap/RG/C1SurplusAlg.lean`, `C1SurplusSchur.lean`, `C1SurplusLayers.lean`;
+  note `audits/PLUMB-C1SURPLUS-2026-12-16.md`.
+- **proved (conditional, statement layer only)**: scalar 2x2 A140 Schur surplus bound
+  (`schur_surplus_form`, `schur_form_pos`); exact additive shift composition (`shift_sv`, `surplus_compose`,
+  `schur_surplus_form_shifted`); per-layer closure `layer_closure`, `layer_closes_of_spec`, `L1_closes`..`L5_closes`;
+  decided rational checks `accShift_arith` and the `LayerSpec.Numeric` conditions (`decide +kernel`).
+- **OPEN / residual (named hypotheses, not axioms)**: `LayerBlockCert`/`LayerInputs` (A151 block data and
+  endpoints), `DeltaAccFac_OPEN`, `Nodes144BitwiseReproduction_OPEN`, `AccFoldBitwiseReproduction_OPEN`,
+  `DerivedFloatMatricesExact_OPEN`; conventions `StoredBinary64DataExact_CONV`, `Binary64TransportExact_CONV`,
+  `ConstantsAsGiven_CONV`, `StoredHermitianPartTb_CONV`. Matrix-level norms and the H-trick propagation are
+  not formalised. No mass-gap or chart-closure claim.
+- **constructive or propositional**: no `sorry`, no `native_decide`, no `Classical`, no `omega`/`simpa`;
+  axioms ⊆ `{propext, Quot.sound}`: `#print axioms` over all 80 new declarations gives
+  59 with no axioms and 21 with `[propext]` (Alg 32/2, Schur 4/9, Layers 23/10).
+- **U(1) tag**: U(1)-true as implications (order arithmetic); the underlying audit chain is U(1)-false.
