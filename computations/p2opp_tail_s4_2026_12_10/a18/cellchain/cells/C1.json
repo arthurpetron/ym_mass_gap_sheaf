@@ -1,0 +1,214 @@
+{
+ "name": "C1",
+ "centre": [
+  "3*PI/4 + PI/128",
+  "PI/128"
+ ],
+ "delta": "PI/128",
+ "N": 18,
+ "rho": "PI/24",
+ "s": "PI/64",
+ "acc_dir": "/tmp/ym35/a130",
+ "stream_script": "a130_stream_psi.py",
+ "chunks": [
+  [
+   0,
+   12
+  ],
+  [
+   12,
+   24
+  ],
+  [
+   24,
+   36
+  ],
+  [
+   36,
+   48
+  ],
+  [
+   48,
+   60
+  ],
+  [
+   60,
+   72
+  ],
+  [
+   72,
+   84
+  ],
+  [
+   84,
+   94
+  ],
+  [
+   94,
+   104
+  ],
+  [
+   104,
+   116
+  ],
+  [
+   116,
+   128
+  ],
+  [
+   128,
+   140
+  ],
+  [
+   140,
+   152
+  ],
+  [
+   152,
+   164
+  ]
+ ],
+ "scratch_root": "/tmp/ym35",
+ "scratch": {},
+ "out_dir": ".",
+ "inputs": {},
+ "M_json": "a147_M.json",
+ "M_override": 1067.8,
+ "ERR_override": 7.2e-05,
+ "TAIL20": 1.9122e-06,
+ "E_bin": "/tmp/ym35/a122/E.bin",
+ "E_json": "/tmp/ym35/a122/E.json",
+ "edge_corners": [
+  [
+   "000",
+   "/tmp/ym35/a110/G_00.bin",
+   "/tmp/ym35/a110/n00/L.bin",
+   2.0
+  ],
+  [
+   "100",
+   "/tmp/ym35/a110/G_10.bin",
+   "/tmp/ym35/a116/n10t/L.bin",
+   2.0
+  ]
+ ],
+ "int_tags": [
+  "01",
+  "11"
+ ],
+ "G_paths": {
+  "01": {
+   "0": "/tmp/ym35/a110/G_01.bin",
+   "1": "/tmp/ym35/a112/Gt01_+0.196350.bin",
+   "2": "/tmp/ym35/a114/Gt01_+0.392699.bin",
+   "4": "/tmp/ym35/a114/Gt01_+0.785398.bin",
+   "6": "/tmp/ym35/a114/Gt01_+1.178097.bin",
+   "8": "/tmp/ym35/a114/Gt01_+1.570796.bin"
+  },
+  "11": {
+   "0": "/tmp/ym35/a110/G_11.bin",
+   "1": "/tmp/ym35/a113/Gt11_+0.196350.bin",
+   "2": "/tmp/ym35/a115/Gt11_+0.392699.bin",
+   "4": "/tmp/ym35/a115/Gt11_+0.785398.bin",
+   "6": "/tmp/ym35/a115/Gt11_+1.178097.bin",
+   "8": "/tmp/ym35/a115/Gt11_+1.570796.bin"
+  }
+ },
+ "W_paths": {
+  "01": {
+   "0": "/tmp/ym35/a110/n01/L.bin",
+   "1": "/tmp/ym35/a112/np/L.bin",
+   "2": "/tmp/ym35/a114/n2/L.bin",
+   "4": "/tmp/ym35/a114/n4/L.bin",
+   "6": "/tmp/ym35/a114/n6/L.bin",
+   "8": "/tmp/ym35/a114/n8/L.bin"
+  },
+  "11": {
+   "0": "/tmp/ym35/a110/n11/L.bin",
+   "1": "/tmp/ym35/a113/n11p/L.bin",
+   "2": "/tmp/ym35/a115/m2/L.bin",
+   "4": "/tmp/ym35/a115/m4/L.bin",
+   "6": "/tmp/ym35/a115/m6/L.bin",
+   "8": "/tmp/ym35/a115/m8/L.bin"
+  }
+ },
+ "layers": [
+  [
+   "L1",
+   0,
+   1,
+   "a117_cell_01.json",
+   1.2689e-09,
+   "a138"
+  ],
+  [
+   "L2",
+   1,
+   2,
+   "a117_cell_12.json",
+   1.2426e-09,
+   "a138"
+  ],
+  [
+   "L3",
+   2,
+   4,
+   "a117_cell_24.json",
+   1.1688e-09,
+   "a139"
+  ],
+  [
+   "L4",
+   4,
+   6,
+   "a117_cell_46.json",
+   1.0685e-09,
+   "a139"
+  ],
+  [
+   "L5",
+   6,
+   8,
+   "a117_cell_68.json",
+   1.0278e-09,
+   "a139"
+  ]
+ ],
+ "corner_t": {
+  "000": [
+   "3*PI/4",
+   "0"
+  ],
+  "100": [
+   "3*PI/4 + PI/64",
+   "0"
+  ],
+  "01": [
+   "3*PI/4",
+   "PI/64"
+  ],
+  "11": [
+   "3*PI/4 + PI/64",
+   "PI/64"
+  ]
+ },
+ "note": "reproduces the original C1 chain (A136-A155) paths and constants; /tmp/ym35/a122 was deleted on 2026-12-16, so stages needing E_bin cannot be re-run for C1",
+ "corner_ab": {
+  "00": [
+   0,
+   0
+  ],
+  "10": [
+   1,
+   0
+  ],
+  "01": [
+   0,
+   1
+  ],
+  "11": [
+   1,
+   1
+  ]
+ }
+}
