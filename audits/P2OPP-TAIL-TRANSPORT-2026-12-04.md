@@ -9308,3 +9308,36 @@ With ADMM witnesses the binding quantity is the psi curvature (QQ block, Lambda 
 Caveats: (i) the t0/t1 curvature remains the C1-neighbourhood numeric second-difference stand-in (no G at t0 = 3pi/4 + 3pi/64 etc.); a certificate needs the stage-3 accumulator / certified curvature for each enlarged cell. (ii) The what-ifs keep m, Lambda fixed; only the union row is a real corner-set test. (iii) Stage 3 for C1+ or the union is NOT started.
 Resources: ADMM peak RSS 832 MiB; cell tests 107-150 s each, peak 500 MiB; MemAvailable >= 9.9 GiB throughout (run18 logs); scratch /tmp/ym35/a158 2.0 GB.
 
+
+
+## Addendum 158 (2026-12-16, ~22:00 PT): union-corner ADMM continuation (no early stop) on 000, 01|0, 01|1 -- then stop; union stage-2 re-run with best witnesses; stage-3 disk design for the union cell [U(1)-false; numeric stand-in model for the cell test; ADMM LB rigorous* float64]
+
+Files: a18/a159_admm_{000,01_0,01_1}.json (res.json minus hist), a159_pick.json, a159_union_{01,12,24,46,68}.json. Scratch /tmp/ym35/a159 (witnesses; not committed). Serial run18 21:18-21:56 PT. Lead steering at ~21:42 PT: stop the remaining ADMM corners after 01_1 (full 80-it cost ~1.5 h for ~15% m; margins already ~50x A154).
+
+### 1. ADMM continuation (a157_admm.py, rho = 3e-4, alpha = 1.6, fixed rho, no STOPLB, 56 more iterations from the A157 early-stop state + dual warm-start Zs)
+| corner | A157 (it 27) | A158 (it 27+56) | wall | peak RSS |
+| 000 | 5.050e-6 | **5.439e-6** | 504 s | 816 MiB |
+| 01|0 | 5.019e-6 | **5.506e-6** | 552 s | 817 MiB |
+| 01|1 | 5.018e-6 | **5.499e-6** | 530 s | 813 MiB |
+Remaining union corners (01|2,4,6,8 and 21|j, 200) kept at A156/A157 best (pick: a159_pick.json). Cleaned ||P_V L|| <= 8.2e-19.
+
+### 2. Union stage-2 re-run (a158_cell.py UNION=1, WDIR=/tmp/ym35/a159/best; same numeric stand-in model; LMI verify rigorous* float64)
+| layer | m | Lambda | **surplus (A158)** | A157 | lmi min |
+| L1 | 5.167e-6 | 4.487e-5 | **+4.588e-6** | +4.189e-6 | 1.6e-08 |
+| L2 | 4.755e-6 | 4.484e-5 | **+4.176e-6** | +4.176e-6 | 1.4e-08 |
+| L3 | 4.755e-6 | 4.505e-5 | **+3.708e-6** | +3.708e-6 | 2.5e-08 |
+| L4 | 4.772e-6 | 4.486e-5 | **+3.730e-6** | +3.730e-6 | 2.5e-08 |
+| L5 | 4.772e-6 | 4.479e-5 | **+3.733e-6** | +3.732e-6 | 2.4e-08 |
+L1 gained ~10% from the stronger 000/01|0/01|1 witnesses; L2-L5 unchanged (m still set by 01|2 = 5.006e-6, which was not continued). Psi-width thresholds 0.83-0.90 against actual 0.196/0.393. All five close.
+
+### 3. Stage-3 design / disk (blocker for a single union-centred accumulator)
+Union cell half-widths (pi/64, pi/128), centre (3pi/4 + pi/64, pi/128). The C1-certified polydisc of radius rho = pi/24 around the C1 centre leaves an effective radius rho_u = pi/24 - pi/128 around the union centre (so the DFT circle stays inside the region where M <= 719.995 from A147).
+Aliasing+truncation e-cost for the chord lemma (same formula as a125_M.py, M = 719.995):
+- N0=32, R0=pi/128, N1=18, K=28: e-cost ~1.7e-5 (above the ~3.7e-6 surplus) and **acc.bin ~50 GB**.
+- N0=40, K=28: e-cost ~1.0e-6, still ~50 GB.
+Free disk now: 32 GB (keep >= 10 GB => <= 22 GB usable). a130 (29.8 GB) and a122 (17.4 GB) are read-only and retained. Freeing a157-a159 scratch (~6 GB) still leaves the union-centred grid short by ~20 GB.
+**Blocker: a single A130-style 9-psi accumulator centred on the union cell does not fit.** Options for the next step (not started):
+(A) Certify C1+ = [3pi/4+pi/64, 3pi/4+pi/32] x [0, pi/64] alone (same size as C1). With M reused inside rho_u = pi/24 - pi/64, N=24 gives e-cost 2.4e-7; N=24 needs ~44 GB (K=24) to ~50 GB (K=26) -- does not fit either. Re-certifying M(pi/24) and Perron isolation at the C1+ centre (A123/A147 style) restores N=18 K=20 (~30 GB, fits after freeing a157-a158). Union = C1 (A154) AND C1+.
+(B) New streaming design that never stores more than ~20 GB of coefficients (k-batches with running E contributions). Not A130 as written.
+Stage 3 NOT started. Resources: MemAvailable >= 10.6 GiB; ADMM peak RSS 817 MiB; cell tests 440 MiB.
+
