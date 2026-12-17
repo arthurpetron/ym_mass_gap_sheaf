@@ -9272,3 +9272,39 @@ Same model as A155 (psi-curvature majorant certified rigorous* from F11/F21; t0/
 Lesson for the cover (numeric): corner lambda_min is not the binding quantity once a strong witness engine is used; the per-layer common projector P (and hence Lambda) is. Re-optimising the shared corners ('100', '11|j') jointly with P is the next lever and would also raise C1's own margins (not done).
 Remaining for a certificate of C1+: stage 3 (9-psi accumulator at t* = (3pi/4 + 3pi/128, pi/128), two slab passes as A154, then the A136-A155 chain with these witnesses), not started.
 Resources: ADMM peak RSS 832 MiB, 436-792 s per corner; cell tests ~107 s, 440 MiB; MemAvailable >= 10.4 GiB; scratch /tmp/ym35/a157 ~1.2 GB.
+
+
+## Addendum 157 (2026-12-16, ~21:20 PT): all-ADMM corner witnesses for C1+ (surplus x20-x62 in every layer) and the doubled-t0 cell C1 u C1+ closes as ONE cell in all five layers (numeric stand-in model; corner LMIs rigorous* float64) [U(1)-false]
+
+Files: a18/a158_cell.py (a157_cell.py with ALL corner witnesses read from $WDIR (default /tmp/ym35/a158/best), common-projector threshold LC from env (default 5e-5, used unchanged), what-if surpluses for widened cells at fixed m, Lambda, and UNION=1 = the doubled-t0 cell C1 u C1+ = [3pi/4, 3pi/4 + pi/32] x [0, pi/64] x psi-layer with corners {000, 200, 01|j, 21|j}, psi-majorant max over F01, F11, F21, and t0 width 2 s0 in the t0 error term), json: a158_admm_{100, 11_j (j = 0,1,2,4,6,8), 21_{4,6,8}, 000, 01_j} (res.json minus hist), a158_cell_{01,12,24,46,68}, a158_union_{01,12,24,46,68}. Scratch /tmp/ym35/a158 (~2.0 GB; witnesses not committed). Serial run18 chain 19:28-21:16 PT.
+
+### 1. Witnesses (a157_admm.py = a60 engine, rho = 3e-4, alpha = 1.6, fixed rho, CHK = 4, STOPLB = 5e-6, budget 330 s; warm start = the previous witness; exact lmin by full eigvalsh, rigorous* float64)
+All 17 new runs stopped early at it 27 (LB >= 5e-6, 277-406 s each), so these are NOT optimal (A156 runs to 80 it reached 5.5-5.7e-6):
+100 5.034e-6 (was 8.49e-7); 11|0..8 5.032e-6 .. 5.093e-6 (were 5.46e-7 .. 1.4e-6); 21|4,6,8 5.12-5.13e-6; 000 5.050e-6; 01|0..8 5.006e-6 .. 5.056e-6. Reused from A156: 200 5.685e-6, 21|0 5.559e-6, 21|1 5.504e-6, 21|2 5.736e-6 (pure ADMM, no mix). Cleaned ||P_V L|| <= 8.2e-19 at every corner.
+
+### 2. C1+ stage 2 with all-ADMM witnesses (common P recomputed from the new weighted corner average, w < 5e-5: rank 1735-1748)
+Same model as A155/A156: psi-curvature majorant rigorous* (F11, F21, Cholesky-certified block norms, no Frobenius fallback); t0/t1 curvature = C1 numeric second-difference stand-ins, so the surplus is **numeric**. LMI verify (A_c - m P - Lambda Q >= 0, full eigvalsh) min eig 2.9e-8 .. 3.1e-8 > 0 (rigorous* float64; margin ~200x the A156 one).
+| layer | m | Lambda | **surplus (A157)** | A156 | ratio | psi-width threshold / actual |
+| L1 | 4.782e-6 | 4.714e-5 | **+4.500e-6** | +2.241e-7 | x20 | 0.938 / 0.196 |
+| L2 | 4.782e-6 | 4.723e-5 | **+4.499e-6** | +3.597e-7 | x12.5 | 0.942 / 0.196 |
+| L3 | 4.782e-6 | 4.711e-5 | **+4.065e-6** | +6.983e-8 | x58 | 0.883 / 0.393 |
+| L4 | 4.780e-6 | 4.689e-5 | **+4.062e-6** | +7.144e-8 | x57 | 0.895 / 0.393 |
+| L5 | 4.780e-6 | 4.714e-5 | **+4.065e-6** | +6.567e-8 | x62 | 0.876 / 0.393 |
+The A156 Lambda drop does not occur once all corners use ADMM witnesses: the spectra align, and every per-corner Lambda is 4.69-5.15e-5 (A156 shared corner '100': 3.75e-5). m is now 0.95 x 5.03e-6 (set by corner 100).
+What-if at fixed m, Lambda (NOT a test of a larger cell; the corners of a larger cell differ): all three widths x1.5: L1-L5 >= 2.91e-6; x2: L1/L2 3.52e-6, L3 1.1e-8, L4 1.3e-7, L5 -2.9e-7; 2 x psi alone: L3-L5 1.65-1.81e-6.
+
+### 3. Doubled-t0 cell C1 u C1+ = [3pi/4, 3pi/4 + pi/32] x [0, pi/64] x psi-layer, tested as ONE cell (UNION = 1, real corner set, all-ADMM witnesses)
+Same stand-in model (t0 term (2 s0)^2/8 x the same d00 second differences; the d11 stand-ins are those at t0 = 0, s0, as C1+ uses; psi majorant max over F01/F11/F21, rigorous*). LMI verify min eig 2.4e-8 .. 2.7e-8 > 0 (rigorous* float64).
+| layer | m | Lambda | **union surplus** | psi-width threshold / actual |
+| L1 | 4.767e-6 | 4.524e-5 | **+4.189e-6** | 0.891 / 0.196 |
+| L2 | 4.755e-6 | 4.528e-5 | **+4.176e-6** | 0.894 / 0.196 |
+| L3 | 4.755e-6 | 4.522e-5 | **+3.708e-6** | 0.838 / 0.393 |
+| L4 | 4.772e-6 | 4.488e-5 | **+3.730e-6** | 0.849 / 0.393 |
+| L5 | 4.772e-6 | 4.482e-5 | **+3.732e-6** | 0.830 / 0.393 |
+**C1 u C1+ closes as a single cell in all five layers** with margins ~50x the A156 C1+ margins, and so does C1 itself on the ADMM witnesses. Union what-ifs at fixed m, Lambda: all three widths x1.5 >= 1.96e-6 in every layer; x2 fails in L3-L5 (-4.6e-6 .. -6.3e-6; L1/L2 +2.1e-6); 2 x t0 again (t0 width pi/16) 2.41-2.99e-6; 2 x t1 3.25-3.84e-6; 2 x psi L1/L2 3.86e-6, L3-L5 0.90-1.13e-6.
+
+### 4. Cell-scaling conclusion (numeric; stand-in curvature model)
+With ADMM witnesses the binding quantity is the psi curvature (QQ block, Lambda - m - E_QQ), not corner lmin or Lambda. The usable cell grows by about 2x in t0 (proved by the union test) and, on the what-ifs, by about another 2x in t0 or t1 at the doubled size, or 2x in psi (psi-width thresholds 0.83-0.94 against actual 0.196 / 0.393). A uniform 2x in all three directions is at the edge (C1+ L3-L5 ~0; union L3-L5 fails). Rough count: the pi/64 x pi/64 x (pi/16 or pi/8) grid can be coarsened by about 4-8x in cell count. Witnesses are not optimal (STOPLB stop at it 27), so this is conservative on m.
+Caveats: (i) the t0/t1 curvature remains the C1-neighbourhood numeric second-difference stand-in (no G at t0 = 3pi/4 + 3pi/64 etc.); a certificate needs the stage-3 accumulator / certified curvature for each enlarged cell. (ii) The what-ifs keep m, Lambda fixed; only the union row is a real corner-set test. (iii) Stage 3 for C1+ or the union is NOT started.
+Resources: ADMM peak RSS 832 MiB; cell tests 107-150 s each, peak 500 MiB; MemAvailable >= 9.9 GiB throughout (run18 logs); scratch /tmp/ym35/a158 2.0 GB.
+
