@@ -9341,3 +9341,20 @@ Free disk now: 32 GB (keep >= 10 GB => <= 22 GB usable). a130 (29.8 GB) and a122
 (B) New streaming design that never stores more than ~20 GB of coefficients (k-batches with running E contributions). Not A130 as written.
 Stage 3 NOT started. Resources: MemAvailable >= 10.6 GiB; ADMM peak RSS 817 MiB; cell tests 440 MiB.
 
+
+
+## Addendum 159 (2026-12-16, ~22:20 PT): route (A) step 1 -- rigorous M(pi/24) and 2-variable Perron isolation re-certified at the C1+ centre t+ = (3pi/4 + 3pi/128, pi/128); the C1+ accumulator grid stays (N, R, K) = (18, pi/128, 20) with exact disk budget [U(1)-false; rigorous (verified binary64 + arb)]
+
+Files: a18/a160_M_cert.py (a147_M_cert.py with TS = t+, scratch /tmp/ym35/a160, output a160_M.json, orth stage reading E from /tmp/ym35/a160/E.bin; nothing else changed), a160_basis.py (C1+ analogue of the a122 'basis' stage: psi = pi/2 corners 10, 20, 11, 21 with the A157 all-ADMM witnesses, rank 1735; needed because /tmp/ym35/a122 was deleted at 22:0x PT with darthur's approval), a160_err.py (exact rational + arb aliasing/truncation and K-tail constants plus disk layout), a160_M.json, a160_err.json, a160_stream_psi.py (a130_stream_psi.py re-centred at t+, default dir /tmp/ym35/a161; prepared, NOT yet run in this addendum). Serial run18 chain 21:58-22:14 PT; peak RSS 494 MiB (perron), MemAvailable >= 11.6 GiB. Note: run18.sh always exits 0; stage success was checked from the 'exit=' line of logs/*.res (orth/assemble first failed on the missing E.bin and were re-run after a160_basis).
+
+### 1. M(pi/24) at t+ (a147 chain unchanged, stages tk | perron | blocks | s2 | orth | assemble)
+- **M_pi24_ub(t+) = 729.67837** (C1 centre, A147: 719.99543; +1.3%). L = min Re lam0 lb = 1.43477; P0_ub = 1.61683; TQ7_ub = 46.32; F00 Frobenius ub = 142.902; sqrt(sum_b m_b ||F_b||^2) ub = 177.476; S2 sup ub = 4.111428885 (centre-independent, unchanged); orth factor ub = 1.0000000034 (E: 1.0000000017, Q: 1.0000000017, Pi1^3: 1.00000000005).
+- **Perron isolation on the closed polydisc |z_j - t+_j| <= pi/24: all 16 A123 cells (NC = 4) ok, min margin (g - 2 beta) lb = 0.14743** (C1: 0.15716).
+- Tag: rigorous (verified binary64 + arb), stored binary64 data (Tk, kh, Pi1, Q, E) taken as exact inputs, as A147. U(1)-false.
+
+### 2. Grid / K for the C1+ accumulator (a160_err.json; x = q = 3/16 exactly as in A147)
+- err (aliasing + truncation) <= M * 6.4929138e-8 = **4.7377e-5 per direction** at N = 18 (C1: 4.675e-5); TAIL_K (grid pairs with k0 + k1 > K): K = 20: 1.3067e-6; e-costs (s = pi/64, both directions): err 2.854e-8, tail 7.87e-10.
+- Alternatives: N = 16 err 1.06e-3 (e-cost 6.4e-7, too large); N = 20 err 2.06e-6 but 202 nodes and 31.1 GB. **Choice: N = 18, R = pi/128, K = 20 (219 pairs, 164 canonical nodes) = the A130 design.**
+- **Exact disk:** acc.bin = 219 x Lacc x 8 = 219 x 16,959,980 x 8 = **29,713,884,960 bytes**; per staged node modes file 2 x Lacc x 8 = 271,359,680 bytes, 12-node chunk 3,256,316,160 bytes; journal slab 219 x 65536 x 8 = 114,819,072 bytes; W.bin 60,236,288 + ev.npy 22,080. **Peak 33,145,278,560 bytes; >= 10 GB rule => 43,145,278,560 bytes free needed.** Free now 48 GB (a122 deleted): fits with ~5 GB to spare.
+Next (route A): C1+ accumulator in /tmp/ym35/a161 (14 chunks, same ranges as a130), then the A136-A155 chain at t+.
+

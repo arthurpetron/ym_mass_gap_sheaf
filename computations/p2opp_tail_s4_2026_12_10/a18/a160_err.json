@@ -1,0 +1,141 @@
+{
+ "M_C1plus": 729.678368383362,
+ "M_C1_A147": 719.9954343747008,
+ "centre": [
+  2.429825568010856,
+  0.02454369260617026
+ ],
+ "Lacc": 16959980,
+ "grids": {
+  "N=16,K=18": {
+   "N": 16,
+   "K": 18,
+   "NK": 178,
+   "canonical_nodes": 130,
+   "err_per_dir_ub": 0.0010610729608502255,
+   "tail_per_dir_ub": 2.542716313177824e-05,
+   "ecost_err_ub": 6.391827614919618e-07,
+   "ecost_tail_ub": 1.5317141183631323e-08,
+   "acc_bytes": 24151011520,
+   "peak_bytes": 27560909312,
+   "free_needed_bytes_for_10GB_rule": 37560909312
+  },
+  "N=16,K=20": {
+   "N": 16,
+   "K": 20,
+   "NK": 201,
+   "canonical_nodes": 130,
+   "err_per_dir_ub": 0.0010610729608502255,
+   "tail_per_dir_ub": 8.646039158921765e-07,
+   "ecost_err_ub": 6.391827614919618e-07,
+   "ecost_tail_ub": 5.2083121420218e-10,
+   "acc_bytes": 27271647840,
+   "peak_bytes": 30693604256,
+   "free_needed_bytes_for_10GB_rule": 40693604256
+  },
+  "N=16,K=30": {
+   "N": 16,
+   "K": 30,
+   "NK": 256,
+   "canonical_nodes": 130,
+   "err_per_dir_ub": 0.0010610729608502255,
+   "tail_per_dir_ub": 1e-300,
+   "ecost_err_ub": 6.391827614919618e-07,
+   "ecost_tail_ub": 1e-300,
+   "acc_bytes": 34734039040,
+   "peak_bytes": 38184831296,
+   "free_needed_bytes_for_10GB_rule": 48184831296
+  },
+  "N=18,K=16": {
+   "N": 18,
+   "K": 16,
+   "NK": 153,
+   "canonical_nodes": 164,
+   "err_per_dir_ub": 4.73773875033613e-05,
+   "tail_per_dir_ub": 0.0010645437991099152,
+   "ecost_err_ub": 2.8539799329546547e-08,
+   "ecost_tail_ub": 6.412735696318118e-07,
+   "acc_bytes": 20759015520,
+   "peak_bytes": 24155806112,
+   "free_needed_bytes_for_10GB_rule": 34155806112
+  },
+  "N=18,K=18": {
+   "N": 18,
+   "K": 18,
+   "NK": 188,
+   "canonical_nodes": 164,
+   "err_per_dir_ub": 4.73773875033613e-05,
+   "tail_per_dir_ub": 3.740989863924716e-05,
+   "ecost_err_ub": 2.8539799329546547e-08,
+   "ecost_tail_ub": 2.2535455337782018e-08,
+   "acc_bytes": 25507809920,
+   "peak_bytes": 28922950592,
+   "free_needed_bytes_for_10GB_rule": 38922950592
+  },
+  "N=18,K=20": {
+   "N": 18,
+   "K": 20,
+   "NK": 219,
+   "canonical_nodes": 164,
+   "err_per_dir_ub": 4.73773875033613e-05,
+   "tail_per_dir_ub": 1.3067097140195963e-06,
+   "ecost_err_ub": 2.8539799329546547e-08,
+   "ecost_tail_ub": 7.871525844991471e-10,
+   "acc_bytes": 29713884960,
+   "peak_bytes": 33145278560,
+   "free_needed_bytes_for_10GB_rule": 43145278560
+  },
+  "N=18,K=22": {
+   "N": 18,
+   "K": 22,
+   "NK": 246,
+   "canonical_nodes": 164,
+   "err_per_dir_ub": 4.73773875033613e-05,
+   "tail_per_dir_ub": 4.490823950791882e-08,
+   "ecost_err_ub": 2.8539799329546547e-08,
+   "ecost_tail_ub": 2.7052402239534338e-11,
+   "acc_bytes": 33377240640,
+   "peak_bytes": 36822790016,
+   "free_needed_bytes_for_10GB_rule": 46822790016
+  },
+  "N=20,K=20": {
+   "N": 20,
+   "K": 20,
+   "NK": 229,
+   "canonical_nodes": 202,
+   "err_per_dir_ub": 2.062113817861734e-06,
+   "tail_per_dir_ub": 1.8376240432599157e-06,
+   "ecost_err_ub": 1.2422026130563566e-09,
+   "ecost_tail_ub": 1.1069715786685601e-09,
+   "acc_bytes": 31070683360,
+   "peak_bytes": 34507319840,
+   "free_needed_bytes_for_10GB_rule": 44507319840
+  },
+  "N=20,K=22": {
+   "N": 20,
+   "K": 22,
+   "NK": 264,
+   "canonical_nodes": 202,
+   "err_per_dir_ub": 2.062113817861734e-06,
+   "tail_per_dir_ub": 6.430577372718384e-08,
+   "ecost_err_ub": 1.2422026130563566e-09,
+   "ecost_tail_ub": 3.873733809773377e-11,
+   "acc_bytes": 35819477760,
+   "peak_bytes": 39274464320,
+   "free_needed_bytes_for_10GB_rule": 49274464320
+  },
+  "N=20,K=38": {
+   "N": 20,
+   "K": 38,
+   "NK": 400,
+   "canonical_nodes": 202,
+   "err_per_dir_ub": 2.062113817861734e-06,
+   "tail_per_dir_ub": 1e-300,
+   "ecost_err_ub": 1.2422026130563566e-09,
+   "ecost_tail_ub": 1e-300,
+   "acc_bytes": 54271936000,
+   "peak_bytes": 57798225728,
+   "free_needed_bytes_for_10GB_rule": 67798225728
+  }
+ }
+}
