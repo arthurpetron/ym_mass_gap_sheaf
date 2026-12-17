@@ -9248,3 +9248,27 @@ Ranking (blocks / margin / cost): 1 C1+ (t0-neighbour of C1 on the ridge; corner
 E_PP / E_PQ / E_QQ of C1+ agree with C1 to 1-4% in every layer (psi-majorant of F21 within 3% of F11). The whole loss is m = 0.95 x min corner lambda_min, set by '200' (3.44e-7; C1's '100' is 8.49e-7) and '21|0' in L1. **Negative (clean): with the present witnesses C1+ does NOT close in L3-L5 as a single cell; it is witness-limited, not curvature-limited.** Two cheap remedies, neither run: (i) a stronger edge witness at (3pi/4 + pi/32, 0) (the A41 edge nodes give 2.47e-6 at E0 and 3.33e-6 at 13pi/16, so >= 8.5e-7 is plausible, numeric expectation only) plus '21|2' >= 8.5e-7; (ii) the 2 x 2 split in (t1, psi), which closes all five layers with the present witnesses in this model (last column) but quadruples the downstream certificate work.
 Stage 3 (new 9-psi accumulator at t* = (3pi/4 + 3pi/128, pi/128) in two slab passes as in A154, then the A136-A155 chain) is NOT started, pending the choice above.
 Resources: witnesses 300-600 s each, peak RSS 657 MiB; f21 393 MiB; cell tests ~100 s each, 440 MiB; MemAvailable >= 10.4 GiB throughout; scratch /tmp/ym35/a156 ~1.5 GB (witnesses, F21).
+
+## Addendum 156 (2026-12-16, ~19:30 PT): C1+ option A -- stronger corner witnesses (full-rank ADMM, a60 engine) and a convex re-mix; the single-cell C1+ test now closes in ALL FIVE layers (numeric stand-in model; corner LMIs rigorous* float64) [U(1)-false]
+
+Files: a18/a157_seed.py (affine seed search), a157_admm.py (a60_admm.py with G from env GPATH; nothing else changed), a157_pick.py, a157_mix.py, a157_cell.py (a156_cell.py reading the new-corner witnesses from /tmp/ym35/a157/best), json: a157_seed_{200,21_2}, a157_node_{200,21_2}, a157_admm_{200,21_2,21_0,21_1}, a157_pick, a157_mix, a157_cell_*, a157_cellmix_s{0.15,0.3}_*, a157_cellfinal_*. Scratch /tmp/ym35/a157 (witnesses; not committed). Serial run18 chain 17:54-19:25 PT (option-A box ~1.5 h incl. cell tests).
+
+### 1. Witness strategies (exact lmin(G + (L + L^T)/2) by full eigvalsh; rigorous* float64)
+- Affine seeds L = A + a(B - A) + b(C - A) from the E0 / t0 + pi/64 edge witnesses (a = 2 = linear extrapolation) and the a156 witness: **no gain** (best = the a156 witness itself; 21|2: 7.21e-7). Negative.
+- a110_node.py with a wider bottom cluster (K = 128, Q = 4, pool 48): 200 **stuck** at 3.440e-7 (no accepted step); 21|2 7.09e-7 -> 1.587e-6.
+- **Full-rank ADMM (a60 engine, rho = 3e-4, alpha = 1.6, fixed rho), warm-started from the a156 witness: 200 -> 5.685e-6 (80 it, 752 s), 21|2 -> 5.736e-6, 21|0 -> 5.559e-6, 21|1 -> 5.504e-6** (cleaned ||P_V L|| <= 8.2e-19; dual UB 2.9-4.3e-5). The trust-region driver of A110-A156 was far from the optimum (factor 7-17 at these corners).
+- But the ADMM witnesses flatten the bottom spectrum: with them the common P (weighted corner average, w < 5e-5) changes and Lambda of the reused C1 corner '100' drops 4.5e-5 -> 1.8e-5, so the cell test with pure ADMM witnesses gave L1 +1.86e-7, L2 +3.25e-7, **L3 -9.88e-8, L4 -1.08e-8, L5 -3.86e-8** (fails, now Lambda-limited).
+- Convex re-mix L_s = (1 - s) L_a156 + s L_ADMM (admissible: V_perp is linear; lmin concave): s = 0.15 gives 200: 1.269e-6, 21|2: 1.610e-6 (s = 0.3: 2.18e-6 / 2.47e-6).
+
+### 2. Stage 2 rerun, one consistent witness set (200 and 21|2: mix s = 0.15; 21|0, 21|1: ADMM; 21|4-8: a156; 100, 11|j: C1's)
+Same model as A155 (psi-curvature majorant certified rigorous* from F11/F21; t0/t1 curvature = C1 numeric second-difference stand-ins -> surplus **numeric**; corner LMIs A_c - m P - Lambda Q >= 0 verified by full eigvalsh, min eig 5.1e-11 .. 1.6e-10 > 0, rigorous* float64):
+| layer | m | Lambda | **C1+ surplus (A156)** | A155 C1+ | C1 (a117, same model) |
+| L1 | 5.185e-7 | 2.21e-5 | **+2.241e-7** | +6.31e-9 | 2.228e-7 |
+| L2 | 6.481e-7 | 3.88e-5 | **+3.597e-7** | +3.86e-8 | 3.523e-7 |
+| L3 | 8.067e-7 | 3.75e-5 | **+6.983e-8** | -4.02e-7 | 7.245e-8 |
+| L4 | 8.067e-7 | 3.89e-5 | **+7.144e-8** | -4.18e-7 | 7.033e-8 |
+| L5 | 8.067e-7 | 3.84e-5 | **+6.567e-8** | -4.31e-7 | 7.507e-8 |
+**All five layers close for C1+ as a single cell** (numeric go for stage 3); s = 0.3 also closes L3-L5 (5.69e-8, 6.42e-8, 5.51e-8). m is now set by the C1 corners shared with C1+ ('100' 8.49e-7, '11|j'), exactly as in C1, so C1+ inherits C1's margins (min L5 6.57e-8 vs C1 7.51e-8). Option B (2 x 2 split) is not needed.
+Lesson for the cover (numeric): corner lambda_min is not the binding quantity once a strong witness engine is used; the per-layer common projector P (and hence Lambda) is. Re-optimising the shared corners ('100', '11|j') jointly with P is the next lever and would also raise C1's own margins (not done).
+Remaining for a certificate of C1+: stage 3 (9-psi accumulator at t* = (3pi/4 + 3pi/128, pi/128), two slab passes as A154, then the A136-A155 chain with these witnesses), not started.
+Resources: ADMM peak RSS 832 MiB, 436-792 s per corner; cell tests ~107 s, 440 MiB; MemAvailable >= 10.4 GiB; scratch /tmp/ym35/a157 ~1.2 GB.
