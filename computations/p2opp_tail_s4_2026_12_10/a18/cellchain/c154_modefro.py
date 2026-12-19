@@ -14,7 +14,8 @@ def selection():
     sel = {}
     for ci, ch in enumerate(chunks()):
         f = ch['folded']; s = {f[len(f) // 2]}
-        if ci in (0, 6, 13): s |= {f[0], f[-1]}
+        NCH = len(chunks())
+        if ci in ((0, 6, 13) if NCH == 14 else (0, NCH // 2, NCH - 1)): s |= {f[0], f[-1]}   # C1 (14 chunks): exactly (0, 6, 13) as A154; other chunk counts: first, middle, last chunk
         sel[ci] = sorted(s)
     return sel
 def prep():
@@ -50,7 +51,7 @@ def stage_compare():
     keys = ['perron', 're_lam0', 'abs_im_lam0', 'mode_fro', 'parity_defect_abs', 'parity_defect_rel', 'parity_defect_entry_max']; rows = []
     for x in new:
         r = ref[x['rank']]; eq = {k: x[k] == r[k] for k in keys}; rows.append(dict(rank=x['rank'], p=x['p'], all_equal=all(eq.values()), eq=eq, mode_fro_new=x['mode_fro'], wall_s=x['wall_s']))
-    out = dict(n_nodes=len(rows), all_bitwise_equal=all(r['all_equal'] for r in rows), ranks=[r['rank'] for r in rows], n_chunks_covered=len({chunks()[ci]['r0'] for ci in range(14) for r in rows if chunks()[ci]['r0'] <= r['rank'] < chunks()[ci]['r1']}),
+    out = dict(n_nodes=len(rows), all_bitwise_equal=all(r['all_equal'] for r in rows), ranks=[r['rank'] for r in rows], n_chunks_covered=len({chunks()[ci]['r0'] for ci in range(len(chunks())) for r in rows if chunks()[ci]['r0'] <= r['rank'] < chunks()[ci]['r1']}),
                n_mode_fro_floats_compared=9 * len(rows), rows=rows, generated=time.strftime('%Y-%m-%dT%H:%M:%S%z'))
     json.dump(out, open(K.out('a154_modefro.json'), 'w'), indent=1); print('COMPARE', json.dumps({k: out[k] for k in ('n_nodes', 'all_bitwise_equal', 'ranks', 'n_chunks_covered')}), flush=True)
 if __name__ == '__main__':

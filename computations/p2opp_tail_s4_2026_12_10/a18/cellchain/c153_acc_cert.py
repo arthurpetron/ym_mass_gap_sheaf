@@ -89,7 +89,7 @@ def ph_exact_psi(psi):
     D2 = [[sum((iso[i][p] * K[i][jj] * iso[jj][qq] for i in range(4) for jj in range(4)), acb(0)) for qq in range(3)] for p in range(3)]
     return [acb(1)] + [s2 * D1[a][b] for a in range(2) for b in range(2)] + [arb(3).sqrt() * D2[p][qq] for p in range(3) for qq in range(3)]
 def zexact(p):
-    m0, m1 = divmod(p, NN); pi = arb.pi(); t = (3 * pi / 4 + pi / 128, pi / 128); Rx = pi / 128
+    m0, m1 = divmod(p, NN); pi = arb.pi(); _cx = lambda e: eval(e, {'PI': pi, 'pi': pi}) if isinstance(e, str) else arb(e); t = tuple(_cx(e) for e in K.CFG['centre']); Rx = _cx(K.CFG['delta'])
     return tuple(acb(t[j]) + Rx * acb(0, 2 * pi * m / NN).exp() for j, m in ((0, m0), (1, m1)))
 def weights(p):
     """float phases exactly as a130 pass1, exact phases, and |w~ - w| per half-k."""

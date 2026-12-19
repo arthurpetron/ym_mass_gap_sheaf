@@ -9383,3 +9383,40 @@ Chunks 0-6 (ok 22:28:01 PT, 580 s, fold 181 s, peak RSS 560 MiB) and 6-12 (ok 22
 
 ### 4. Planned serial run order for C1+ (after acc.done; CELLCFG=cellchain/cells/C1plus.json)
 c136 norms -> c138 split / layer (L1, L2) / final -> c139 omega / dsup / layer (L3-L5) / final -> c140 dsup / dsup4 / layer4 / layer / final -> c141 point at t+ and weyl -> c142 neg / sub 8 -> c143 sum8 -> c144 run -> c146 run / combine -> c148 -> c150 orth / basis / combine -> c151 run (corner LMIs on G'_poly at the 4 C1+ t-corners, 30 layer-corner LMIs) / combine -> c152 -> c153 run / combine -> c154 modefro / recomb / gamma -> c155_fcert alpha / nu / mats / bound / combine (per-layer rigorous surpluses) -> c155_refold (bitwise reproduction of the 164 nodes and acc.bin; NPASS155 chosen from free disk so that free stays >= 10 GB: with acc.bin 29.7 GB resident each pass holds 29.7/NPASS GB of slabs + ~6 GB transients). The refold is scheduled after fcert because it does not feed fcert (A155: fcert reads acc.bin, a150/a151/a153/a154 outputs only) and costs one full re-execution of all 164 nodes per pass (~4.5 h per pass at 6-node chunks).
+
+
+## Addendum 161 (2026-12-19, 09:50 PT): C1+ full A136-A155 certificate chain completed — all 5 layers close rigorously [U(1)-false; rigorous (verified binary64 + arb); stored binary64 inputs convention (a), transport (b)]
+Files: `a18/cellchain/run_cell.py` (75-stage serial cell driver), `build_ports.py` + regenerated `c153_acc_cert.py` and `c154_modefro.py` (fixes below), and all 17 JSON outputs in `a18/cellchain/out_C1plus/` (`a138_psi_cert.json` through `a155_fcert.json`).
+
+### 1. Final rigorous surpluses (`out_C1plus/a155_fcert.json`, driver done 2026-12-19 09:50:51 PT)
+All 75/75 stages in `run_cell.py` exited 0 (`all_ok` / `closes: true` across L1-L5). `reproduce_max_rel_diff = 4.23485e-16`.
+
+| Layer | `surplus_A151` | `surplus_A153_sharp` | `surplus_with_f` (final) | `stress_x100` | C1 `surplus_with_f` (A155) |
+|---|---:|---:|---:|---:|---:|
+| L1 | 4.4204610e-6 | 4.3910588e-6 | **4.3910422e-6** | 4.3894071e-6 | 1.270e-7 |
+| L2 | 4.2718697e-6 | 4.2424675e-6 | **4.2424458e-6** | 4.2403053e-6 | 1.158e-7 |
+| L3 | 4.0296974e-6 | 4.0002951e-6 | **4.0001978e-6** | 3.9905634e-6 | 2.660e-8 |
+| L4 | 4.0254494e-6 | 3.9960472e-6 | **3.9959492e-6** | 3.9862483e-6 | 2.182e-8 |
+| L5 | 4.0309825e-6 | 4.0015803e-6 | **4.0014832e-6** | 3.9918708e-6 | 2.625e-8 |
+
+- Every layer closes with 35x-183x more surplus than C1 and remains positive under x100 stress.
+- `c154_gamma` (crude a-priori sum-of-norms budget, not part of the certified chain) also closes on all 5 layers for C1+ (`3.6661e-6`, `3.5175e-6`, `3.2753e-6`, `3.2711e-6`, `3.2766e-6`), whereas C1 was negative on all 5.
+
+### 2. Stage-by-stage verification highlights (C1+)
+- **Accumulator (`a161`):** 164/164 nodes across 28/28 chunks (`acc.bin` 29,713,884,960 B, completed Dec 18 22:44:31 PT).
+- **`c144_arb_corners` / `c146_arb_inputs`:** 252/252 corner-block certificates (0 failures, worst `arb/A140` ratio 0.999002, `max_E_fro = 3.67e-18`, peak RSS 756 MiB) and 1,567/1,567 arb input certificates (`rows_chol_fail: []`).
+- **`c148` / `c150` / `c151`:** 180/180 rows pass in `c148`; `c150` uses C1+'s own `M = 729.67837` and `err = 4.7377e-5` (all 5 layers close even at `REST195 x 100`); `c151` certifies 30/30 corner LMIs with design margin `delta_L = 1.3e-9` and minimum LMI margin `3.0921e-8` (C1: `2.15e-9`).
+- **`c152_smooth`:** 64/64 subcells certified in arb (`all_ok: true`, `max_B_ub = 4.9288e-9` vs `tau_eff_lb = 1.145e-8`, `min_margin_lb = 6.5258e-9`, 0 negative centres, `min_lam0_lo = 1.6793`, peak RSS 283 MiB); transfer condition holds for all 5 layers.
+- **`c153_acc_cert`:** 164/164 nodes match `a161/nodes.jsonl` Perron diagnostics bitwise; `delta_acc_ub = 1.4701e-8` (`DACC_added_to_e_B = 2.9402e-8`), `zero_injection_reproduces_A151: true`, all 5 layers close (`4.3901e-6` down to `3.9940e-6`, peak node RSS 380 MiB).
+- **`c154_modefro` / `c154_recomb`:** 33/33 nodes covering 28/28 chunks, 297/297 mode-Frobenius floats `all_bitwise_equal: true`; sharp surpluses `4.3911e-6` down to `3.9960e-6`.
+- **Resources:** largest driver peak RSS ~808 MiB (`c140_b68`); longest stages `c146_run` (11,412 s), `c153_run` (5,386 s), `c152_run` (4,476 s), `c154_modefro` (3,185 s); finished with MemAvailable 13.3 GiB and 19 GB free on `/`.
+
+### 3. Port bugs found and fixed during the run
+1. **`c146_comb` (05:22 PT):** `a146/mix` was missing in C1+ scratch (in C1 it was a hand copy of `a144/mix`). Copied into `/tmp/ym35/c1p/a146/mix` and added the copy step to `run_cell.py`.
+2. **`c153_run` (07:22 PT):** asserted `4*rv/s**2 <= 1` at node 0 because `zexact()` in `c153_acc_cert.py` still hard-coded the C1 centre, causing `|w~ - w|` to measure the centre shift (`eT = 0.2645`). Fixed via a new `build_ports.py` substitution reading centre and radius from `cellcfg` and regenerated `c153_acc_cert.py`; verified all 13,932 C1 `|w~ - w|` values are unchanged, and C1+ max drops to `3.5e-15` (node 0 `4r/s^2 = 4.6e-12`).
+3. **`c154_modefro`:** replaced hardcoded 14-chunk C1 layout with general chunk count in `build_ports.py` / `c154_modefro.py` so C1+ covers all 28 chunks (33 nodes).
+
+### 4. Caveats
+- `delta_L = 1.3e-9` is a design margin certified directly via the `c151` corner LMIs (intermediate `c138`-`c146` outputs subtracting `delta_L` are not standalone `rigorous*`; only `c151`-`c155` are).
+- `c155_refold` was not run (`run_cell.py` invoked without `--refold`).
+- Stored binary64 input convention (a) and transport convention (b) remain open as noted in `a155_fcert.json`.

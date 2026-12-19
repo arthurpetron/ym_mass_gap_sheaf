@@ -71,10 +71,15 @@ P['a151_lmi_poly.py'] = ('c151_lmi_poly.py', [
 """, "JA, JB = LAYERS[L]; Cc = K.corners(JA, JB)\n", 1)])
 P['a152_smooth.py'] = ('c152_smooth.py', [
     ("h = PI / 128 / G8; return (3 * PI / 4 + (2 * i + 1) * h, (2 * j + 1) * h)", "h = K.DELTA / G8; return (K.TS[0] - K.DELTA + (2 * i + 1) * h, K.TS[1] - K.DELTA + (2 * j + 1) * h)", 1)])
-P['a153_acc_cert.py'] = ('c153_acc_cert.py', [("NN = 18; R = PI / 128; TS = (3 * PI / 4 + PI / 128, PI / 128)", "NN = K.NN; R = K.R; TS = K.TS", 1)])
+P['a153_acc_cert.py'] = ('c153_acc_cert.py', [("NN = 18; R = PI / 128; TS = (3 * PI / 4 + PI / 128, PI / 128)", "NN = K.NN; R = K.R; TS = K.TS", 1),
+    # A161: zexact() had the C1 centre hard-coded; take the exact centre/radius from the cell config (C1 config -> identical expression values)
+    ("pi = arb.pi(); t = (3 * pi / 4 + pi / 128, pi / 128); Rx = pi / 128",
+     "pi = arb.pi(); _cx = lambda e: eval(e, {'PI': pi, 'pi': pi}) if isinstance(e, str) else arb(e); t = tuple(_cx(e) for e in K.CFG['centre']); Rx = _cx(K.CFG['delta'])", 1)])
 P['a154_gamma.py'] = ('c154_gamma.py', [])
 P['a154_recomb.py'] = ('c154_recomb.py', [])
-P['a154_modefro.py'] = ('c154_modefro.py', [("os.path.join(HERE, 'a130_stream_psi.py')", "K.STREAM", 2)])
+P['a154_modefro.py'] = ('c154_modefro.py', [("os.path.join(HERE, 'a130_stream_psi.py')", "K.STREAM", 2),
+    ("        if ci in (0, 6, 13): s |= {f[0], f[-1]}", "        NCH = len(chunks())\n        if ci in ((0, 6, 13) if NCH == 14 else (0, NCH // 2, NCH - 1)): s |= {f[0], f[-1]}   # C1 (14 chunks): exactly (0, 6, 13) as A154; other chunk counts: first, middle, last chunk", 1),
+    ("for ci in range(14) for r in rows", "for ci in range(len(chunks())) for r in rows", 1)])
 P['a155_fcert.py'] = ('c155_fcert.py', [(CORN_JJ, CORN_NEW, 1)])
 P['a155_refold.py'] = ('c155_refold.py', [
     ("NSL = 259; SPLIT = 130", "NSL = 259; NPASS = int(os.environ.get('NPASS155', '2'))   # slab passes (C1: 2 -> 0..129, 130..258 as A155)", 1),
