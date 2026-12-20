@@ -9500,3 +9500,38 @@ Compared with `a156_cover.md` sec. 2 (A108: 2,401-11,881 corners for a uniform 2
 - Cover counts are area / W^2 estimates without boundary effects, ridge-strip refinement, or per-cell witness cost; they are budgets, not certificates.
 - Stored binary64 input convention (a) and transport convention (b) remain open, as in A155/A161.
 - The S <= 4 truncation tail and T0 compression gap (a156_cover O4) remain open.
+
+## Addendum 163 (2026-12-20, ~11:15 PT): true bulk Fourier psi-majorant M_psi at C = (5pi/8, pi/8) and E = (pi/2, pi/4); revised bulk macro-cell widths and Delta* x psi cover; 3D bulk macro-cell closure around E [U(1)-false; numeric stand-in model, corner LMIs rigorous* float64, psi-majorants Cholesky-certified]
+
+Files (a18/): a163_f.py (streaming a162_f.py: same 32-sample Fourier expansion of the transported family Gt, no sample files), a163_mpsi.py, a163_width.py, a163_cover.py; outputs a163_fE.json, a163_fC.json, a163_mpsi_{E,C}.json, a163_width.json, a163_cover.json, a163_bulk_mpsi.json (combined), build25_a163_{E,C}.json. Scratch /tmp/ym35/a163/.
+
+### 1. True bulk psi-majorant
+The A162 kC/kE caches had been deleted, so the build25 psi-caches at C and E were rebuilt and the transported family Gt(pi/2 + d) was expanded on the 32-point grid d_j = j pi/32 (as a162_f.py). Alias tail k = 9..16: E 8.53e-18, C 1.14e-17; off-grid reconstruction rel error E 3.8e-15, C 3.0e-15. M_psi uses the a162_cell.py layer formula in the eigenbasis of G'(centre; psi = pi/2) + L_centre (A162 ADMM witness), with Cholesky-certified block norms (880 factorisations per point, 0 fallbacks, max mu/est 1.001).
+
+| point | layer | M_true PP / PQ / QQ | ratio to C2-edge stand-in | W_true / s0 | W_C2standin / s0 | surplus at W = 0, true M |
+|---|---|---|---|---:|---:|---:|
+| E | 01 (pi/16) | 7.44e-4 / 1.28e-3 / 2.69e-3 | 13.1 / 11.4 / 5.0 | 0 | 4.28 | -1.585e-6 |
+| E | 12 (pi/16) | 7.64e-4 / 1.30e-3 / 2.64e-3 | 13.4 / 11.6 / 4.9 | 0 | 4.28 | -1.703e-6 |
+| E | 24 (pi/8) | 8.16e-4 / 1.40e-3 / 2.88e-3 | 14.3 / 12.4 / 5.3 | 0 | 3.33 | < 0 (Schur gap closed) |
+| C | 01 (pi/16) | 2.09e-4 / 4.65e-4 / 1.29e-3 | 3.7 / 4.1 / 2.4 | 4.42 | 5.16 | +3.441e-6 |
+| C | 12 (pi/16) | 2.21e-4 / 4.65e-4 / 1.27e-3 | 3.9 / 4.1 / 2.4 | 4.39 | 5.16 | +3.386e-6 |
+| C | 24 (pi/8) | 2.53e-4 / 5.03e-4 / 1.43e-3 | 4.4 / 4.5 / 2.6 | 0 | 4.29 | -5.535e-6 |
+
+Max psi-layer width with surplus >= 0 at W = 0: E 0.1596 (0.81 x pi/16), so E needs >= 10 equal psi layers over [pi/2, pi]; C 0.3158, so C needs >= 5 (pi/8 layers fail at C). Neither pi/4 nor pi/8 layers close at E; pi/16 layers do not close at E either.
+
+Revised cover (N equal psi layers; W = min over C, E; cover = N x area(Delta*)/W^2; A162 quoted 279-448 with the C2-edge stand-in):
+
+| N | 4 | 5 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| C2 stand-in cover | 369 | 351 | 448 | 535 | 627 | 721 | 816 | 1010 | 1205 | 1598 |
+| true M_psi cover | none | none | none (E) | 15780 | 1811 | 1369 | 1274 | 1307 | 1429 | 1752 |
+
+With the true bulk M_psi the best sampled cover is ~1274 cells at N = 16 (W_min 3.59 s0 at E), about 3x the A162 stand-in budget but still ~4x below the 5120 C1-size baseline. These are area budgets with W from only C and E (A not recomputed), not certificates.
+
+### 2. 3D bulk macro-cell closure around E
+With the true M_psi at E, the model surplus is negative at W = 0 for every C1 psi layer (pi/16 layers: -1.59e-6, -1.70e-6), so neither a 3 s0 nor a 4 s0 square macro-cell around E can close across the psi layers of [pi/2, pi] under the A162 model; the predicted width at E is 0 for psi layers pi/16 and wider. Consequently the 4-corner ADMM closure test of M_E was not run (it would test a cell the model already rules out; with a finer psi split, e.g. N = 16, E supports W ~ 3.6 s0 in the model, which is the candidate for a later corner test). This is a model prediction with numeric FD curvature, not a proof that the cell fails.
+
+### 3. Caveats
+- Numeric stand-in model (FD curvature, float64); no arb enclosure.
+- True M_psi computed only at C and E.
+- Conventions (a) stored binary64 inputs and (b) transport remain open.

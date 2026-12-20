@@ -1,0 +1,308 @@
+{
+ "area": 2.4674011002723395,
+ "s0": 0.04908738521234052,
+ "baseline_uniform_C1": {
+  "cells_2d": 1024.0,
+  "layers": 5,
+  "total": 5120.0
+ },
+ "M_true_worst_layer": {
+  "E": {
+   "PP": 0.000816493314308618,
+   "PQ": 0.0013980093242486667,
+   "QQ": 0.0028848675895067973
+  },
+  "C": {
+   "PP": 0.0002531559095361442,
+   "PQ": 0.000503086859332241,
+   "QQ": 0.0014547172369616332
+  }
+ },
+ "M_C2edge": {
+  "PP": 5.701430250918114e-05,
+  "PQ": 0.0001124042687776597,
+  "QQ": 0.0005393003435455638
+ },
+ "rows": [
+  {
+   "N": 4,
+   "sp": 0.39269908169872414,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 3.8336731110692845,
+     "C": 4.287337675331362,
+     "E": 3.3321138109215807
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 3.3321138109215807,
+    "cover_min_CE": 368.909886946019,
+    "W_min_ACE_over_s0": 3.3321138109215807,
+    "cover_min_ACE": 368.909886946019
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 0.0,
+     "E": 0.0,
+     "A": 3.8336731110692845
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 0.0,
+    "cover_min_CE": null,
+    "W_min_ACE_over_s0": 0.0,
+    "cover_min_ACE": null
+   }
+  },
+  {
+   "N": 5,
+   "sp": 0.3141592653589793,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.203374482713237,
+     "C": 4.731268128583627,
+     "E": 3.8202134809882575
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 3.8202134809882575,
+    "cover_min_CE": 350.82836166738656,
+    "W_min_ACE_over_s0": 3.8202134809882575,
+    "cover_min_ACE": 350.82836166738656
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 0.4828935839693238,
+     "E": 0.0,
+     "A": 4.203374482713237
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 0.0,
+    "cover_min_CE": null,
+    "W_min_ACE_over_s0": 0.0,
+    "cover_min_ACE": null
+   }
+  },
+  {
+   "N": 8,
+   "sp": 0.19634954084936207,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.570114587833002,
+     "C": 5.1640875682015235,
+     "E": 4.278556899086799
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.278556899086799,
+    "cover_min_CE": 447.5023495196054,
+    "W_min_ACE_over_s0": 4.278556899086799,
+    "cover_min_ACE": 447.5023495196054
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 4.2483953237815015,
+     "E": 0.0,
+     "A": 4.570114587833002
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 0.0,
+    "cover_min_CE": null,
+    "W_min_ACE_over_s0": 0.0,
+    "cover_min_ACE": null
+   }
+  },
+  {
+   "N": 10,
+   "sp": 0.15707963267948966,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.650619892138342,
+     "C": 5.258157391301929,
+     "E": 4.376438886062053
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.376438886062053,
+    "cover_min_CE": 534.6360262654273,
+    "W_min_ACE_over_s0": 4.376438886062053,
+    "cover_min_ACE": 534.6360262654273
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 4.70512450435213,
+     "E": 0.8055529617880121,
+     "A": 4.650619892138342
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 0.8055529617880121,
+    "cover_min_CE": 15780.172963034696,
+    "W_min_ACE_over_s0": 0.8055529617880121,
+    "cover_min_ACE": 15780.172963034696
+   }
+  },
+  {
+   "N": 12,
+   "sp": 0.1308996938995747,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.693768984706144,
+     "C": 5.308441708629546,
+     "E": 4.428543962643173
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.428543962643173,
+    "cover_min_CE": 626.5551182593338,
+    "W_min_ACE_over_s0": 4.428543962643173,
+    "cover_min_ACE": 626.5551182593338
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 4.935137424669566,
+     "E": 2.604732225558226,
+     "A": 4.693768984706144
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 2.604732225558226,
+    "cover_min_CE": 1811.1525698555208,
+    "W_min_ACE_over_s0": 2.604732225558226,
+    "cover_min_ACE": 1811.1525698555208
+   }
+  },
+  {
+   "N": 14,
+   "sp": 0.1121997376282069,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.7195947013657955,
+     "C": 5.3384933036379865,
+     "E": 4.459614779516241
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.459614779516241,
+    "cover_min_CE": 720.8307420034268,
+    "W_min_ACE_over_s0": 4.459614779516241,
+    "cover_min_ACE": 720.8307420034268
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 5.068646184090168,
+     "E": 3.236390474985186,
+     "A": 4.7195947013657955
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 3.236390474985186,
+    "cover_min_CE": 1368.6933704192716,
+    "W_min_ACE_over_s0": 3.236390474985186,
+    "cover_min_ACE": 1368.6933704192716
+   }
+  },
+  {
+   "N": 16,
+   "sp": 0.09817477042468103,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.736280749274362,
+     "C": 5.3578919745089895,
+     "E": 4.479644693043374
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.479644693043374,
+    "cover_min_CE": 816.4560310604842,
+    "W_min_ACE_over_s0": 4.479644693043374,
+    "cover_min_ACE": 816.4560310604842
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 5.153390852798435,
+     "E": 3.5867538962783456,
+     "A": 4.736280749274362
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 3.5867538962783456,
+    "cover_min_CE": 1273.552292044063,
+    "W_min_ACE_over_s0": 3.5867538962783456,
+    "cover_min_ACE": 1273.552292044063
+   }
+  },
+  {
+   "N": 20,
+   "sp": 0.07853981633974483,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.755828156741896,
+     "C": 5.380599529754792,
+     "E": 4.5030650724921175
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.5030650724921175,
+    "cover_min_CE": 1009.9817040645817,
+    "W_min_ACE_over_s0": 4.5030650724921175,
+    "cover_min_ACE": 1009.9817040645817
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 5.251243510994214,
+     "E": 3.958780436490691,
+     "A": 4.755828156741896
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 3.958780436490691,
+    "cover_min_CE": 1306.7939690344635,
+    "W_min_ACE_over_s0": 3.958780436490691,
+    "cover_min_ACE": 1306.7939690344635
+   }
+  },
+  {
+   "N": 24,
+   "sp": 0.06544984694978735,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.766412683681326,
+     "C": 5.3928872879116785,
+     "E": 4.515726993727177
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.515726993727177,
+    "cover_min_CE": 1205.1908959578961,
+    "W_min_ACE_over_s0": 4.515726993727177,
+    "cover_min_ACE": 1205.1908959578961
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 5.303615163549906,
+     "E": 4.146673014267342,
+     "A": 4.766412683681326
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.146673014267342,
+    "cover_min_CE": 1429.26124391979,
+    "W_min_ACE_over_s0": 4.146673014267342,
+    "cover_min_ACE": 1429.26124391979
+   }
+  },
+  {
+   "N": 32,
+   "sp": 0.04908738521234052,
+   "C2standin": {
+    "W_over_s0": {
+     "A": 4.776913666406666,
+     "C": 5.405072567380023,
+     "E": 4.528275392174002
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.528275392174002,
+    "cover_min_CE": 1598.0275886171455,
+    "W_min_ACE_over_s0": 4.528275392174002,
+    "cover_min_ACE": 1598.0275886171455
+   },
+   "true": {
+    "W_over_s0": {
+     "C": 5.355163087258995,
+     "E": 4.325257773961872,
+     "A": 4.776913666406666
+    },
+    "note_A": "A uses C2-edge stand-in (true M_psi at A not computed)",
+    "W_min_CE_over_s0": 4.325257773961872,
+    "cover_min_CE": 1751.5637324890743,
+    "W_min_ACE_over_s0": 4.325257773961872,
+    "cover_min_ACE": 1751.5637324890743
+   }
+  }
+ ]
+}
