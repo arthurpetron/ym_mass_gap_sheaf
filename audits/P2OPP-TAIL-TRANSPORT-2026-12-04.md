@@ -9420,3 +9420,83 @@ All 75/75 stages in `run_cell.py` exited 0 (`all_ok` / `closes: true` across L1-
 - `delta_L = 1.3e-9` is a design margin certified directly via the `c151` corner LMIs (intermediate `c138`-`c146` outputs subtracting `delta_L` are not standalone `rigorous*`; only `c151`-`c155` are).
 - `c155_refold` was not run (`run_cell.py` invoked without `--refold`).
 - Stored binary64 input convention (a) and transport convention (b) remain open as noted in `a155_fcert.json`.
+
+## Addendum 162 (2026-12-19, ~22:35 PT): C2 3D and C1 u C2 union closure in all 5 psi layers; bulk interior Delta* survey, FD curvature and macro-cell cover budget [U(1)-false; numeric stand-in model, corner LMIs rigorous* float64, psi-majorants Cholesky-certified]
+
+Files (all in `a18/`): `a162_cell.py`, `a162_f.py`, `a162_gtchk.py`, `a162_gp.py`, `a162_bulkcurv.py`, `a162_bulk_survey.py`; outputs `a162_f02.json`, `a162_f12.json`, `a162_gtchk.json`, `a162_c2cell_{01,12,24,46,68}.json`, `a162_c1c2union_{01,12,24,46,68}.json`, `a162_gp_{A,B,C,D,E,F}.json`, `a162_gp_{A,C,E}{0,1}{p,m}.json`, `a162_bulkcurv_{A,C,E}.json`, `a162_bulk_survey.json`, `build25_a162_12.json`, `build25_a162_{A..F}.json`, `build25_a162_{A,C,E}{0,1}{p,m}.json`. Scratch: `/tmp/ym35/a162/` (log `chain.log`).
+
+**Claim tags.** Everything below uses the numeric (float64) stand-in model of A156-A158 (`a156_cell.py`/`a158_cell.py` lineage), NOT the full A136-A155 arb chain. Corner LMIs are re-verified by full `eigvalsh` (rigorous* float64, unenclosed LAPACK); the psi-majorants come from the exact Fourier expansion with Cholesky-certified block norms; the t0/t1 second-difference curvature inputs are numeric stand-ins. Nothing here is rigorous in the A140-A154 sense.
+
+### 1. Part 1: C2 3D and C1 u C2 (witnesses `/tmp/ym35/a162/best/`, ADMM `a157_admm.py`, `STOPLB=5e-6`)
+New corner ADMM witnesses at the C2 outer edge: '02|j' lambda_min(G' + L) 5.251e-6, 5.254e-6, 5.034e-6, 5.037e-6, 5.054e-6, 5.026e-6 and '12|j' 5.077e-6, 5.054e-6, 5.004e-6, 5.039e-6, 5.075e-6, 5.054e-6 (j = 0,1,2,4,6,8; rigorous* float64). psi-majorant Fourier checks: `a162_f02.json` alias tail k=9..16 1.00e-17, off-grid rel 3.0e-15; `a162_f12.json` 1.02e-17, 3.4e-15. Rebuilt k12 psi-cache vs stored A117/A111 matrices: `a162_gtchk.json` all differences 0.0.
+
+C2 3D = [3pi/4, 3pi/4 + pi/64] x [pi/64, pi/32] x psi layer, corners {01|j, 11|j, 02|j, 12|j}; C1 u C2 = [3pi/4, 3pi/4 + pi/64] x [0, pi/32] x psi layer (t1 width 2 s0), corners {000, 100, 02|j, 12|j}. Surplus at the best back-off (0.95 in every case):
+
+| psi layer | C2 3D surplus | C2 `whatif_2t0` | C1 u C2 surplus | union `whatif_2t0` (2x2 macro) | union `whatif_2t1` | min corner LMI margin C2 / union |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 [pi/2, pi/2+pi/16] | 4.4149e-6 | 4.1235e-6 | 4.0467e-6 | 3.7321e-6 | 1.8363e-6 | 2.01e-8 / 1.49e-8 |
+| L2 [.., pi/2+pi/8] | 4.3458e-6 | 4.0504e-6 | 4.0018e-6 | 3.6837e-6 | 1.7368e-6 | 1.32e-8 / 1.30e-8 |
+| L3 [.., pi/2+pi/4] | 3.2626e-6 | 2.9111e-6 | 2.7909e-6 | 2.3995e-6 | -3.3757e-6 | 2.54e-8 / 2.28e-8 |
+| L4 [.., pi/2+3pi/8] | 3.2795e-6 | 2.9268e-6 | 2.7956e-6 | 2.4076e-6 | -5.9419e-6 | 2.08e-8 / 2.25e-8 |
+| L5 [.., pi] | 3.3196e-6 | 2.9509e-6 | 2.7767e-6 | 2.3745e-6 | -7.9147e-6 | 2.56e-8 / 2.36e-8 |
+
+- C2 3D closes in all five layers (min 3.2626e-6, L3), and stays positive when doubled in t0 or t1.
+- C1 u C2 closes as one cell in all five layers (min 2.7767e-6, L5). Doubling the union in t0 (`whatif_2t0`, a 2 x 2 s0-unit macro-cell in (t0, t1)) stays positive in all five layers (min 2.3745e-6); doubling in t1 fails in L3-L5.
+- psi-majorant Cholesky stats: 360-365 factorisations per cell, 2-6 raises, 0 Frobenius fallbacks, max mu/estimate 1.0416.
+
+### 2. Part 2: bulk interior Delta* survey (ADMM `a157_admm.py` with `GPATH`, `ADAPT=0`, `CHK=4`, DATA25 = `data27/kc00`)
+Points A (3pi/4, pi/16), B (5pi/8, pi/16), C (5pi/8, pi/8), D (pi/2, pi/8), E (pi/2, pi/4), F (3pi/8, pi/4). LB = lambda_min(G' + L) by full eigvalsh (rigorous* float64 for the stored witness); UB = dual bound.
+
+| point | psi | LB | UB | LB iter |
+|---|---|---:|---:|---:|
+| A | pi/2 | 5.6360e-6 | 2.1023e-5 | 47 |
+| B | pi/2 | 4.7209e-6 | 1.3680e-5 | 49 |
+| C | pi/2 | 4.8192e-6 | 1.6973e-5 | 44 |
+| D | pi/2 | 4.1650e-6 | 2.2539e-5 | 39 |
+| E | pi/2 | 3.2881e-6 | 4.3512e-5 | 33 |
+| F | pi/2 | 3.7949e-6 | 3.1564e-5 | 31 |
+| A | 0 | 1.1614e-6 | 5.2511e-5 | 87 (continuation 1) |
+| E | 0 | 1.9848e-6 | 2.9976e-5 | 56 (continuation 2) |
+
+- psi = 0 history: the first psi = 0 attempts failed immediately (`bulkadmm.sh` passed an empty `PSI`); reruns (330 s) gave A -1.0814e-5 (it 44) and E -1.4138e-5 (it 43), both unconverged warm starts. A continuation 1 (WARMZ, 900 s) gave +1.1614e-6. E continuation 1 reached -1.5912e-6 (it 75); E continuation 2 (WARMZ from `bulk_E_0_c1/{L,Zs}.bin`, 900 s; an earlier start at 22:14 PT was killed at iteration 3 and restarted cleanly at 22:16 PT) crossed zero at iteration 23 and ended at **+1.9848e-6** (it 56, peak RSS 789 MiB). Both psi = 0 points are positive; no further continuation was run.
+- All LB <= UB; P_V L residuals <= 8.4e-19, Zperp <= 7.2e-16.
+
+FD curvature at psi = pi/2 (central second differences, step h = pi/64), full operator norm ||D^2 G'||:
+
+| point | lambda_min(G'+L) | m = 0.95 lambda_min | ||D00|| | ||D11|| |
+|---|---:|---:|---:|---:|
+| A | 5.6360e-6 | 5.3542e-6 | 1.4170e-3 | 2.8813e-3 |
+| C | 4.8192e-6 | 4.5782e-6 | 7.3896e-4 | 1.5669e-3 |
+| E | 3.2881e-6 | 3.1237e-6 | 5.2514e-4 | 9.6846e-4 |
+
+Implied square macro-cell FULL widths W (E_b = W^2/8 |D^2|_b, a162_cell convention), with half-width W/2:
+
+| scenario | A W (W/2) | C W (W/2) | E W (W/2) | W_min / s0 |
+|---|---:|---:|---:|---:|
+| t0/t1 only (psi fixed) | 0.2351 (0.1176) | 0.2661 (0.1330) | 0.2231 (0.1115) | 4.54 |
+| psi layer pi/16 (C2-edge M_psi stand-in) | 0.2243 (0.1122) | 0.2535 (0.1267) | 0.2100 (0.1050) | 4.28 |
+| psi layer pi/8 (C2-edge M_psi stand-in) | 0.1882 (0.0941) | 0.2105 (0.1052) | 0.1636 (0.0818) | 3.33 |
+
+psi layers of width pi/4 or the full pi/2 give W = 0 (surplus already negative at s0) at A, C, E: bulk macro-cells must be split in psi.
+
+Cover budget for Delta* x psi (area pi^2/4 = 2.4674, psi length pi/2), `a162_bulk_survey.json`:
+
+| cover | 2D cells (conservative / median) | psi layers | total (conservative / median) |
+|---|---:|---:|---:|
+| uniform C1-size cells (side s0 = pi/64, C1 psi layers) | 1024 | 5 | 5120 |
+| bulk macro, psi layers pi/16 | 55.9 / 49.0 | 8 | 448 / 392 |
+| bulk macro, psi layers pi/8 | 92.2 / 69.7 | 4 | 369 / 279 |
+
+Compared with `a156_cover.md` sec. 2 (A108: 2,401-11,881 corners for a uniform 2D cover, 10^4-10^5 h for the cover at C1 cost), the bulk curvature supports cells ~3.3-4.5 s0 wide, cutting the total Delta* x psi cell count by about 11-18x relative to uniform C1-size cells. The ridge strip t1 <= pi/16 has area 0.5590 (22.66% of Delta*) and is not covered by these bulk widths; it still needs C1-type cells.
+
+### 3. Reproduction (serial, `./run18.sh`: 1 GiB AS, 1 thread, nice 19, `python3 -P`, venv2)
+- Part 1: `MODE=cell JA=a JB=b OUTJ=a162_c2cell_ab.json ./run18.sh ... a162_cell.py`; add `UNION=1` and `OUTJ=a162_c1c2union_ab.json` for the union (`/tmp/ym35/a162/cells.sh`).
+- Part 2 ADMM: `DATA25=$PWD/data27/kc00 BTAG=kc00 GPATH=/tmp/ym35/a162/G/<pt>.bin PSI=<psi> ADAPT=0 CHK=4 ./run18.sh <name> a157_admm.py run <outdir> <warm L.bin> 3e-4 60 330 1.6`; continuations add `WARMZ=<prev Zs.bin>` and use budget 900.
+- Curvature: `PT=A ./run18.sh a162_bulkcurv_A a162_bulkcurv.py` (C, E likewise). Summary: `./run18.sh a162_bulk_survey a162_bulk_survey.py`.
+
+### 4. Caveats
+- Numeric stand-in model only: no accumulator, no arb enclosure; the t0/t1 curvature inputs (Part 1 stand-ins, Part 2 FD second differences) are numeric, and the FD curvature is a finite-step estimate, not a bound on the true second derivative.
+- The bulk M_psi is unknown; the psi-layer scenarios use the C2-edge psi majorant (max PP 5.7014e-5, PQ 1.1240e-4, QQ 5.3930e-4) as a stand-in.
+- Cover counts are area / W^2 estimates without boundary effects, ridge-strip refinement, or per-cell witness cost; they are budgets, not certificates.
+- Stored binary64 input convention (a) and transport convention (b) remain open, as in A155/A161.
+- The S <= 4 truncation tail and T0 compression gap (a156_cover O4) remain open.
