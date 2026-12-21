@@ -9535,3 +9535,55 @@ With the true M_psi at E, the model surplus is negative at W = 0 for every C1 ps
 - Numeric stand-in model (FD curvature, float64); no arb enclosure.
 - True M_psi computed only at C and E.
 - Conventions (a) stored binary64 inputs and (b) transport remain open.
+
+## Addendum 164 (2026-12-20, 17:45 PT): convention (b) transport M = kop(u_left(dl)) closed completely in 128-bit arb, and 7/8 components of convention (a) closed in 128-bit arb + Ozaki on both C1 and C1+ [U(1)-false; rigorous (verified binary64 + arb, 128-bit + Ozaki); T_k remains the sole open piece of (a)]
+
+Files (`a18/`): `a164_conv_b.py`, `a164_conv_a.py`, `a164_recomb.py`; outputs `a164_conv_b.json`, `a164_conv_a.json`, `a164_recomb_C1.json`, `a164_recomb_C1plus.json`. Scratch `/tmp/ym35/a164/`.
+
+### 1. Convention (b) closed completely in 128-bit arb (`a164_conv_b.json`)
+For every distinct transport angle `dl = j * pi / 16` used across C1, C1+ (`mats.jsonl`), and all corner LMIs (`j in {0, 1, 2, 4, 6, 8}`; 49 unique float `j` values in total), we construct the exact 14x14 real orthogonal representation `u_ex(dl) = diag(1, I_2 x U(dl), I_3 x D^2(dl))` directly in 128-bit `arb` (where `U(dl) = [[cos dl, -sin dl], [sin dl, cos dl]]` and `D^2(dl) = iso^T (U(dl) x U(dl)) iso`), verify exact orthogonality (`max ||u_ex^T u_ex - I||_F <= 5.064e-37`), and bound `M_fl(dl) - M_ex_Q(dl)` (`M_ex_Q = Q^T u_ex^{(x)3} Q`) rigorously via telescoping on `u_fl - u_ex`, Higham rounding of the 3 `einsum` contractions and `Q^T T3`, and direct `fro_ub` of the zeroed K-off-blocks:
+- `max ||u_fl - u_ex||_F <= 5.910e-15`; `max ||K_off(M_raw)||_F <= 8.038e-14`; `max e_kop_round <= 6.687e-10`.
+- `max ||M_fl(dl) - M_ex_Q(dl)||_2 <= 6.688e-10` (`||.||_F <= 6.690e-10`).
+- Exact orthogonality: `||M_ex_Q^T M_ex_Q - I||_2 <= 3.348e-9` on stored `Q` (and `= 0` identically on `Q_exact`).
+- At `dl = pi` (`j = 8`), `u_ex(pi) = diag(1, -I_4, I_9)` is exact integer diagonal; Ozaki error-free slicing tightens `||M_fl(pi) - M_ex_Q(pi)||_F <= 9.613e-14`.
+
+### 2. Convention (a) audit and closure of 7/8 components in 128-bit arb + Ozaki (`a164_conv_a.json`)
+| Component | Status | Rigorous 128-bit arb (+ Ozaki) bound |
+|---|---|---|
+| `Pi1` (196x196) | **CLOSED** | Exact rational `su2.cg_exact` (55 vectors, `max_gram_err <= 1.048e-37`): `||Pi1_fl - Pi1_ex||_F <= 1.553e-15`, `dPV_op <= 4.659e-15`. |
+| `kh` (38,416) | **CLOSED** | Exact `(779/1000)^(diagK/2)` (15 integer Casimir values): `||kh_fl - kh_ex||_inf <= 5.709e-17`, `||.||_2 <= 4.386e-15`. |
+| `Q` (2744x2744) | **CLOSED** | Prover choice; exact signed-permutation K-involution `M1_ex = R1^{(x)3}`: `||M1_ex Q - Q sgn||_F <= 8.553e-14`, Ozaki `||Q^T Q - I||_F <= 1.419e-13`, polar distance to exact orthogonal K-eigenbasis `||Q - Q_exact||_2 <= 1.565e-13`. |
+| `Omt` (2744x2744) | **CLOSED** | Exact generator `W_P^T Q^T (om1 x I x I + I x om1 x I + I x I x om1) Q W_P` (Ozaki): `||Omt_stored - Omt_ex_QW||_F <= 1.508e-12` (float diff `4.549e-13`), `||Omt_ex_QW||_2 <= 6.000000000001692` (both C1 and C1+). |
+| `W` (2744x2744) | **CLOSED** | Prover choice; Ozaki `||W^T W - I||_F <= 1.347e-13`, polar `<= 6.737e-14`, parity-involution defect `||W^T M_ex_Q(pi) W - diag(ev)||_2 <= 3.051e-13` (both C1 and C1+). |
+| `E` (`E_L`, 5+5) | **CLOSED** | Prover choice; orthogonality `||E_L^T E_L - I||_F <= 1.687e-9` already certified in `a150_rest.json` and propagated via `kappa` in `a151/c151`. |
+| `L` (14+14 witnesses) | **CLOSED** | Prover choice; symmetry enforced + NEW rigorous `||P_V_ex(U L_s U^*)||_F <= 1.320e-12` (C1) and `<= 1.321e-12` (C1+) across all 14+14 corner witnesses. |
+| `T_k` (19.6 GB) | **OPEN** | `/tmp/ym35/a120/Tk` (44 files, 1.52 GB) + `/tmp/ym35/a121/Tk` (6,192 files, 18.11 GB): 85 Fourier modes of `S' = 4` `T_ex` across 144 charge blocks. Sole remaining open piece of convention (a). |
+
+### 3. Recombined C1 and C1+ 5-layer surpluses (`a164_recomb_C1.json`, `a164_recomb_C1plus.json`)
+All bounds are propagated into (i) all 30 corner LMIs of `a151/c151` (`d_M`, `d_PVL`, `d_Pi1`, `d_kh`, `d_Q` — all 30 pass strictly on both C1 and C1+, even at `x100` stress: C1 `min_margin_ba = 2.151e-9`, `min_margin_x100 = 2.010e-9`; C1+ `min_margin_ba = 3.092e-8`, `min_margin_x100 = 2.758e-8`), (ii) accumulator `DACC` (`delta_acc_add_ub = 3.031e-10` on C1, `3.001e-10` on C1+), and (iii) `a155/c155` `DF155` (`e_EW` and `ad(X)` with `dOmt_total`). Baseline `a155_fcert.json` is reproduced to `1.00e-14` (C1) and `4.23e-16` (C1+).
+
+| Cell / Layer | A155 before | Closed (b) only | Closed (b) + 7/8 (a) | Impact (b)+(a) | Stress x100 (b) only | Stress x100 (b)+(a) |
+|---|---:|---:|---:|---:|---:|---:|
+| C1 L1 | 1.2697e-7 | 1.2695e-7 | **1.2635e-7** | 6.210e-10 | 1.2392e-7 | 6.326e-8 |
+| C1 L2 | 1.0701e-7 | 1.0700e-7 | **1.0639e-7** | 6.220e-10 | 1.0338e-7 | 4.272e-8 |
+| C1 L3 | 2.3544e-8 | 2.3479e-8 | **2.2873e-8** | 6.714e-10 | 7.649e-9 | -5.299e-8 |
+| C1 L4 | 2.1823e-8 | 2.1758e-8 | **2.1152e-8** | 6.713e-10 | 5.863e-9 | -5.477e-8 |
+| C1 L5 | 3.4075e-8 | 3.4010e-8 | **3.3404e-8** | 6.710e-10 | 1.821e-8 | -4.243e-8 |
+| C1+ L1 | 4.3910e-6 | 4.3910e-6 | **4.3904e-6** | 6.153e-10 | 4.3879e-6 | 4.3279e-6 |
+| C1+ L2 | 4.2424e-6 | 4.2424e-6 | **4.2418e-6** | 6.163e-10 | 4.2387e-6 | 4.1787e-6 |
+| C1+ L3 | 4.0002e-6 | 4.0001e-6 | **3.9995e-6** | 6.670e-10 | 3.9841e-6 | 3.9239e-6 |
+| C1+ L4 | 3.9959e-6 | 3.9959e-6 | **3.9953e-6** | 6.670e-10 | 3.9796e-6 | 3.9195e-6 |
+| C1+ L5 | 4.0015e-6 | 4.0014e-6 | **4.0008e-6** | 6.665e-10 | 3.9855e-6 | 3.9252e-6 |
+
+All 5/5 layers close rigorously on BOTH C1 (32x–200x above total (b)+(a) impact; 5/5 pass `x100` stress on (b) alone) and C1+ (5/5 pass `x100` stress on both (b) alone and (b)+(a) combined).
+
+### 4. Repro commands and remaining caveats
+- Repro (in `a18/`, serially via `./run18.sh`):
+  - `./run18.sh a164_conv_b a164_conv_b.py`
+  - `./run18.sh a164_conv_a a164_conv_a.py`
+  - `CELLCFG=cellchain/cells/C1.json ./run18.sh a164_recomb_C1 a164_recomb.py C1`
+  - `CELLCFG=cellchain/cells/C1plus.json ./run18.sh a164_recomb_C1plus a164_recomb.py C1plus`
+- Remaining open caveats:
+  - **(a) residual**: stored binary64 Fourier modes `T_k` (19.6 GB, `/tmp/ym35/a120/Tk` and `a121/Tk`) remain unenclosed in `arb`.
+  - **(c)** `S <= 4` truncation tail and `T0` compression gap (`a156_cover` O4) remain open.
+  - **(d)** Cover of `Delta* \ (C1 u C1+)` remains open.
