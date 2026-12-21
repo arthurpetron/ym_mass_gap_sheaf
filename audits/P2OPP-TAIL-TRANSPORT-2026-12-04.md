@@ -9587,3 +9587,75 @@ All 5/5 layers close rigorously on BOTH C1 (32x–200x above total (b)+(a) impac
   - **(a) residual**: stored binary64 Fourier modes `T_k` (19.6 GB, `/tmp/ym35/a120/Tk` and `a121/Tk`) remain unenclosed in `arb`.
   - **(c)** `S <= 4` truncation tail and `T0` compression gap (`a156_cover` O4) remain open.
   - **(d)** Cover of `Delta* \ (C1 u C1+)` remains open.
+
+## Addendum 165 (2026-12-20, ~19:35 PT): E bulk macro-cell M_E, 4-corner test of psi Layer 0 with 16 psi layers (s_psi = pi/32): Layer 0 does NOT close at W = 3 s0 (net surplus -5.146e-8; closes only for W <= 2.965 s0); corner 00 psi profile and the negative J = 9 witness [U(1)-false; numeric stand-in model, corner LMIs rigorous* float64, psi-majorants Cholesky-certified]
+
+Files (a18/): `a165_gt.py`, `a165_pack_A.py`, `a165_macrocell.py` (PHASE=basis / PHASE=close), `a165_mpsi_fast.py`, `a165_summary.py`; outputs `a165_macrocell.json`, `a165_summary.json`, `a165_basis_0_1.json`, `a165_mpsi_{00,10,01,11}.json`, `a165_admm_{00,10,01,11}_{0,1}.json`, `a165_admm_00_{3,5,6,9}.json`, `a165_admm_00_9_ext.json`, `a165_m_{00,10,01,11}_{0,1}.json`, `build25_a165_{00,10,01,11}.json` (all small metadata JSONs copied from scratch `/tmp/ym35/a165/meta/`). No `.bin`/`.npy`/logs committed.
+
+**Claim tags [U(1)-false].** Corner LB = lambda_min(G' + L) of the stored ADMM witness (`a157_admm.py`, DATA25 = `data27/kc00`) by full `eigvalsh`: rigorous* (float64, unenclosed LAPACK). Corner LMI (Schur-complement Lambda, re-verified by full `eigvalsh`): rigorous* (float64). M_psi: 32-sample Fourier expansion with Cholesky-certified block norms (80 factorisations per corner, 0 raises, 0 Frobenius fallbacks, max mu/est 1.001): Cholesky-certified (float64). t0/t1 curvature D00/D11 at E: numeric FD second differences (`a162_bulkcurv_E.json`), a stand-in, not a bound. The 3D surplus itself: numeric stand-in model (A162/A163 lineage), not rigorous in the arb sense.
+
+### 1. Cell and Layer 0 corners
+M_E is centred at E = (pi/2, pi/4) with full width W = 3 s0 = 3pi/64 (half-width h = 3pi/128), so t0 in [61pi/128, 67pi/128] = [1.4971652489763858, 1.6444274046134073] and t1 in [29pi/128, 35pi/128] = [0.7117670855789375, 0.8590292412159590]. Corners: 00 = (61pi/128, 29pi/128), 10 = (67pi/128, 29pi/128), 01 = (61pi/128, 35pi/128), 11 = (67pi/128, 35pi/128). psi is split into 16 layers of width s_psi = pi/32; Layer 0 = [pi/2, pi/2 + pi/32] = [1.5707963267948966, 1.6689710972195777].
+
+| corner | J | psi | ADMM LB | ADMM UB | eigvalsh lmin (packed) |
+|---|---:|---|---:|---:|---:|
+| 00 | 0 | pi/2 | 3.585834966532098e-6 | 4.6877413791666424e-5 | 3.5858349665312705e-6 |
+| 00 | 1 | 17pi/32 | 3.604692482728017e-6 | 4.7654015141070365e-5 | 3.6046924827279927e-6 |
+| 10 | 0 | pi/2 | 3.347277035111338e-6 | 4.244806948390629e-5 | 3.3472770351122115e-6 |
+| 10 | 1 | 17pi/32 | 3.94165331186023e-6 | 4.846776654660129e-5 | 3.941653311860922e-6 |
+| 01 | 0 | pi/2 | 3.3368846052600985e-6 | 3.9607548258948964e-5 | 3.3368846052605593e-6 |
+| 01 | 1 | 17pi/32 | 3.3536368567554016e-6 | 4.19170453922318e-5 | 3.3536368567552394e-6 |
+| 11 | 0 | pi/2 | 3.2574980788811855e-6 | 3.955155140088609e-5 | 3.2574980788814324e-6 |
+| 11 | 1 | 17pi/32 | 3.26526556278725e-6 | 4.1440320673487096e-5 | 3.265265562786694e-6 |
+
+All 8 Layer 0 corner endpoints are positive [U(1)-false; rigorous* (float64)]. LB_min = 3.2574980788814324e-6 (corner 11|0). Layer basis: LC = 5e-5, rank r = 2243.
+
+### 2. Layer 0 3D closure (PHASE=close, re-run at finalisation: output byte-identical, sha256 9c5f7b04...2f2f) [U(1)-false; numeric stand-in model]
+M_psi per corner, Layer 0 (PP / PQ / QQ) [Cholesky-certified]: 00 6.0648e-4 / 1.0076e-3 / 2.2094e-3; 10 5.5342e-4 / 1.0259e-3 / 2.2212e-3; 01 8.0005e-4 / 1.2746e-3 / 2.6203e-3; 11 7.5788e-4 / 1.2979e-3 / 2.6368e-3. The cell uses the corner maximum M_psi_max = 8.000544125998659e-4 / 1.297871490204539e-3 / 2.636846085414739e-3.
+
+| back-off f | m = f LB_min | Lambda | surplus at W = 3 s0 | W_max / s0 |
+|---|---:|---:|---:|---:|
+| 0.75 | 2.4431235591610743e-6 | 2.840426402230068e-5 | -2.4998913871971566e-7 | 2.7833232128646204 |
+| 0.80 | 2.605998463105146e-6 | 2.661029477200752e-5 | -1.4557552318434875e-7 | 2.882022720871849 |
+| 0.85 | 2.7688733670492176e-6 | 2.4490655718144253e-5 | -7.005061466253485e-8 | 2.9476100248516333 |
+| **0.90 (best)** | 2.931748270993289e-6 | 2.1962733815347687e-5 | **-5.1458227878729806e-8** | **2.9653982018051903** |
+| 0.95 | 3.0946231749373605e-6 | 1.8920777109133294e-5 | -1.706370511862303e-7 | 2.9026411584397662 |
+
+Corner LMI verification at f = 0.90 (min eig of the LMI residual) [rigorous* (float64)]: 00|0 6.477e-7, 00|1 6.343e-7, 10|0 4.136e-7, 10|1 1.005e-6, 01|0 4.019e-7, 01|1 1.839e-7, 11|0 3.167e-7, 11|1 -4.356e-20. The 11|1 value is zero to rounding, so the corner LMIs hold at the certified level and are not what fails.
+
+Loss decomposition at f = 0.90, W = 3 s0 (loss = m - surplus, with the same Schur formula):
+- e at W = 3 s0: PP 2.174146897995205e-6, PQ 3.1671007165287817e-6, QQ 6.63322530794339e-6; Schur term PQ^2/denom = 8.090596008768138e-7 (denom 1.2397760236411008e-5).
+- R_edge (t0/t1 curvature only, psi remainder off) = 1.3753313527837026e-6.
+- R_psi (psi remainder only, W = 0) = 1.1181138605945881e-6.
+- R_total (both) = 2.983206498872019e-6 = m - net surplus. R_edge + R_psi = 2.4934452133782907e-6; the interaction (Schur cross term) adds 4.897612854937281e-7.
+- **Net surplus = m - R_total = -5.1458227878729806e-8.**
+
+**Verdict [U(1)-false; numeric stand-in model]: Layer 0 of M_E does NOT close at W = 3 s0.** The miss is small (1.8% of m). The largest width with non-negative surplus in Layer 0 is W_max = 2.9653982018051903 s0 = 0.14556364383999326. What-if surplus at f = 0.90: W = 2.0 s0 +1.068073842521316e-6, W = 2.5 s0 +5.946784090664728e-7, W = 3.0 s0 -5.1458227878729806e-8, W = 3.5 s0 -9.380809837341198e-7. Layers 1..15 were not tested.
+
+### 3. Corner 00 psi profile [U(1)-false; rigorous* (float64) for each stored witness]
+| J | psi | LB | UB | iters (LB it) | warm start |
+|---:|---|---:|---:|---|---|
+| 0 | pi/2 | 3.585834966532098e-6 | 4.6877413791666424e-5 | 4 (3), early stop | A162 bulk_E_pi_2 |
+| 1 | 17pi/32 | 3.604692482728017e-6 | 4.7654015141070365e-5 | 8 (7), early stop | continuation |
+| 3 | pi/2 + 3pi/32 = 1.8653206381 | 1.3107847134446952e-6 | 4.707251329809683e-5 | 17 (16) | continuation |
+| 5 | pi/2 + 5pi/32 = 2.0616701789 | 2.6021863999155045e-7 | 4.313525787541172e-5 | 38 (37) | continuation |
+| 6 | pi/2 + 6pi/32 = 2.1598449493 | 4.391737151972398e-7 | 3.983460737968177e-5 | 35 (34) | continuation |
+| 9 | pi/2 + 9pi/32 = 2.4543692606 | **-7.518421041412609e-6** | 4.7919072407858565e-5 | 19 (18) | continuation |
+| 9 ext | 2.4543692606 | **-8.91020455492736e-6** | 4.5152865497270685e-5 | 60 (59) | A162 bulk_E_pi_2 (fresh) |
+
+Diagnosis of J = 9: LB is the value attained by the stored witness, so a negative LB means only that this witness does not certify positivity. It is not an upper bound on the optimum. The dual UB stays positive (4.52e-5 at the end of the extended run), so the sign of the optimal lambda_min at (corner 00, J = 9) is **undecided**. Both runs were still climbing slowly at the end: the continuation went from -1.788e-5 (it 3) to -7.518e-6 (it 18), and the fresh extended run went from -4.044e-5 (it 3) to -8.910e-6 (it 59), gaining about 6.3e-7 per 4 iterations near the end. Neither run crossed zero, and neither rules it out. The profile does fall by about an order of magnitude from J = 1 (3.60e-6) to J = 5/6 (2.6e-7 / 4.4e-7), so the certified margin at corner 00 gets thin well before J = 9.
+
+### 4. Implications for the Delta* x psi cover [U(1)-false; numeric budgets, not certificates]
+- The A163 candidate (N = 16 psi layers, E model width ~3.6 s0, cover ~1274 cells) is not confirmed by the corner test. Even in the most favourable layer, Layer 0 next to psi = pi/2, the 3 s0 cell misses by 5.146e-8, and the Layer 0 width limit is 2.965 s0.
+- If the E width were capped at 2.965 s0 instead of 3 s0, the E-cell count would grow by (3/2.9654)^2 = 1.0235, about 2.3%. This is minor. The real risk is in higher psi: at corner 00 the certified margin drops to ~3e-7 at J = 5, 6, and the J = 9 witness is negative. If later layers need much smaller cells, or cannot be certified at all, the cover count grows as 1/W^2.
+- The undecided J = 9 witness blocks any claim that layers containing psi = pi/2 + 9pi/32 close at corner 00. Next steps: a longer ADMM continuation at (corner 00, J = 9), ideally with a Z warm start, and Layer 0 at W = 2.9 s0 or a direct test of layers 1..15 before revising the cover budget.
+- This addendum makes no claim about the other 15 psi layers, other bulk points, or the ridge strip.
+
+### 5. Reproduction (serial, `./run18.sh`: 1 GiB AS, 1 thread, nice 19)
+- `PHASE=close LAYERS=0_1 OUTJ=/tmp/ym35/a165/meta/close_rerun.json ./run18.sh a165_close_verify a165_macrocell.py` (reads `/tmp/ym35/a165/meta/basis_0_1.json`, `mpsi_*.json`; committed copies `a165_basis_0_1.json`, `a165_mpsi_*.json`).
+- `SDIR=/tmp/ym35/a165/meta ./run18.sh a165_summary a165_summary.py` (default SDIR).
+
+### 6. Caveats
+- Numeric stand-in model with FD curvature; no arb enclosure; the curvature is not a bound on the true second derivative.
+- Only Layer 0 was tested in 3D.
+- Conventions (a) residual T_k, (c) S <= 4 tail / T0 gap, and (d) the cover of Delta* \ (C1 u C1+) remain open as in A164.
