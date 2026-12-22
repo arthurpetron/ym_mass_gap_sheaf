@@ -9854,3 +9854,92 @@ Peak RSS over A167 runs 841196 KiB (821 MiB, corner 00 K = 24 continuation); low
 ### 8. Reproduction (serial, `./run18.sh`: 1 GiB AS, 1 thread, nice 19)
 - Corner builds: `/tmp/ym35/a167/build.sh 10 "67*math.pi/128" "29*math.pi/128"`, `build.sh 11 "67*math.pi/128" "35*math.pi/128"`; slices: `/tmp/ym35/a167/step.sh C K SRC ITERS BUDGET TAG` (needs the deleted caches and warm copies; metadata JSONs are in `/tmp/ym35/a167/meta/`).
 - `./run18.sh a167_analyze a167_analyze.py` (reads `/tmp/ym35/a165/meta/`, `/tmp/ym35/a166/meta/`, `/tmp/ym35/a167/meta/`, `a165_macrocell.json`, `a163_mpsi_E.json`, `a166_summary.json`).
+
+## Addendum 168 (2026-12-22, ~10:25 PT): corner 10 polished at K = 24 (psi = pi) and K = 23 (psi = 47pi/48): corner 10 K = 24 rises from 1.695e-6 to 2.534e-6 and K = 23 from 2.206e-6 to 2.650e-6, so Layer 23 of the 24-layer M_E cover (s_psi = pi/48) CLOSES at W = 3 s0 by the direct 4-corner test (LB_min 2.498e-6 at corner 11 K = 24; surplus +2.821e-7 / +2.465e-7, W_max 3.201 s0 / 3.177 s0); Layer 0 K = 1 (psi = 25pi/48) at corners 11 and 10: 2.829e-6 and 2.975e-6 [U(1)-false; corner LB/UB rigorous* (float64), Schur closure and cover model numeric]
+
+Files (a18/): `a168_analyze.py`; output `a168_summary.json` (Part A corner 10 witnesses with check histories, Layer 23 table, A167 and A168 variants, closure thresholds, Schur decompositions, Layer 0 K = 1 status, 24-layer cover models). Scratch metadata kept in `/tmp/ym35/a168/meta/` (`admm_10_K24_p1.json`, `admm_10_K23_p2.json`, `admm_10_K24_p3.json`, `admm_11_K1.json`, `admm_10_K1.json`, `build25_a168_{10,11}.json`) and `/tmp/ym35/a168/chain.log`; corner caches `kXY`, `tXY`, ADMM iterate dirs and the temporary `w24/` warm copy were deleted (`/` free 9744 MB afterwards). No `.bin`/`.npy`/logs committed.
+
+**Claim tags [U(1)-false].** Corner LB = lambda_min(G' + L) of the stored ADMM witness, and the dual UB (`a157_admm.py`; transported Gt on the 24-layer grid from `a168_gt.py`, a copy of `a167_gt.py`; DATA25 = `data27/kc00`): rigorous* (float64, unenclosed LAPACK). Each LB is a valid lower bound for its own (corner, psi node) whatever the iterate; the best check of each run is reported. Layer surpluses, W_max, thresholds and cell counts: numeric stand-in model (A165 Layer 0 Schur formula; Layer 0 Lambda(f), Layer 0 corner-max M_psi or A163 E worst-layer M_psi, and A162 FD curvature at E held fixed across psi), not a certificate.
+
+### 1. Part A: corner 10 polish (TA = +0.07363107781851075, TB = -0.859029241215959) [U(1)-false; rigorous* (float64)]
+Corner 10 rebuilt (`texb22.py 4`, `build25.py 0.715`). K = 24 (`K24_p1`): 48 iterations, rho 2e-3, ADAPT=0, CHK=4, alpha 1.6, warm (L and Z) from A162 `bulk_E_pi_2` (psi = pi/2; the only retained psi = pi/2 bulk witness, also used as the A165 corner warm start). Then K = 24 -> K = 23 (`K23_p2`, 24 requested, 20 done at the 300 s budget), then K = 23 -> K = 24 (`K24_p3`, 16 requested, 15 done at the 220 s budget), both with WARMZ. rho = 1e-3 was not tried: the K = 24 back-step peaked at iteration 3 and then declined, so the LB was not still climbing.
+
+| run | K | psi | warm start | iters | LB | LB it | UB | check history LB (it: LB) |
+|---|---:|---|---|---:|---:|---:|---:|---|
+| A167 admm_10_24 | 24 | pi | A167 w24 (corner 00 K = 24) | 16 | 1.694569e-06 | 3 | 1.707698e-05 | 3: 1.695e-6, 7: 1.591e-6, 11: 1.558e-6, 15: 1.604e-6 |
+| A168 K24_p1 | 24 | pi | A162 bulk_E_pi_2 | 48 | 2.355207e-06 | 47 | 2.563218e-05 | 3: -2.244e-5 ... 27: -1.43e-7, 31: 8.91e-7, 35: 1.578e-6, 39: 1.987e-6, 43: 2.240e-6, 47: 2.355e-6 |
+| A168 K24_p3 | 24 | pi | K23_p2 | 15 | **2.533574e-06** | 3 | 1.672212e-05 | 3: 2.534e-6, 7: 2.400e-6, 11: 2.264e-6, 14: 2.183e-6 |
+| A167 admm_10_23 | 23 | 47pi/48 | A167 corner 10 K = 24 | 16 | 2.205572e-06 | 7 | 1.224240e-05 | |
+| A168 K23_p2 | 23 | 47pi/48 | K24_p1 | 20 | **2.650399e-06** | 7 | 2.005206e-05 | 3: 2.461e-6, 7: 2.650e-6, 11: 2.462e-6, 15: 2.320e-6, 19: 2.187e-6 |
+
+So the A167 corner 10 values were warm-start artifacts of the corner 01 -> corner 10 transfer, not the converged corner 10 witnesses: a direct long solve from the psi = pi/2 bulk witness, followed by the K = 24 -> K = 23 -> K = 24 cycle, lifts corner 10 K = 24 by +8.39e-7 and K = 23 by +4.45e-7. The dual UBs stay positive (1.67e-5 to 2.56e-5).
+
+Threshold for Layer 23 closure at W = 3 s0 on the 24-layer grid [numeric]: LB_min >= 2.1893e-6 (Layer 0 M_psi), >= 2.2275e-6 (A163 worst-layer M_psi). Both polished corner 10 nodes are above both thresholds (2.5336e-6 and 2.6504e-6), so **Branch 1** was taken. (For reference: W = 1.5 s0 thresholds are 8.49e-7 / 8.67e-7 at s_psi = pi/48 and 1.638e-6 / 1.707e-6 at s_psi = pi/32.)
+
+### 2. Part B, Branch 1: Layer 23 direct 4-corner table [U(1)-false; rigorous* (float64) for each stored witness]
+| corner | K | psi | source | LB | UB | LB it |
+|---|---:|---|---|---:|---:|---:|
+| 00 | 23 | 47pi/48 | A167 admm_23_b | 2.666838e-06 | 2.171892e-05 | 7 |
+| 00 | 24 | pi | A166 admm_00_16 (J = 16) | 2.740460e-06 | 2.163371e-05 | 3 |
+| 00 | 24 | pi | A167 admm_00_24_b | 2.460061e-06 | 1.761306e-05 | 3 |
+| 01 | 23 | 47pi/48 | A167 admm_01_23 | 2.889688e-06 | 2.124037e-05 | 7 |
+| 01 | 24 | pi | A167 admm_01_24 | 2.959045e-06 | 2.618771e-05 | 15 |
+| 10 | 23 | 47pi/48 | A168 K23_p2 | 2.650399e-06 | 2.005206e-05 | 7 |
+| 10 | 24 | pi | A168 K24_p3 | 2.533574e-06 | 1.672212e-05 | 3 |
+| 11 | 23 | 47pi/48 | A167 admm_11_23 | 2.679031e-06 | 1.763529e-05 | 7 |
+| 11 | 24 | pi | A167 admm_11_24 | 2.497974e-06 | 1.710347e-05 | 3 |
+
+- Best-witness Layer 23 minimum (corner 00 K = 24 from A166): **LB_min = 2.497974e-06 at corner 11, K = 24**. Per-corner minima: 00 2.666838e-6, 01 2.889688e-6, 10 2.533574e-6, 11 2.497974e-6. Ratio 4-corner min / corner 00 min = 0.936680 (A167: 0.635423).
+- Conservative variant (corner 00 K = 24 from A167, 2.460061e-6): **LB_min = 2.460061e-06 at corner 00, K = 24**; ratio 1.0.
+- As in A167, this certifies positivity only at the nodes K = 23 and K = 24, not between them.
+
+### 3. Layer 23 Schur-complement closure at W = 3 s0, s_psi = pi/48 [U(1)-false; numeric stand-in model]
+Formula as in A165/A167: surplus = m - e_PP - e_PQ^2/(Lambda - m - e_QQ), e_b = W^2/8 (D00_b + D11_b) + s_psi^2/8 M_b, m = f LB_min.
+
+| LB_min | M_psi | f | m | Lambda | R_edge | R_psi | Schur cross | interaction | R_total | net surplus | W_max / s0 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.497974e-06 (best witnesses) | Layer 0 (A165) | 0.95 | 2.373075e-06 | 1.8921e-05 | 1.4066e-06 | 4.6031e-07 | 4.5231e-07 | 2.2400e-07 | 2.0910e-06 | **+2.8212e-07** | **3.2008** |
+| 2.497974e-06 (best witnesses) | A163 E worst layer | 0.95 | 2.373075e-06 | 1.8921e-05 | 1.4066e-06 | 4.7455e-07 | 4.7910e-07 | 2.4536e-07 | 2.1266e-06 | **+2.4652e-07** | **3.1769** |
+| 2.460061e-06 (conservative) | Layer 0 (A165) | 0.95 | 2.337058e-06 | 1.8921e-05 | 1.4061e-06 | 4.6023e-07 | 4.5092e-07 | 2.2323e-07 | 2.0896e-06 | **+2.4749e-07** | **3.1777** |
+| 2.460061e-06 (conservative) | A163 E worst layer | 0.95 | 2.337058e-06 | 1.8921e-05 | 1.4061e-06 | 4.7446e-07 | 4.7761e-07 | 2.4450e-07 | 2.1251e-06 | **+2.1199e-07** | **3.1520** |
+
+Surplus at f = 0.90 (best witnesses): +2.537e-7 (Layer 0 M_psi), +2.247e-7 (worst M_psi); conservative: +2.204e-7, +1.915e-7. At f = 0.75 the surplus is slightly negative in all four cases (-9.0e-9 to -5.9e-8); closure holds for f >= 0.80.
+
+**Verdict [U(1)-false; numeric stand-in model]: Layer 23 closes at W = 3 s0 under both M_psi choices and both corner 00 variants**, reversing the A167 verdict (surplus -4.528e-7 / -4.807e-7, W_max 2.601 / 2.574 s0), which rested on the unconverged corner 10 witnesses.
+
+### 4. Layer 0 on the 24-layer grid, K = 1 (psi = 25pi/48) [U(1)-false; LB rigorous* (float64), surplus numeric]
+| corner | K = 0 (psi = pi/2, A165) | K = 1 (psi = 25pi/48) | K = 1 UB |
+|---|---:|---:|---:|
+| 00 | 3.585835e-06 | not computed | |
+| 10 | 3.347277e-06 | 2.974813e-06 (A168, LB it 15) | 2.231806e-05 |
+| 01 | 3.336885e-06 | not computed | |
+| 11 | 3.257498e-06 | 2.829486e-06 (A168, LB it 14) | 2.160877e-05 |
+
+Both K = 1 runs: rho 2e-3, ADAPT=0, CHK=4, 16 requested (15 done at the 220 s budget), warm (L and Z) from A162 bulk_E_pi_2. Corner 11 K = 1 rose through the run (it 3: 2.578e-6, it 14: 2.829e-6); corner 10 K = 1: 2.943e-6, 2.715e-6, 2.656e-6, 2.975e-6. Minimum over the 6 measured Layer 0 nodes: 2.829486e-6 (corner 11, K = 1), above the Layer 0 threshold 2.1893e-6 / 2.2275e-6. Partial closure using that minimum [numeric]: surplus +5.845e-7, W_max 3.403 s0 (Layer 0 M_psi); +5.480e-7, W_max 3.379 s0 (worst M_psi). **Layer 0 is not yet a full 4-corner test on the 24-layer grid: corners 01 and 00 at K = 1 remain to be run.** Corners 01 and 00 were skipped because the Part A polish took ~28 min (the 48-iteration solve alone took 11 min), leaving time for two K = 1 corners.
+
+### 5. Updated 24-layer cover model [U(1)-false; numeric]
+Layers 1..22 are still unmeasured at corners 01, 10, 11. The model uses the A166 corner 00 profile scaled by a ratio interpolated linearly in the layer index from the Layer 0 ratio 0.908435 to the measured Layer 23 ratio, or held at the Layer 23 ratio; Layer 23 is replaced by its measured 4-corner min, and Layer 0 by the minimum over its measured nodes (A168: 2.829486e-6, partial).
+
+| model | M_psi | min W_max / s0 (layer) | layers failing W = 3 s0 | 3D cells (uniform / adaptive) |
+|---|---|---:|---|---:|
+| A167 linear ratio, Layer 23 ratio 0.635423 | Layer 0 / worst | 2.601 / 2.574 (23) | 18..23 / 17..23 | 96 / 42; 96 / 45 |
+| A167 constant Layer 23 ratio 0.635423 | Layer 0 / worst | 2.601 / 2.574 (23) | 5..23 / 4..23 | 96 / 81; 96 / 84 |
+| A168 linear ratio, Layer 23 ratio 0.936680 | Layer 0 / worst | 3.201 / 3.177 (23) | none | 24 / 24 |
+| A168 constant Layer 23 ratio 0.936680 | Layer 0 / worst | 3.201 / 3.177 (23) | none | 24 / 24 |
+| A168 linear ratio, conservative Layer 23 ratio 1.0 | Layer 0 / worst | 3.201 / 3.177 (23) | none | 24 / 24 |
+| A168 constant conservative ratio 1.0 | Layer 0 / worst | 3.201 / 3.177 (23) | none | 24 / 24 |
+
+With the polished Layer 23 ratio, every proxy closes W = 3 s0 on all 24 layers, i.e. the 24-cell cover is recovered in the model. This depends on extrapolating the Layer 23 ratio (and the Layer 0 partial minimum) to layers 1..22; only Layers 0 (partially) and 23 are measured at all four corners.
+
+### 6. What A168 shows and what remains
+- Shows [U(1)-false; rigorous* (float64)]: polished positive witnesses at corner 10, K = 23 and K = 24, and at corners 11 and 10, K = 1.
+- Shows [numeric]: with the polished corner 10 witnesses, the direct 4-corner Layer 23 test closes W = 3 s0 (W_max 3.201 / 3.177 s0, or 3.178 / 3.152 s0 with the conservative corner 00 witness).
+- Does not show: positivity between psi nodes; K = 1 at corners 01 and 00; corners 01, 10, 11 on layers 1..22; per-layer Lambda and M_psi beyond the Layer 0 / worst-layer stand-ins; any arb certification. Conventions (a), (c), (d) remain open as in A164/A165.
+- Next: run K = 1 at corners 01 and 00 to complete the Layer 0 4-corner test, and sample corners 01, 10, 11 on middle layers (e.g. K = 11-12) to check the ratio extrapolation.
+
+### 7. Resources
+Peak RSS over A168 runs 826540 KiB (807 MiB, corner 10 K24_p3); lowest logged MemAvailable during A168 runs 9773 MiB; MemAvailable at finalisation ~10.5 GiB; `/` free 9744 MB after cleanup. Only one kXY directory was on disk at a time.
+
+### 8. Reproduction (serial, `./run18.sh`: 1 GiB AS, 1 thread, nice 19)
+- Corner builds: `/tmp/ym35/a168/build.sh C TA TB`; slices: `/tmp/ym35/a168/step.sh C K|J NODE SRC_DIR ITERS BUDGET TAG [RHO]` (needs the deleted caches and warm copies; metadata JSONs are in `/tmp/ym35/a168/meta/`).
+- `./run18.sh a168_analyze a168_analyze.py` (reads `/tmp/ym35/a165/meta/`, `/tmp/ym35/a166/meta/`, `/tmp/ym35/a167/meta/`, `/tmp/ym35/a168/meta/`, `a165_macrocell.json`, `a163_mpsi_E.json`, `a166_summary.json`).
