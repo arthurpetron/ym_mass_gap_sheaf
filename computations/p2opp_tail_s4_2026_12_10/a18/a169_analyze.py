@@ -1,6 +1,6 @@
 """A169 (a169_analyze.py): Part A direct 4-corner Layer 0 (psi in [pi/2, 25pi/48], K = 0, 1) of M_E on the 24-layer psi grid
 (s_psi = pi/48): K = 0 from A165 (all 4 corners), K = 1 from A168 (corners 11, 10) and A169 (corners 01, 00).
-Part B Layer 11 (psi in [35pi/48, 3pi/4], K = 11, 12) at corners 01 and 00 (corners 10, 11 not run: time budget);
+Part B Layer 11 (psi in [35pi/48, 3pi/4], K = 11, 12) at all 4 corners (01, 00 in the first pass; 10, 11 in the continuation);
 corner 00 K = 12 from A166 (J = 8).  U(1)-false.
 Corner LB/UB: rigorous* (float64) for each stored ADMM witness.  Schur closure / thresholds / cover model: numeric
 stand-in (A165 Layer 0 Lambda(f), Layer 0 or A163 worst-layer M_psi, A162 FD curvature at E held fixed), not a certificate.
@@ -99,9 +99,14 @@ L11 = {
              wit(f'{A169}/admm_01_K11p.json', 'A169 admm_01_K11p (from continued K12c)')]},
  '00': {12: [wit(f'{A166}/admm_00_8.json', 'A166 admm_00_8 (J = 8, psi = 3pi/4)')],
         11: [wit(f'{A169}/admm_00_K11.json', 'A169 admm_00_K11 (warm from 01 K11p)')]},
+ '10': {12: [wit(f'{A169}/admm_10_K12.json', 'A169 continuation admm_10_K12 (64 it from A162 bulk_E_pi_2)')],
+        11: [wit(f'{A169}/admm_10_K11.json', 'A169 continuation admm_10_K11 (from 10 K12)')]},
+ '11': {12: [wit(f'{A169}/admm_11_K12.json', 'A169 continuation admm_11_K12 (16 it warm from 10 K12)'),
+             wit(f'{A169}/admm_11_K12c.json', 'A169 continuation admm_11_K12c (8 more it continued)')],
+        11: [wit(f'{A169}/admm_11_K11.json', 'A169 continuation admm_11_K11 (from 11 K12c)')]},
 }
 rows11 = []
-for c in L11:
+for c in ('01', '00', '10', '11'):
     for K in (11, 12):
         ws = L11[c][K]; b = max(ws, key=lambda w: w['LB'])
         rows11.append(dict(corner=c, K=K, psi='35pi/48' if K == 11 else '3pi/4', witnesses=ws, best_LB=b['LB'], best_source=b['source']))
@@ -111,18 +116,18 @@ c00_11 = min(vals11['00|11'], vals11['00|12'])
 # variants: best witnesses, and "first pass" corner 01 (unconverged K12 / K11 warm from it)
 first = {'01|12': L11['01'][12][0]['LB'], '01|11': L11['01'][11][0]['LB'], '00|12': vals11['00|12'], '00|11': vals11['00|11']}
 layer11 = dict(psi_interval=[PI / 2 + 11 * SP24, PI / 2 + 12 * SP24], s_psi=SP24, rows=rows11, values_best=vals11,
-               corners_completed=['01', '00'], corners_not_run=['10', '11'],
-               best=dict(LB_min_measured=m11, LB_min_at=at11, corner00_min=c00_11,
+               corners_completed=['01', '00', '10', '11'], corners_not_run=[],
+               best=dict(LB_min=m11, LB_min_at=at11, corner00_min=c00_11,
                          ratio_measured_min_over_corner00_min=m11 / c00_11,
                          closure_W3s0_measured_nodes=both(m11)),
-               first_pass=dict(values=first, LB_min_measured=min(first.values()), closure_W3s0_measured_nodes=both(min(first.values()))),
-               note=('Only corners 01 and 00 measured on Layer 11 (corners 10 and 11 not run within the time budget). '
-                     'The closure numbers use the minimum over the 4 measured (corner, node) witnesses and are a partial test; '
-                     'the full direct 4-corner Layer 11 test needs corners 10 and 11 at K = 11 and K = 12.'))
+               first_pass=dict(values=first, LB_min=min(first.values()), closure_W3s0_measured_nodes=both(min(first.values()))),
+               per_corner_min={c: min(vals11[f'{c}|11'], vals11[f'{c}|12']) for c in ('00', '01', '10', '11')},
+               note=('All 4 corners measured on Layer 11 at K = 11 and K = 12 (direct 4-corner test). first_pass keeps the '
+                     'superseded unconverged corner 01 first-pass values together with corner 00, as reported before the continuation.'))
 b11 = layer11['best']
 b11['closes_W3s0_measured_nodes'] = all(b11['closure_W3s0_measured_nodes'][m]['f_opt']['net_surplus'] > 0 for m in ('L0Mpsi', 'worstMpsi'))
 
-# ---------------- 24-layer cover model (A168 form), with measured Layer 0 and partial Layer 11 ----------------
+# ---------------- 24-layer cover model (A168 form), with measured Layers 0, 11 and 23 ----------------
 prof = J(os.path.join(HERE, 'a166_summary.json'))['corner00_profile']['rows']
 LBs = [e['LB'] for e in prof]
 def lb_at(x):
@@ -149,7 +154,7 @@ def layer_table(mode, M):
         direct = False
         if j == 23: mmin = l23min; direct = True
         if j == 0: mmin = l0min; direct = True
-        if j == 11: mmin = m11; direct = 'partial (corners 01, 00 only)'
+        if j == 11: mmin = m11; direct = True
         wm, fwm = wmax(mmin, M, sp); fb, s3, _ = best(mmin, M, 3.0 * s0, sp)
         rows_.append(dict(layer=j, corner00_min_LB_on_layer=c00, ratio=rr, mmin=mmin, direct=direct, W_max_over_s0=wm / s0,
                           f_at_Wmax=float(fwm), surplus_W3s0=s3, best_f_W3s0=float(fb)))
@@ -165,7 +170,7 @@ out = dict(tag='U(1)-false',
     rigor=dict(corner_LB_UB='rigorous* (float64): lambda_min(Gprime + L) / dual bound of stored ADMM witness, unenclosed LAPACK',
                schur_and_model='numeric stand-in: A165 Layer 0 Lambda(f), Layer 0 corner-max or A163 E worst-layer M_psi, A162 FD curvature at E'),
     thresholds_LB_min=thr, layer0=layer0, layer11=layer11,
-    ratios=dict(layer0=r0, layer11_partial_01_00=r11, layer23_A168=r23),
+    ratios=dict(layer0=r0, layer11_4corner=r11, layer23_A168=r23),
     layer23_A168_LB_min=l23min,
     model_inputs=dict(Lambda_by_f=Lam, M_psi_Layer0_cornermax=M0, M_psi_A163_E_worst=Mw, D00=D00, D11=D11),
     reproduction_check=chk, models=models)
@@ -195,7 +200,7 @@ for nm, cc in (('best', b11['closure_W3s0_measured_nodes']), ('first_pass', laye
             print('   L11', nm, Mv, fl, 'f %.2f m %.4e Lam %.4e R_edge %.4e R_psi %.4e cross %.4e inter %.4e R %.4e surplus %.4e Wmax_opt %.4f Wmax_f09 %.4f' % (
                 d['f'], d['m'], d['Lam'], d['R_edge'], d['R_psi'], d['schur_cross_PQ2_over_denom'], d['interaction'], d['R_total'], d['net_surplus'],
                 d.get('W_max_over_s0_optimised_f', float('nan')), d.get('W_max_over_s0_at_f0.90', float('nan'))))
-print('first pass min %.6e' % layer11['first_pass']['LB_min_measured'])
+print('first pass min %.6e' % layer11['first_pass']['LB_min'])
 print('ratios', out['ratios'], 'repro', chk)
 for k, m in models.items():
     print(k, 'minWmax=%.4f (layer %d) fails=%s' % (m['min_W_max_over_s0'], m['min_W_max_layer'], m['failing_layers']))

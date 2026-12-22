@@ -10017,3 +10017,36 @@ Peak RSS over A169 runs 841788 KiB (822 MiB, corner 00 K = 1); lowest logged Mem
 ### 8. Reproduction (serial, `./run18.sh`: 1 GiB AS, 1 thread, nice 19)
 - Corner builds: `/tmp/ym35/a169/build.sh C TA TB`; slices: `/tmp/ym35/a169/step.sh C K|J NODE SRC_DIR ITERS BUDGET TAG [RHO]` (SRC_DIR absolute; needs the deleted caches and warm copies; metadata JSONs are in `/tmp/ym35/a169/meta/`).
 - `./run18.sh a169_analyze a169_analyze.py` (reads `/tmp/ym35/a165/meta/`, `/tmp/ym35/a166/meta/`, `/tmp/ym35/a168/meta/`, `/tmp/ym35/a169/meta/`, `a165_macrocell.json`, `a163_mpsi_E.json`, `a166_summary.json`, `a168_summary.json`).
+
+### 9. Continuation (2026-12-22, ~12:15 PT): Layer 11 completed at corners 10 and 11; Layer 11 (psi in [35pi/48, 3pi/4], K = 11, 12) CLOSES at W = 3 s0 by the direct 4-corner test (LB_min 2.406e-6 at corner 00 K = 11; surplus +1.984e-7 / +1.631e-7, W_max 3.144 s0 / 3.118 s0); measured Layer 11 4-corner / corner 00 ratio 1.0 [U(1)-false; corner LB/UB rigorous* (float64), Schur closure and cover model numeric]
+
+This continuation supersedes the partial Layer 11 statements in sections 3-6 above (corners 10 and 11 were not run there because of the time budget). `a169_analyze.py` and `a169_summary.json` were regenerated with the corner 10 and 11 witnesses; Layer 0 results are unchanged.
+
+Method: the `w12/` warm copy of the converged corner 01 K = 12 had been deleted at the first cleanup, so corner 10 K = 12 (psi = 3pi/4) was solved directly from A162 `bulk_E_pi_2` with 64 iterations (rho 2e-3, ADAPT=0, CHK=4). Corner 10 K = 11 was warm-started from corner 10 K = 12. Corner 10 K = 12 was kept in `w12/` and used to warm-start corner 11 K = 12 (16 iterations; still rising at iteration 15, so continued 8 more iterations although LB 2.599e-6 was above the 2.5e-6 extension trigger). Corner 11 K = 11 was warm-started from corner 11 K = 12c. Caches `k10`, `k11`, `admm` and `w12/` deleted afterwards; metadata `admm_10_K12.json`, `admm_10_K11.json`, `admm_11_K12.json`, `admm_11_K12c.json`, `admm_11_K11.json`, `build25_a169_{10,11}.json` kept in `/tmp/ym35/a169/meta/`.
+
+| corner | K | psi | source | warm start | iters | LB | LB it | UB | check history LB (it: LB) |
+|---|---:|---|---|---|---:|---:|---:|---:|---|
+| 01 | 11 | 35pi/48 | A169 admm_01_K11p | 01 K12c | 16 | 2.904139e-06 | 7 | 1.911345e-05 | |
+| 01 | 12 | 3pi/4 | A169 admm_01_K12c | 01 K12 first pass | 32 | 2.827265e-06 | 31 | 2.397376e-05 | |
+| 00 | 11 | 35pi/48 | A169 admm_00_K11 | 01 K11p | 16 | **2.406341e-06** | 3 | 1.375534e-05 | |
+| 00 | 12 | 3pi/4 | A166 admm_00_8 (J = 8) | A166 J = 7 | 18 | 3.202459e-06 | 11 | 2.279889e-05 | |
+| 10 | 12 | 3pi/4 | A169 admm_10_K12 | A162 bulk_E_pi_2 | 64 | 3.016305e-06 | 43 | 1.605474e-05 | 3: -1.588e-5, 15: -2.138e-6, 23: 6.851e-7, 31: 2.419e-6, 39: 2.991e-6, 43: 3.016e-6, 51: 2.855e-6, 63: 2.515e-6 |
+| 10 | 11 | 35pi/48 | A169 admm_10_K11 | 10 K12 | 16 | 3.145852e-06 | 3 | 1.571862e-05 | 3: 3.146e-6, 7: 3.123e-6, 11: 3.004e-6, 15: 2.892e-6 |
+| 11 | 12 | 3pi/4 | A169 admm_11_K12 | 10 K12 | 16 | 2.599261e-06 | 15 | 2.973138e-05 | 3: -1.151e-6, 7: 1.183e-6, 11: 2.054e-6, 15: 2.599e-6 |
+| 11 | 12 | 3pi/4 | A169 admm_11_K12c (continued) | 11 K12 | 8 | 3.142040e-06 | 7 | 2.551374e-05 | 3: 3.048e-6, 7: 3.142e-6 |
+| 11 | 11 | 35pi/48 | A169 admm_11_K11 | 11 K12c | 16 | 2.927508e-06 | 3 | 1.775796e-05 | 3: 2.928e-6, 7: 2.851e-6, 11: 2.736e-6, 15: 2.629e-6 |
+
+All 8 Layer 11 node witnesses are positive [U(1)-false; rigorous* (float64)]. Best-witness Layer 11 minimum: **LB_min = 2.406341e-06 at corner 00, K = 11**. Per-corner minima: 00 2.406341e-6, 01 2.827265e-6, 10 3.016305e-6, 11 2.927508e-6. Ratio 4-corner min / corner 00 min = 1.0. Corner 10, which was the tight corner on Layer 23 in A167, is the highest corner here.
+
+Schur-complement closure at W = 3 s0, s_psi = pi/48, LB_min = 2.406341e-06 [U(1)-false; numeric stand-in model]:
+
+| M_psi | f | m | Lambda | R_edge | R_psi | Schur cross | interaction | R_total | net surplus | W_max / s0 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Layer 0 (A165) | 0.95 | 2.286024e-06 | 1.8921e-05 | 1.4053e-06 | 4.6012e-07 | 4.4896e-07 | 2.2214e-07 | 2.0876e-06 | **+1.9841e-07** | **3.1444** |
+| A163 E worst layer | 0.95 | 2.286024e-06 | 1.8921e-05 | 1.4053e-06 | 4.7433e-07 | 4.7552e-07 | 2.4329e-07 | 2.1230e-06 | **+1.6305e-07** | **3.1177** |
+
+At f = 0.90: surplus +1.732e-7 / +1.444e-7. **Verdict [U(1)-false; numeric stand-in model]: Layer 11 closes at W = 3 s0 by the direct 4-corner test under both M_psi choices.** As elsewhere, this certifies positivity only at the nodes K = 11 and K = 12, not between them.
+
+24-layer cover model [numeric]: with Layers 0, 11 and 23 set to their measured direct 4-corner minima (2.821213e-6, 2.406341e-6, 2.497974e-6), no layer fails W = 3 s0 in either ratio interpolation; the smallest W_max is 3.144 s0 (Layer 0 M_psi) / 3.118 s0 (worst M_psi), at Layer 11. Layers 1..10 and 12..22 remain unmeasured at corners 01, 10, 11.
+
+Resources: peak RSS over all A169 runs 841788 KiB (822 MiB, corner 00 K = 1); lowest logged MemAvailable 10558 MiB; MemAvailable at finalisation ~11.0 GiB; `/` free 9742 MB after cleanup. Only one kXY directory was on disk at a time. Next: sample corners 01, 10, 11 on other middle layers (e.g. Layers 5-6 and 17-18), using converged same-layer warm starts or long direct solves rather than long psi jumps.
