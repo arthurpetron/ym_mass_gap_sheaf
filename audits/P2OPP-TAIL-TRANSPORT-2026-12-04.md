@@ -9659,3 +9659,114 @@ Diagnosis of J = 9: LB is the value attained by the stored witness, so a negativ
 - Numeric stand-in model with FD curvature; no arb enclosure; the curvature is not a bound on the true second derivative.
 - Only Layer 0 was tested in 3D.
 - Conventions (a) residual T_k, (c) S <= 4 tail / T0 gap, and (d) the cover of Delta* \ (C1 u C1+) remain open as in A164.
+
+## Addendum 166 (2026-12-22, ~01:20 PT): corner 00 psi profile over all psi in [pi/2, pi] with smooth-stepped ADMM (rho = 2e-3): all 17 slices J = 0..16 positive, min LB 2.740e-6 at J = 16 (psi = pi); A165 J = 9 sign ambiguity and J = 3/5/6 dips removed; 16-layer M_E width/cover model [U(1)-false; corner LB/UB rigorous* (float64), layer model numeric]
+
+Files (a18/): `a166_analyze.py`; output `a166_summary.json` (profile + all layer models). Scratch metadata kept in `/tmp/ym35/a166/meta/` (`admm_00_{2..16}.json`, `build25_a166_00.json`) and `/tmp/ym35/a166/chain.log`; the corner cache `k00` and the ADMM iterate dirs were deleted after the backfills were saved. No `.bin`/`.npy`/logs committed.
+
+**Claim tags [U(1)-false].** Corner LB = lambda_min(G' + L) of the stored ADMM witness and dual UB (`a157_admm.py`, transported Gt from `a165_gt.py`, DATA25 = `/tmp/ym35/a166/k00`, BTAG a165_00 with identical n_plus): rigorous* (float64, unenclosed LAPACK). Layer-by-layer widths, surpluses and cell counts: numeric stand-in model (A165 Layer 0 Schur formula with Layer 0 Lambda, M_psi and FD curvature held fixed across psi), not a certificate.
+
+### 1. Method
+Corner 00 = (61pi/128, 29pi/128) as in A165. A165 ran the corner with rho0 = 3e-4. A166 uses fixed rho = 2e-3 (ADAPT=0), alpha 1.6, CHK=4, and steps psi smoothly by pi/32 from one slice to the next, warm-starting both L and the dual Z (WARMZ) from the neighbouring slice. Forward chain: J = 6 -> 7 -> ... -> 16. Backfill chain downward: J = 7 -> 6, then 6 -> 5 -> 4 -> 3 -> 2, each warm-started from the previous backfill. A165 never ran J = 2 or J = 4, so both were computed here as well; A165 J = 3 (1.3108e-6) was also re-run because it was below 2.5e-6.
+
+### 2. Corner 00 psi profile, J = 0..16 [U(1)-false; rigorous* (float64) for each stored witness]
+| J | psi | source | LB | UB | LB it | UB it | P_V L (after) | Zperp | d |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | pi/2 + 0pi/32 | A165 | 3.585835e-06 | 4.687741e-05 | 3 | 3 | 5.091e-19 | 1.641e-16 | 1.607e-03 |
+| 1 | pi/2 + 1pi/32 | A165 | 3.604692e-06 | 4.765402e-05 | 7 | 7 | 5.074e-19 | 1.732e-16 | 1.390e-03 |
+| 2 | pi/2 + 2pi/32 | A166 | 3.786664e-06 | 1.178354e-05 | 3 | 15 | 6.366e-19 | 4.122e-16 | 6.265e-05 |
+| 3 | pi/2 + 3pi/32 | A166 | 3.558824e-06 | 1.081588e-05 | 3 | 15 | 6.487e-19 | 3.888e-16 | 5.412e-05 |
+| 4 | pi/2 + 4pi/32 | A166 | 3.246132e-06 | 1.329440e-05 | 3 | 15 | 5.887e-19 | 3.451e-16 | 8.156e-05 |
+| 5 | pi/2 + 5pi/32 | A166 | 3.020780e-06 | 1.413782e-05 | 3 | 14 | 6.156e-19 | 2.682e-16 | 7.983e-05 |
+| 6 | pi/2 + 6pi/32 | A166 | 2.992469e-06 | 1.766233e-05 | 3 | 12 | 5.612e-19 | 1.881e-16 | 9.626e-05 |
+| 7 | pi/2 + 7pi/32 | A166 | 2.947002e-06 | 2.263096e-05 | 7 | 17 | 5.746e-19 | 1.339e-16 | 1.258e-04 |
+| 8 | pi/2 + 8pi/32 | A166 | 3.202459e-06 | 2.279889e-05 | 11 | 17 | 6.373e-19 | 1.266e-16 | 1.110e-04 |
+| 9 | pi/2 + 9pi/32 | A166 | 3.111099e-06 | 2.314033e-05 | 11 | 16 | 7.046e-19 | 1.309e-16 | 1.218e-04 |
+| 10 | pi/2 + 10pi/32 | A166 | 3.212863e-06 | 2.508255e-05 | 7 | 13 | 5.883e-19 | 1.359e-16 | 1.503e-04 |
+| 11 | pi/2 + 11pi/32 | A166 | 3.173324e-06 | 2.557466e-05 | 7 | 13 | 6.316e-19 | 1.335e-16 | 1.538e-04 |
+| 12 | pi/2 + 12pi/32 | A166 | 3.099482e-06 | 2.580197e-05 | 7 | 12 | 5.723e-19 | 1.300e-16 | 1.598e-04 |
+| 13 | pi/2 + 13pi/32 | A166 | 3.012581e-06 | 2.463842e-05 | 7 | 12 | 5.676e-19 | 1.309e-16 | 1.517e-04 |
+| 14 | pi/2 + 14pi/32 | A166 | 2.907937e-06 | 2.567868e-05 | 7 | 11 | 5.993e-19 | 1.411e-16 | 1.921e-04 |
+| 15 | pi/2 + 15pi/32 | A166 | 2.746039e-06 | 2.368031e-05 | 7 | 11 | 5.781e-19 | 1.583e-16 | 1.759e-04 |
+| 16 | pi/2 + 16pi/32 | A166 | 2.740460e-06 | 2.163371e-05 | 3 | 11 | 5.604e-19 | 1.924e-16 | 1.636e-04 |
+
+A165 values superseded by the A166 re-runs: J = 3 1.3108e-06, J = 5 2.6022e-07, J = 6 4.3917e-07, J = 9 -7.5184e-06 (extended -8.9102e-06). The A165 dips and the negative J = 9 witness were artefacts of that solver continuation, not features of the optimum: every A166 UB is positive and between 1.08e-5 and 2.58e-5.
+
+**Result [U(1)-false; rigorous* (float64)]:** corner 00 is positive on all 17 slices J = 0..16 (psi = pi/2 + J pi/32, from pi/2 to pi). Min LB = 2.740460e-06 at J = 16 (psi = pi); max LB = 3.786664e-06 at J = 2. The profile decreases gently from J = 2 toward psi = pi, with a shallow local dip at J = 7 (2.947e-6). This certifies positivity only at the 17 sampled psi values, not between them, and only at corner 00.
+
+### 3. Layer-by-layer width / cover model for M_E [U(1)-false; numeric stand-in model]
+Model: A165 Layer 0 Schur formula, surplus = m - e_PP - e_PQ^2/(Lambda - m - e_QQ), e_b = W^2/8 (D00_b + D11_b) + s_psi^2/8 M_b, m = f LB_min, f in {0.75, 0.8, 0.85, 0.9, 0.95} optimised per evaluation. Lambda(f) = A165 Layer 0 values (0.75: 2.8404e-05, 0.8: 2.6610e-05, 0.85: 2.4491e-05, 0.9: 2.1963e-05, 0.95: 1.8921e-05); M_psi = A165 Layer 0 corner-max (PP 8.0005e-04 / PQ 1.2979e-03 / QQ 2.6368e-03), with a sensitivity variant using the A163 E worst-layer M_psi; curvature = A162 FD stand-in at E. Layer LB_min proxy: (a) `corner00` = min corner-00 LB over the layer (linear interpolation between nodes); (b) `layer0_ratio` = (a) times 0.908435, the A165 Layer 0 ratio of the 4-corner minimum (3.2575e-6, corner 11) to the corner-00 minimum (3.5858e-6). Proxy (b) reproduces the A165 Layer 0 result exactly (W_max 2.965398 s0 vs A165 2.965398 s0). Neither proxy knows the true corners 01, 10, 11 for layers 1..15.
+
+**16 layers, proxy (b) layer0_ratio (primary)** [numeric]:
+
+| layer | LB_min proxy | W_max / s0 | surplus 2.5 s0 | 2.75 s0 | 2.8 s0 | 2.9 s0 | 3.0 s0 | 2D cells in M_E |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3.2575e-06 | 2.965 | +5.947e-07 | +2.965e-07 | +2.312e-07 | +9.427e-08 | -5.146e-08 | 4 |
+| 1 | 3.2746e-06 | 2.975 | +6.095e-07 | +3.112e-07 | +2.458e-07 | +1.088e-07 | -3.705e-08 | 4 |
+| 2 | 3.2330e-06 | 2.951 | +5.735e-07 | +2.756e-07 | +2.103e-07 | +7.348e-08 | -7.210e-08 | 4 |
+| 3 | 2.9489e-06 | 2.775 | +3.277e-07 | +3.254e-08 | -3.210e-08 | -1.675e-07 | -3.115e-07 | 4 |
+| 4 | 2.7442e-06 | 2.633 | +1.504e-07 | -1.429e-07 | -2.071e-07 | -3.415e-07 | -4.844e-07 | 4 |
+| 5 | 2.7185e-06 | 2.614 | +1.281e-07 | -1.650e-07 | -2.291e-07 | -3.634e-07 | -5.061e-07 | 4 |
+| 6 | 2.6772e-06 | 2.583 | +9.228e-08 | -2.004e-07 | -2.644e-07 | -3.985e-07 | -5.411e-07 | 4 |
+| 7 | 2.6772e-06 | 2.583 | +9.228e-08 | -2.004e-07 | -2.644e-07 | -3.985e-07 | -5.411e-07 | 4 |
+| 8 | 2.8262e-06 | 2.692 | +2.215e-07 | -7.256e-08 | -1.369e-07 | -2.717e-07 | -4.150e-07 | 4 |
+| 9 | 2.8262e-06 | 2.692 | +2.215e-07 | -7.256e-08 | -1.369e-07 | -2.717e-07 | -4.150e-07 | 4 |
+| 10 | 2.8828e-06 | 2.731 | +2.704e-07 | -2.411e-08 | -8.861e-08 | -2.237e-07 | -3.673e-07 | 4 |
+| 11 | 2.8157e-06 | 2.684 | +2.123e-07 | -8.160e-08 | -1.460e-07 | -2.807e-07 | -4.240e-07 | 4 |
+| 12 | 2.7367e-06 | 2.627 | +1.439e-07 | -1.493e-07 | -2.135e-07 | -3.478e-07 | -4.907e-07 | 4 |
+| 13 | 2.6417e-06 | 2.556 | +6.151e-08 | -2.308e-07 | -2.948e-07 | -4.287e-07 | -5.711e-07 | 4 |
+| 14 | 2.4946e-06 | 2.438 | -6.606e-08 | -3.571e-07 | -4.208e-07 | -5.540e-07 | -6.911e-07 | 4 |
+| 15 | 2.4895e-06 | 2.433 | -7.046e-08 | -3.615e-07 | -4.251e-07 | -5.584e-07 | -6.953e-07 | 4 |
+
+Min W_max = 2.4333 s0 (layer 15); layers failing W = 3 s0: 16/16; 3D cells for M_E: uniform W = min W_max 64, per-layer adaptive 64 (vs 16 if W = 3 s0 closed everywhere).
+
+**16 layers, proxy (a) corner00 (optimistic)** [numeric]:
+
+| layer | LB_min proxy | W_max / s0 | surplus 2.5 s0 | 2.75 s0 | 2.8 s0 | 2.9 s0 | 3.0 s0 | 2D cells in M_E |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3.5858e-06 | 3.141 | +8.809e-07 | +5.768e-07 | +5.106e-07 | +3.720e-07 | +2.243e-07 | 1 |
+| 1 | 3.6047e-06 | 3.150 | +8.976e-07 | +5.928e-07 | +5.267e-07 | +3.879e-07 | +2.401e-07 | 1 |
+| 2 | 3.5588e-06 | 3.127 | +8.571e-07 | +5.537e-07 | +4.877e-07 | +3.492e-07 | +2.016e-07 | 1 |
+| 3 | 3.2461e-06 | 2.959 | +5.849e-07 | +2.868e-07 | +2.215e-07 | +8.464e-08 | -6.102e-08 | 4 |
+| 4 | 3.0208e-06 | 2.822 | +3.899e-07 | +9.409e-08 | +2.928e-08 | -1.065e-07 | -2.508e-07 | 4 |
+| 5 | 2.9925e-06 | 2.804 | +3.654e-07 | +6.985e-08 | +5.111e-09 | -1.305e-07 | -2.747e-07 | 4 |
+| 6 | 2.9470e-06 | 2.774 | +3.261e-07 | +3.092e-08 | -3.372e-08 | -1.691e-07 | -3.131e-07 | 4 |
+| 7 | 2.9470e-06 | 2.774 | +3.261e-07 | +3.092e-08 | -3.372e-08 | -1.691e-07 | -3.131e-07 | 4 |
+| 8 | 3.1111e-06 | 2.879 | +4.681e-07 | +1.714e-07 | +1.064e-07 | -2.982e-08 | -1.747e-07 | 4 |
+| 9 | 3.1111e-06 | 2.879 | +4.681e-07 | +1.714e-07 | +1.064e-07 | -2.982e-08 | -1.747e-07 | 4 |
+| 10 | 3.1733e-06 | 2.916 | +5.219e-07 | +2.246e-07 | +1.594e-07 | +2.294e-08 | -1.223e-07 | 4 |
+| 11 | 3.0995e-06 | 2.871 | +4.580e-07 | +1.614e-07 | +9.645e-08 | -3.967e-08 | -1.845e-07 | 4 |
+| 12 | 3.0126e-06 | 2.817 | +3.828e-07 | +8.707e-08 | +2.228e-08 | -1.134e-07 | -2.578e-07 | 4 |
+| 13 | 2.9079e-06 | 2.748 | +2.922e-07 | -2.542e-09 | -6.709e-08 | -2.023e-07 | -3.460e-07 | 4 |
+| 14 | 2.7460e-06 | 2.634 | +1.520e-07 | -1.413e-07 | -2.055e-07 | -3.399e-07 | -4.828e-07 | 4 |
+| 15 | 2.7405e-06 | 2.630 | +1.472e-07 | -1.461e-07 | -2.103e-07 | -3.447e-07 | -4.875e-07 | 4 |
+
+Min W_max = 2.6302 s0 (layer 15); layers failing W = 3 s0: 13/16; 3D cells for M_E: uniform W = min W_max 64, per-layer adaptive 55 (vs 16 if W = 3 s0 closed everywhere).
+
+**Finer psi splits at W = 3 s0** [numeric]:
+
+| N | proxy | M_psi | min W_max / s0 (layer) | all layers close W = 3 s0 | 3D cells (uniform min W_max) | 3D cells at W = 3 s0 |
+|---:|---|---|---|---|---:|---:|
+| 16 | layer0_ratio | Layer 0 | 2.433 (15) | no | 64 | 16 |
+| 16 | layer0_ratio | A163 E worst | 2.360 (15) | no | 64 | 16 |
+| 16 | corner00 | Layer 0 | 2.630 (15) | no | 64 | 16 |
+| 16 | corner00 | A163 E worst | 2.559 (15) | no | 64 | 16 |
+| 24 | layer0_ratio | Layer 0 | 3.196 (23) | yes | 24 | 24 |
+| 24 | layer0_ratio | A163 E worst | 3.171 (23) | yes | 24 | 24 |
+| 24 | corner00 | Layer 0 | 3.351 (23) | yes | 24 | 24 |
+| 24 | corner00 | A163 E worst | 3.327 (23) | yes | 24 | 24 |
+| 32 | layer0_ratio | Layer 0 | 3.425 (31) | yes | 32 | 32 |
+| 32 | layer0_ratio | A163 E worst | 3.411 (31) | yes | 32 | 32 |
+| 32 | corner00 | Layer 0 | 3.569 (31) | yes | 32 | 32 |
+| 32 | corner00 | A163 E worst | 3.557 (31) | yes | 32 | 32 |
+
+Reading [numeric]: with 16 psi layers, M_E at W = 3 s0 does not close in the model for layers 3..15 even with the optimistic corner-00 proxy, and under the layer0_ratio proxy no layer closes at 3 s0; the tightest layers are 14 and 15 near psi = pi (W_max 2.43 s0 under proxy (b), where even W = 2.5 s0 fails). Splitting psi into 24 layers (s_psi = pi/48) or 32 layers (s_psi = pi/64) closes W = 3 s0 in every layer in all four proxy/M_psi variants (min W_max 3.17 s0 at N = 24 and 3.41 s0 at N = 32 under the most conservative variant), giving 24 or 32 cells for M_E instead of 64. Caveats: the finer-split layer minima use linear interpolation of the corner-00 profile between the pi/32 nodes; Lambda and M_psi are Layer 0 values; the other three corners are unmeasured beyond Layer 0.
+
+### 4. What A166 proves and what remains
+- Proves [U(1)-false; rigorous* (float64)]: at corner 00 the transported interior SDP value is positive (>= 2.740e-6) at every psi node pi/2 + J pi/32, J = 0..16. The A165 J = 9 sign question is settled positive (LB +3.111e-6), and the A165 J = 3/5/6 dips are removed (3.559e-6 / 3.021e-6 / 2.992e-6).
+- Does not prove: positivity between psi nodes; anything about corners 01, 10, 11 beyond Layer 0; any 3D layer closure. The layer model is numeric.
+- Remaining for M_E: run corners 01, 10, 11 at the chosen psi grid (24 layers suggested by the model), compute per-layer basis/Lambda and M_psi, then the 4-corner 3D closure per layer, and finally certify in arb. Conventions (a), (c), (d) remain open as in A164/A165.
+
+### 5. Reproduction (serial, `./run18.sh`: 1 GiB AS, 1 thread, nice 19)
+- Backfill example: `KD=/tmp/ym35/a166/k00 J=5 OUTG=... ./run18.sh a166_gt_00_5_b a165_gt.py`, then `GPATH=... WARMZ=/tmp/ym35/a166/admm/j6_b/Zs.bin PSI=2.061670178918302 ADAPT=0 CHK=4 ./run18.sh a166_admm_00_5b a157_admm.py run /tmp/ym35/a166/admm/j5_b /tmp/ym35/a166/admm/j6_b/L.bin 2e-3 16 170 1.6` (needs the deleted caches; metadata JSONs are in `/tmp/ym35/a166/meta/`).
+- `./run18.sh a166_analyze a166_analyze.py` (reads `/tmp/ym35/a165/meta/`, `/tmp/ym35/a166/meta/`, `a165_macrocell.json`, `a163_mpsi_E.json`).
