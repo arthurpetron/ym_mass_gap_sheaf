@@ -10050,3 +10050,57 @@ At f = 0.90: surplus +1.732e-7 / +1.444e-7. **Verdict [U(1)-false; numeric stand
 24-layer cover model [numeric]: with Layers 0, 11 and 23 set to their measured direct 4-corner minima (2.821213e-6, 2.406341e-6, 2.497974e-6), no layer fails W = 3 s0 in either ratio interpolation; the smallest W_max is 3.144 s0 (Layer 0 M_psi) / 3.118 s0 (worst M_psi), at Layer 11. Layers 1..10 and 12..22 remain unmeasured at corners 01, 10, 11.
 
 Resources: peak RSS over all A169 runs 841788 KiB (822 MiB, corner 00 K = 1); lowest logged MemAvailable 10558 MiB; MemAvailable at finalisation ~11.0 GiB; `/` free 9742 MB after cleanup. Only one kXY directory was on disk at a time. Next: sample corners 01, 10, 11 on other middle layers (e.g. Layers 5-6 and 17-18), using converged same-layer warm starts or long direct solves rather than long psi jumps.
+
+## Addendum 170 (2026-12-24, ~11:05 PT): quarter-point layers of the 24-layer M_E cover (s_psi = pi/48) tested directly at all 4 corners: Layers 5-6 (K = 5, 6, 7; psi = 29pi/48, 5pi/8, 31pi/48) and Layers 17-18 (K = 17, 18, 19; psi = 41pi/48, 7pi/8, 43pi/48); all 24 node witnesses positive, Layer 5 LB_min 3.323e-6, Layer 6 3.363e-6, Layers 17 and 18 2.565e-6 (corner 01 K = 18); all four layers CLOSE at W = 3 s0 by the direct 4-corner test (tightest: Layers 17/18, surplus +3.431e-7 / +3.073e-7, W_max 3.244 s0 / 3.220 s0) [U(1)-false; corner LB/UB rigorous* (float64), Schur closure and cover model numeric]
+
+Files (a18/): `a170_analyze.py`; output `a170_summary.json` (all node witnesses with check histories, per-layer minima, ratios, thresholds, Schur decompositions, A166 corner 00 comparison, 24-layer cover model with measured Layers 0, 5, 6, 11, 17, 18, 23). A box restart cleared `/tmp/ym35/` during the serial A170 run; the 22 node records obtained before the restart (corners 00, 01, 10 at K = 5, 6, 7, 17, 18, 19 and corner 11 at K = 5, 6, 7, 18, including the K = 18 polishes) are taken verbatim from the pre-restart `chain.log` and embedded in `a170_analyze.py`; 20 of them are cross-checked against the BEST lines of the surviving `logs/a170_admm_*.out` (all identical; the surviving corner 11 K = 18 log is from an interrupted rerun and corner 11 K = 18p1 has no surviving log). The restart interrupted corner 11 K = 17; afterwards corner 11 was rebuilt and corner 11 K = 18, 17, 19 were completed cleanly (below). Post-restart metadata kept in `/tmp/ym35/a170/meta/` (`admm_11_{K18,K18p1,K17,K17p1,K19,K19p1}.json`, `build25_a170_11.json`, run logs) with `/tmp/ym35/a170/chain.log`; scratch `k11/`, `t11/`, `admm/`, `w/` deleted afterwards. No `.bin`/`.npy`/logs committed.
+
+**Claim tags [U(1)-false].** Corner LB = lambda_min(G' + L) of the stored ADMM witness, and the dual UB (`a157_admm.py`; transported Gt on the 24-layer grid, psi = pi/2 + K pi/48, from `/tmp/ym35/a170/a170_gt.py`, same assembly as `a165_gt.py`; DATA25 = `data27/kc00`): rigorous* (float64, unenclosed LAPACK). Each LB is a valid lower bound for its own (corner, psi node) whatever the iterate; the best check of each run is reported, and the best witness per node is used. Layer surpluses, W_max, thresholds and the cover model: numeric stand-in model (A165 Layer 0 Schur formula; Layer 0 Lambda(f), Layer 0 corner-max M_psi or A163 E worst-layer M_psi, and A162 FD curvature at E held fixed across psi), not a certificate.
+
+Method: each corner rebuilt (`texb22.py 4`, `build25.py 0.715`). Corner 00: K = 6 and K = 18 by 64-iteration direct solves (rho 2e-3, ADAPT=0, CHK=4, alpha 1.6), then K = 5, 7 from K = 6 and K = 17, 19 from K = 18 (16 iterations). Corners 01, 10, 11: same-layer warm starts from the converged corner 00 K = 6 / K = 18 (24 iterations at K = 6, 18; 16 at the neighbours). K = 18 at corners 01, 10, 11 came out below 2.5e-6 after 24 iterations (2.242e-6, 2.490e-6, 2.392e-6) and was polished by 16 more iterations (2.565e-6, 2.597e-6, 2.516e-6). After the restart, corner 11 K = 18 was re-solved from a cold start (zero L, zero Z) with 64 iterations: 2.540e-6, still rising, so continued 32 more iterations: 2.774e-6 (above the pre-restart 2.516e-6, which is kept for reference). Corner 11 K = 17 and K = 19 were stepped from that polished K = 18 (16 iterations: 2.706e-6, 2.672e-6); both ended at their best check and were continued 16 more iterations (2.805e-6, 2.747e-6).
+
+### 1. Node witnesses, Layers 5-6 (K = 5, 6, 7) [U(1)-false; rigorous* (float64)]
+| corner | K = 5 (29pi/48) | K = 6 (5pi/8) | K = 7 (31pi/48) |
+|---|---:|---:|---:|
+| 00 | 3.577109e-06 | 3.363460e-06 | 3.472571e-06 |
+| 01 | 3.410349e-06 | 3.733122e-06 | 3.683705e-06 |
+| 10 | 3.814887e-06 | 3.640071e-06 | 3.614493e-06 |
+| 11 | 3.323194e-06 | 3.592799e-06 | 3.677409e-06 |
+
+### 2. Node witnesses, Layers 17-18 (K = 17, 18, 19) [U(1)-false; rigorous* (float64)]
+| corner | K = 17 (41pi/48) | K = 18 (7pi/8) | K = 19 (43pi/48) | K = 18 notes |
+|---|---:|---:|---:|---|
+| 00 | 2.761607e-06 | 2.605754e-06 | 2.627651e-06 | 64-iteration direct solve |
+| 01 | 2.708557e-06 | **2.564768e-06** | 2.607816e-06 | 24 it 2.241515e-6, +16 it polish 2.564768e-6 |
+| 10 | 2.894999e-06 | 2.597174e-06 | 2.737900e-06 | 24 it 2.489545e-6, +16 it polish 2.597174e-6 |
+| 11 | 2.805103e-06 | 2.774064e-06 | 2.747382e-06 | pre-restart 24 it 2.391892e-6, polish 2.515611e-6; post-restart cold 64 it 2.539617e-6, +32 it 2.774064e-6 |
+
+Corner 11 K = 17: 16 it 2.705517e-6, +16 it 2.805103e-6. Corner 11 K = 19: 16 it 2.672375e-6, +16 it 2.747382e-6. All 24 node witnesses are positive.
+
+Corner 00 comparison with A166 [U(1)-false; rigorous* (float64)]: at K = 6 (A166 J = 4) A170 gives 3.363460e-6 vs A166 3.246132e-6 (ratio 1.036); at K = 18 (A166 J = 12) A170 gives 2.605754e-6 vs A166 3.099482e-6 (ratio 0.841). The A170 corner 00 K = 18 witness is the weaker of the two valid lower bounds; using the A166 value instead would not change the Layer 17/18 minimum, which is set by corner 01 K = 18.
+
+### 3. Layer minima and Schur-complement closure at W = 3 s0, s_psi = pi/48 [U(1)-false; numeric stand-in model]
+Threshold for W = 3 s0 closure on the 24-layer grid: LB_min >= 2.1893e-6 (Layer 0 M_psi), >= 2.2275e-6 (A163 worst-layer M_psi).
+
+| layer | nodes | LB_min | at | per-corner minima 00 / 01 / 10 / 11 | 4-corner min / corner 00 min | surplus f = 0.95, Layer 0 M_psi | W_max, Layer 0 M_psi | surplus f = 0.95, worst M_psi | W_max, worst M_psi | verdict |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---|
+| 5 | K = 5, 6 | 3.323194e-06 | corner 11 K = 5 | 3.3635e-6 / 3.4103e-6 / 3.6401e-6 / 3.3232e-6 | 0.988028 | +1.0335e-06 | 3.6579 s0 | +9.9558e-07 | 3.6336 s0 | closes |
+| 6 | K = 6, 7 | 3.363460e-06 | corner 00 K = 6 | 3.3635e-6 / 3.6837e-6 / 3.6145e-6 / 3.5928e-6 | 1.000000 | +1.0701e-06 | 3.6767 s0 | +1.0320e-06 | 3.6523 s0 | closes |
+| 17 | K = 17, 18 | 2.564768e-06 | corner 01 K = 18 | 2.6058e-6 / 2.5648e-6 / 2.5972e-6 / 2.7741e-6 | 0.984271 | +3.4310e-07 | 3.2438 s0 | +3.0733e-07 | 3.2199 s0 | closes |
+| 18 | K = 18, 19 | 2.564768e-06 | corner 01 K = 18 | 2.6058e-6 / 2.5648e-6 / 2.5972e-6 / 2.7474e-6 | 0.984271 | +3.4310e-07 | 3.2438 s0 | +3.0733e-07 | 3.2199 s0 | closes |
+
+At f = 0.90 the surpluses are +9.777e-7 / +9.475e-7 (Layer 5), +1.013e-6 / +9.827e-7 (Layer 6), +3.124e-7 / +2.833e-7 (Layers 17, 18). **Verdict [U(1)-false; numeric stand-in model]: Layers 5, 6, 17 and 18 close at W = 3 s0 by the direct 4-corner test under both M_psi choices.** As elsewhere, this certifies positivity only at the sampled psi nodes, not between them.
+
+### 4. Updated 24-layer cover model [numeric]
+Layers 0, 5, 6, 11, 17, 18 and 23 are pinned to their measured direct 4-corner minima (2.821213e-6, 3.323194e-6, 3.363460e-6, 2.406341e-6, 2.564768e-6, 2.564768e-6, 2.497974e-6). For the unmeasured layers the A169 ratio interpolations are kept, and a piecewise-linear interpolation of the measured 4-corner/corner-00 ratios through the pinned layers (0: 0.910080, 5: 0.988028, 6: 1.0, 11: 1.0, 17: 0.984271, 18: 0.984271, 23: 0.936680) is added. On the layers not pinned here the two A169 interpolations reproduce `a169_summary.json` exactly.
+
+| model | M_psi | min W_max / s0 (layer) | layers failing W = 3 s0 |
+|---|---|---:|---|
+| piecewise ratio through measured layers 0, 5, 6, 11, 17, 18, 23 | Layer 0 / worst | 3.144 / 3.118 (11) | none |
+| ratio linear Layer 0 (0.910080) -> Layer 23 (0.936680) | Layer 0 / worst | 3.144 / 3.118 (11) | none |
+| ratio linear Layer 0 -> Layer 11 (1.0) -> Layer 23 | Layer 0 / worst | 3.144 / 3.118 (11) | none |
+
+No layer fails W = 3 s0 in any of the three interpolations; Layer 11 remains the tightest layer in the model. Directly measured on all 4 corners: Layers 0, 5, 6, 11, 17, 18, 23. Still unmeasured at corners 01, 10, 11: Layers 1-4, 7-10, 12-16, 19-22.
+
+### 5. Resources
+Peak RSS over all A170 runs (pre- and post-restart) 849988 KiB (830 MiB, corner 10 K = 7); lowest logged MemAvailable 9160 MiB; MemAvailable at finalisation ~12.6 GiB; `/` free ~186 GiB after cleanup. Runs were serial via `./run18.sh` (1 GiB AS, 1 thread, nice 19). Next: sample the remaining unmeasured middle layers at corners 01, 10, 11 the same way (converged same-layer warm starts or 64-iteration direct solves).
