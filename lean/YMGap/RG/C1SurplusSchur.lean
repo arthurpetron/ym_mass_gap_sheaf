@@ -172,4 +172,40 @@ theorem schur_surplus_form_shifted (m Lam ePP ePQ eQQ pq X a b : α)
   rw [shift_sv] at h
   exact h
 
+/-! ### Addendum 154 convention (f): additive perturbation of the block bound `E_PP` -/
+
+/-- Addendum 154 sec. 2 propagates the rounding of the float-formed derived matrices as an
+additive increase `e_B += dE_B` of the block bounds (all three blocks), on top of the A153
+shift `X` of `m` and `Lam`.  At the scalar statement layer the part of that increase that lands
+in the `PP` block is an additive increase `Y` of `ePP`; the surplus drops by exactly `Y`. -/
+theorem fshift_sv (m ePP pq Y : α) :
+    schurSv m (ePP + Y) pq = schurSv m ePP pq - Y := by
+  unfold schurSv
+  simp only [sub_eq', neg_add', add_assoc', add_comm', add_left_comm']
+
+/-- The `PP` block bound stays nonnegative when `ePP >= 0` and `Y >= 0`. -/
+theorem fshift_ePP_nonneg (ePP Y : α) (hPP : 0 ≤ ePP) (hY : 0 ≤ Y) : 0 ≤ ePP + Y :=
+  add_nonneg' _ _ hPP hY
+
+/-- **Composition of the A153 shift `X` and the (f) increase `Y` of `ePP`.**
+`surplus_new = surplus_old - X - Y`. -/
+theorem surplus_compose_Xf (m ePP pq X Y : α) :
+    schurSv (m - X) (ePP + Y) pq = schurSv m ePP pq - X - Y := by
+  rw [fshift_sv, shift_sv]
+
+/-- The Schur lower bound after both perturbations: the unshifted certificate hypotheses give
+surplus `sv - X - Y` for the form with `m`, `Lam` shifted by `X` and `ePP` increased by `Y`. -/
+theorem schur_surplus_form_shifted_f (m Lam ePP ePQ eQQ pq X Y a b : α)
+    (hD : 0 < schurDen m Lam eQQ) (hPP : 0 ≤ ePP) (hY : 0 ≤ Y)
+    (hpq : ePQ * ePQ ≤ pq * schurDen m Lam eQQ) :
+    (schurSv m ePP pq - X - Y) * (a * a + b * b)
+      ≤ schurForm (m - X) (Lam - X) (ePP + Y) ePQ eQQ a b := by
+  have h := schur_surplus_form_shifted m Lam (ePP + Y) ePQ eQQ pq X a b hD
+    (fshift_ePP_nonneg ePP Y hPP hY) hpq
+  rw [fshift_sv] at h
+  have e : (schurSv m ePP pq - Y) - X = (schurSv m ePP pq - X) - Y := by
+    simp only [sub_eq', add_comm', add_left_comm']
+  rw [e] at h
+  exact h
+
 end YMGap.RG.C1Surplus

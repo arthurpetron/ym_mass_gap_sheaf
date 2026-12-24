@@ -68334,3 +68334,21 @@ claimed by these checks.
   axioms ⊆ `{propext, Quot.sound}`: `#print axioms` over all 80 new declarations gives
   59 with no axioms and 21 with `[propext]` (Alg 32/2, Schur 4/9, Layers 23/10).
 - **U(1) tag**: U(1)-true as implications (order arithmetic); the underlying audit chain is U(1)-false.
+
+#### Plumb-C1Surplus: Addendum 154 update (2026-12-24)
+
+- **files**: `lean/YMGap/RG/C1SurplusSchur.lean`, `lean/YMGap/RG/C1SurplusLayers.lean`;
+  note `audits/PLUMB-C1SURPLUS-2026-12-16.md` (section "Update for Addendum 154").
+- **endpoints**: `sNew` updated to the A154 surpluses with (f), outward-rounded down in units `1e-13`:
+  L1 1269687, L2 1070146, L3 235443, L4 218229, L5 340745 (`a155_fcert.json` `surplus_with_f`).
+  New field `YfMax` (outward-rounded `impact_f`): 162, 212, 949, 956, 950.
+- **added (statement layer)**: `fshift_sv`, `fshift_ePP_nonneg`, `surplus_compose_Xf`,
+  `schur_surplus_form_shifted_f`, `layer_closure_f`, `LayerFBudget`, `layer_closes_of_spec_f`,
+  `L1_closes_f`..`L5_closes_f`. The (f) increase is modelled as additive on `ePP`, on top of `X`.
+- **OPEN / residual (named hypotheses, not axioms)**: `Nodes144BitwiseReproduction_OPEN`,
+  `AccFoldBitwiseReproduction_OPEN`, `DerivedFloatMatricesExact_OPEN` are kept; they are discharged by the
+  Addendum 154 external certificate (commit `d21c1c9a`: all 164 nodes and full `acc.bin` byte-equal on
+  re-execution; derived-matrix rounding bounded a posteriori under the `gamma_n` BLAS model with no
+  underflow), which is not Lean-provable. `LayerFBudget` (the (f) budget) is a new explicit hypothesis of the
+  `*_f` theorems; with `Ymax = YfMax` it fails for all five layers. `LayerBlockCert`/`LayerInputs`,
+  `DeltaAccFac_OPEN` and conventions (a)-(d) unchanged. No mass-gap or chart-closure claim.
